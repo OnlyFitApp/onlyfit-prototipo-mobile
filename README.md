@@ -17,6 +17,13 @@ Depois, abra `http://localhost:5196`. A barra de cima escolhe a área. Os botõe
 3. Aplique no `onlyfit-mobile`.
 4. Se o app ficar diferente do desenho, corrija o protótipo.
 
+## Escuro e claro
+
+- Toda tela e todo estado saem nas duas versões, escura e clara, no mesmo trabalho. Não mostre uma mudança com uma versão só.
+- Toda imagem fixa do app tem uma versão para cada modo. No claro, use uma foto de fundo claro, com texto escuro. O arquivo claro termina em `-light.webp`.
+- Fotos publicadas por pessoas e negócios (posts, ofertas, lojas e perfis) são as mesmas nos dois modos.
+- Antes de publicar, confira os dois telefones lado a lado: leitura do texto, contraste dos ícones e recorte da foto.
+
 ## Arquivos
 
 - `index.html`: estilos, dados fictícios e telas. Não há etapa de build nem dependências.
