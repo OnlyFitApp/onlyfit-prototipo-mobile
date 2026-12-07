@@ -4,6 +4,8 @@ Base das telas do app `onlyfit-mobile`. Toda mudança de tela começa aqui e só
 
 ## Abrir
 
+Na pasta do repositório, execute:
+
 ```bash
 python3 -m http.server 5196 --bind 127.0.0.1
 ```
