@@ -387,7 +387,29 @@ h1,h2,h3,p,ul{margin:0}
 @media(max-width:1180px){#scr{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}#scr button{flex:none}}
 @media(max-width:460px){.desk{padding:16px 0 40px}.top,.jump,.fine{margin-inline:16px}.jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.jump button{flex:none}.phone{width:100vw;height:min(844px,calc(100svh - 12px));border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}.col>p{display:none}}
 @media(prefers-reduced-motion:reduce){.over,.sheet,.scrim{animation:none}.toast{transition:none}}
-[data-det] .scroll>[data-rev]:last-child{padding-bottom:30px}</style>
+[data-det] .scroll>[data-rev]:last-child{padding-bottom:30px}
+.pc{position:absolute;inset:0;display:flex;flex-direction:column;padding:48px 16px 22px;background:#101518;color:#fff;z-index:6}
+.pc header{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.pc button,.pc label.pick{padding:10px 12px;border:1px solid #596367;border-radius:12px;text-align:center}
+.pc button.next{background:linear-gradient(120deg,#2CB498,#4C89BC);color:#091518;font-weight:800;border:0}
+.pc .scroll{padding:10px 0;min-height:0}
+.pc .stage{position:relative;aspect-ratio:9/16;max-height:56vh;margin:auto;background:#0a0c0d;overflow:hidden;border-radius:16px}
+.pc .camera{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:16px}
+.pc .camera:after{content:"";position:absolute;inset:0;border:1px solid #ffffff50;border-radius:inherit;pointer-events:none}
+.pcmedia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcmedia.fit{object-fit:contain}.pcmedia.flip{transform:scaleX(-1)}
+.pcText{position:absolute;inset:auto 10% 23%;text-align:center;color:white;font-size:22px;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 5px #000;pointer-events:none}
+.pcActions{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
+.pc .shutter{width:60px;height:60px;border:4px solid white;background:#2CB498;border-radius:50%;color:#071410}
+.pc .field{display:grid;gap:6px;margin:12px 0}
+.pc input[type=text],.pc textarea{width:100%;padding:10px;border:1px solid #596367;border-radius:10px;background:#1e292e;color:white;font:inherit}
+.pc .pick input{position:absolute;width:1px;height:1px;opacity:0}.pc .pick:focus-within{outline:2px solid #2CB498}
+.pc .thumbs{display:flex;gap:6px;overflow:auto;padding:8px 0}
+.pc .thumbs button[aria-pressed=true]{border-color:#2CB498}
+.pc .hint{text-align:center;font-size:12px;color:#c6cfd1;margin:8px 0 0}
+.fp .ownMedia{position:absolute;inset:0}.fp .ownMedia:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000b)}
+.fp .ownCaption{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <main class="desk">
@@ -718,11 +740,48 @@ function affSheet(s){
   const l=k.l,on=x=>x?l.includes(x):!l.length,w=h=>`<div class="scrim" data-a="close"></div><div class="sheet afs" role="dialog" aria-modal="true" aria-label="Filtrar por grupo de afinidade"><div class="grab"></div><h3>Filtrar por grupo de afinidade</h3>${h}</div>`;
   return w(`<button class="afx" data-a="scr" data-x="exp"><span><b>Explorar</b><small>Conteúdo, desafios, comunidades e pessoas</small></span><i>${I('arrow')}</i></button><div class="afl" data-s="aff">${SPORTS.map(([x,n,i])=>{const g=gaL(x);if(!g)return afR(x,on(x),`<span class="afp"><span class="av">${I(i)}</span></span>`,n,x?'':'Todos os grupos');if(g.length===1)return afR(x,on(x),afF(g[0]),n,`${g[0][0]} · ${FLAG[g[0][1]][0]}`);const all=g.every((p,j)=>on(`${x}:${j}`));return `<div class="afm" role="group" aria-label="${n}"><div class="afh"><span><b>${n}</b><small>${(GA[x]||GS[x]).length} embaixadores</small></span><button data-a="affg" data-x="${x}" aria-label="${all?'Desmarcar':'Marcar'} todos de ${n}">${all?'Desmarcar todos':'Marcar todos'}</button></div>${g.map((p,j)=>afR(`${x}:${j}`,on(`${x}:${j}`),afF(p),p[0],FLAG[p[1]][0])).join('')}</div>`}).join('')}</div><div class="afb"><button class="go" data-a="doaff">${affBtn(l.length)}</button></div>`);
 }
+
+const postEscape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const samplePost={url:'img/corrida_female.webp',type:'image',text:'',fit:false};
+function postMedia(media,controls=false){
+  const cls='pcmedia'+(media.fit?' fit':'');
+  const src=postEscape(media.url);
+  return (media.type==='video'
+    ? `<video class="${cls}" src="${src}" playsinline muted loop ${controls?'controls':'autoplay'}></video>`
+    : `<img class="${cls}" src="${src}" alt="Mídia da publicação">`)
+    + (media.text?`<span class="pcText">${postEscape(media.text)}</span>`:'');
+}
+function postComposer(d){
+  const capture=d.step==='capture', edit=d.step==='edit', media=d.media[d.index];
+  const thumbs=d.media.length>1?`<div class="thumbs" aria-label="Mídias escolhidas">${d.media.map((_,i)=>`<button data-a="pcSelect" data-x="${i}" aria-pressed="${i===d.index}">${i+1}</button>`).join('')}</div>`:'';
+  return `<div class="pc"><header><button data-a="pcBack" aria-label="Voltar">${I('left')}</button>
+    <b>${capture?'Novo post':edit?'Editar post':'Nova publicação'}</b>
+    ${capture?'':`<button class="next" data-a="${edit?'pcNext':'pcPublish'}">${edit?'Avançar':'Publicar'}</button>`}
+  </header>${capture?`<div class="camera"><img class="pcmedia" src="img/${d.front?'corrida_female.webp':'comunidades-light.webp'}" alt="Imagem de exemplo da câmera"></div>
+    <div class="pcActions"><label class="pick">Galeria<input type="file" data-pc-files accept="image/*,video/*" multiple></label>
+    <button class="shutter" data-a="pcSample" aria-label="Capturar foto de exemplo">${I('cam')}</button>
+    <button data-a="pcFlip" aria-label="Alternar câmera">${I('sync')}</button></div>
+    <p class="hint">Câmera simulada. Use a galeria para escolher até 10 fotos ou vídeos.</p>
+    ${d.media.length?`<button class="next" data-a="pcResume">Continuar edição</button>`:''}`
+    :`<div class="scroll" data-s="postComposer"><div class="stage">${postMedia(media,true)}</div>${thumbs}
+    ${edit?`<label class="field">Texto na mídia<input type="text" maxlength="80" data-pc-text value="${postEscape(media.text)}" placeholder="Escreva na imagem ou no vídeo"></label>
+    <button data-a="pcFit">${media.fit?'Preencher tela':'Mostrar mídia inteira'}</button>`
+    :`<label class="field">Legenda<textarea data-pc-caption maxlength="500" rows="3" placeholder="Escreva uma legenda…">${postEscape(d.caption)}</textarea></label>`}
+    </div>`}</div>${TO}${CHROME}`;
+}
+function ownPost(post,index){
+  const media=post.media[post.index];
+  return `<div class="fp"><div class="ownMedia">${postMedia(media)}</div>
+    ${post.media.length>1?`<div class="rl"><button data-a="pcCycle" data-x="${index}" aria-label="Mostrar próxima mídia">${post.index+1}/${post.media.length}</button></div>`:''}
+    <div class="cp"><b>Você</b><small>Agora</small><p class="ownCaption">${postEscape(post.caption)}</p></div></div>`;
+}
+
 function feed(s){
+  if(s.postDraft?.step)return postComposer(s.postDraft);
   const st=s.mode==='Stories',b=(a,x,i,l)=>`<button data-a="${a}" data-x="${x}" aria-label="${l}">${I(i)}</button>`;
   const okA=n=>!s.aff.length||s.aff.some(x=>SN(x.split(':')[0])===FP[n][4]);
   const order=st?s.sy?[]:[4,5]:[s.post,...FP.keys()].filter((n,i,l)=>l.indexOf(n)===i&&(okA(n)||(s.view==='open'&&!i)));
-  return `<div class="app fd"><div class="fh2">${st?'<button aria-hidden="true" tabindex="-1"></button>':b('sheet','aff','filter','Filtrar por grupo de afinidade').replace('<button',`<button aria-pressed="${!!s.aff.length}"`)}<div class="md">${['Feed','Stories'].map(m=>`<button data-a="mode" data-x="${m}" aria-pressed="${s.mode===m}">${m}</button>`).join('')}</div>${bell()}${b('toast',st?'Cria um story.':'Cria um post.','plus','Criar')}</div><div class="fs" data-s="feed">${order.length?order.map(n=>fpost(s,n,st)).join(''):st?`<div class="fnone"><i></i><b>Nenhum story ativo</b>Publique um momento ou volte mais tarde para ver novidades.<button class="fo" data-a="toast" data-x="Cria um story.">${I('plus')}Criar story</button></div>`:'<div class="fnone"><b>Nada neste filtro ainda</b>Ainda não há conteúdo para os grupos selecionados.<button data-a="affall">Ver tudo</button></div>'}</div>${NAV('feed')}</div>${affSheet(s)}<div class="toast" role="status"></div>${CHROME}`;
+  return `<div class="app fd"><div class="fh2">${st?'<button aria-hidden="true" tabindex="-1"></button>':b('sheet','aff','filter','Filtrar por grupo de afinidade').replace('<button',`<button aria-pressed="${!!s.aff.length}"`)}<div class="md">${['Feed','Stories'].map(m=>`<button data-a="mode" data-x="${m}" aria-pressed="${s.mode===m}">${m}</button>`).join('')}</div>${bell()}${b(st?'toast':'pcOpen',st?'Cria um story.':'','plus','Criar')}</div><div class="fs" data-s="feed">${!st&&!s.aff.length?(s.ownPosts||[]).map(ownPost).join(''):''}${order.length?order.map(n=>fpost(s,n,st)).join(''):st?`<div class="fnone"><i></i><b>Nenhum story ativo</b>Publique um momento ou volte mais tarde para ver novidades.<button class="fo" data-a="toast" data-x="Cria um story.">${I('plus')}Criar story</button></div>`:'<div class="fnone"><b>Nada neste filtro ainda</b>Ainda não há conteúdo para os grupos selecionados.<button data-a="affall">Ver tudo</button></div>'}</div>${NAV('feed')}</div>${affSheet(s)}<div class="toast" role="status"></div>${CHROME}`;
 }
 const WEEK=[['seg',42],['ter',0],['qua',55],['qui',0],['sex',38],['sáb',60],['dom',45]];
 /* Comunidades: nome, membros, foto, quem criou (vazio: você), restrita, novidade */
@@ -1081,6 +1140,30 @@ function mount(el,view){
   const bot=()=>{const n=el.querySelector('[data-s=ia]');if(n)n.scrollTop=n.scrollHeight};
   const kgo=(v,k)=>{s.view=v;if(k)pos[k]=0;draw()},kD=()=>s.view[0]==='d';
   const A={
+    pcOpen(){s.postDraft={...{media:[],index:0,caption:'',front:false},...s.postDraft,step:'capture'};draw()},
+    pcBack(){
+      const d=s.postDraft;
+      d.step={publish:'edit',edit:'capture',capture:null}[d.step];
+      draw();
+    },
+    pcFlip(){s.postDraft.front=!s.postDraft.front;draw()},
+    pcSample(){
+      const d=s.postDraft;
+      if(d.media.length>=10){toast('Você pode incluir até 10 mídias.');return}
+      d.media.push({...samplePost,url:d.front?samplePost.url:'img/comunidades-light.webp'});
+      d.index=d.media.length-1;A.pcResume();
+    },
+    pcResume(){s.postDraft.step='edit';draw()},
+    pcSelect(x){s.postDraft.index=Number(x);draw()},
+    pcFit(){const d=s.postDraft,m=d.media[d.index];m.fit=!m.fit;draw()},
+    pcNext(){s.postDraft.step='publish';draw()},
+    pcPublish(){
+      const d=s.postDraft;
+      s.ownPosts=[{media:d.media,caption:d.caption.trim(),index:0},...(s.ownPosts||[])];
+      s.postDraft=null;s.aff=[];top('feed');draw();toast('Post publicado no protótipo.');
+    },
+    pcCycle(x){const p=s.ownPosts[x];p.index=(p.index+1)%p.media.length;draw()},
+
     cgo(x){s.view=x;s.cs=s.q=s.pf=s.ff='';s.sheet=null;pos.cfg=0;const n=el.querySelector('[data-s=cfg]');if(n)n.scrollTop=0;draw()},cvs(x){s.cs=x;draw()},cst(x){const[k,v]=x.split('|');s.ct={...s.ct,[k]:v};draw()},cin(x){const l=s.ct.in||['bodybuilding','corrida'];s.ct={...s.ct,in:l.includes(x)?l.filter(y=>y!==x):[...l,x]};draw()},cf0(){s.q=s.pf=s.ff='';draw()},
     go2(x){kgo(x)},kgm(){kgo(kD()?'dmem':'cmem','kmem')},kmm(x){s.sheet={t:'mem',m:x};sheetIn()},kad2(x){const on=s.kg.includes(x);s.kg=on?s.kg.filter(y=>y!==x):[...s.kg,x];s.sheet=null;draw();toast(on?`${KF[x][0]} saiu da administração.`:`${KF[x][0]} agora administra a comunidade.`)},kcd(x){s.kt='Mural';s.ks=s.kb=s.q='';kgo(x,x==='cdet'?'kcom':'kdes')},ktb(x){s.kt=x;draw()},ksp(x){s.ks=x;draw();chip()},kop(x){s.kx=+x.replace('d','');kgo(kD()?'dpost':'cpost','kopen')},klk(x){s.kl=s.kl.includes(x)?s.kl.filter(y=>y!==x):[...s.kl,x];draw()},kvt(x){s.kv=s.kv===+x?-1:+x;draw()},kfo(){el.querySelector('[data-rp]').focus({preventScroll:true})},
     krp(x){const v=el.querySelector('[data-rp]').value.trim();if(!v)return;s.ka={...s.ka,[x]:[...(s.ka[x]||[]),['eu','agora',v]]};draw();const n=el.querySelector('[data-s=kopen]');n.scrollTop=n.scrollHeight},kpu(){s.sheet=null;s.kf=0;kgo('dpub','knew')},kjo(){s.sheet=null;s.kp=1;draw();toast('Você está no desafio.')},klv(){s.sheet=null;s.kp=0;draw();toast('Você saiu do ranking.')},kb0(){s.kb=s.q='';draw()},knew(){s.sheet=null;s.ky=KTY[0];s.kf=0;s.kn=2;kgo(kD()?'dnew':'cnew','knew')},kty(x){s.ky=x;top('knew');draw();chip()},kft(){s.kf=s.kf?0:1;draw()},kmo(){s.kn++;draw()},kat(x){s.kw=+x;draw()},kes(x){s.ke=x;draw()},kon(){s.ko=s.ko?0:1;draw()},kpb(x){kgo(kD()?'ddet':'cdet');toast(x)},
@@ -1109,6 +1192,31 @@ function mount(el,view){
   const rtop=()=>{const n=el.querySelector('[data-s=revs]'),y=el.querySelector('.rtot').offsetHeight;if(n.scrollTop>y)n.scrollTop=y};
   const sheetIn=()=>{draw();el.classList.remove('still');const o=el.querySelectorAll('.over');o.forEach(n=>n.style.animation='none')};
   const toData=()=>{const d=el.querySelector('[data-data]'),c=el.querySelector('[data-s=det]');if(d){c.scrollTop=d.offsetTop-110}};
+
+  el.addEventListener('change',e=>{
+    if(!e.target.matches('[data-pc-files]')||!s.postDraft)return;
+    const d=s.postDraft;
+    const files=[...e.target.files].filter(f=>/^(image|video)\//.test(f.type));
+    const available=10-d.media.length;
+    if(!files.length||!available){toast(available?'Escolha uma foto ou vídeo.':'Você pode incluir até 10 mídias.');return}
+    d.index=d.media.length;
+    d.media.push(...files.slice(0,available).map(f=>({url:URL.createObjectURL(f),type:f.type.split('/')[0],text:'',fit:false})));
+    A.pcResume();
+    if(files.length>available)toast('Foram incluídas até 10 mídias.');
+  });
+  el.addEventListener('input',e=>{
+    if(!s.postDraft)return;
+    if(e.target.matches('[data-pc-caption]'))s.postDraft.caption=e.target.value;
+    if(e.target.matches('[data-pc-text]')){
+      const d=s.postDraft;
+      d.media[d.index].text=e.target.value;
+      let label=el.querySelector('.stage .pcText');
+      if(!label){
+        label=document.createElement('span');label.className='pcText';el.querySelector('.stage').append(label);
+      }
+      label.textContent=e.target.value;
+    }
+  });
   el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b.dataset.x,b)}});
   el.addEventListener('scroll',e=>{const d=e.target;if(d.classList.contains('sts')&&d.clientWidth){s.sto=d.scrollLeft>=d.scrollWidth-d.clientWidth-2?STO.length-1:Math.round(d.scrollLeft/stoW(d));el.querySelectorAll('.sts+.dots button').forEach((n,k)=>n.classList.toggle('on',k===s.sto))}if(d.classList.contains('bans')&&d.clientWidth){s.ban=Math.round(d.scrollLeft/d.clientWidth);el.querySelectorAll('.dots:not(.sts+.dots) button').forEach((n,k)=>n.classList.toggle('on',k===s.ban))}if(d.dataset&&d.dataset.s==='perf')psc();if(d.dataset&&d.dataset.s==='kcom')ksc();if(d.dataset&&d.dataset.s==='ofe')d.parentNode.classList.toggle('sc',dsc(d));if(d.dataset&&d.dataset.s==='det')d.parentNode.classList.toggle('sc',dsc(d))},true);
   el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-ia]')){e.preventDefault();A.ask()}});
