@@ -1363,7 +1363,7 @@ const JT=(()=>{
 /* A lista vem do cockpit. Usuário vê só planos Premium; profissional, só Business. Nomes e preços inventados. */
 const PLN={p:['Planos Premium',[['Premium Essencial','Para organizar a rotina.',19.9,199,['50.000 tokens de IA por mês','IA que cria e agenda treinos','50 treinos e 20 protocolos próprios']],['Premium Plus','Para quem treina toda semana.',29.9,299,['100.000 tokens de IA por mês','IA que cria e agenda treinos','200 treinos e 100 protocolos próprios','Descontos no Mercado','Tokens adicionais'],1],['Premium Max','Para quem usa a IA todo dia.',49.9,499,['300.000 tokens de IA por mês','IA que cria e agenda treinos','500 treinos e 300 protocolos próprios','Descontos no Mercado','Tokens adicionais']]]],
 b:['Planos Business',[['Business Start','Para começar a atender.',59.9,599,['150.000 tokens de IA por mês','IA que cria e agenda treinos','IA para alunos','Relatórios com a sua marca']],['Business Pro','Para crescer a carteira de alunos.',89.9,899,['300.000 tokens de IA por mês','IA que cria e agenda treinos','IA para alunos','10 automações no Direct e no WhatsApp','3 campanhas de anúncios no descanso','Relatórios com a sua marca'],1]]]};
-/* O cristal do Perfil some de vez quando a pessoa fecha; a contratação segue pelo Menu. */
+/* Ao fechar, o cristal some do Perfil e volta 30 dias depois. Nesse tempo, a contratação segue pelo Menu. */
 let PLX=0;
 function plW(s){
   const [h,l]=PLN[s.ct.k||'p'],a=(s.ct.c||'a')==='a',n=+(s.ct.i??l.findIndex(x=>x[5])),o=l[n],cur=s.ct.u,mine=cur!=null&&n<=+cur,gm=`<div class="grab"></div><div class="gm">${I('gem')}</div>`;
