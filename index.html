@@ -481,6 +481,25 @@ h1,h2,h3,p,ul{margin:0}
 .pc .pcText{pointer-events:auto;touch-action:none}
 .pc .editorTextTools{display:flex;align-items:center;gap:8px}.pc .editorTextTools input[type=text]{min-width:0}.pc .editorTextTools input[type=range]{width:68px}
 .pc .pcRemoveText{position:absolute;bottom:49%;left:50%;translate:-50% 0;z-index:2}
+
+.pcStory{padding:0;background:#000}
+.pcStory .storyStage{inset:0 0 78px;height:auto;margin:0;overflow:hidden}
+.pcStory .storyStage:after{border:0;background:linear-gradient(#0005,transparent 24%)}
+.pcStory header{position:absolute;top:49px;inset-inline:12px;min-height:42px;padding:0;z-index:3}
+.pcStory header button{border:0;border-radius:50px;min-height:42px}
+.pcStory header button.next{background:#10212de8;color:#fff;border:1px solid #2cb49865}
+.pcStory .storyBar{position:absolute;inset:auto 0 0;min-height:78px;background:#000;padding:8px 8px 21px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:3}
+.pcStory .storyBar button{display:grid;justify-items:center;align-content:center;gap:5px;border:0;border-radius:0;background:none;padding:4px 0;font-size:10.5px;min-height:44px}
+.pcStory .storyBar button[aria-pressed=true]{color:#8ce5d2}
+.storyBar svg,.storyBar .storyGlyph{width:22px;height:22px;font-size:23px;line-height:22px}
+.pcStory .storyPanel{position:absolute;z-index:4;inset:auto 10px 78px;padding:12px;border-radius:16px;background:#131c21f5;box-shadow:0 -4px 24px #0006}
+.pcStory .storyPanel header{position:static;min-height:32px}
+.pcStory .storyPanel header button{min-height:32px}
+.storyElements{position:absolute;inset:16% 12% auto;display:grid;justify-items:center;gap:8px;pointer-events:none}
+.storyElements img{width:42%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.storyElements span,.storyElements a,.storyElements button{pointer-events:auto;background:#101518e8;color:#fff;border-radius:18px;padding:5px 10px;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.storyElements audio{width:min(100%,210px);height:32px;pointer-events:auto}
+.pcStory .pcRemoveText{z-index:4;bottom:82px;background:#152027;color:white}
 </style>
 </head>
 <body>
@@ -829,6 +848,39 @@ const postOffers=['Corrida do zero aos 10 km','Superior completo em 40 minutos']
 const postPicker=(label,multiple=true)=>`<label class="pick">${label}<input type="file" data-pc-files accept="image/*,video/*" ${multiple?'multiple':''}></label>`;
 const postRow=(a,label,end='›')=>`<button class="row" data-a="${a}"><span>${label}</span><span>${end}</span></button>`;
 const postCover=cover=>`<img class="pcmedia" src="${postEscape(cover.url)}" alt="Capa do My Fit" style="object-position:${cover.x}% ${cover.y}%">`;
+const storyTools=[
+  ['text','Texto','<span class="storyGlyph" aria-hidden="true">T</span>'],
+  ['mention','Menção','<span class="storyGlyph" aria-hidden="true">@</span>'],
+  ['image','Imagem',I('photo')],
+  ['music','Música','<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-3-2c2 0 3 1 3 2Zm12-2a3 2 0 1 1-3-2c2 0 3 1 3 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'],
+  ['link','Link','<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-5 7-1 1a4 4 0 1 1-6-6l4-4a4 4 0 0 1 6 0m0 2 4-4a4 4 0 1 1 6 6l-4 4a4 4 0 0 1-6 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>']
+];
+function storyElements(m,published=false){
+  const {mention,image,music,link}=m;
+  return `<div class="storyElements">
+    ${mention?`<span>@${postEscape(mention)}</span>`:''}
+    ${image?`<img src="${postEscape(image.url)}" alt="Imagem adicionada">`:''}
+    ${music?`<audio src="${postEscape(music.url)}" controls preload="none" aria-label="${postEscape(music.name)}"></audio>`:''}
+    ${link?(published?`<a href="${postEscape(link)}" target="_blank" rel="noopener noreferrer">Abrir link</a>`:'<span>Link</span>'):''}
+  </div>`;
+}
+function storyEditor(d,media,confirm){
+  const mode=d.tool;
+  const tool=storyTools.find(([key])=>key===mode);
+  const field=mode==='text'
+    ? `<label class="field">Texto na mídia<input type="text" maxlength="80" data-pc-text value="${postEscape(media.text)}"></label><label class="field">Tamanho do texto<input type="range" min="14" max="48" value="${media.size||22}" data-pc-size></label>`
+    : mode==='image'||mode==='music'
+      ? `<label class="pick row">${media[mode]?'Trocar':'Escolher'} ${mode==='image'?'imagem':'áudio'}<input type="file" data-story-file="${mode}" accept="${mode==='image'?'image/*':'audio/*'}"></label>`
+      : `<label class="field">${mode==='mention'?'Nome de usuário':'Endereço do link'}<input type="text" data-story-value placeholder="${mode==='mention'?'@usuario':'https://'}" value="${postEscape(media[mode]||'')}"></label>`;
+  return `<div class="pc pcImm pcStory">
+    <div class="camera stage storyStage">${postMedia(media)}${storyElements(media)}</div>
+    <header><button data-a="pcBack" aria-label="Voltar">${I('left')}</button><button class="next" data-a="pcPublish">Publicar story ${I('arrow')}</button></header>
+    <button class="pcRemoveText" hidden data-a="pcClearText" aria-label="Lixeira">${I('trash')}</button>
+    ${tool?`<section class="storyPanel" aria-label="${tool[1]}"><header><b>${tool[1]}</b><button data-a="storyDone">Concluir</button></header>${field}<p data-story-error role="status" hidden></p>${media[mode]?`<button data-a="storyRemove">Remover ${tool[1].toLowerCase()}</button>`:''}</section>`:''}
+    <div class="storyBar" aria-label="Ferramentas do story">${storyTools.map(([key,name,icon])=>`<button data-a="storyTool" data-x="${key}" aria-pressed="${mode===key}">${icon}<span>${name}</span></button>`).join('')}</div>
+    ${confirm}
+  </div>${TO}${CHROME}`;
+}
 function postComposer(d){
   const capture=d.step==='capture', edit=d.step==='edit', story=d.kind==='Story', media=d.media[d.index];
   const thumbs=`<div class="thumbs" aria-label="Mídias escolhidas">${d.media.map((m,i)=>`<div class="pcThumb" data-pc-thumb="${i}"><button class="preview" data-a="pcSelect" data-x="${i}" aria-label="Mídia ${i+1}" aria-pressed="${i===d.index}">${postMedia(m,'thumbnail')}</button><button class="remove" data-a="pcRemove" data-x="${i}" aria-label="Remover mídia ${i+1}">×</button></div>`).join('')}</div>`;
@@ -839,10 +891,11 @@ function postComposer(d){
   if(capture)return `<div class="pc pcImm"><div class="camera"><img class="pcmedia" src="img/${d.front?'corrida_female.webp':'comunidades-light.webp'}" alt="Imagem de exemplo da câmera"></div>${header}
     <div class="cameraFooter"><div class="pcActions">${postPicker('Galeria',!story)}<button class="shutter" data-a="pcSample" aria-label="Capturar foto de exemplo">${I('cam')}</button><button data-a="pcFlip" aria-label="Alternar câmera">${I('sync')}</button></div>
     ${d.media.length?'<button data-a="pcReturnEdit">Voltar à edição</button>':modes}<p class="hint">Câmera simulada</p></div>${confirm}</div>${TO}${CHROME}`;
+  if(edit&&story)return storyEditor(d,media,confirm);
   if(edit)return `<div class="pc pcImm"><div class="camera stage">${postMedia(media)}</div>${header}
     <button class="pcRemoveText" hidden data-a="pcClearText">${I('x')} Lixeira</button>
     <div class="editorTools"><label class="field">Texto na mídia<span class="editorTextTools"><input type="text" maxlength="80" data-pc-text value="${postEscape(media.text)}"><input type="range" min="14" max="48" value="${media.size||22}" data-pc-size aria-label="Tamanho do texto"></span></label>
-    <button data-a="pcFit">${media.fit?'Preencher tela':'Mostrar mídia inteira'}</button>${story?'':thumbs+(d.media.length<10?postPicker('+ Adicionar mídia')+' <button data-a="pcMoreCamera">Câmera</button>':'')}${story?'<button data-a="pcRemove" data-x="0">Remover mídia</button>':''}<button data-a="pcClose">Fechar edição</button></div>${confirm}</div>${TO}${CHROME}`;
+    <button data-a="pcFit">${media.fit?'Preencher tela':'Mostrar mídia inteira'}</button>${story?'':thumbs+(d.media.length<10?postPicker('+ Adicionar mídia')+' <button data-a="pcMoreCamera">Câmera</button>':'')}<button data-a="pcClose">Fechar edição</button></div>${confirm}</div>${TO}${CHROME}`;
   return `<div class="pc">${header}<div class="scroll" data-s="postComposer"><div class="captionRow"><div class="publishPreview">${postMedia(d.media[0])}</div><label class="field">Legenda<textarea data-pc-caption maxlength="500" rows="3" placeholder="Escreva uma legenda…">${postEscape(d.caption)}</textarea></label></div>
     ${postRow('pcCategory',d.category||'Seleciona a categoria',d.panel==='category'?'⌃':'⌄')}
     ${d.panel==='category'?options(postCategories,'pcChooseCategory',d.category)+(d.category?postRow('pcClearCategory','Remover categoria','×'):''):''}
@@ -862,7 +915,7 @@ function postStatus(job){
 }
 function ownPost(post,index){
   const media=post.media[post.index];
-  return `<div class="fp" data-pc-entry="${post.id}"><div class="ownMedia">${postMedia(media)}</div>
+  return `<div class="fp" data-pc-entry="${post.id}"><div class="ownMedia">${postMedia(media)}${post.kind==='Story'?storyElements(media,true):''}</div>
     ${post.media.length>1?`<div class="rl"><button data-a="pcCycle" data-x="${index}" aria-label="Mostrar próxima mídia">${post.index+1}/${post.media.length}</button></div>`:''}
     <div class="cp"><b>Você</b><small>Agora${post.location?' · '+postEscape(post.location):''}</small><p class="ownCaption">${postEscape(post.caption)}</p>${post.category?`<small>${postEscape(post.category)}</small>`:''}${post.offer?`<small>${postEscape(post.offer)}</small>`:''}</div></div>`;
 }
@@ -1460,6 +1513,7 @@ function mount(el,view){
   const kgo=(v,k)=>{s.view=v;if(k)pos[k]=0;draw()},kD=()=>s.view[0]==='d';
   let pcSerial=0;
   const pcRelease=m=>{if(m?.url.startsWith('blob:'))URL.revokeObjectURL(m.url)};
+  const pcReleaseMedia=m=>{pcRelease(m);pcRelease(m.image);pcRelease(m.music)};
   const pcPanel=panel=>{const d=s.postDraft;d.panel=d.panel===panel?'':panel;draw()};
   const pcChoose=(key,value)=>{s.postDraft[key]=value;s.postDraft.panel='';draw()};
   const pcAdd=media=>{
@@ -1513,6 +1567,7 @@ function mount(el,view){
     pcBack(){
       const d=s.postDraft;
       if(d.step==='capture'){if(d.media.length)A.pcReturnEdit();else A.pcClose();return}
+      if(d.step==='edit'&&d.kind==='Story'&&d.tool){d.tool='';draw();return}
       if(d.step==='edit'){A.pcClose();return}
       d.step='edit';d.panel='';draw();
     },
@@ -1525,6 +1580,34 @@ function mount(el,view){
     },
     pcSelect(x){s.postDraft.index=Number(x);draw()},
     pcFit(){const d=s.postDraft,m=d.media[d.index];m.fit=!m.fit;draw()},
+    storyTool(key){
+      const d=s.postDraft;
+      if(d.tool===key){A.storyDone();return}
+      d.tool=key;draw();el.querySelector('.storyPanel input[type=text]')?.focus();
+    },
+    storyDone(){
+      const d=s.postDraft,m=d.media[d.index];
+      const field=el.querySelector('[data-story-value]');
+      if(field){
+        const value=field.value.trim();
+        if(d.tool==='link'&&value){
+          try{
+            const url=new URL(value.startsWith('http://')||value.startsWith('https://')?value:`https://${value}`);
+            if(!url.hostname.includes('.')||url.username||url.password)throw Error();
+            m.link=url.href;
+          }catch{
+            const error=el.querySelector('[data-story-error]');error.hidden=false;error.textContent='Digite um endereço válido.';return;
+          }
+        }else m[d.tool]=d.tool==='mention'?value.replace(/^@/,''):'';
+      }
+      d.tool='';draw();
+    },
+    storyRemove(){
+      const d=s.postDraft,m=d.media[d.index];
+      if(d.tool==='text'){A.pcClearText();return}
+      if(d.tool==='image'||d.tool==='music')pcRelease(m[d.tool]);
+      delete m[d.tool];d.tool='';draw();
+    },
     pcClearText(){const d=s.postDraft,m=d.media[d.index];m.text='';delete m.tx;delete m.ty;delete m.scale;draw()},
     pcRemove(x){
       const d=s.postDraft, i=Number(x);
@@ -1537,7 +1620,7 @@ function mount(el,view){
     pcConfirm(){
       const d=s.postDraft;
       if(d.confirm==='close'){
-        d.media.forEach(pcRelease);pcRelease(d.cover);s.postDraft=null;draw();return;
+        d.media.forEach(pcReleaseMedia);pcRelease(d.cover);s.postDraft=null;draw();return;
       }
       const [media]=d.media.splice(0);
       pcRelease(media);pcRelease(d.cover);delete d.cover;
@@ -1557,6 +1640,7 @@ function mount(el,view){
     pcClearCover(){pcRelease(s.postDraft.cover);delete s.postDraft.cover;draw()},
     pcPublish(){
       const d=s.postDraft;
+      if(d.kind==='Story'&&d.tool){A.storyDone();if(d.tool)return}
       if(!d.media.length||s.pcJob?.state==='pending'){
         if(s.pcJob?.state==='pending')toast('Aguarde a publicação em andamento.');
         return;
@@ -1617,6 +1701,11 @@ function mount(el,view){
   el.addEventListener('change',e=>{
     const d=s.postDraft;
     if(!d)return;
+    if(e.target.matches('[data-story-file]')){
+      const key=e.target.dataset.storyFile,m=d.media[d.index],[file]=e.target.files;
+      if(!file?.type.startsWith(key==='music'?'audio/':'image/'))return;
+      pcRelease(m[key]);m[key]={url:URL.createObjectURL(file),name:file.name};d.tool='';draw();return;
+    }
     if(e.target.matches('[data-pc-cover]')){
       const [file]=e.target.files;
       if(!file?.type.startsWith('image/'))return;
