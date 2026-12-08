@@ -500,6 +500,13 @@ h1,h2,h3,p,ul{margin:0}
 .storyElements span,.storyElements a,.storyElements button{pointer-events:auto;background:#101518e8;color:#fff;border-radius:18px;padding:5px 10px;font-size:13px;max-width:100%;overflow-wrap:anywhere}
 .storyElements audio{width:min(100%,210px);height:32px;pointer-events:auto}
 .pcStory .pcRemoveText{z-index:4;bottom:82px;background:#152027;color:white}
+.pcStory.hasQueue .storyStage{bottom:146px}
+.pcStory .storyQueue{position:absolute;inset:auto 8px 78px;z-index:3;background:#000;min-height:68px;display:flex;align-items:center;gap:6px;padding:0 6px}
+.storyQueue .thumbs{flex:1;min-width:0}.storyQueue .pick{flex:none;font-size:12px}
+.pcStory.hasQueue .storyPanel{bottom:146px}
+.storySound{position:absolute;right:12px;bottom:16px;z-index:2;padding:6px 10px;background:#101518df;border-radius:18px;color:#fff;font-size:12px}
+.pcStory .storySound{bottom:8px}
+.storyElements{z-index:2}.pcStory [data-story-element]{pointer-events:auto;touch-action:none}.ownMedia .storyElements,.storyStage .pcText{z-index:2}
 </style>
 </head>
 <body>
@@ -834,11 +841,11 @@ function affSheet(s){
 
 const postEscape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const samplePost={url:'img/corrida_female.webp',type:'image',text:'',fit:false};
-function postMedia(media,controls=false){
+function postMedia(media,controls=false,story=false){
   const cls='pcmedia'+(media.fit?' fit':'');
   const src=postEscape(media.url);
   return (media.type==='video'
-    ? `<video class="${cls}" src="${src}" playsinline muted loop ${controls===true?'controls':controls==='thumbnail'?'':'autoplay'}></video>`
+    ? `<video class="${cls}" src="${src}" playsinline muted loop ${story?'data-story-video':''} ${controls===true?'controls':controls==='thumbnail'?'':'autoplay'}></video>`
     : `<img class="${cls}" src="${src}" alt="Mídia da publicação">`)
     + (media.text?`<span class="pcText" style="font-size:${media.size||22}px;transform:translate(${media.tx||0}px,${media.ty||0}px) scale(${media.scale||1})">${postEscape(media.text)}</span>`:'');
 }
@@ -855,16 +862,22 @@ const storyTools=[
   ['music','Música','<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-3-2c2 0 3 1 3 2Zm12-2a3 2 0 1 1-3-2c2 0 3 1 3 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'],
   ['link','Link','<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-5 7-1 1a4 4 0 1 1-6-6l4-4a4 4 0 0 1 6 0m0 2 4-4a4 4 0 1 1 6 6l-4 4a4 4 0 0 1-6 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>']
 ];
+const storyTransform=m=>`translate(${m.tx||0}px,${m.ty||0}px) scale(${m.scale||1})`;
+const storyPosition=(m,key)=>`data-story-element="${key}" style="transform:${storyTransform(m.positions?.[key]||{})}"`;
 function storyElements(m,published=false){
   const {mention,image,music,link}=m;
   return `<div class="storyElements">
-    ${mention?`<span>@${postEscape(mention)}</span>`:''}
-    ${image?`<img src="${postEscape(image.url)}" alt="Imagem adicionada">`:''}
-    ${music?`<audio src="${postEscape(music.url)}" controls preload="none" aria-label="${postEscape(music.name)}"></audio>`:''}
-    ${link?(published?`<a href="${postEscape(link)}" target="_blank" rel="noopener noreferrer">Abrir link</a>`:'<span>Link</span>'):''}
+    ${mention?`<span ${storyPosition(m,'mention')}>@${postEscape(mention)}</span>`:''}
+    ${image?`<img ${storyPosition(m,'image')} src="${postEscape(image.url)}" alt="Imagem adicionada">`:''}
+    ${music?`<audio data-story-audio src="${postEscape(music.url)}" preload="none"></audio>`: ''}
+    ${link?(published?`<a ${storyPosition(m,'link')} href="${postEscape(link)}" target="_blank" rel="noopener noreferrer">Abrir link</a>`:`<span ${storyPosition(m,'link')}>Link</span>`):''}
   </div>`;
 }
-function storyEditor(d,media,confirm){
+function storySound(media){
+  return media.type==='video'||media.music
+    ? '<button class="storySound" data-a="storySound" aria-pressed="false">Ativar som</button>' : '';
+}
+function storyEditor(d,media,confirm,thumbs){
   const mode=d.tool;
   const tool=storyTools.find(([key])=>key===mode);
   const field=mode==='text'
@@ -872,11 +885,12 @@ function storyEditor(d,media,confirm){
     : mode==='image'||mode==='music'
       ? `<label class="pick row">${media[mode]?'Trocar':'Escolher'} ${mode==='image'?'imagem':'áudio'}<input type="file" data-story-file="${mode}" accept="${mode==='image'?'image/*':'audio/*'}"></label>`
       : `<label class="field">${mode==='mention'?'Nome de usuário':'Endereço do link'}<input type="text" data-story-value placeholder="${mode==='mention'?'@usuario':'https://'}" value="${postEscape(media[mode]||'')}"></label>`;
-  return `<div class="pc pcImm pcStory">
-    <div class="camera stage storyStage">${postMedia(media)}${storyElements(media)}</div>
-    <header><button data-a="pcBack" aria-label="Voltar">${I('left')}</button><button class="next" data-a="pcPublish">Publicar story ${I('arrow')}</button></header>
+  return `<div class="pc pcImm pcStory hasQueue">
+    <div class="camera stage storyStage">${postMedia(media,false,true)}${storyElements(media)}${storySound(media)}</div>
+    <header><button data-a="pcBack" aria-label="Voltar">${I('left')}</button><button class="next" data-a="pcPublish">${d.media.length>1?'Publicar stories':'Publicar story'} ${I('arrow')}</button></header>
     <button class="pcRemoveText" hidden data-a="pcClearText" aria-label="Lixeira">${I('trash')}</button>
     ${tool?`<section class="storyPanel" aria-label="${tool[1]}"><header><b>${tool[1]}</b><button data-a="storyDone">Concluir</button></header>${field}<p data-story-error role="status" hidden></p>${media[mode]?`<button data-a="storyRemove">Remover ${tool[1].toLowerCase()}</button>`:''}</section>`:''}
+    <div class="storyQueue">${thumbs}${postPicker('+ Mídia')}</div>
     <div class="storyBar" aria-label="Ferramentas do story">${storyTools.map(([key,name,icon])=>`<button data-a="storyTool" data-x="${key}" aria-pressed="${mode===key}">${icon}<span>${name}</span></button>`).join('')}</div>
     ${confirm}
   </div>${TO}${CHROME}`;
@@ -886,12 +900,14 @@ function postComposer(d){
   const thumbs=`<div class="thumbs" aria-label="Mídias escolhidas">${d.media.map((m,i)=>`<div class="pcThumb" data-pc-thumb="${i}"><button class="preview" data-a="pcSelect" data-x="${i}" aria-label="Mídia ${i+1}" aria-pressed="${i===d.index}">${postMedia(m,'thumbnail')}</button><button class="remove" data-a="pcRemove" data-x="${i}" aria-label="Remover mídia ${i+1}">×</button></div>`).join('')}</div>`;
   const modes=`<div class="pcModes" aria-label="Modo de publicação">${['Post','Story'].map(k=>`<button data-a="pcMode" data-x="${k}" aria-pressed="${k===d.kind}">${k}</button>`).join('')}</div>`;
   const options=(values,action,selected)=>`<div class="choices">${values.map((v,i)=>`<button data-a="${action}" data-x="${i}" aria-pressed="${selected===v}">${v}${selected===v?' ✓':''}</button>`).join('')}</div>`;
-  const confirm=d.confirm?`<div class="pcDialog"><section role="alertdialog" aria-modal="true" aria-label="${d.confirm==='last'?'Deseja remover a última mídia?':'Descartar publicação?'}"><strong>${d.confirm==='last'?'Deseja remover a última mídia?':'Descartar publicação?'}</strong><br><button class="next" data-a="pcConfirm">${d.confirm==='last'?'Continuar':'Descartar'}</button><button data-a="pcCancel">${d.confirm==='last'?'Cancelar':'Continuar editando'}</button></section></div>`:'';
+  const removing=d.confirm==='last'||d.confirm==='story-remove';
+  const confirmLabel=d.confirm==='last'?'Deseja remover a última mídia?':removing?'Remover este story?':'Descartar publicação?';
+  const confirm=d.confirm?`<div class="pcDialog"><section role="alertdialog" aria-modal="true" aria-label="${confirmLabel}"><strong>${confirmLabel}</strong><br><button class="next" data-a="pcConfirm">${removing?'Continuar':'Descartar'}</button><button data-a="pcCancel">${removing?'Cancelar':'Continuar editando'}</button></section></div>`:'';
   const header=`<header><button data-a="pcBack" aria-label="Voltar">${I('left')}</button><b>${capture?'':edit?story?'Editar story':'Editar post':'Nova publicação'}</b>${edit?`<button class="next" data-a="${story?'pcPublish':'pcNext'}">${story?'Publicar story':'Avançar'}</button>`:`<button data-a="pcClose" aria-label="Fechar">${I('x')}</button>`}</header>`;
   if(capture)return `<div class="pc pcImm"><div class="camera"><img class="pcmedia" src="img/${d.front?'corrida_female.webp':'comunidades-light.webp'}" alt="Imagem de exemplo da câmera"></div>${header}
-    <div class="cameraFooter"><div class="pcActions">${postPicker('Galeria',!story)}<button class="shutter" data-a="pcSample" aria-label="Capturar foto de exemplo">${I('cam')}</button><button data-a="pcFlip" aria-label="Alternar câmera">${I('sync')}</button></div>
+    <div class="cameraFooter"><div class="pcActions">${postPicker('Galeria')}<button class="shutter" data-a="pcSample" aria-label="Capturar foto de exemplo">${I('cam')}</button><button data-a="pcFlip" aria-label="Alternar câmera">${I('sync')}</button></div>
     ${d.media.length?'<button data-a="pcReturnEdit">Voltar à edição</button>':modes}<p class="hint">Câmera simulada</p></div>${confirm}</div>${TO}${CHROME}`;
-  if(edit&&story)return storyEditor(d,media,confirm);
+  if(edit&&story)return storyEditor(d,media,confirm,thumbs);
   if(edit)return `<div class="pc pcImm"><div class="camera stage">${postMedia(media)}</div>${header}
     <button class="pcRemoveText" hidden data-a="pcClearText">${I('x')} Lixeira</button>
     <div class="editorTools"><label class="field">Texto na mídia<span class="editorTextTools"><input type="text" maxlength="80" data-pc-text value="${postEscape(media.text)}"><input type="range" min="14" max="48" value="${media.size||22}" data-pc-size aria-label="Tamanho do texto"></span></label>
@@ -908,14 +924,14 @@ function postComposer(d){
 }
 function postStatus(job){
   if(!job)return '';
-  const story=job.post.kind==='Story', label=story?'Story publicado':'Post publicado';
+  const story=job.post.kind==='Story', label=story?(job.post.media.length>1?'Stories publicados':'Story publicado'):'Post publicado';
   const thumb=`<i aria-hidden="true">${postMedia(job.post.media[0],'thumbnail')}</i>`;
   if(job.state==='done')return `<div class="pcStatus"><button class="pcNotice" data-a="pcView" role="button">${thumb}${label}</button></div>`;
   return `<div class="pcStatus" role="status">${thumb}<span>${job.state==='pending'?'Publicando…':'Não foi possível publicar'}</span>${job.state==='error'?'<button data-a="pcRetry">Tentar novamente</button>':''}</div>`;
 }
 function ownPost(post,index){
   const media=post.media[post.index];
-  return `<div class="fp" data-pc-entry="${post.id}"><div class="ownMedia">${postMedia(media)}${post.kind==='Story'?storyElements(media,true):''}</div>
+  return `<div class="fp" data-pc-entry="${post.id}"><div class="ownMedia">${postMedia(media,false,post.kind==='Story')}${post.kind==='Story'?storyElements(media,true)+storySound(media):''}</div>
     ${post.media.length>1?`<div class="rl"><button data-a="pcCycle" data-x="${index}" aria-label="Mostrar próxima mídia">${post.index+1}/${post.media.length}</button></div>`:''}
     <div class="cp"><b>Você</b><small>Agora${post.location?' · '+postEscape(post.location):''}</small><p class="ownCaption">${postEscape(post.caption)}</p>${post.category?`<small>${postEscape(post.category)}</small>`:''}${post.offer?`<small>${postEscape(post.offer)}</small>`:''}</div></div>`;
 }
@@ -1512,18 +1528,25 @@ function mount(el,view){
   const bot=()=>{const n=el.querySelector('[data-s=ia]');if(n)n.scrollTop=n.scrollHeight};
   const kgo=(v,k)=>{s.view=v;if(k)pos[k]=0;draw()},kD=()=>s.view[0]==='d';
   let pcSerial=0;
-  const pcRelease=m=>{if(m?.url.startsWith('blob:'))URL.revokeObjectURL(m.url)};
+  const pcRelease=m=>{if(m?.url?.startsWith('blob:'))URL.revokeObjectURL(m.url)};
   const pcReleaseMedia=m=>{pcRelease(m);pcRelease(m.image);pcRelease(m.music)};
   const pcPanel=panel=>{const d=s.postDraft;d.panel=d.panel===panel?'':panel;draw()};
   const pcChoose=(key,value)=>{s.postDraft[key]=value;s.postDraft.panel='';draw()};
   const pcAdd=media=>{
-    const d=s.postDraft, available=(d.kind==='Story'?1:10)-d.media.length;
+    const d=s.postDraft, available=d.kind==='Story'?media.length||1:10-d.media.length;
     if(!available||!media.length){media.forEach(pcRelease);toast(available?'Escolha uma foto ou vídeo.':'Limite de mídias atingido.');return}
-    d.index=d.media.length;
+    d.index=d.media.length;d.tool='';
     d.media.push(...media.slice(0,available));
     media.slice(available).forEach(pcRelease);
     d.step='edit';draw();
     if(media.length>available)toast('Foi atingido o limite de mídias.');
+  };
+  const pcDeleteMedia=i=>{
+    const d=s.postDraft;
+    pcReleaseMedia(d.media[i]);
+    d.media.splice(i,1);
+    if(i===d.index)d.tool='';
+    d.index=Math.min(d.index-(i<d.index),d.media.length-1);draw();
   };
   const pcReorder=(from,to)=>{
     const d=s.postDraft;
@@ -1543,7 +1566,10 @@ function mount(el,view){
       const height=first?.offsetHeight||0;
       const anchor=height?feed.children[Math.round(oldTop/height)]?.dataset.pcEntry:null;
       const inSameFeed=!!feed&&(s.mode==='Stories')===(job.post.kind==='Story');
-      s.ownPosts=[job.post,...(s.ownPosts||[])];job.state='done';draw();
+      const published=job.post.kind==='Story'
+        ? job.post.media.map((media,i)=>({...job.post,id:i?job.post.id+'-'+i:job.post.id,media:[media]}))
+        : [job.post];
+      s.ownPosts=[...published,...(s.ownPosts||[])];job.state='done';draw();
       if(inSameFeed&&anchor){
         const current=el.querySelector('[data-s=feed]');
         const item=current?.querySelector(`[data-pc-entry="${anchor}"]`);
@@ -1578,7 +1604,7 @@ function mount(el,view){
       const d=s.postDraft;
       pcAdd([{...samplePost,url:d.front?samplePost.url:'img/comunidades-light.webp',origin:'camera'}]);
     },
-    pcSelect(x){s.postDraft.index=Number(x);draw()},
+    pcSelect(x){const d=s.postDraft;if(d.tool){A.storyDone();if(d.tool)return}d.index=Number(x);draw()},
     pcFit(){const d=s.postDraft,m=d.media[d.index];m.fit=!m.fit;draw()},
     storyTool(key){
       const d=s.postDraft;
@@ -1606,15 +1632,39 @@ function mount(el,view){
       const d=s.postDraft,m=d.media[d.index];
       if(d.tool==='text'){A.pcClearText();return}
       if(d.tool==='image'||d.tool==='music')pcRelease(m[d.tool]);
-      delete m[d.tool];d.tool='';draw();
+      delete m[d.tool];if(m.positions)delete m.positions[d.tool];d.tool='';draw();
     },
     pcClearText(){const d=s.postDraft,m=d.media[d.index];m.text='';delete m.tx;delete m.ty;delete m.scale;draw()},
     pcRemove(x){
       const d=s.postDraft, i=Number(x);
       if(d.media.length===1){d.confirm='last';draw();return}
-      pcRelease(d.media[i]);
-      d.media.splice(i,1);
-      d.index=Math.min(d.index-(i<d.index),d.media.length-1);draw();
+      if(d.kind==='Story'){d.confirm='story-remove';d.removeIndex=i;draw();return}
+      pcDeleteMedia(i);
+    },
+    storySound(_,button){
+      const stage=button.parentElement;
+      const audio=stage.querySelector('[data-story-audio]');
+      const video=stage.querySelector('[data-story-video]');
+      const enable=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(enable));
+      button.textContent=enable?'Silenciar':'Ativar som';
+      if(video){video.muted=!!audio||!enable;if(enable)video.play().catch(()=>{})}
+      if(!audio)return;
+      if(!enable){audio.pause();return}
+      audio.currentTime=video?.currentTime||0;
+      audio.play().catch(()=>{button.setAttribute('aria-pressed','false');button.textContent='Ativar som'});
+      if(!video){
+        // A foto fica disponível para rever, mas o trecho da música dura 5 segundos.
+        const started=audio.currentTime;
+        const limit=()=>{
+          if(audio.currentTime-started>=5){
+            audio.pause();audio.removeEventListener('timeupdate',limit);
+            button.setAttribute('aria-pressed','false');button.textContent='Ativar som';
+          }
+        };
+        audio.addEventListener('timeupdate',limit);
+        audio.addEventListener('pause',()=>audio.removeEventListener('timeupdate',limit),{once:true});
+      }
     },
     pcCancel(){s.postDraft.confirm='';draw()},
     pcConfirm(){
@@ -1622,8 +1672,9 @@ function mount(el,view){
       if(d.confirm==='close'){
         d.media.forEach(pcReleaseMedia);pcRelease(d.cover);s.postDraft=null;draw();return;
       }
+      if(d.confirm==='story-remove'){d.confirm='';pcDeleteMedia(d.removeIndex);return}
       const [media]=d.media.splice(0);
-      pcRelease(media);pcRelease(d.cover);delete d.cover;
+      d.tool='';pcReleaseMedia(media);pcRelease(d.cover);delete d.cover;
       d.index=0;d.confirm='';d.step='capture';draw();
       if(media.origin==='gallery')el.querySelector('[data-pc-files]').click();
     },
@@ -1648,7 +1699,7 @@ function mount(el,view){
       const post={id:`post-${++pcSerial}`,kind:d.kind,media:d.media,index:0,caption:d.caption.trim(),
         cover:d.cover,category:d.category,location:d.location,offer:d.offer};
       const wasStories=s.mode==='Stories';
-      s.mode=d.kind==='Story'?'Stories':'Feed';
+      s.mode='Feed';
       if(wasStories!==(s.mode==='Stories'))pos.feed=0;
       s.view='feed';s.postDraft=null;
       s.pcJob={post,state:'pending',fail:!!s.pcFail};s.pcFail=false;
@@ -1698,6 +1749,20 @@ function mount(el,view){
   const toData=()=>{const d=el.querySelector('[data-data]'),c=el.querySelector('[data-s=det]');if(d){c.scrollTop=d.offsetTop-110}};
 
   Object.assign(A,wzA(()=>s,el,draw,toast,pos,sheetIn));
+  el.addEventListener('timeupdate',e=>{
+    const video=e.target;
+    if(!video.matches('[data-story-video]'))return;
+    const stage=video.parentElement;
+    const audio=stage.querySelector('[data-story-audio]');
+    const button=stage.querySelector('.storySound');
+    if(!audio||button?.getAttribute('aria-pressed')!=='true')return;
+    if(video.currentTime>=audio.duration){audio.pause();return}
+    if(Math.abs(audio.currentTime-video.currentTime)>.3)audio.currentTime=video.currentTime;
+    if(audio.paused&&!video.paused)audio.play().catch(()=>{});
+  },true);
+  el.addEventListener('pause',e=>{
+    if(e.target.matches('[data-story-video]'))e.target.parentElement.querySelector('[data-story-audio]')?.pause();
+  },true);
   el.addEventListener('change',e=>{
     const d=s.postDraft;
     if(!d)return;
@@ -1784,13 +1849,14 @@ function mount(el,view){
     if(e.target.closest('.pcModes')){pcGesture={mode:true,x:e.clientX,id:e.pointerId};return}
     const thumb=e.target.closest('.preview');
     if(thumb){pcGesture={from:Number(thumb.dataset.x),x:e.clientX,id:e.pointerId};thumb.setPointerCapture(e.pointerId);return}
-    const label=e.target.closest('.stage .pcText');
+    const label=e.target.closest('.stage .pcText,.storyStage [data-story-element]');
     if(!label&&(!pcGesture?.label||!e.target.closest('.stage')))return;
     points.set(e.pointerId,[e.clientX,e.clientY]);
     (label||pcGesture.label).setPointerCapture(e.pointerId);
     if(points.size===1){
-      const m=d.media[d.index];
-      pcGesture={label,m,x:e.clientX,y:e.clientY,tx:m.tx||0,ty:m.ty||0};
+      const media=d.media[d.index],key=label.dataset.storyElement;
+      const m=key?((media.positions??={})[key]??={}):media;
+      pcGesture={label,m,media,key,x:e.clientX,y:e.clientY,tx:m.tx||0,ty:m.ty||0};
     }
     if(points.size===2){
       const [a,b]=[...points.values()];
@@ -1808,7 +1874,7 @@ function mount(el,view){
       g.m.tx=g.tx+e.clientX-g.x;g.m.ty=g.ty+e.clientY-g.y;
       if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>5)el.querySelector('.pcRemoveText').hidden=false;
     }
-    pcTextStyle(g.label,g.m);
+    if(g.key)g.label.style.transform=storyTransform(g.m);else pcTextStyle(g.label,g.m);
   });
   el.addEventListener('pointerup',e=>{
     if(recording?.pointer===e.pointerId){
@@ -1824,7 +1890,12 @@ function mount(el,view){
       const bin=el.querySelector('.pcRemoveText');
       const box=bin.getBoundingClientRect();
       const shouldRemove=!bin.hidden&&e.clientX>=box.left&&e.clientX<=box.right&&e.clientY>=box.top&&e.clientY<=box.bottom;
-      bin.hidden=true;pcGesture=null;if(shouldRemove)A.pcClearText();return;
+      bin.hidden=true;pcGesture=null;
+      if(shouldRemove){
+        if(g.key){pcRelease(g.media[g.key]);delete g.media[g.key];delete g.media.positions[g.key];draw()}
+        else A.pcClearText();
+      }
+      return;
     }
     if(g.id!==e.pointerId)return;
     pcGesture=null;
@@ -1851,7 +1922,7 @@ function mount(el,view){
 const phones=['pp','pl'].map(id=>mount(document.getElementById(id),s=>SCR==='cfg'?cfg(s,id==='pl'):SCR==='pla'?pla(s,id==='pl'):SCR==='perf'?perf(s):MF.includes(SCR)?my(s):SCR==='exp'?E_(s):P_(s)));
 const J=[['Descobrir',{tab:'disc'}],['Filtro do Mercado',{tab:'disc',sheet:{t:'fil',v:{cat:'cursos'}}}],['Mercado filtrado',{tab:'disc',cat:'cursos'}],['Comprados',{}],['Filtro de Comprados',{sheet:{t:'fil',v:{}}}],['Nenhuma compra',{items:[]}],['Busca sem compra',{q:'patins'}],['Curso',{det:'curso'}],['Consultoria',{det:'consult'}],['Assinatura',{det:'clube'}],['Produto físico',{det:'garrafa'}],['Retirada',{det:'faixa'}],['Cancelar renovação',{det:'consult',sheet:{t:'cancel'}}],['Encerrar consultoria',{det:'consult',sheet:{t:'end'}}],['Reembolso',{det:'garrafa',sheet:{t:'refund'}}],['Dados autorizados',{det:'consult',data:1}],['Avaliações na compra',{det:'curso',rev:1}],['Todas as avaliações',{det:'curso',rv:1}],['Compra sem avaliações',{det:'ebook',rev:1}],['Pedido de acesso a dados',{det:'dieta',data:1}],['Pagamento pendente',{det:'kettle'}],['Compra encerrada',{det:'hiit'}],['Reembolsada',{det:'pilates'}]];
 const JE=[['Conteúdo',{}],['Filtro de Conteúdo',{sheet:{t:'fil',v:{sport:'corrida'}}}],['Conteúdo filtrado',{sport:'corrida'}],['Desafios',{etab:'Desafios'}],['Filtro de Desafios',{etab:'Desafios',sheet:{t:'fil',v:{own:'1'}}}],['Meus desafios',{etab:'Desafios',own:1}],['Comunidades',{etab:'Comunidades'}],['Minhas comunidades',{etab:'Comunidades',own:1}],['Pessoas',{etab:'Pessoas'}],['Profissionais de Bodybuilding',{etab:'Pessoas',own:1,sport:'bodybuilding'}],['Todos os embaixadores',{dir:1}],['Busca global',{q:'corrida'}],['Busca sem resultado',{q:'patins'}]];
-const JM=[['My Fit',{}],['Treino a fazer',{wo:'todo'}],['Treino em andamento',{wo:'run',nu:'ok'}],['Dois treinos hoje',{wo:'todo',w2:1}],['Sem treino nem refeição',{wo:'',nu:'none'}],['Com um banner só',{one:1}],['Toque no banner',{view:'open',post:0}],['Feed',{view:'feed'}],['Feed sem acesso a ofertas',{view:'feed',pcRole:'viewer'}],['Feed sem ofertas',{view:'feed',pcRole:'empty'}],['Feed · Simular falha de envio',{view:'feed',pcFail:true}],['Post com fundo branco',{view:'open',post:6}],['Filtro de grupos',{view:'feed',sheet:{t:'aff',l:[]}}],['Um embaixador marcado',{view:'feed',sheet:{t:'aff',l:['corrida:0']}}],['Todos de um grupo',{view:'feed',sheet:{t:'aff',l:['corrida:0','corrida:1','corrida:2']}}],['Grupo só com associados',{view:'feed',afe:1,sheet:{t:'aff',l:['bem:0']}}],['Stories',{view:'feed',mode:'Stories'}],['Sem stories',{view:'feed',mode:'Stories',sy:1}]];
+const JM=[['My Fit',{}],['Treino a fazer',{wo:'todo'}],['Treino em andamento',{wo:'run',nu:'ok'}],['Dois treinos hoje',{wo:'todo',w2:1}],['Sem treino nem refeição',{wo:'',nu:'none'}],['Com um banner só',{one:1}],['Toque no banner',{view:'open',post:0}],['Feed',{view:'feed'}],['Feed sem acesso a ofertas',{view:'feed',pcRole:'viewer'}],['Feed sem ofertas',{view:'feed',pcRole:'empty'}],['Feed · Simular falha de envio',{view:'feed',pcFail:true}],['Post com fundo branco',{view:'open',post:6}],['Filtro de grupos',{view:'feed',sheet:{t:'aff',l:[]}}],['Um embaixador marcado',{view:'feed',sheet:{t:'aff',l:['corrida:0']}}],['Todos de um grupo',{view:'feed',sheet:{t:'aff',l:['corrida:0','corrida:1','corrida:2']}}],['Grupo só com associados',{view:'feed',afe:1,sheet:{t:'aff',l:['bem:0']}}],['Stories',{view:'feed',mode:'Stories'}],['Sem stories',{view:'feed',mode:'Stories',sy:1}],['Editar vários stories',{view:'feed',mode:'Stories',postDraft:{step:'edit',kind:'Story',index:0,caption:'',media:[{...samplePost},{...samplePost,url:'img/comunidades-light.webp'},{...samplePost,url:'img/forca_female.webp'}]}}]];
 const JP=[['Seu perfil',{}],['Sem bio',{bio:''}],['Editar bio',{sheet:{t:'bio',l:[]}}],['Perfil da empresa',{pem:1,bio:'Pilates, yoga e funcional em turmas pequenas.'}],['Perfil de outra pessoa',{pv:'other'}],['Vitrine',{pv:'other',pt:'Vitrine'}],['Vitrine de um negócio',{pv:'other',pt:'Vitrine',pb:'1'}],['Sua vitrine',{pv:'mine',pt:'Vitrine'}]];
 const O1='Levantamento olímpico sem medo',JO=[['Curso',{of:O1}],['Detalhes do pagamento',{of:O1,pd:1}],['Assinatura',{of:'Clube Força com Marina'}],['Android',{of:O1,os:'and'}],['Cupom',{of:O1,os:'and',sheet:{t:'cup'}}],['Cupom aplicado',{of:O1,os:'and',cp:1}],['Escolha como pagar',{of:O1,os:'and',sheet:{t:'gp'}}],['Pagamento',{of:O1,os:'and',sheet:{t:'chk',m:''}}],['Pagamento com cartão',{of:O1,os:'and',sheet:{t:'chk',m:'card'}}],['Outro cartão',{of:O1,os:'and',sheet:{t:'chk',m:'card',o:1}}],['Pagamento com Pix',{of:O1,os:'and',sheet:{t:'chk',m:'pix'}}],['Pagamento confirmado',{of:O1,os:'and',oz:'own',sheet:{t:'done'}}],['Assinatura no Android',{of:'Clube Força com Marina',os:'and'}],['Consultoria no Android',{of:'Consultoria de corrida',os:'and',con:1}],['Avaliações na oferta',{of:O1,rev:1}],['Todas as avaliações',{of:O1,rv:1}],['Programa',{of:'Hyrox em 12 semanas'}],['Sem avaliações',{of:'Pilates solo para iniciantes'}],['Você já tem',{of:O1,oz:'own'}],['Vendas encerradas',{of:O1,oz:'end'}],['Esgotado',{of:O1,oz:'sold'}],['Compras desligadas',{of:O1,oz:'off'}]].map(j=>[j[0],{tab:'disc',...j[1]}]);
 const JC=[['Comunidades',{view:'com'}],['Criadas por você',{view:'com',sf:'own'}],['Uma comunidade só',{view:'com',se:2}],['Sem comunidades',{view:'com',se:1}],['Desafios',{view:'des'}],['Fazer check-in',{view:'des',sheet:{t:'ckin'}}],['Sem desafios',{view:'des',se:1}],['Busca',{view:'des',q:'piscina'}],['Dentro da comunidade',{view:'cdet'}],['Membros',{view:'cmem'}],['Membros, você criou',{view:'cmem',kq:1}],['Tornar administrador',{view:'cmem',kq:1,sheet:{t:'mem',m:'noa'}}],['Publicação com foto',{view:'cpost'}],['Publicação com enquete',{view:'cpost',kx:1,kv:1}],['Publicação sem resposta',{view:'cpost',kx:2}],['Publicar no mural',{view:'cnew'}],['Câmera ou galeria',{view:'cnew',sheet:{t:'kmi'}}],['Publicar com foto',{view:'cnew',kf:1}],['Publicar enquete',{view:'cnew',ky:'Enquete'}],['Publicar treino',{view:'cnew',ky:'Treino'}],['Publicar evento, só equipe',{view:'cnew',kq:1,ky:'Evento'}],['Dentro do desafio',{view:'ddet'}],['Só do administrador',{view:'ddet',kb:'adm',mu:1}],['Filtro do mural',{view:'ddet',mu:1,sheet:{t:'fil',v:{kb:'adm'}}}],['Busca no mural',{view:'ddet',q:'parque',mu:1}],['Você criou, sem participar',{view:'ddet',kq:1}],['Você criou e participa',{view:'ddet',kq:1,kp:2}],['Botão + de quem criou',{view:'ddet',kq:1,kp:2,sheet:{t:'kad'}}],['Publicar no mural do desafio',{view:'dpub',kq:1}],['Opções de quem criou',{view:'ddet',kq:1,kp:2,sheet:{t:'kdo'}}],['Deixar de participar',{view:'ddet',kq:1,kp:2,sheet:{t:'kle'}}],['Publicação do administrador',{view:'dpost',kx:3}],['Participantes do desafio',{view:'dmem'}],['Check-in aberto',{view:'dpost'}],['Registrar check-in',{view:'dnew'}]];
