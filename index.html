@@ -218,7 +218,7 @@ h1,h2,h3,p,ul{margin:0}
 .ms{padding:0 16px 24px;display:grid;gap:16px}.p .ms{padding-top:8px}
 .g{position:relative;border-radius:16px;overflow:hidden;background:var(--gf);text-align:left;display:block;width:100%}
 .rim:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#2CB498,#4C89BC);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.4;pointer-events:none}
-.ih{height:234px}.my .bans{margin:0;height:100%}.ib{flex:none;width:100%;height:100%;scroll-snap-align:start;position:relative;color:#fff;background-size:cover;display:flex;align-items:flex-end;padding:24px 24px 30px;text-align:left}
+.ih{aspect-ratio:1}.my .bans{margin:0;height:100%}.ib{flex:none;width:100%;height:100%;scroll-snap-align:start;position:relative;color:#fff;background-size:cover;display:flex;align-items:flex-end;padding:24px 24px 30px;text-align:left}
 .ib span{position:relative;padding-left:10px;text-shadow:0 0 3px rgba(0,0,0,.7),0 0 8px rgba(0,0,0,.5)}.ib span:before{content:"";position:absolute;left:0;inset-block:0;width:2px;background:linear-gradient(90deg,var(--g1),var(--g2))}.ib b{display:block;font:700 14px/1.35 Manrope,sans-serif}.ib small{display:block;font-size:11px;color:#fff}
 .ih .dots{position:absolute;inset:auto 0 0;margin:0;pointer-events:none}.ih .dots button{pointer-events:auto}.p .ih .dots i{background:#fff;box-shadow:0 0 3px rgba(0,0,0,.6)}.p .ih .dots .on i{background:linear-gradient(90deg,#3fd0b2,#6aa9de)}
 .ph{background-size:cover}.ph:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(var(--nt)/.94) 30%,rgb(var(--nt)/.62) 70%,rgb(var(--nt)/.25))}.lt .ph:before{background:linear-gradient(90deg,rgb(var(--nt)/.97) 28%,rgb(var(--nt)/.62) 55%,rgb(var(--nt)/0) 82%)}
@@ -424,7 +424,7 @@ h1,h2,h3,p,ul{margin:0}
 .pc .camera{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:16px}
 .pc .camera:after{content:"";position:absolute;inset:0;border:1px solid #ffffff50;border-radius:inherit;pointer-events:none}
 .pcmedia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pcmedia.fit{object-fit:contain}.pcmedia.flip{transform:scaleX(-1)}
+.pcmedia.fit{object-fit:contain}
 .pcText{position:absolute;inset:auto 10% 23%;text-align:center;color:white;font-size:22px;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 5px #000;pointer-events:none}
 .pcActions{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
 .pc .shutter{width:60px;height:60px;border:4px solid white;background:#2CB498;border-radius:50%;color:#071410}
@@ -448,6 +448,39 @@ h1,h2,h3,p,ul{margin:0}
 .plc{flex:1;display:grid;align-content:center;justify-items:center;gap:14px;padding:0 34px}.plc i{width:34px;height:34px;border-radius:50%;border:3px solid rgb(var(--w)/.14);border-top-color:var(--on);animation:plr 1s linear infinite}@keyframes plr{to{rotate:360deg}}@media(prefers-reduced-motion:reduce){.plc i{animation:none}}
 .pav{position:absolute;top:56px;left:12px;right:12px;z-index:40;display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--pop);color:#f2f3f4;text-align:left;box-shadow:0 12px 34px rgb(0 0 0/.35)}.pav em{display:grid;color:#5fd3bb}.pav svg{width:24px;height:24px}.pav span{display:grid;gap:2px}.pav b{font-size:15px}.pav small{font-size:13.5px;color:#c3c7cc}
 .plm{height:6px;margin:12px 0 6px;border-radius:3px;background:rgb(var(--w)/.1);overflow:hidden}.plm i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+
+.pc{--pc-bg:#101518;--pc-ink:#fff;--pc-line:#596367;--pc-field:#1e292e;background:var(--pc-bg);color:var(--pc-ink)}
+.lt .pc:not(.pcImm){--pc-bg:#f4f5ee;--pc-ink:#1a1b15;--pc-line:#b6bcb7;--pc-field:#fff}
+.pc button,.pc label.pick,.pc input[type=text],.pc textarea{border-color:var(--pc-line)}
+.pc input[type=text],.pc textarea{background:var(--pc-field);color:var(--pc-ink)}
+.pcImm .camera{position:absolute;inset:0;border-radius:0;max-height:none;width:100%;aspect-ratio:auto}
+.pcImm header,.pcImm .cameraFooter,.pcImm .editorTools{position:relative;z-index:1}
+.pcImm header{padding:0 0 8px;text-shadow:0 1px 4px #000}
+.pcImm header button:not(.next),.pcImm .cameraFooter button:not(.shutter),.pcImm label.pick,.editorTools{background:#101518df;color:#fff}
+.cameraFooter,.editorTools{margin-top:auto;padding:10px 0}
+.editorTools{border-radius:16px;padding:10px;max-height:48%;overflow:auto}
+.pcModes{display:flex;justify-content:center;gap:10px;margin-top:12px;touch-action:pan-y}
+.pcModes button[aria-pressed=true]{border-color:#2CB498;color:#83e5d2}
+.pc .thumbs{align-items:center}.pc .pcThumb .pcmedia{pointer-events:none}.pc [hidden]{display:none!important}.pcThumb{position:relative;flex:none}
+.pcThumb .preview{display:block;width:48px;height:56px;padding:0;overflow:hidden;position:relative;touch-action:none}
+.pcThumb .preview .pcText{display:none}
+.pcThumb .remove{position:absolute;right:0;top:0;padding:0;width:20px;height:20px;background:#161d20;color:#fff;line-height:16px}
+.pc .row{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:45px;margin:8px 0;text-align:left}
+.pc .choices{display:grid;gap:6px}.pc .choices button{text-align:left}
+.pc .coverPreview,.pc .publishPreview{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px}
+.pc .publishPreview{width:85px;flex:none;align-self:start}
+.pc .captionRow{display:flex;gap:12px}.pc .captionRow .field{flex:1;margin:0}
+.pc .coverPreview{width:min(100%,240px);margin:8px auto}
+.pc .pcDialog{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:#0009;padding:22px}
+.pcDialog section{background:var(--pc-bg);border-radius:18px;padding:18px;width:100%}
+.pcDialog section button{margin:8px 6px 0 0}
+.pcStatus{position:absolute;top:98px;left:12px;right:12px;z-index:6;background:#152226f2;border:1px solid #597577;border-radius:14px;display:flex;gap:10px;align-items:center;color:#fff;padding:8px 12px;font-size:13px}
+.pcStatus i{width:30px;height:34px;flex:none;overflow:hidden;border-radius:5px;position:relative}.pcStatus i .pcText{display:none}
+.pcStatus button{margin-left:auto;white-space:nowrap;color:#a9f3e5;font-weight:800}
+.pcStatus .pcNotice{margin:0;color:#fff;display:flex;gap:10px;align-items:center;text-align:left;width:100%}
+.pc .pcText{pointer-events:auto;touch-action:none}
+.pc .editorTextTools{display:flex;align-items:center;gap:8px}.pc .editorTextTools input[type=text]{min-width:0}.pc .editorTextTools input[type=range]{width:68px}
+.pc .pcRemoveText{position:absolute;bottom:49%;left:50%;translate:-50% 0;z-index:2}
 </style>
 </head>
 <body>
@@ -764,7 +797,7 @@ function E_(s){
 const FP=[['bodybuilding.jpg','50% 0','Rafael Moura','rafaelmoura','Bodybuilding','há 2 h','Último treino de braço da semana.',318,24],['triathlon.jpg','50% 0','Lívia Antunes','liviaantunes','Triathlon','Ontem','Água fria, cabeça no lugar.',542,41],['running.jpg','50% 0','Davi Rocha','davirocha','Corrida','Ontem','Dez quilômetros antes do trabalho.',197,12],['treino-light.webp','50% 0','Caio Reis','caioreis','Fitness','há 3 h','Remada com a coluna firme. Carga vem depois.',153,18],['desafios-light.webp','50% 0','Nina Prates','ninaprates','Corrida','há 5 h','Primeiro treino na praia.',88,6],['hyrox.jpg','50% 0','Bianca Sales','biancasales','Hyrox','há 2 dias','Hoje foi dia de força.',276,30],['desafios-light.webp','50% 50%/contain no-repeat #fff','Nina Prates','ninaprates','Corrida','há 3 dias','Foto publicada com fundo branco.',64,5]];
 const ini=n=>`<span class="av">${n.split(' ').map(w=>w[0]).join('')}</span>`;
 const bell=()=>`<button class="bl" data-a="toast" data-x="Abre Mensagens e Notificações." aria-label="Notificações, 3 não lidas">${I('bell')}<u>3</u></button>`;
-const fpost=(s,n,st)=>{const p=FP[n],on=s.lik.includes(n),f=s.fol.includes(p[3]);return `<div class="fp" style="background:url(img/${p[0]}) ${p[1].includes('/')?p[1]:p[1]+'/cover'}"><div class="rl ${st?'st':''}"><div class="who"><button data-a="toast" data-x="Abre o perfil de ${p[2]}." aria-label="Perfil de ${p[2]}">${ini(p[2])}</button>${p[3]==='caioreis'?'':`<button class="pls" data-a="fol" data-x="${p[3]}" aria-pressed="${f}" aria-label="${f?'Seguindo':'Seguir'} ${p[2]}"><i>${I(f?'check':'plus')}</i></button>`}</div><button class="lk2" data-a="lik" data-x="${n}" aria-pressed="${on}" aria-label="Curtir">${I('heart')}${p[7]+on}</button><button data-a="toast" data-x="Abre os comentários." aria-label="Comentários">${I('chat')}${p[8]}</button>${st?'':`<button data-a="toast" data-x="Abre o compartilhamento." aria-label="Compartilhar">${I('send')}</button>`}<button data-a="toast" data-x="Abre as opções." aria-label="Mais opções">${I('more')}</button></div><div class="cp"><b>@${p[3]}</b><small>${p[5]}</small><p>${p[6]}</p></div>${st?`<span class="sleft">${I('clock')}${n===4?18:9} h</span><div class="spr"><u class="on"></u><u></u>${n===4?'<u></u>':''}</div>`:''}</div>`};
+const fpost=(s,n,st)=>{const p=FP[n],on=s.lik.includes(n),f=s.fol.includes(p[3]);return `<div class="fp" data-pc-entry="sample-${n}" style="background:url(img/${p[0]}) ${p[1].includes('/')?p[1]:p[1]+'/cover'}"><div class="rl ${st?'st':''}"><div class="who"><button data-a="toast" data-x="Abre o perfil de ${p[2]}." aria-label="Perfil de ${p[2]}">${ini(p[2])}</button>${p[3]==='caioreis'?'':`<button class="pls" data-a="fol" data-x="${p[3]}" aria-pressed="${f}" aria-label="${f?'Seguindo':'Seguir'} ${p[2]}"><i>${I(f?'check':'plus')}</i></button>`}</div><button class="lk2" data-a="lik" data-x="${n}" aria-pressed="${on}" aria-label="Curtir">${I('heart')}${p[7]+on}</button><button data-a="toast" data-x="Abre os comentários." aria-label="Comentários">${I('chat')}${p[8]}</button>${st?'':`<button data-a="toast" data-x="Abre o compartilhamento." aria-label="Compartilhar">${I('send')}</button>`}<button data-a="toast" data-x="Abre as opções." aria-label="Mais opções">${I('more')}</button></div><div class="cp"><b>@${p[3]}</b><small>${p[5]}</small><p>${p[6]}</p></div>${st?`<span class="sleft">${I('clock')}${n===4?18:9} h</span><div class="spr"><u class="on"></u><u></u>${n===4?'<u></u>':''}</div>`:''}</div>`};
 /* Grupo: embaixador principal ou global, país e rosto. Sem nenhum deles, entram os associados (GS). Sem associado, fica o ícone do grupo. */
 const FLAG={GL:['Global'],BR:['Brasil','<path fill="#009b3a" d="M0 0h24v24H0z"/><path fill="#fedf00" d="M12 3.500 22.500 12 12 20.500 1.500 12z"/><circle cx="12" cy="12" r="4.600" fill="#002776"/><path d="M7.600 11.200c3.200-.6 6.400.2 8.600 2.500" fill="none" stroke="#fff" stroke-width="1.100"/>'],PT:['Portugal','<path fill="#da291c" d="M0 0h24v24H0z"/><path fill="#046a38" d="M0 0h9.500v24H0z"/><circle cx="9.500" cy="12" r="4.600" fill="#ffe900"/><path fill="#da291c" d="M6.900 9.300h5.200v3.200a2.600 2.600 0 0 1-5.200 0z"/><path fill="#fff" d="M8.100 10.400h2.800v2.100a1.400 1.400 0 0 1-2.800 0z"/>'],ES:['Espanha','<path fill="#c60b1e" d="M0 0h24v24H0z"/><path fill="#ffc400" d="M0 6h24v12H0z"/><path fill="#ad1519" d="M6 9.500h4v3.500a2 2 0 0 1-4 0z"/>']};
 const GA={bodybuilding:[['Rafael Moura','BR',['bodybuilding.jpg',.5,.062,4.6,1.5]],['Marta Gil','ES',['forca_female.webp',.585,.25,5.2,1]]],corrida:[['Davi Rocha','BR',['comunidades-light.webp',.247,.175,6.6,1]],['Inês Faria','PT',['corrida_female.webp',.3,.13,4.6,1]],['Noah Blake','GL',['comunidades-light.webp',.78,.17,6.6,1]]],triathlon:[['Lívia Antunes','PT',['triathlon.jpg',.545,.17,4.2,1.5]]],hyrox:[['Bianca Sales','GL',['hyrox.jpg',.685,.1,4.8,1.5]]],lutas:[['Yuri Sato','BR',['artes_marciais_neutral.webp',.2,.235,5.4,1]]],fitness:[['Joana Vidal','BR',['crossfit_female.webp',.41,.335,5.6,1]]]};
@@ -786,41 +819,61 @@ function postMedia(media,controls=false){
   const cls='pcmedia'+(media.fit?' fit':'');
   const src=postEscape(media.url);
   return (media.type==='video'
-    ? `<video class="${cls}" src="${src}" playsinline muted loop ${controls?'controls':'autoplay'}></video>`
+    ? `<video class="${cls}" src="${src}" playsinline muted loop ${controls===true?'controls':controls==='thumbnail'?'':'autoplay'}></video>`
     : `<img class="${cls}" src="${src}" alt="Mídia da publicação">`)
-    + (media.text?`<span class="pcText">${postEscape(media.text)}</span>`:'');
+    + (media.text?`<span class="pcText" style="font-size:${media.size||22}px;transform:translate(${media.tx||0}px,${media.ty||0}px) scale(${media.scale||1})">${postEscape(media.text)}</span>`:'');
 }
+const postCategories=['Corrida','Musculação','Nutrição','Pilates','Bem-estar','Lutas','Hyrox','Triathlon'];
+const postPlaces=['Macapá, AP','São Paulo, SP','Rio de Janeiro, RJ','Parque do Ibirapuera · São Paulo, SP','Orla de Macapá · Macapá, AP','Parque Villa-Lobos · São Paulo, SP','Academia Estúdio Passada · São Paulo, SP'];
+const postOffers=['Corrida do zero aos 10 km','Superior completo em 40 minutos'];
+const postPicker=(label,multiple=true)=>`<label class="pick">${label}<input type="file" data-pc-files accept="image/*,video/*" ${multiple?'multiple':''}></label>`;
+const postRow=(a,label,end='›')=>`<button class="row" data-a="${a}"><span>${label}</span><span>${end}</span></button>`;
+const postCover=cover=>`<img class="pcmedia" src="${postEscape(cover.url)}" alt="Capa do My Fit" style="object-position:${cover.x}% ${cover.y}%">`;
 function postComposer(d){
-  const capture=d.step==='capture', edit=d.step==='edit', media=d.media[d.index];
-  const thumbs=d.media.length>1?`<div class="thumbs" aria-label="Mídias escolhidas">${d.media.map((_,i)=>`<button data-a="pcSelect" data-x="${i}" aria-pressed="${i===d.index}">${i+1}</button>`).join('')}</div>`:'';
-  return `<div class="pc"><header><button data-a="pcBack" aria-label="Voltar">${I('left')}</button>
-    <b>${capture?'Novo post':edit?'Editar post':'Nova publicação'}</b>
-    ${capture?'':`<button class="next" data-a="${edit?'pcNext':'pcPublish'}">${edit?'Avançar':'Publicar'}</button>`}
-  </header>${capture?`<div class="camera"><img class="pcmedia" src="img/${d.front?'corrida_female.webp':'comunidades-light.webp'}" alt="Imagem de exemplo da câmera"></div>
-    <div class="pcActions"><label class="pick">Galeria<input type="file" data-pc-files accept="image/*,video/*" multiple></label>
-    <button class="shutter" data-a="pcSample" aria-label="Capturar foto de exemplo">${I('cam')}</button>
-    <button data-a="pcFlip" aria-label="Alternar câmera">${I('sync')}</button></div>
-    <p class="hint">Câmera simulada. Use a galeria para escolher até 10 fotos ou vídeos.</p>
-    ${d.media.length?`<button class="next" data-a="pcResume">Continuar edição</button>`:''}`
-    :`<div class="scroll" data-s="postComposer"><div class="stage">${postMedia(media,true)}</div>${thumbs}
-    ${edit?`<label class="field">Texto na mídia<input type="text" maxlength="80" data-pc-text value="${postEscape(media.text)}" placeholder="Escreva na imagem ou no vídeo"></label>
-    <button data-a="pcFit">${media.fit?'Preencher tela':'Mostrar mídia inteira'}</button>`
-    :`<label class="field">Legenda<textarea data-pc-caption maxlength="500" rows="3" placeholder="Escreva uma legenda…">${postEscape(d.caption)}</textarea></label>`}
-    </div>`}</div>${TO}${CHROME}`;
+  const capture=d.step==='capture', edit=d.step==='edit', story=d.kind==='Story', media=d.media[d.index];
+  const thumbs=`<div class="thumbs" aria-label="Mídias escolhidas">${d.media.map((m,i)=>`<div class="pcThumb" data-pc-thumb="${i}"><button class="preview" data-a="pcSelect" data-x="${i}" aria-label="Mídia ${i+1}" aria-pressed="${i===d.index}">${postMedia(m,'thumbnail')}</button><button class="remove" data-a="pcRemove" data-x="${i}" aria-label="Remover mídia ${i+1}">×</button></div>`).join('')}</div>`;
+  const modes=`<div class="pcModes" aria-label="Modo de publicação">${['Post','Story'].map(k=>`<button data-a="pcMode" data-x="${k}" aria-pressed="${k===d.kind}">${k}</button>`).join('')}</div>`;
+  const options=(values,action,selected)=>`<div class="choices">${values.map((v,i)=>`<button data-a="${action}" data-x="${i}" aria-pressed="${selected===v}">${v}${selected===v?' ✓':''}</button>`).join('')}</div>`;
+  const confirm=d.confirm?`<div class="pcDialog"><section role="alertdialog" aria-modal="true" aria-label="${d.confirm==='last'?'Deseja remover a última mídia?':'Descartar publicação?'}"><strong>${d.confirm==='last'?'Deseja remover a última mídia?':'Descartar publicação?'}</strong><br><button class="next" data-a="pcConfirm">${d.confirm==='last'?'Continuar':'Descartar'}</button><button data-a="pcCancel">${d.confirm==='last'?'Cancelar':'Continuar editando'}</button></section></div>`:'';
+  const header=`<header><button data-a="pcBack" aria-label="Voltar">${I('left')}</button><b>${capture?'':edit?story?'Editar story':'Editar post':'Nova publicação'}</b>${edit?`<button class="next" data-a="${story?'pcPublish':'pcNext'}">${story?'Publicar story':'Avançar'}</button>`:`<button data-a="pcClose" aria-label="Fechar">${I('x')}</button>`}</header>`;
+  if(capture)return `<div class="pc pcImm"><div class="camera"><img class="pcmedia" src="img/${d.front?'corrida_female.webp':'comunidades-light.webp'}" alt="Imagem de exemplo da câmera"></div>${header}
+    <div class="cameraFooter"><div class="pcActions">${postPicker('Galeria',!story)}<button class="shutter" data-a="pcSample" aria-label="Capturar foto de exemplo">${I('cam')}</button><button data-a="pcFlip" aria-label="Alternar câmera">${I('sync')}</button></div>
+    ${d.media.length?'<button data-a="pcReturnEdit">Voltar à edição</button>':modes}<p class="hint">Câmera simulada</p></div>${confirm}</div>${TO}${CHROME}`;
+  if(edit)return `<div class="pc pcImm"><div class="camera stage">${postMedia(media)}</div>${header}
+    <button class="pcRemoveText" hidden data-a="pcClearText">${I('x')} Lixeira</button>
+    <div class="editorTools"><label class="field">Texto na mídia<span class="editorTextTools"><input type="text" maxlength="80" data-pc-text value="${postEscape(media.text)}"><input type="range" min="14" max="48" value="${media.size||22}" data-pc-size aria-label="Tamanho do texto"></span></label>
+    <button data-a="pcFit">${media.fit?'Preencher tela':'Mostrar mídia inteira'}</button>${story?'':thumbs+(d.media.length<10?postPicker('+ Adicionar mídia')+' <button data-a="pcMoreCamera">Câmera</button>':'')}${story?'<button data-a="pcRemove" data-x="0">Remover mídia</button>':''}<button data-a="pcClose">Fechar edição</button></div>${confirm}</div>${TO}${CHROME}`;
+  return `<div class="pc">${header}<div class="scroll" data-s="postComposer"><div class="captionRow"><div class="publishPreview">${postMedia(d.media[0])}</div><label class="field">Legenda<textarea data-pc-caption maxlength="500" rows="3" placeholder="Escreva uma legenda…">${postEscape(d.caption)}</textarea></label></div>
+    ${postRow('pcCategory',d.category||'Seleciona a categoria',d.panel==='category'?'⌃':'⌄')}
+    ${d.panel==='category'?options(postCategories,'pcChooseCategory',d.category)+(d.category?postRow('pcClearCategory','Remover categoria','×'):''):''}
+    ${postRow('pcLocation',d.location||'Adicionar localização')}
+    ${d.panel==='location'?`<label class="field">Buscar cidade ou lugar<input type="text" data-pc-search placeholder="Ex.: São Paulo ou Parque do Ibirapuera"></label><div class="choices" data-pc-places>${options(postPlaces,'pcChoosePlace',d.location)}</div>${d.location?postRow('pcClearPlace','Remover localização','×'):''}`:''}
+    ${d.coverAllowed?`<label class="pick row">${d.cover?'Trocar capa do My Fit':'Adicionar capa para o My Fit'}<span>1:1</span><input type="file" data-pc-cover accept="image/*"></label>
+    ${d.cover?`<div class="coverPreview">${postCover(d.cover)}</div><label class="field">Posição horizontal<input type="range" data-pc-cover-pos="x" value="${d.cover.x}"></label><label class="field">Posição vertical<input type="range" data-pc-cover-pos="y" value="${d.cover.y}"></label>${postRow('pcClearCover','Remover capa','×')}`:''}`:''}
+    ${d.offerAccess?postRow('pcOffers',d.offer||'Vincular oferta')+(d.panel==='offer'?(d.offerAccess==='empty'?'<p role="status">Você ainda não tem ofertas no Mercado.</p>':options(postOffers,'pcChooseOffer',d.offer)+(d.offer?postRow('pcClearOffer','Remover oferta','×'):'')):''):''}
+  </div><button class="next" data-a="pcPublish">Publicar</button>${confirm}</div>${TO}${CHROME}`;
+}
+function postStatus(job){
+  if(!job)return '';
+  const story=job.post.kind==='Story', label=story?'Story publicado':'Post publicado';
+  const thumb=`<i aria-hidden="true">${postMedia(job.post.media[0],'thumbnail')}</i>`;
+  if(job.state==='done')return `<div class="pcStatus"><button class="pcNotice" data-a="pcView" role="button">${thumb}${label}</button></div>`;
+  return `<div class="pcStatus" role="status">${thumb}<span>${job.state==='pending'?'Publicando…':'Não foi possível publicar'}</span>${job.state==='error'?'<button data-a="pcRetry">Tentar novamente</button>':''}</div>`;
 }
 function ownPost(post,index){
   const media=post.media[post.index];
-  return `<div class="fp"><div class="ownMedia">${postMedia(media)}</div>
+  return `<div class="fp" data-pc-entry="${post.id}"><div class="ownMedia">${postMedia(media)}</div>
     ${post.media.length>1?`<div class="rl"><button data-a="pcCycle" data-x="${index}" aria-label="Mostrar próxima mídia">${post.index+1}/${post.media.length}</button></div>`:''}
-    <div class="cp"><b>Você</b><small>Agora</small><p class="ownCaption">${postEscape(post.caption)}</p></div></div>`;
+    <div class="cp"><b>Você</b><small>Agora${post.location?' · '+postEscape(post.location):''}</small><p class="ownCaption">${postEscape(post.caption)}</p>${post.category?`<small>${postEscape(post.category)}</small>`:''}${post.offer?`<small>${postEscape(post.offer)}</small>`:''}</div></div>`;
 }
 
 function feed(s){
   if(s.postDraft?.step)return postComposer(s.postDraft);
   const st=s.mode==='Stories',b=(a,x,i,l)=>`<button data-a="${a}" data-x="${x}" aria-label="${l}">${I(i)}</button>`;
+  const own=(s.ownPosts||[]).filter(p=>st?p.kind==='Story':p.kind==='Post'&&(!s.aff.length||p.id===s.pcFocus));
   const okA=n=>!s.aff.length||s.aff.some(x=>SN(x.split(':')[0])===FP[n][4]);
   const order=st?s.sy?[]:[4,5]:[s.post,...FP.keys()].filter((n,i,l)=>l.indexOf(n)===i&&(okA(n)||(s.view==='open'&&!i)));
-  return `<div class="app fd"><div class="fh2">${st?'<button aria-hidden="true" tabindex="-1"></button>':b('sheet','aff','filter','Filtrar por grupo de afinidade').replace('<button',`<button aria-pressed="${!!s.aff.length}"`)}<div class="md">${['Feed','Stories'].map(m=>`<button data-a="mode" data-x="${m}" aria-pressed="${s.mode===m}">${m}</button>`).join('')}</div>${bell()}${b(st?'toast':'pcOpen',st?'Cria um story.':'','plus','Criar')}</div><div class="fs" data-s="feed">${!st&&!s.aff.length?(s.ownPosts||[]).map(ownPost).join(''):''}${order.length?order.map(n=>fpost(s,n,st)).join(''):st?`<div class="fnone"><i></i><b>Nenhum story ativo</b>Publique um momento ou volte mais tarde para ver novidades.<button class="fo" data-a="toast" data-x="Cria um story.">${I('plus')}Criar story</button></div>`:'<div class="fnone"><b>Nada neste filtro ainda</b>Ainda não há conteúdo para os grupos selecionados.<button data-a="affall">Ver tudo</button></div>'}</div>${NAV('feed')}</div>${affSheet(s)}<div class="toast" role="status"></div>${CHROME}`;
+  return `<div class="app fd"><div class="fh2">${st?'<button aria-hidden="true" tabindex="-1"></button>':b('sheet','aff','filter','Filtrar por grupo de afinidade').replace('<button',`<button aria-pressed="${!!s.aff.length}"`)}<div class="md">${['Feed','Stories'].map(m=>`<button data-a="mode" data-x="${m}" aria-pressed="${s.mode===m}">${m}</button>`).join('')}</div>${bell()}${b('pcOpen','','plus','Criar')}</div>${postStatus(s.pcJob)}<div class="fs" data-s="feed">${own.map((p)=>ownPost(p,p.id)).join('')}${order.length||own.length?order.map(n=>fpost(s,n,st)).join(''):st?`<div class="fnone"><i></i><b>Nenhum story ativo</b>Publique um momento ou volte mais tarde para ver novidades.<button class="fo" data-a="pcOpen">${I('plus')}Criar story</button></div>`:'<div class="fnone"><b>Nada neste filtro ainda</b>Ainda não há conteúdo para os grupos selecionados.<button data-a="affall">Ver tudo</button></div>'}</div>${NAV('feed')}</div>${affSheet(s)}<div class="toast" role="status"></div>${CHROME}`;
 }
 const WEEK=[['seg',42],['ter',0],['qua',55],['qui',0],['sex',38],['sáb',60],['dom',45]];
 /* Comunidades: nome, membros, foto, quem criou (vazio: você), restrita, novidade */
@@ -1078,9 +1131,10 @@ function my(s){
   if(s.view==='ia')return ia(s);
   if(s.view==='com'||s.view==='des')return soc(s);
   if(s.view==='feed'||s.view==='open')return feed(s);
-  const B=s.one?[0]:[0,1,2],no=s.wo!=='ok',t=(c,x,body,a='toast')=>`<button class="g ${c}" data-a="${a}" data-x="${x}">${body}</button>`;
+  const covers=(s.ownPosts||[]).filter(p=>p.cover);
+  const B=[...covers.map(p=>p.id),...(s.one?[0]:[0,1,2])],no=s.wo!=='ok',t=(c,x,body,a='toast')=>`<button class="g ${c}" data-a="${a}" data-x="${x}">${body}</button>`;
   return `<div class="app my"><div class="scroll" data-s="my"><div class="ms">
-  <div class="g ih"><div class="bans">${B.map(n=>{const p=FP[n];return `<button class="ib" data-a="insp" data-x="${n}" aria-label="Abrir o post de ${p[2]}" style="background-image:url(img/${p[0]});background-position:50% 12%"><span><b>${p[2]}</b><small>${p[4]}</small></span></button>`}).join('')}</div>${B.length>1?`<div class="dots">${B.map(n=>`<button data-a="ban" data-x="${n}" class="${n===s.ban?'on':''}" aria-label="Conteúdo ${n+1} de ${B.length}"><i></i></button>`).join('')}</div>`:''}</div>
+  <div class="g ih"><div class="bans">${B.map(n=>{const post=covers.find(p=>p.id===n);if(post)return `<button class="ib" data-a="pcView" data-x="${post.id}" aria-label="Abrir seu post">${postCover(post.cover)}<span><b>Você</b></span></button>`;const p=FP[n];return `<button class="ib" data-a="insp" data-x="${n}" aria-label="Abrir o post de ${p[2]}" style="background-image:url(img/${p[0]});background-position:50% 12%"><span><b>${p[2]}</b><small>${p[4]}</small></span></button>`}).join('')}</div>${B.length>1?`<div class="dots">${B.map((_,i)=>`<button data-a="ban" data-x="${i}" class="${i===s.ban?'on':''}" aria-label="Conteúdo ${i+1} de ${B.length}"><i></i></button>`).join('')}</div>`:''}</div>
   ${mW(s)}
   ${mN(s)}
   <div class="two2">${t('rim tl','pro',`${I('box')}<span>Protocolo${I('arrow')}</span>`,'soc')}${t('rim tl','sau',`${I('heart')}<span>Saúde${I('arrow')}</span>`,'soc')}</div>
@@ -1404,30 +1458,129 @@ function mount(el,view){
   const chip=()=>{const n=[...el.querySelectorAll('.types')].pop(),c=n&&[...n.querySelectorAll('[aria-pressed=true]')].pop();if(c)n.scrollTo({left:c.offsetLeft-n.offsetLeft-120})};
   const bot=()=>{const n=el.querySelector('[data-s=ia]');if(n)n.scrollTop=n.scrollHeight};
   const kgo=(v,k)=>{s.view=v;if(k)pos[k]=0;draw()},kD=()=>s.view[0]==='d';
+  let pcSerial=0;
+  const pcRelease=m=>{if(m?.url.startsWith('blob:'))URL.revokeObjectURL(m.url)};
+  const pcPanel=panel=>{const d=s.postDraft;d.panel=d.panel===panel?'':panel;draw()};
+  const pcChoose=(key,value)=>{s.postDraft[key]=value;s.postDraft.panel='';draw()};
+  const pcAdd=media=>{
+    const d=s.postDraft, available=(d.kind==='Story'?1:10)-d.media.length;
+    if(!available||!media.length){media.forEach(pcRelease);toast(available?'Escolha uma foto ou vídeo.':'Limite de mídias atingido.');return}
+    d.index=d.media.length;
+    d.media.push(...media.slice(0,available));
+    media.slice(available).forEach(pcRelease);
+    d.step='edit';draw();
+    if(media.length>available)toast('Foi atingido o limite de mídias.');
+  };
+  const pcReorder=(from,to)=>{
+    const d=s.postDraft;
+    if(from===to||!d.media[to])return;
+    const active=d.media[d.index];
+    const [media]=d.media.splice(from,1);
+    d.media.splice(to,0,media);d.index=d.media.indexOf(active);draw();
+  };
+  const pcSend=job=>{
+    job.state='pending';draw();
+    setTimeout(()=>{
+      if(s.pcJob!==job)return;
+      if(job.fail){job.fail=false;job.state='error';draw();return}
+      const feed=el.querySelector('[data-s=feed]');
+      const oldTop=feed?.scrollTop||0;
+      const first=feed?.firstElementChild;
+      const height=first?.offsetHeight||0;
+      const anchor=height?feed.children[Math.round(oldTop/height)]?.dataset.pcEntry:null;
+      const inSameFeed=!!feed&&(s.mode==='Stories')===(job.post.kind==='Story');
+      s.ownPosts=[job.post,...(s.ownPosts||[])];job.state='done';draw();
+      if(inSameFeed&&anchor){
+        const current=el.querySelector('[data-s=feed]');
+        const item=current?.querySelector(`[data-pc-entry="${anchor}"]`);
+        if(item)current.scrollTop=item.getBoundingClientRect().top-current.getBoundingClientRect().top+current.scrollTop;
+      }
+      setTimeout(()=>{if(s.pcJob===job){s.pcJob=null;draw()}},5000);
+    },2300);
+  };
   const A={
-    pcOpen(){s.postDraft={...{media:[],index:0,caption:'',front:false},...s.postDraft,step:'capture'};draw()},
+    pcOpen(){
+      const kind=s.mode==='Stories'?'Story':'Post';
+      s.postDraft={step:'capture',kind,media:[],index:0,caption:'',front:false,offerAccess:s.pcRole??'offers',coverAllowed:s.pcRole!=='viewer'};
+      pos.postComposer=0;draw();
+    },
+    pcMode(kind){s.postDraft.kind=kind;draw()},
+    pcClose(){
+      const d=s.postDraft;
+      if(d.media.length){d.confirm='close';draw();return}
+      s.postDraft=null;draw();
+    },
     pcBack(){
       const d=s.postDraft;
-      d.step={publish:'edit',edit:'capture',capture:null}[d.step];
-      draw();
+      if(d.step==='capture'){if(d.media.length)A.pcReturnEdit();else A.pcClose();return}
+      if(d.step==='edit'){A.pcClose();return}
+      d.step='edit';d.panel='';draw();
     },
+    pcMoreCamera(){s.postDraft.step='capture';draw()},
+    pcReturnEdit(){s.postDraft.step='edit';draw()},
     pcFlip(){s.postDraft.front=!s.postDraft.front;draw()},
     pcSample(){
       const d=s.postDraft;
-      if(d.media.length>=10){toast('Você pode incluir até 10 mídias.');return}
-      d.media.push({...samplePost,url:d.front?samplePost.url:'img/comunidades-light.webp'});
-      d.index=d.media.length-1;A.pcResume();
+      pcAdd([{...samplePost,url:d.front?samplePost.url:'img/comunidades-light.webp',origin:'camera'}]);
     },
-    pcResume(){s.postDraft.step='edit';draw()},
     pcSelect(x){s.postDraft.index=Number(x);draw()},
     pcFit(){const d=s.postDraft,m=d.media[d.index];m.fit=!m.fit;draw()},
-    pcNext(){s.postDraft.step='publish';draw()},
+    pcClearText(){const d=s.postDraft,m=d.media[d.index];m.text='';delete m.tx;delete m.ty;delete m.scale;draw()},
+    pcRemove(x){
+      const d=s.postDraft, i=Number(x);
+      if(d.media.length===1){d.confirm='last';draw();return}
+      pcRelease(d.media[i]);
+      d.media.splice(i,1);
+      d.index=Math.min(d.index-(i<d.index),d.media.length-1);draw();
+    },
+    pcCancel(){s.postDraft.confirm='';draw()},
+    pcConfirm(){
+      const d=s.postDraft;
+      if(d.confirm==='close'){
+        d.media.forEach(pcRelease);pcRelease(d.cover);s.postDraft=null;draw();return;
+      }
+      const [media]=d.media.splice(0);
+      pcRelease(media);pcRelease(d.cover);delete d.cover;
+      d.index=0;d.confirm='';d.step='capture';draw();
+      if(media.origin==='gallery')el.querySelector('[data-pc-files]').click();
+    },
+    pcNext(){const d=s.postDraft;d.step='publish';pos.postComposer=0;draw()},
+    pcCategory(){pcPanel('category')},
+    pcLocation(){pcPanel('location');el.querySelector('[data-pc-search]')?.focus()},
+    pcOffers(){pcPanel('offer')},
+    pcChooseCategory(x){pcChoose('category',postCategories[x])},
+    pcChoosePlace(x){pcChoose('location',postPlaces[x])},
+    pcChooseOffer(x){pcChoose('offer',postOffers[x])},
+    pcClearCategory(){pcChoose('category','')},
+    pcClearPlace(){pcChoose('location','')},
+    pcClearOffer(){pcChoose('offer','')},
+    pcClearCover(){pcRelease(s.postDraft.cover);delete s.postDraft.cover;draw()},
     pcPublish(){
       const d=s.postDraft;
-      s.ownPosts=[{media:d.media,caption:d.caption.trim(),index:0},...(s.ownPosts||[])];
-      s.postDraft=null;s.aff=[];top('feed');draw();toast('Post publicado no protótipo.');
+      if(!d.media.length||s.pcJob?.state==='pending'){
+        if(s.pcJob?.state==='pending')toast('Aguarde a publicação em andamento.');
+        return;
+      }
+      const post={id:`post-${++pcSerial}`,kind:d.kind,media:d.media,index:0,caption:d.caption.trim(),
+        cover:d.cover,category:d.category,location:d.location,offer:d.offer};
+      const wasStories=s.mode==='Stories';
+      s.mode=d.kind==='Story'?'Stories':'Feed';
+      if(wasStories!==(s.mode==='Stories'))pos.feed=0;
+      s.view='feed';s.postDraft=null;
+      s.pcJob={post,state:'pending',fail:!!s.pcFail};s.pcFail=false;
+      pcSend(s.pcJob);
     },
-    pcCycle(x){const p=s.ownPosts[x];p.index=(p.index+1)%p.media.length;draw()},
+    pcRetry(){if(s.pcJob?.state==='error')pcSend(s.pcJob)},
+    pcView(id){
+      const post=(s.ownPosts||[]).find(p=>p.id===(id||s.pcJob?.post.id));
+      if(!post)return;
+      s.view='feed';s.mode=post.kind==='Story'?'Stories':'Feed';s.pcFocus=post.id;
+      post.index=0;draw();
+      const feed=el.querySelector('[data-s=feed]');
+      const entry=feed?.querySelector(`[data-pc-entry="${post.id}"]`);
+      if(entry)feed.scrollTop=entry.getBoundingClientRect().top-feed.getBoundingClientRect().top+feed.scrollTop;
+    },
+    pcCycle(id){const p=s.ownPosts.find(p=>p.id===id);p.index=(p.index+1)%p.media.length;draw()},
 
     cgo(x){s.view=x;s.cs=s.q=s.pf=s.ff='';s.sheet=null;pos.cfg=0;const n=el.querySelector('[data-s=cfg]');if(n)n.scrollTop=0;draw()},cvs(x){s.cs=x;draw()},cst(x){const[k,v]=x.split('|');s.ct={...s.ct,[k]:v};draw()},cin(x){const l=s.ct.in||['bodybuilding','corrida'];s.ct={...s.ct,in:l.includes(x)?l.filter(y=>y!==x):[...l,x]};draw()},cf0(){s.q=s.pf=s.ff='';draw()},
     go2(x){kgo(x)},kgm(){kgo(kD()?'dmem':'cmem','kmem')},kmm(x){s.sheet={t:'mem',m:x};sheetIn()},kad2(x){const on=s.kg.includes(x);s.kg=on?s.kg.filter(y=>y!==x):[...s.kg,x];s.sheet=null;draw();toast(on?`${KF[x][0]} saiu da administração.`:`${KF[x][0]} agora administra a comunidade.`)},kcd(x){s.kt='Mural';s.ks=s.kb=s.q='';kgo(x,x==='cdet'?'kcom':'kdes')},ktb(x){s.kt=x;draw()},ksp(x){s.ks=x;draw();chip()},kop(x){s.kx=+x.replace('d','');kgo(kD()?'dpost':'cpost','kopen')},klk(x){s.kl=s.kl.includes(x)?s.kl.filter(y=>y!==x):[...s.kl,x];draw()},kvt(x){s.kv=s.kv===+x?-1:+x;draw()},kfo(){el.querySelector('[data-rp]').focus({preventScroll:true})},
@@ -1462,32 +1615,146 @@ function mount(el,view){
 
   Object.assign(A,wzA(()=>s,el,draw,toast,pos,sheetIn));
   el.addEventListener('change',e=>{
-    if(!e.target.matches('[data-pc-files]')||!s.postDraft)return;
     const d=s.postDraft;
+    if(!d)return;
+    if(e.target.matches('[data-pc-cover]')){
+      const [file]=e.target.files;
+      if(!file?.type.startsWith('image/'))return;
+      pcRelease(d.cover);d.cover={url:URL.createObjectURL(file),x:50,y:50};draw();return;
+    }
+    if(!e.target.matches('[data-pc-files]'))return;
     const files=[...e.target.files].filter(f=>/^(image|video)\//.test(f.type));
-    const available=10-d.media.length;
-    if(!files.length||!available){toast(available?'Escolha uma foto ou vídeo.':'Você pode incluir até 10 mídias.');return}
-    d.index=d.media.length;
-    d.media.push(...files.slice(0,available).map(f=>({url:URL.createObjectURL(f),type:f.type.split('/')[0],text:'',fit:false})));
-    A.pcResume();
-    if(files.length>available)toast('Foram incluídas até 10 mídias.');
+    pcAdd(files.map(f=>({url:URL.createObjectURL(f),type:f.type.split('/')[0],text:'',fit:false,origin:'gallery'})));
   });
+  const pcTextStyle=(label,m)=>{label.style.fontSize=`${m.size||22}px`;label.style.transform=`translate(${m.tx||0}px,${m.ty||0}px) scale(${m.scale||1})`};
   el.addEventListener('input',e=>{
-    if(!s.postDraft)return;
-    if(e.target.matches('[data-pc-caption]'))s.postDraft.caption=e.target.value;
-    if(e.target.matches('[data-pc-text]')){
-      const d=s.postDraft;
-      d.media[d.index].text=e.target.value;
+    const d=s.postDraft,t=e.target;
+    if(!d)return;
+    if(t.matches('[data-pc-caption]'))d.caption=t.value;
+    if(t.matches('[data-pc-cover-pos]')){
+      d.cover[t.dataset.pcCoverPos]=Number(t.value);
+      el.querySelector('.coverPreview img').style.objectPosition=`${d.cover.x}% ${d.cover.y}%`;
+    }
+    if(t.matches('[data-pc-search]')){
+      const q=t.value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{Diacritic}/gu,'');
+      const buttons=[...el.querySelectorAll('[data-a=pcChoosePlace]')];
+      buttons.forEach((b,i)=>b.hidden=!postPlaces[i].toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q));
+      const list=el.querySelector('[data-pc-places]');
+      list.querySelector('p')?.remove();
+      if(buttons.every(b=>b.hidden)){
+        const msg=document.createElement('p');msg.textContent='Nenhum lugar encontrado.';list.append(msg);
+      }
+    }
+    if(t.matches('[data-pc-text],[data-pc-size]')){
+      const m=d.media[d.index];
+      if(t.matches('[data-pc-text]'))m.text=t.value;else m.size=Number(t.value);
       let label=el.querySelector('.stage .pcText');
-      if(!label){
+      if(!label&&m.text){
         label=document.createElement('span');label.className='pcText';el.querySelector('.stage').append(label);
       }
-      label.textContent=e.target.value;
+      if(label){label.textContent=m.text;pcTextStyle(label,m)}
     }
   });
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b.dataset.x,b)}});
+  let pcGesture, pcSuppress=false;
+  const points=new Map();
+  let recording;
+  function cancelRecording(){
+    if(!recording)return;
+    clearTimeout(recording.timer);recording=null;
+  }
+  function sampleVideo(button,d){
+    if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return;
+    const img=el.querySelector('.camera img');
+    if(!img?.naturalWidth)return;
+    const canvas=document.createElement('canvas');canvas.width=360;canvas.height=640;
+    const context=canvas.getContext('2d');
+    const scale=Math.max(canvas.width/img.naturalWidth,canvas.height/img.naturalHeight);
+    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+    const stream=canvas.captureStream(15);
+    const recorder=new MediaRecorder(stream),chunks=[];
+    let frame;
+    const paint=()=>{context.drawImage(img,(360-w)/2,(640-h)/2,w,h);frame=requestAnimationFrame(paint)};
+    paint();
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=()=>{
+      cancelAnimationFrame(frame);stream.getTracks().forEach(t=>t.stop());
+      if(s.postDraft===d&&d.step==='capture'&&chunks.length)pcAdd([{...samplePost,url:URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType})),type:'video',origin:'camera'}]);
+    };
+    button.setAttribute('aria-label','Gravando vídeo de exemplo');
+    recorder.start();recording.recorder=recorder;
+  }
+  el.addEventListener('pointerdown',e=>{
+    const d=s.postDraft;
+    if(!d)return;
+    const button=e.target.closest('.shutter');
+    if(button&&e.button===0){
+      recording={pointer:e.pointerId,timer:setTimeout(()=>sampleVideo(button,d),d.kind==='Story'?3000:2000)};
+      button.setPointerCapture(e.pointerId);
+      return;
+    }
+    if(e.target.closest('.pcModes')){pcGesture={mode:true,x:e.clientX,id:e.pointerId};return}
+    const thumb=e.target.closest('.preview');
+    if(thumb){pcGesture={from:Number(thumb.dataset.x),x:e.clientX,id:e.pointerId};thumb.setPointerCapture(e.pointerId);return}
+    const label=e.target.closest('.stage .pcText');
+    if(!label&&(!pcGesture?.label||!e.target.closest('.stage')))return;
+    points.set(e.pointerId,[e.clientX,e.clientY]);
+    (label||pcGesture.label).setPointerCapture(e.pointerId);
+    if(points.size===1){
+      const m=d.media[d.index];
+      pcGesture={label,m,x:e.clientX,y:e.clientY,tx:m.tx||0,ty:m.ty||0};
+    }
+    if(points.size===2){
+      const [a,b]=[...points.values()];
+      pcGesture.distance=Math.hypot(a[0]-b[0],a[1]-b[1]);pcGesture.scale=pcGesture.m.scale||1;
+    }
+  });
+  el.addEventListener('pointermove',e=>{
+    const g=pcGesture;
+    if(!g?.label||!points.has(e.pointerId))return;
+    points.set(e.pointerId,[e.clientX,e.clientY]);
+    if(points.size===2&&g.distance){
+      const [a,b]=[...points.values()];
+      g.m.scale=Math.max(.5,Math.min(3,g.scale*Math.hypot(a[0]-b[0],a[1]-b[1])/g.distance));
+    }else if(!g.distance){
+      g.m.tx=g.tx+e.clientX-g.x;g.m.ty=g.ty+e.clientY-g.y;
+      if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>5)el.querySelector('.pcRemoveText').hidden=false;
+    }
+    pcTextStyle(g.label,g.m);
+  });
+  el.addEventListener('pointerup',e=>{
+    if(recording?.pointer===e.pointerId){
+      if(recording.recorder){
+        pcSuppress=true;setTimeout(()=>pcSuppress=false,0);recording.recorder.stop();
+      }
+      cancelRecording();return;
+    }
+    const g=pcGesture;
+    if(!g)return;
+    if(g.label&&points.delete(e.pointerId)){
+      if(points.size)return;
+      const bin=el.querySelector('.pcRemoveText');
+      const box=bin.getBoundingClientRect();
+      const shouldRemove=!bin.hidden&&e.clientX>=box.left&&e.clientX<=box.right&&e.clientY>=box.top&&e.clientY<=box.bottom;
+      bin.hidden=true;pcGesture=null;if(shouldRemove)A.pcClearText();return;
+    }
+    if(g.id!==e.pointerId)return;
+    pcGesture=null;
+    const dx=e.clientX-g.x;
+    if(Math.abs(dx)<22)return;
+    pcSuppress=true;setTimeout(()=>pcSuppress=false,0);
+    if(g.mode){A.pcMode(dx<0?'Story':'Post');return}
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-pc-thumb]');
+    if(target&&el.contains(target))pcReorder(g.from,Number(target.dataset.pcThumb));
+  });
+  el.addEventListener('pointercancel',e=>{
+    if(recording?.pointer===e.pointerId){if(recording.recorder)recording.recorder.stop();cancelRecording()}
+    if(pcGesture?.id===e.pointerId||points.delete(e.pointerId)){
+      points.clear();pcGesture=null;const bin=el.querySelector('.pcRemoveText');if(bin)bin.hidden=true;
+    }
+  });
+  el.addEventListener('click',e=>{if(pcSuppress){e.preventDefault();return}const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b.dataset.x,b)}});
   el.addEventListener('scroll',e=>{const d=e.target;if(d.classList.contains('sts')&&d.clientWidth){s.sto=d.scrollLeft>=d.scrollWidth-d.clientWidth-2?STO.length-1:Math.round(d.scrollLeft/stoW(d));el.querySelectorAll('.sts+.dots button').forEach((n,k)=>n.classList.toggle('on',k===s.sto))}if(d.classList.contains('bans')&&d.clientWidth){s.ban=Math.round(d.scrollLeft/d.clientWidth);el.querySelectorAll('.dots:not(.sts+.dots) button').forEach((n,k)=>n.classList.toggle('on',k===s.ban))}if(d.dataset&&d.dataset.s==='perf')psc();if(d.dataset&&d.dataset.s==='kcom')ksc();if(d.dataset&&d.dataset.s==='ofe')d.parentNode.classList.toggle('sc',dsc(d));if(d.dataset&&d.dataset.s==='det')d.parentNode.classList.toggle('sc',dsc(d))},true);
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-ia]')){e.preventDefault();A.ask()}});
+  el.addEventListener('keydown',e=>{if(e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)&&e.target.matches('.pcThumb .preview')){e.preventDefault();const i=Number(e.target.dataset.x);pcReorder(i,i+(e.key==='ArrowLeft'?-1:1));return}if(e.key==='Enter'&&e.target.matches('[data-ia]')){e.preventDefault();A.ask()}});
   el.addEventListener('input',e=>{if(!e.target.matches('[data-q]'))return;s.q=e.target.value;s.stab='Tudo';if(SCR==='exp')top(s.dir?'dir':'exp');if(SCR==='soc')top('soc');const p=e.target.selectionStart;draw();const n=el.querySelector('[data-q]');n.focus();n.setSelectionRange(p,p)});
   draw();
   return {bot,sync:()=>A.sync(),set(o,k){Object.assign(s,o);if(k){save();el.querySelectorAll(`[data-s=${k}]`).forEach(n=>n.scrollTop=0);pos[k]=0}draw()},go(o){s=Object.assign(fresh(),o);for(const k in pos)delete pos[k];el.innerHTML='';draw();if(o.data)toData();if(o.afe){const n=el.querySelector('.afl');n.scrollTop=n.scrollHeight}if(o.con){const d=el.querySelector('[data-con]');el.querySelector('[data-s=ofe]').scrollTop=d.offsetTop-110}if(o.pd){const n=el.querySelector('.opl');el.querySelector('[data-s=ofe]').scrollTop=n.offsetTop-420}if(o.sf)chip();if(o.mu){const n=el.querySelector('[data-s=kdes]');n.scrollTop=n.querySelector('.kst').offsetTop-n.offsetTop}if(o.view==='ia')bot();A.sync();if(o.rev){const d=el.querySelector('[data-rev]');if(d)el.querySelector(o.of?'[data-s=ofe]':'[data-s=det]').scrollTop=d.offsetTop-110}}};
@@ -1495,7 +1762,7 @@ function mount(el,view){
 const phones=['pp','pl'].map(id=>mount(document.getElementById(id),s=>SCR==='cfg'?cfg(s,id==='pl'):SCR==='pla'?pla(s,id==='pl'):SCR==='perf'?perf(s):MF.includes(SCR)?my(s):SCR==='exp'?E_(s):P_(s)));
 const J=[['Descobrir',{tab:'disc'}],['Filtro do Mercado',{tab:'disc',sheet:{t:'fil',v:{cat:'cursos'}}}],['Mercado filtrado',{tab:'disc',cat:'cursos'}],['Comprados',{}],['Filtro de Comprados',{sheet:{t:'fil',v:{}}}],['Nenhuma compra',{items:[]}],['Busca sem compra',{q:'patins'}],['Curso',{det:'curso'}],['Consultoria',{det:'consult'}],['Assinatura',{det:'clube'}],['Produto físico',{det:'garrafa'}],['Retirada',{det:'faixa'}],['Cancelar renovação',{det:'consult',sheet:{t:'cancel'}}],['Encerrar consultoria',{det:'consult',sheet:{t:'end'}}],['Reembolso',{det:'garrafa',sheet:{t:'refund'}}],['Dados autorizados',{det:'consult',data:1}],['Avaliações na compra',{det:'curso',rev:1}],['Todas as avaliações',{det:'curso',rv:1}],['Compra sem avaliações',{det:'ebook',rev:1}],['Pedido de acesso a dados',{det:'dieta',data:1}],['Pagamento pendente',{det:'kettle'}],['Compra encerrada',{det:'hiit'}],['Reembolsada',{det:'pilates'}]];
 const JE=[['Conteúdo',{}],['Filtro de Conteúdo',{sheet:{t:'fil',v:{sport:'corrida'}}}],['Conteúdo filtrado',{sport:'corrida'}],['Desafios',{etab:'Desafios'}],['Filtro de Desafios',{etab:'Desafios',sheet:{t:'fil',v:{own:'1'}}}],['Meus desafios',{etab:'Desafios',own:1}],['Comunidades',{etab:'Comunidades'}],['Minhas comunidades',{etab:'Comunidades',own:1}],['Pessoas',{etab:'Pessoas'}],['Profissionais de Bodybuilding',{etab:'Pessoas',own:1,sport:'bodybuilding'}],['Todos os embaixadores',{dir:1}],['Busca global',{q:'corrida'}],['Busca sem resultado',{q:'patins'}]];
-const JM=[['My Fit',{}],['Treino a fazer',{wo:'todo'}],['Treino em andamento',{wo:'run',nu:'ok'}],['Dois treinos hoje',{wo:'todo',w2:1}],['Sem treino nem refeição',{wo:'',nu:'none'}],['Com um banner só',{one:1}],['Toque no banner',{view:'open',post:0}],['Feed',{view:'feed'}],['Post com fundo branco',{view:'open',post:6}],['Filtro de grupos',{view:'feed',sheet:{t:'aff',l:[]}}],['Um embaixador marcado',{view:'feed',sheet:{t:'aff',l:['corrida:0']}}],['Todos de um grupo',{view:'feed',sheet:{t:'aff',l:['corrida:0','corrida:1','corrida:2']}}],['Grupo só com associados',{view:'feed',afe:1,sheet:{t:'aff',l:['bem:0']}}],['Stories',{view:'feed',mode:'Stories'}],['Sem stories',{view:'feed',mode:'Stories',sy:1}]];
+const JM=[['My Fit',{}],['Treino a fazer',{wo:'todo'}],['Treino em andamento',{wo:'run',nu:'ok'}],['Dois treinos hoje',{wo:'todo',w2:1}],['Sem treino nem refeição',{wo:'',nu:'none'}],['Com um banner só',{one:1}],['Toque no banner',{view:'open',post:0}],['Feed',{view:'feed'}],['Feed sem acesso a ofertas',{view:'feed',pcRole:'viewer'}],['Feed sem ofertas',{view:'feed',pcRole:'empty'}],['Feed · Simular falha de envio',{view:'feed',pcFail:true}],['Post com fundo branco',{view:'open',post:6}],['Filtro de grupos',{view:'feed',sheet:{t:'aff',l:[]}}],['Um embaixador marcado',{view:'feed',sheet:{t:'aff',l:['corrida:0']}}],['Todos de um grupo',{view:'feed',sheet:{t:'aff',l:['corrida:0','corrida:1','corrida:2']}}],['Grupo só com associados',{view:'feed',afe:1,sheet:{t:'aff',l:['bem:0']}}],['Stories',{view:'feed',mode:'Stories'}],['Sem stories',{view:'feed',mode:'Stories',sy:1}]];
 const JP=[['Seu perfil',{}],['Sem bio',{bio:''}],['Editar bio',{sheet:{t:'bio',l:[]}}],['Perfil da empresa',{pem:1,bio:'Pilates, yoga e funcional em turmas pequenas.'}],['Perfil de outra pessoa',{pv:'other'}],['Vitrine',{pv:'other',pt:'Vitrine'}],['Vitrine de um negócio',{pv:'other',pt:'Vitrine',pb:'1'}],['Sua vitrine',{pv:'mine',pt:'Vitrine'}]];
 const O1='Levantamento olímpico sem medo',JO=[['Curso',{of:O1}],['Detalhes do pagamento',{of:O1,pd:1}],['Assinatura',{of:'Clube Força com Marina'}],['Android',{of:O1,os:'and'}],['Cupom',{of:O1,os:'and',sheet:{t:'cup'}}],['Cupom aplicado',{of:O1,os:'and',cp:1}],['Escolha como pagar',{of:O1,os:'and',sheet:{t:'gp'}}],['Pagamento',{of:O1,os:'and',sheet:{t:'chk',m:''}}],['Pagamento com cartão',{of:O1,os:'and',sheet:{t:'chk',m:'card'}}],['Outro cartão',{of:O1,os:'and',sheet:{t:'chk',m:'card',o:1}}],['Pagamento com Pix',{of:O1,os:'and',sheet:{t:'chk',m:'pix'}}],['Pagamento confirmado',{of:O1,os:'and',oz:'own',sheet:{t:'done'}}],['Assinatura no Android',{of:'Clube Força com Marina',os:'and'}],['Consultoria no Android',{of:'Consultoria de corrida',os:'and',con:1}],['Avaliações na oferta',{of:O1,rev:1}],['Todas as avaliações',{of:O1,rv:1}],['Programa',{of:'Hyrox em 12 semanas'}],['Sem avaliações',{of:'Pilates solo para iniciantes'}],['Você já tem',{of:O1,oz:'own'}],['Vendas encerradas',{of:O1,oz:'end'}],['Esgotado',{of:O1,oz:'sold'}],['Compras desligadas',{of:O1,oz:'off'}]].map(j=>[j[0],{tab:'disc',...j[1]}]);
 const JC=[['Comunidades',{view:'com'}],['Criadas por você',{view:'com',sf:'own'}],['Uma comunidade só',{view:'com',se:2}],['Sem comunidades',{view:'com',se:1}],['Desafios',{view:'des'}],['Fazer check-in',{view:'des',sheet:{t:'ckin'}}],['Sem desafios',{view:'des',se:1}],['Busca',{view:'des',q:'piscina'}],['Dentro da comunidade',{view:'cdet'}],['Membros',{view:'cmem'}],['Membros, você criou',{view:'cmem',kq:1}],['Tornar administrador',{view:'cmem',kq:1,sheet:{t:'mem',m:'noa'}}],['Publicação com foto',{view:'cpost'}],['Publicação com enquete',{view:'cpost',kx:1,kv:1}],['Publicação sem resposta',{view:'cpost',kx:2}],['Publicar no mural',{view:'cnew'}],['Câmera ou galeria',{view:'cnew',sheet:{t:'kmi'}}],['Publicar com foto',{view:'cnew',kf:1}],['Publicar enquete',{view:'cnew',ky:'Enquete'}],['Publicar treino',{view:'cnew',ky:'Treino'}],['Publicar evento, só equipe',{view:'cnew',kq:1,ky:'Evento'}],['Dentro do desafio',{view:'ddet'}],['Só do administrador',{view:'ddet',kb:'adm',mu:1}],['Filtro do mural',{view:'ddet',mu:1,sheet:{t:'fil',v:{kb:'adm'}}}],['Busca no mural',{view:'ddet',q:'parque',mu:1}],['Você criou, sem participar',{view:'ddet',kq:1}],['Você criou e participa',{view:'ddet',kq:1,kp:2}],['Botão + de quem criou',{view:'ddet',kq:1,kp:2,sheet:{t:'kad'}}],['Publicar no mural do desafio',{view:'dpub',kq:1}],['Opções de quem criou',{view:'ddet',kq:1,kp:2,sheet:{t:'kdo'}}],['Deixar de participar',{view:'ddet',kq:1,kp:2,sheet:{t:'kle'}}],['Publicação do administrador',{view:'dpost',kx:3}],['Participantes do desafio',{view:'dmem'}],['Check-in aberto',{view:'dpost'}],['Registrar check-in',{view:'dnew'}]];
