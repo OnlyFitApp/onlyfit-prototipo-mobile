@@ -1239,7 +1239,7 @@ const qPr=()=>`<div class="scrim" data-a="close"></div><div class="sheet csh qpr
 /* Tela própria da Nutrição: cabeçalho com voltar, conteúdo e botão no rodapé */
 const qScr=(v,t,back,body,ft='',sh='')=>`<div class="app qv"><div class="ctop"><button data-a="qgo" data-x="${back}" aria-label="Voltar">${I('left')}</button>${t}</div><div class="scroll" data-s="${v}">${body}<div class="qend"></div></div>${ft?`<div class="qft">${ft}</div>`:''}</div>${sh}${TO}${CHROME}`;
 /* Alimentos da foto: nome, gramas; kcal, proteína, carboidrato, gordura e fibras por 100 g; 1 quando a confiança é baixa */
-const QF=[['Arroz branco',220,128,2.5,28,.2,1.6],['Feijão carioca',140,76,4.8,13.6,.5,8.5],['Bife de alcatra grelhado',150,241,31.9,0,11.6,0],['Ovo frito',50,240,13.6,1.2,19.2,0],['Farofa',40,406,2.1,80,9,7.8,1],['Alface e tomate',45,15,1,2.7,.2,1.5]],QT='Prato feito com bife, feijão e arroz';
+const QF=[['Salmão grelhado',140,208,20.4,0,13.4,0],['Cuscuz marroquino',160,112,3.8,23.2,.2,1.4],['Abacate',70,160,2,8.5,14.7,6.7],['Mix de folhas',40,17,1.4,3,.2,2],['Molho de azeite',15,884,0,0,100,0,1]],QT='Bowl de salmão com cuscuz, abacate e folhas';
 const qItems=s=>s.qi||(s.qi=QF.map(x=>[...x])),qTot=l=>[2,3,4,5,6].map(k=>Math.round(l.reduce((a,x)=>a+x[1]*x[k]/100,0)));
 /* Catálogo: nome, porção, kcal da porção, valores por 100 g, gramas da porção */
 const QC=[['Ovo cozido','1 unidade, 50 g',78,155,13,1.1,10.6,0,50],['Ovo mexido','1 porção, 100 g',149,149,10,1.6,11,0,100],['Omelete simples','1 porção, 120 g',186,155,11,.9,12,0,120],['Clara de ovo cozida','1 porção, 100 g',52,52,10.9,.7,.2,0,100]];
