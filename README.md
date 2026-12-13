@@ -34,3 +34,7 @@ Depois, abra `http://localhost:5196`. A barra de cima escolhe a área. Os botõe
 Cada área é uma função que recebe o estado e devolve a tela. As ações ficam no objeto `A`, dentro de `mount`, e são chamadas por `data-a`. Um estado novo entra na lista da área (`JC` para Comunidades e Desafios, por exemplo).
 
 Use só pessoas, negócios e preços inventados.
+
+## Estúdio — adicionar link
+
+Abra [links.html](links.html) para testar a escolha do destino, a configuração e os nove estilos. Os destinos e a verificação de endereços usam dados de demonstração.
