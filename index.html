@@ -2575,7 +2575,7 @@ let T='dk';
 const paint=()=>{const lt=mq.matches&&T==='lt';col.classList.toggle('lt',lt);col.firstElementChild.textContent=lt?'Claro':'Escuro';th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===T))};
 th.onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;paint()}};
 const fit=()=>{paint();phones.forEach(p=>p.sync())};
-mq.addEventListener('change',fit);fit();setS('perf');jump.querySelectorAll('button')[5].click();
+mq.addEventListener('change',fit);fit();setS('my');
 }
 </script>
 </body>
