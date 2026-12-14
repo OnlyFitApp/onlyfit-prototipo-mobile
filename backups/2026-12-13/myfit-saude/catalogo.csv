@@ -1,0 +1,643 @@
+﻿Fonte;Grupo;Campo;Tipo ou estado;Referência
+Apple;Activity;stepCount;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/stepcount
+Apple;Activity;distanceWalkingRunning;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancewalkingrunning
+Apple;Activity;runningGroundContactTime;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runninggroundcontacttime
+Apple;Activity;runningPower;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningpower
+Apple;Activity;runningSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningspeed
+Apple;Activity;runningStrideLength;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningstridelength
+Apple;Activity;runningVerticalOscillation;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningverticaloscillation
+Apple;Activity;distanceCycling;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancecycling
+Apple;Activity;pushCount;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/pushcount
+Apple;Activity;distanceWheelchair;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancewheelchair
+Apple;Activity;swimmingStrokeCount;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/swimmingstrokecount
+Apple;Activity;distanceSwimming;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distanceswimming
+Apple;Activity;distanceDownhillSnowSports;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancedownhillsnowsports
+Apple;Activity;basalEnergyBurned;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/basalenergyburned
+Apple;Activity;activeEnergyBurned;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/activeenergyburned
+Apple;Activity;flightsClimbed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/flightsclimbed
+Apple;Activity;nikeFuel;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/nikefuel
+Apple;Activity;appleExerciseTime;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/appleexercisetime
+Apple;Activity;appleMoveTime;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applemovetime
+Apple;Activity;appleStandTime;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applestandtime
+Apple;Activity;vo2Max;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/vo2max
+Apple;Activity;crossCountrySkiingSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/crosscountryskiingspeed
+Apple;Activity;cyclingCadence;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingcadence
+Apple;Activity;cyclingFunctionalThresholdPower;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingfunctionalthresholdpower
+Apple;Activity;cyclingPower;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingpower
+Apple;Activity;cyclingSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingspeed
+Apple;Activity;distanceCrossCountrySkiing;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancecrosscountryskiing
+Apple;Activity;distancePaddleSports;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancepaddlesports
+Apple;Activity;distanceRowing;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancerowing
+Apple;Activity;distanceSkatingSports;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distanceskatingsports
+Apple;Activity;estimatedWorkoutEffortScore;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/estimatedworkouteffortscore
+Apple;Activity;paddleSportsSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/paddlesportsspeed
+Apple;Activity;physicalEffort;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/physicaleffort
+Apple;Activity;rowingSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/rowingspeed
+Apple;Activity;workoutEffortScore;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/workouteffortscore
+Apple;Body measurements;height;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/height
+Apple;Body measurements;bodyMass;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodymass
+Apple;Body measurements;bodyMassIndex;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodymassindex
+Apple;Body measurements;leanBodyMass;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/leanbodymass
+Apple;Body measurements;bodyFatPercentage;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodyfatpercentage
+Apple;Body measurements;waistCircumference;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/waistcircumference
+Apple;Reproductive health;basalBodyTemperature;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/basalbodytemperature
+Apple;Hearing;environmentalAudioExposure;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/environmentalaudioexposure
+Apple;Hearing;environmentalSoundReduction;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/environmentalsoundreduction
+Apple;Hearing;headphoneAudioExposure;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/headphoneaudioexposure
+Apple;Vital signs;heartRate;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartrate
+Apple;Vital signs;restingHeartRate;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/restingheartrate
+Apple;Vital signs;walkingHeartRateAverage;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingheartrateaverage
+Apple;Vital signs;heartRateVariabilitySDNN;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn
+Apple;Vital signs;heartRateRecoveryOneMinute;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartraterecoveryoneminute
+Apple;Vital signs;atrialFibrillationBurden;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/atrialfibrillationburden
+Apple;Vital signs;oxygenSaturation;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/oxygensaturation
+Apple;Vital signs;bodyTemperature;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodytemperature
+Apple;Vital signs;bloodPressureDiastolic;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodpressurediastolic
+Apple;Vital signs;bloodPressureSystolic;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodpressuresystolic
+Apple;Vital signs;respiratoryRate;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/respiratoryrate
+Apple;Lab and test results;bloodGlucose;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodglucose
+Apple;Lab and test results;electrodermalActivity;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/electrodermalactivity
+Apple;Lab and test results;forcedExpiratoryVolume1;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/forcedexpiratoryvolume1
+Apple;Lab and test results;forcedVitalCapacity;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/forcedvitalcapacity
+Apple;Lab and test results;inhalerUsage;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/inhalerusage
+Apple;Lab and test results;insulinDelivery;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/insulindelivery
+Apple;Lab and test results;numberOfTimesFallen;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/numberoftimesfallen
+Apple;Lab and test results;peakExpiratoryFlowRate;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/peakexpiratoryflowrate
+Apple;Lab and test results;peripheralPerfusionIndex;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/peripheralperfusionindex
+Apple;Body measurements;appleSleepingWristTemperature;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applesleepingwristtemperature
+Apple;Mindfulness and Sleep;appleSleepingBreathingDisturbances;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applesleepingbreathingdisturbances
+Apple;Nutrition;dietaryBiotin;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarybiotin
+Apple;Nutrition;dietaryCaffeine;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycaffeine
+Apple;Nutrition;dietaryCalcium;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycalcium
+Apple;Nutrition;dietaryCarbohydrates;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycarbohydrates
+Apple;Nutrition;dietaryChloride;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarychloride
+Apple;Nutrition;dietaryCholesterol;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycholesterol
+Apple;Nutrition;dietaryChromium;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarychromium
+Apple;Nutrition;dietaryCopper;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycopper
+Apple;Nutrition;dietaryEnergyConsumed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryenergyconsumed
+Apple;Nutrition;dietaryFatMonounsaturated;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfatmonounsaturated
+Apple;Nutrition;dietaryFatPolyunsaturated;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfatpolyunsaturated
+Apple;Nutrition;dietaryFatSaturated;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfatsaturated
+Apple;Nutrition;dietaryFatTotal;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfattotal
+Apple;Nutrition;dietaryFiber;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfiber
+Apple;Nutrition;dietaryFolate;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfolate
+Apple;Nutrition;dietaryIodine;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryiodine
+Apple;Nutrition;dietaryIron;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryiron
+Apple;Nutrition;dietaryMagnesium;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarymagnesium
+Apple;Nutrition;dietaryManganese;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarymanganese
+Apple;Nutrition;dietaryMolybdenum;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarymolybdenum
+Apple;Nutrition;dietaryNiacin;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryniacin
+Apple;Nutrition;dietaryPantothenicAcid;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarypantothenicacid
+Apple;Nutrition;dietaryPhosphorus;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryphosphorus
+Apple;Nutrition;dietaryPotassium;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarypotassium
+Apple;Nutrition;dietaryProtein;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryprotein
+Apple;Nutrition;dietaryRiboflavin;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryriboflavin
+Apple;Nutrition;dietarySelenium;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryselenium
+Apple;Nutrition;dietarySodium;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarysodium
+Apple;Nutrition;dietarySugar;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarysugar
+Apple;Nutrition;dietaryThiamin;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarythiamin
+Apple;Nutrition;dietaryVitaminA;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamina
+Apple;Nutrition;dietaryVitaminB12;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitaminb12
+Apple;Nutrition;dietaryVitaminB6;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitaminb6
+Apple;Nutrition;dietaryVitaminC;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitaminc
+Apple;Nutrition;dietaryVitaminD;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamind
+Apple;Nutrition;dietaryVitaminE;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamine
+Apple;Nutrition;dietaryVitaminK;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamink
+Apple;Nutrition;dietaryWater;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarywater
+Apple;Nutrition;dietaryZinc;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryzinc
+Apple;Alcohol consumption;bloodAlcoholContent;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodalcoholcontent
+Apple;Alcohol consumption;numberOfAlcoholicBeverages;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/numberofalcoholicbeverages
+Apple;Mobility;appleWalkingSteadiness;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applewalkingsteadiness
+Apple;Mobility;sixMinuteWalkTestDistance;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/sixminutewalktestdistance
+Apple;Mobility;walkingSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingspeed
+Apple;Mobility;walkingStepLength;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingsteplength
+Apple;Mobility;walkingAsymmetryPercentage;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingasymmetrypercentage
+Apple;Mobility;walkingDoubleSupportPercentage;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingdoublesupportpercentage
+Apple;Mobility;stairAscentSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/stairascentspeed
+Apple;Mobility;stairDescentSpeed;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/stairdescentspeed
+Apple;UV exposure;timeInDaylight;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/timeindaylight
+Apple;UV exposure;uvExposure;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/uvexposure
+Apple;Diving;underwaterDepth;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/underwaterdepth
+Apple;Diving;waterTemperature;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/watertemperature
+Apple;Type Properties;heartRateVariabilityRMSSD;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilityrmssd
+Apple;Type Properties;hipCircumference;quantity;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/hipcircumference
+Apple;Activity;appleStandHour;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/applestandhour
+Apple;Activity;lowCardioFitnessEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lowcardiofitnessevent
+Apple;Reproductive Health;menstrualFlow;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/menstrualflow
+Apple;Reproductive Health;intermenstrualBleeding;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/intermenstrualbleeding
+Apple;Reproductive Health;infrequentMenstrualCycles;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/infrequentmenstrualcycles
+Apple;Reproductive Health;irregularMenstrualCycles;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/irregularmenstrualcycles
+Apple;Reproductive Health;persistentIntermenstrualBleeding;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/persistentintermenstrualbleeding
+Apple;Reproductive Health;prolongedMenstrualPeriods;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/prolongedmenstrualperiods
+Apple;Reproductive Health;cervicalMucusQuality;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/cervicalmucusquality
+Apple;Reproductive Health;ovulationTestResult;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/ovulationtestresult
+Apple;Reproductive Health;progesteroneTestResult;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/progesteronetestresult
+Apple;Reproductive Health;sexualActivity;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sexualactivity
+Apple;Reproductive Health;contraceptive;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/contraceptive
+Apple;Reproductive Health;pregnancy;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/pregnancy
+Apple;Reproductive Health;pregnancyTestResult;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/pregnancytestresult
+Apple;Reproductive Health;lactation;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lactation
+Apple;Hearing;environmentalAudioExposureEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/environmentalaudioexposureevent
+Apple;Hearing;headphoneAudioExposureEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/headphoneaudioexposureevent
+Apple;Hearing;audioExposureEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/audioexposureevent
+Apple;Vital Signs;lowHeartRateEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lowheartrateevent
+Apple;Vital Signs;highHeartRateEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/highheartrateevent
+Apple;Vital Signs;irregularHeartRhythmEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/irregularheartrhythmevent
+Apple;Mobility;appleWalkingSteadinessEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/applewalkingsteadinessevent
+Apple;Mindfulness and Sleep;mindfulSession;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/mindfulsession
+Apple;Mindfulness and Sleep;sleepAnalysis;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sleepanalysis
+Apple;Self Care;toothbrushingEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/toothbrushingevent
+Apple;Self Care;handwashingEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/handwashingevent
+Apple;Reproductive Health;bleedingAfterMenopause;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/bleedingaftermenopause
+Apple;Type Properties - generated;hypertensionEvent;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/hypertensionevent
+Apple;Reproductive Health;menopausalState;category;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/menopausalstate
+Apple;Clinical Record Type Identifiers;allergyRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/allergyrecord
+Apple;Clinical Record Type Identifiers;clinicalNoteRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/clinicalnoterecord
+Apple;Clinical Record Type Identifiers;conditionRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/conditionrecord
+Apple;Clinical Record Type Identifiers;immunizationRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/immunizationrecord
+Apple;Clinical Record Type Identifiers;labResultRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/labresultrecord
+Apple;Clinical Record Type Identifiers;medicationRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/medicationrecord
+Apple;Clinical Record Type Identifiers;procedureRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/procedurerecord
+Apple;Clinical Record Type Identifiers;vitalSignRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/vitalsignrecord
+Apple;Clinical Record Type Identifiers;coverageRecord;clinical;https://developer.apple.com/documentation/healthkit/hkclinicaltypeidentifier/coveragerecord
+Apple;Characteristic Types;activityMoveMode;characteristic;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/activitymovemode
+Apple;Characteristic Types;biologicalSex;characteristic;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/biologicalsex
+Apple;Characteristic Types;bloodType;characteristic;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/bloodtype
+Apple;Characteristic Types;dateOfBirth;characteristic;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/dateofbirth
+Apple;Characteristic Types;fitzpatrickSkinType;characteristic;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/fitzpatrickskintype
+Apple;Characteristic Types;wheelchairUse;characteristic;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/wheelchairuse
+Apple;Type Properties;referenceSex;characteristic;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/referencesex
+Apple;Correlation Types;bloodPressure;correlation;https://developer.apple.com/documentation/healthkit/hkcorrelationtypeidentifier/bloodpressure
+Apple;Correlation Types;food;correlation;https://developer.apple.com/documentation/healthkit/hkcorrelationtypeidentifier/food
+Apple;Objetos e associações;HKWorkout;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkworkout
+Apple;Objetos e associações;HKWorkoutRoute;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkworkoutroute
+Apple;Objetos e associações;HKActivitySummary;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkactivitysummary
+Apple;Objetos e associações;HKHeartbeatSeriesSample;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkheartbeatseriessample
+Apple;Objetos e associações;HKElectrocardiogram;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkelectrocardiogram
+Apple;Objetos e associações;HKAudiogramSample;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkaudiogramsample
+Apple;Objetos e associações;HKStateOfMind;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkstateofmind
+Apple;Objetos e associações;HKPHQ9Assessment;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkphq9assessment
+Apple;Objetos e associações;HKGAD7Assessment;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkgad7assessment
+Apple;Objetos e associações;HKMedicationDoseEvent;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkmedicationdoseevent
+Apple;Objetos e associações;HKUserAnnotatedMedication;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkuserannotatedmedication
+Apple;Objetos e associações;HKAttachment;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkattachment
+Apple;Objetos e associações;HKVisionPrescription;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkvisionprescription
+Apple;Objetos e associações;HKWorkoutEffortRelationship;Checar versão e autorização;https://developer.apple.com/documentation/healthkit/hkworkouteffortrelationship
+Health Connect;Activity;ActiveCaloriesBurnedRecord;Interval Unit: Energy;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;ActivityIntensityRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Cycle Tracking;BasalBodyTemperatureRecord;Instantaneous Unit: Temperature;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Body Measurement;BasalMetabolicRateRecord;Instantaneous Unit: Power;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;BloodGlucoseRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;BloodPressureRecord;Instantaneous Unit: Pressure;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Body Measurement;BodyFatRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;BodyTemperatureRecord;Instantaneous Unit: Temperature;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Body Measurement;BodyWaterMassRecord;Instantaneous Unit: Mass;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Body Measurement;BoneMassRecord;Instantaneous Unit: Mass;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Cycle Tracking;CervicalMucusRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;CyclingPedalingCadenceRecord;Series;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;DistanceRecord;Interval Unit: Length;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;ElevationGainedRecord;Interval Unit: Length;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;ExerciseSessionRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;FloorsClimbedRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;HeartRateRecord;Series;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;HeartRateVariabilityRmssdRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Body Measurement;HeightRecord;Instantaneous Unit: Length;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Nutrition;HydrationRecord;Interval Unit: Volume;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Cycle Tracking;IntermenstrualBleedingRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Body Measurement;LeanBodyMassRecord;Instantaneous Unit: Mass;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Cycle Tracking;MenstruationFlowRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Wellness;MindfulnessSessionRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Nutrition;NutritionRecord;Interval Unit: Mass;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Cycle Tracking;OvulationTestRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;OxygenSaturationRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;PlannedExerciseSessionRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;PowerRecord;Series;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;RespiratoryRateRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;RestingHeartRateRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Cycle Tracking;SexualActivityRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Vitals;SkinTemperatureRecord;Series Unit: Temperature;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Sleep;SleepSessionRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;SpeedRecord;Series;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;StepsRecord;Series;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;TotalCaloriesBurnedRecord;Interval Unit: Energy;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;Vo2MaxRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Body Measurement;WeightRecord;Instantaneous;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Activity;WheelchairPushesRecord;Interval;https://developer.android.com/health-and-fitness/health-connect/data-types
+Oura;daily_activity;id;string;https://api.ouraring.com/v2/docs
+Oura;daily_activity;active_calories;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;average_met_minutes;number;https://api.ouraring.com/v2/docs
+Oura;daily_activity;class_5_min;string;https://api.ouraring.com/v2/docs
+Oura;daily_activity;contributors.meet_daily_targets;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;contributors.move_every_hour;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;contributors.recovery_time;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;contributors.stay_active;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;contributors.training_frequency;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;contributors.training_volume;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;day;string;https://api.ouraring.com/v2/docs
+Oura;daily_activity;equivalent_walking_distance;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;high_activity_met_minutes;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;high_activity_time;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;inactivity_alerts;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;low_activity_met_minutes;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;low_activity_time;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;medium_activity_met_minutes;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;medium_activity_time;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;met.interval;number;https://api.ouraring.com/v2/docs
+Oura;daily_activity;met.items;number;https://api.ouraring.com/v2/docs
+Oura;daily_activity;met.timestamp;string;https://api.ouraring.com/v2/docs
+Oura;daily_activity;meters_to_target;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;non_wear_time;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;resting_time;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;score;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;sedentary_met_minutes;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;sedentary_time;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;steps;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;target_calories;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;target_meters;integer;https://api.ouraring.com/v2/docs
+Oura;daily_activity;timestamp;string;https://api.ouraring.com/v2/docs
+Oura;daily_activity;total_calories;integer;https://api.ouraring.com/v2/docs
+Oura;daily_cardiovascular_age;id;string;https://api.ouraring.com/v2/docs
+Oura;daily_cardiovascular_age;day;string;https://api.ouraring.com/v2/docs
+Oura;daily_cardiovascular_age;pulse_wave_velocity;number;https://api.ouraring.com/v2/docs
+Oura;daily_cardiovascular_age;vascular_age;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;id;string;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.activity_balance;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.body_temperature;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.hrv_balance;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.previous_day_activity;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.previous_night;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.recovery_index;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.resting_heart_rate;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.sleep_balance;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;contributors.sleep_regularity;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;day;string;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;score;integer;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;temperature_deviation;number;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;temperature_trend_deviation;number;https://api.ouraring.com/v2/docs
+Oura;daily_readiness;timestamp;string;https://api.ouraring.com/v2/docs
+Oura;daily_resilience;id;string;https://api.ouraring.com/v2/docs
+Oura;daily_resilience;day;string;https://api.ouraring.com/v2/docs
+Oura;daily_resilience;contributors.sleep_recovery;number;https://api.ouraring.com/v2/docs
+Oura;daily_resilience;contributors.daytime_recovery;number;https://api.ouraring.com/v2/docs
+Oura;daily_resilience;contributors.stress;number;https://api.ouraring.com/v2/docs
+Oura;daily_resilience;level;string;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;id;string;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;contributors.deep_sleep;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;contributors.efficiency;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;contributors.latency;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;contributors.rem_sleep;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;contributors.restfulness;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;contributors.timing;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;contributors.total_sleep;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;day;string;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;score;integer;https://api.ouraring.com/v2/docs
+Oura;daily_sleep;timestamp;string;https://api.ouraring.com/v2/docs
+Oura;daily_spo2;id;string;https://api.ouraring.com/v2/docs
+Oura;daily_spo2;breathing_disturbance_index;integer;https://api.ouraring.com/v2/docs
+Oura;daily_spo2;day;string;https://api.ouraring.com/v2/docs
+Oura;daily_spo2;spo2_percentage.average;number;https://api.ouraring.com/v2/docs
+Oura;daily_stress;id;string;https://api.ouraring.com/v2/docs
+Oura;daily_stress;day;string;https://api.ouraring.com/v2/docs
+Oura;daily_stress;day_summary;string;https://api.ouraring.com/v2/docs
+Oura;daily_stress;recovery_high;integer;https://api.ouraring.com/v2/docs
+Oura;daily_stress;stress_high;integer;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;id;string;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;tag_type_code;string;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;start_time;string;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;end_time;string;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;start_day;string;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;end_day;string;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;comment;string;https://api.ouraring.com/v2/docs
+Oura;enhanced_tag;custom_name;string;https://api.ouraring.com/v2/docs
+Oura;heartrate;timestamp;string;https://api.ouraring.com/v2/docs
+Oura;heartrate;timestamp_unix;integer;https://api.ouraring.com/v2/docs
+Oura;heartrate;bpm;integer;https://api.ouraring.com/v2/docs
+Oura;heartrate;source;string;https://api.ouraring.com/v2/docs
+Oura;personal_info;id;string;https://api.ouraring.com/v2/docs
+Oura;personal_info;age;integer;https://api.ouraring.com/v2/docs
+Oura;personal_info;weight;number;https://api.ouraring.com/v2/docs
+Oura;personal_info;height;number;https://api.ouraring.com/v2/docs
+Oura;personal_info;biological_sex;string;https://api.ouraring.com/v2/docs
+Oura;personal_info;email;string;https://api.ouraring.com/v2/docs
+Oura;rest_mode_period;id;string;https://api.ouraring.com/v2/docs
+Oura;rest_mode_period;end_day;string;https://api.ouraring.com/v2/docs
+Oura;rest_mode_period;end_time;string;https://api.ouraring.com/v2/docs
+Oura;rest_mode_period;episodes.tags;string;https://api.ouraring.com/v2/docs
+Oura;rest_mode_period;episodes.timestamp;string;https://api.ouraring.com/v2/docs
+Oura;rest_mode_period;start_day;string;https://api.ouraring.com/v2/docs
+Oura;rest_mode_period;start_time;string;https://api.ouraring.com/v2/docs
+Oura;ring_battery_level;timestamp;string;https://api.ouraring.com/v2/docs
+Oura;ring_battery_level;timestamp_unix;integer;https://api.ouraring.com/v2/docs
+Oura;ring_battery_level;charging;boolean;https://api.ouraring.com/v2/docs
+Oura;ring_battery_level;in_charger;boolean;https://api.ouraring.com/v2/docs
+Oura;ring_battery_level;level;integer;https://api.ouraring.com/v2/docs
+Oura;ring_configuration;id;string;https://api.ouraring.com/v2/docs
+Oura;ring_configuration;color;string;https://api.ouraring.com/v2/docs
+Oura;ring_configuration;design;string;https://api.ouraring.com/v2/docs
+Oura;ring_configuration;firmware_version;string;https://api.ouraring.com/v2/docs
+Oura;ring_configuration;hardware_type;string;https://api.ouraring.com/v2/docs
+Oura;ring_configuration;set_up_at;string;https://api.ouraring.com/v2/docs
+Oura;ring_configuration;size;integer;https://api.ouraring.com/v2/docs
+Oura;session;id;string;https://api.ouraring.com/v2/docs
+Oura;session;day;string;https://api.ouraring.com/v2/docs
+Oura;session;end_datetime;string;https://api.ouraring.com/v2/docs
+Oura;session;heart_rate.interval;number;https://api.ouraring.com/v2/docs
+Oura;session;heart_rate.items;number;https://api.ouraring.com/v2/docs
+Oura;session;heart_rate.timestamp;string;https://api.ouraring.com/v2/docs
+Oura;session;heart_rate_variability.interval;number;https://api.ouraring.com/v2/docs
+Oura;session;heart_rate_variability.items;number;https://api.ouraring.com/v2/docs
+Oura;session;heart_rate_variability.timestamp;string;https://api.ouraring.com/v2/docs
+Oura;session;mood;string;https://api.ouraring.com/v2/docs
+Oura;session;motion_count.interval;number;https://api.ouraring.com/v2/docs
+Oura;session;motion_count.items;number;https://api.ouraring.com/v2/docs
+Oura;session;motion_count.timestamp;string;https://api.ouraring.com/v2/docs
+Oura;session;start_datetime;string;https://api.ouraring.com/v2/docs
+Oura;session;type;string;https://api.ouraring.com/v2/docs
+Oura;sleep;id;string;https://api.ouraring.com/v2/docs
+Oura;sleep;average_breath;number;https://api.ouraring.com/v2/docs
+Oura;sleep;average_heart_rate;number;https://api.ouraring.com/v2/docs
+Oura;sleep;average_hrv;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;awake_time;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;bedtime_end;string;https://api.ouraring.com/v2/docs
+Oura;sleep;bedtime_start;string;https://api.ouraring.com/v2/docs
+Oura;sleep;day;string;https://api.ouraring.com/v2/docs
+Oura;sleep;deep_sleep_duration;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;efficiency;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;heart_rate.interval;number;https://api.ouraring.com/v2/docs
+Oura;sleep;heart_rate.items;number;https://api.ouraring.com/v2/docs
+Oura;sleep;heart_rate.timestamp;string;https://api.ouraring.com/v2/docs
+Oura;sleep;hrv.interval;number;https://api.ouraring.com/v2/docs
+Oura;sleep;hrv.items;number;https://api.ouraring.com/v2/docs
+Oura;sleep;hrv.timestamp;string;https://api.ouraring.com/v2/docs
+Oura;sleep;latency;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;light_sleep_duration;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;low_battery_alert;boolean;https://api.ouraring.com/v2/docs
+Oura;sleep;lowest_heart_rate;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;movement_30_sec;string;https://api.ouraring.com/v2/docs
+Oura;sleep;period;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.activity_balance;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.body_temperature;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.hrv_balance;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.previous_day_activity;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.previous_night;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.recovery_index;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.resting_heart_rate;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.sleep_balance;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.contributors.sleep_regularity;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.score;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.temperature_deviation;number;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness.temperature_trend_deviation;number;https://api.ouraring.com/v2/docs
+Oura;sleep;readiness_score_delta;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;rem_sleep_duration;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;restless_periods;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;sleep_algorithm_version;string;https://api.ouraring.com/v2/docs
+Oura;sleep;sleep_analysis_reason;string;https://api.ouraring.com/v2/docs
+Oura;sleep;sleep_phase_30_sec;string;https://api.ouraring.com/v2/docs
+Oura;sleep;sleep_phase_5_min;string;https://api.ouraring.com/v2/docs
+Oura;sleep;sleep_score_delta;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;time_in_bed;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;total_sleep_duration;integer;https://api.ouraring.com/v2/docs
+Oura;sleep;type;string;https://api.ouraring.com/v2/docs
+Oura;sleep;ring_id;string;https://api.ouraring.com/v2/docs
+Oura;sleep;app_sleep_phase_5_min;string;https://api.ouraring.com/v2/docs
+Oura;sleep_time;id;string;https://api.ouraring.com/v2/docs
+Oura;sleep_time;day;string;https://api.ouraring.com/v2/docs
+Oura;sleep_time;optimal_bedtime.day_tz;integer;https://api.ouraring.com/v2/docs
+Oura;sleep_time;optimal_bedtime.end_offset;integer;https://api.ouraring.com/v2/docs
+Oura;sleep_time;optimal_bedtime.start_offset;integer;https://api.ouraring.com/v2/docs
+Oura;sleep_time;recommendation;string;https://api.ouraring.com/v2/docs
+Oura;sleep_time;status;string;https://api.ouraring.com/v2/docs
+Oura;tag;id;string;https://api.ouraring.com/v2/docs
+Oura;tag;day;string;https://api.ouraring.com/v2/docs
+Oura;tag;text;string;https://api.ouraring.com/v2/docs
+Oura;tag;timestamp;string;https://api.ouraring.com/v2/docs
+Oura;tag;tags;string;https://api.ouraring.com/v2/docs
+Oura;vO2_max;id;string;https://api.ouraring.com/v2/docs
+Oura;vO2_max;day;string;https://api.ouraring.com/v2/docs
+Oura;vO2_max;timestamp;string;https://api.ouraring.com/v2/docs
+Oura;vO2_max;vo2_max;integer;https://api.ouraring.com/v2/docs
+Oura;workout;id;string;https://api.ouraring.com/v2/docs
+Oura;workout;activity;string;https://api.ouraring.com/v2/docs
+Oura;workout;calories;number;https://api.ouraring.com/v2/docs
+Oura;workout;day;string;https://api.ouraring.com/v2/docs
+Oura;workout;distance;number;https://api.ouraring.com/v2/docs
+Oura;workout;end_datetime;string;https://api.ouraring.com/v2/docs
+Oura;workout;intensity;string;https://api.ouraring.com/v2/docs
+Oura;workout;label;string;https://api.ouraring.com/v2/docs
+Oura;workout;source;string;https://api.ouraring.com/v2/docs
+Oura;workout;start_datetime;string;https://api.ouraring.com/v2/docs
+OnlyFit;ACTIVITY;steps;COUNT · adaptador diário;V55
+OnlyFit;ACTIVITY;active_energy_kcal;KCAL · adaptador diário;V55
+OnlyFit;ACTIVITY;basal_energy_kcal;KCAL · adaptador diário;V55
+OnlyFit;ACTIVITY;walking_running_distance_m;METER · adaptador diário;V55
+OnlyFit;ACTIVITY;cycling_distance_m;METER · adaptador diário;V55
+OnlyFit;ACTIVITY;swimming_distance_m;METER · adaptador diário;V55
+OnlyFit;ACTIVITY;wheelchair_distance_m;METER · adaptador diário;V55
+OnlyFit;ACTIVITY;swimming_strokes;COUNT · adaptador diário;V55
+OnlyFit;ACTIVITY;flights_climbed;COUNT · adaptador diário;V55
+OnlyFit;ACTIVITY;exercise_minutes;MINUTE · adaptador diário;V55
+OnlyFit;ACTIVITY;stand_minutes;MINUTE · adaptador diário;V55
+OnlyFit;ACTIVITY;daylight_minutes;MINUTE · adaptador diário;V55
+OnlyFit;ACTIVITY;physical_effort;KCAL_PER_KG_HOUR · adaptador diário;V55
+OnlyFit;VITAL;resting_heart_rate;BPM · adaptador diário;V55
+OnlyFit;VITAL;heart_rate_avg;BPM · adaptador diário;V55
+OnlyFit;VITAL;heart_rate_max;BPM · adaptador diário;V55
+OnlyFit;VITAL;heart_rate_variability_sdnn;MILLISECOND · adaptador diário;V55
+OnlyFit;VITAL;oxygen_saturation_pct;PERCENT · adaptador diário;V55
+OnlyFit;VITAL;respiratory_rate;BREATHS_PER_MINUTE · adaptador diário;V55
+OnlyFit;VITAL;vo2_max;ML_PER_KG_MINUTE · adaptador diário;V55
+OnlyFit;VITAL;heart_rate_recovery_1m;BPM · adaptador diário;V55
+OnlyFit;VITAL;sleeping_wrist_temperature;CELSIUS · adaptador diário;V55
+OnlyFit;BODY;body_mass_kg;KILOGRAM · adaptador diário;V55
+OnlyFit;BODY;body_mass_index;KG_PER_M2 · adaptador diário;V55
+OnlyFit;BODY;body_fat_pct;PERCENT · adaptador diário;V55
+OnlyFit;BODY;lean_body_mass_kg;KILOGRAM · adaptador diário;V55
+OnlyFit;BODY;muscle_mass_kg;KILOGRAM · catálogo;V55
+OnlyFit;BODY;body_water_pct;PERCENT · catálogo;V55
+OnlyFit;BODY;visceral_fat_level;LEVEL · catálogo;V55
+OnlyFit;BODY;basal_metabolic_rate_kcal;KCAL · catálogo;V55
+OnlyFit;BODY;height_cm;CENTIMETER · adaptador diário;V55
+OnlyFit;BODY;waist_cm;CENTIMETER · adaptador diário;V55
+OnlyFit;BODY;abdomen_cm;CENTIMETER · catálogo;V55
+OnlyFit;BODY;hip_cm;CENTIMETER · catálogo;V55
+OnlyFit;BODY;chest_cm;CENTIMETER · catálogo;V55
+OnlyFit;BODY;arm_cm;CENTIMETER · catálogo;V55
+OnlyFit;BODY;thigh_cm;CENTIMETER · catálogo;V55
+OnlyFit;BODY;calf_cm;CENTIMETER · catálogo;V55
+OnlyFit;GAIT;walking_heart_rate_avg;BPM · adaptador diário;V55
+OnlyFit;GAIT;walking_speed;METER_PER_SECOND · adaptador diário;V55
+OnlyFit;GAIT;walking_step_length_cm;CENTIMETER · adaptador diário;V55
+OnlyFit;GAIT;walking_asymmetry_pct;PERCENT · adaptador diário;V55
+OnlyFit;GAIT;walking_double_support_pct;PERCENT · adaptador diário;V55
+OnlyFit;GAIT;stair_ascent_speed;METER_PER_SECOND · adaptador diário;V55
+OnlyFit;GAIT;stair_descent_speed;METER_PER_SECOND · adaptador diário;V55
+OnlyFit;GAIT;six_minute_walk_distance_m;METER · adaptador diário;V55
+OnlyFit;GAIT;walking_steadiness_pct;PERCENT · adaptador diário;V55
+OnlyFit;SLEEP;sleep_minutes;MINUTE · adaptador diário;V55
+OnlyFit;SLEEP;sleep_core_minutes;MINUTE · adaptador diário;V55
+OnlyFit;SLEEP;sleep_deep_minutes;MINUTE · adaptador diário;V55
+OnlyFit;SLEEP;sleep_rem_minutes;MINUTE · adaptador diário;V55
+OnlyFit;SLEEP;sleep_awake_minutes;MINUTE · adaptador diário;V55
+OnlyFit;NUTRITION_INTAKE;water_ml;MILLILITER · adaptador diário;V55
+OnlyFit;LAB;glucose_mg_dl;MG_PER_DL · catálogo;V58
+OnlyFit;LAB;hba1c_pct;PERCENT · catálogo;V58
+OnlyFit;LAB;cholesterol_total_mg_dl;MG_PER_DL · catálogo;V58
+OnlyFit;LAB;hdl_mg_dl;MG_PER_DL · catálogo;V58
+OnlyFit;LAB;ldl_mg_dl;MG_PER_DL · catálogo;V58
+OnlyFit;LAB;triglycerides_mg_dl;MG_PER_DL · catálogo;V58
+OnlyFit;LAB;creatinine_mg_dl;MG_PER_DL · catálogo;V58
+OnlyFit;LAB;urea_mg_dl;MG_PER_DL · catálogo;V58
+OnlyFit;LAB;tsh_uiu_ml;MICRO_IU_PER_ML · catálogo;V58
+OnlyFit;LAB;free_t4_ng_dl;NG_PER_DL · catálogo;V58
+OnlyFit;LAB;ferritin_ng_ml;NG_PER_ML · catálogo;V58
+OnlyFit;LAB;vitamin_d_ng_ml;NG_PER_ML · catálogo;V58
+OnlyFit;LAB;hemoglobin_g_dl;G_PER_DL · catálogo;V58
+OnlyFit;LAB;hematocrit_pct;PERCENT · catálogo;V58
+OnlyFit;LAB;platelets_per_mm3;PER_MM3 · catálogo;V58
+OnlyFit;LAB;leukocytes_per_mm3;PER_MM3 · catálogo;V58
+OnlyFit;Registro;ALLERGY;Categoria existente;V57
+OnlyFit;Registro;PHYSICAL_ASSESSMENT;Categoria existente;V57
+OnlyFit;Registro;PROCEDURE;Categoria existente;V57
+OnlyFit;Registro;EXAM;Categoria existente;V57
+OnlyFit;Registro;INJURY;Categoria existente;V57
+OnlyFit;Registro;SENSATION;Categoria existente;V57
+OnlyFit;Registro;TREATMENT;Categoria existente;V57
+OnlyFit;Registro;OTHER;Categoria existente;V57
+Planejamento;Bioimpedância;aparelho;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;método;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;frequência de medição;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;impedância por segmento;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;resistência;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;reatância;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;ângulo de fase;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;água intra e extracelular;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;massa muscular segmentar;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;gordura segmentar;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;massa óssea;Verificar estrutura antes de criar;Proposta
+Planejamento;Bioimpedância;laudo original;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;osso ou estrutura;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;lado;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;data e precisão;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;mecanismo;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;procedimento;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;restrição;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;retorno à atividade;Verificar estrutura antes de criar;Proposta
+Planejamento;Fratura e lesão;sequela;Verificar estrutura antes de criar;Proposta
+Planejamento;Alergia;agente;Verificar estrutura antes de criar;Proposta
+Planejamento;Alergia;tipo de reação;Verificar estrutura antes de criar;Proposta
+Planejamento;Alergia;gravidade relatada;Verificar estrutura antes de criar;Proposta
+Planejamento;Alergia;data;Verificar estrutura antes de criar;Proposta
+Planejamento;Alergia;confirmação;Verificar estrutura antes de criar;Proposta
+Planejamento;Alergia;situação;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;coleta;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;laboratório;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;material;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;método;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;unidade original;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;intervalo de referência;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;resultado textual;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;documento;Verificar estrutura antes de criar;Proposta
+Planejamento;Exame;revisão humana;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;diagnóstico informado;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;obesidade e acompanhamento;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;internação;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;cirurgia;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;vacina;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;medicação e dose;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;antecedentes familiares;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;anamnese;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;intolerância;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;fisioterapia;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;consulta;Verificar estrutura antes de criar;Proposta
+Planejamento;Histórico;foto de evolução;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;modalidade;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;sessão;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;exercício;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;aparelho;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;série concluída;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;repetições;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;carga por lado ou total;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;assistência;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;esforço percebido;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;FC após 1 e 2 min;Verificar estrutura antes de criar;Proposta
+Planejamento;Treino;dor pós-treino;Verificar estrutura antes de criar;Proposta
+Apple;Sintomas · Abdominal and Gastrointestinal;abdominalCramps;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/abdominalcramps
+Apple;Sintomas · Abdominal and Gastrointestinal;bloating;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/bloating
+Apple;Sintomas · Abdominal and Gastrointestinal;constipation;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/constipation
+Apple;Sintomas · Abdominal and Gastrointestinal;diarrhea;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/diarrhea
+Apple;Sintomas · Abdominal and Gastrointestinal;heartburn;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/heartburn
+Apple;Sintomas · Abdominal and Gastrointestinal;nausea;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/nausea
+Apple;Sintomas · Abdominal and Gastrointestinal;vomiting;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/vomiting
+Apple;Sintomas · Constitutional;appetiteChanges;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/appetitechanges
+Apple;Sintomas · Constitutional;chills;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/chills
+Apple;Sintomas · Constitutional;dizziness;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/dizziness
+Apple;Sintomas · Constitutional;fainting;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/fainting
+Apple;Sintomas · Constitutional;fatigue;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/fatigue
+Apple;Sintomas · Constitutional;fever;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/fever
+Apple;Sintomas · Constitutional;generalizedBodyAche;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/generalizedbodyache
+Apple;Sintomas · Constitutional;hotFlashes;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/hotflashes
+Apple;Sintomas · Heart and Lung;chestTightnessOrPain;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/chesttightnessorpain
+Apple;Sintomas · Heart and Lung;coughing;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/coughing
+Apple;Sintomas · Heart and Lung;rapidPoundingOrFlutteringHeartbeat;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/rapidpoundingorflutteringheartbeat
+Apple;Sintomas · Heart and Lung;shortnessOfBreath;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/shortnessofbreath
+Apple;Sintomas · Heart and Lung;skippedHeartbeat;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/skippedheartbeat
+Apple;Sintomas · Heart and Lung;wheezing;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/wheezing
+Apple;Sintomas · Musculoskeletal;lowerBackPain;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lowerbackpain
+Apple;Sintomas · Neurological;headache;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/headache
+Apple;Sintomas · Neurological;memoryLapse;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/memorylapse
+Apple;Sintomas · Neurological;moodChanges;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/moodchanges
+Apple;Sintomas · Nose and Throat;lossOfSmell;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lossofsmell
+Apple;Sintomas · Nose and Throat;lossOfTaste;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lossoftaste
+Apple;Sintomas · Nose and Throat;runnyNose;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/runnynose
+Apple;Sintomas · Nose and Throat;soreThroat;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sorethroat
+Apple;Sintomas · Nose and Throat;sinusCongestion;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sinuscongestion
+Apple;Sintomas · Reproduction;breastPain;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/breastpain
+Apple;Sintomas · Reproduction;pelvicPain;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/pelvicpain
+Apple;Sintomas · Reproduction;vaginalDryness;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/vaginaldryness
+Apple;Sintomas · Skin and Hair;acne;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/acne
+Apple;Sintomas · Skin and Hair;drySkin;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/dryskin
+Apple;Sintomas · Skin and Hair;hairLoss;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/hairloss
+Apple;Sintomas · Sleep;nightSweats;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/nightsweats
+Apple;Sintomas · Sleep;sleepChanges;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sleepchanges
+Apple;Sintomas · Urinary;bladderIncontinence;HealthKit;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/bladderincontinence
+Health Connect;Registros clínicos;Alergias;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Condições;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Laboratório;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Medicamentos;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Paciente;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Profissional;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Gestação;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Procedimentos;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;História social;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Vacinas;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Consultas;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Health Connect;Registros clínicos;Sinais vitais;FHIR · permissão específica;https://developer.android.com/health-and-fitness/health-connect/medical-records/data-format
+Garmin;Seleção inicial;Passos;Validar acesso e retenção;https://developer.garmin.com/gc-developer-program/enterprise/health-api/
+Garmin;Seleção inicial;Frequência cardíaca;Validar acesso e retenção;https://developer.garmin.com/gc-developer-program/enterprise/health-api/
+Garmin;Seleção inicial;Sono;Validar acesso e retenção;https://developer.garmin.com/gc-developer-program/enterprise/health-api/
+Garmin;Seleção inicial;Estresse;Validar acesso e retenção;https://developer.garmin.com/gc-developer-program/enterprise/health-api/
+Polar;Seleção inicial;Exercício;Validar acesso e retenção;https://www.polar.com/accesslink-api/
+Polar;Seleção inicial;Sono;Validar acesso e retenção;https://www.polar.com/accesslink-api/
+Polar;Seleção inicial;Nightly Recharge;Validar acesso e retenção;https://www.polar.com/accesslink-api/
+Polar;Seleção inicial;Atividade diária;Validar acesso e retenção;https://www.polar.com/accesslink-api/
+Polar;Seleção inicial;Frequência cardíaca contínua;Validar acesso e retenção;https://www.polar.com/accesslink-api/
+WHOOP;Seleção inicial;Ciclo fisiológico;Validar acesso e retenção;https://developer.whoop.com/api/
+WHOOP;Seleção inicial;Recuperação;Validar acesso e retenção;https://developer.whoop.com/api/
+WHOOP;Seleção inicial;Sono;Validar acesso e retenção;https://developer.whoop.com/api/
+WHOOP;Seleção inicial;Treino;Validar acesso e retenção;https://developer.whoop.com/api/
+WHOOP;Seleção inicial;VFC RMSSD;Validar acesso e retenção;https://developer.whoop.com/api/
+WHOOP;Seleção inicial;FC de repouso;Validar acesso e retenção;https://developer.whoop.com/api/
+Withings;Seleção inicial;Peso;Validar acesso e retenção;https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/
+Withings;Seleção inicial;Gordura corporal;Validar acesso e retenção;https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/
+Withings;Seleção inicial;Massa muscular;Validar acesso e retenção;https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/
+Withings;Seleção inicial;Água corporal;Validar acesso e retenção;https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/
+Withings;Seleção inicial;Massa óssea;Validar acesso e retenção;https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/
+Withings;Seleção inicial;Pressão arterial;Validar acesso e retenção;https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/
+Withings;Seleção inicial;Sono;Validar acesso e retenção;https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/
+Strava;Seleção inicial;Atividade;Validar acesso e retenção;https://developers.strava.com/docs/reference/
+Strava;Seleção inicial;Distância;Validar acesso e retenção;https://developers.strava.com/docs/reference/
+Strava;Seleção inicial;Tempo em movimento;Validar acesso e retenção;https://developers.strava.com/docs/reference/
+Strava;Seleção inicial;Elevação;Validar acesso e retenção;https://developers.strava.com/docs/reference/
+Strava;Seleção inicial;Frequência cardíaca;Validar acesso e retenção;https://developers.strava.com/docs/reference/
+Strava;Seleção inicial;Potência;Validar acesso e retenção;https://developers.strava.com/docs/reference/
+Strava;Seleção inicial;Percurso;Validar acesso e retenção;https://developers.strava.com/docs/reference/

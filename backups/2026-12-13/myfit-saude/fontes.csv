@@ -1,0 +1,70 @@
+﻿OnlyFit · chave existente;Unidade;iOS · chave local ou proposta;Android · chave local ou proposta;Oura · proposta condicional;Tela sugerida;Registro alvo
+steps;COUNT;steps;Proposto · StepsRecord;daily_activity.steps;Resumo · atividade;Amostra ou agregado identificado
+active_energy_kcal;KCAL;active_kcal;Proposto · ActiveCaloriesBurnedRecord;daily_activity.active_calories;Resumo · atividade;Amostra ou agregado identificado
+basal_energy_kcal;KCAL;resting_kcal;—;—;Resumo · atividade;Amostra ou agregado identificado
+walking_running_distance_m;METER;distance_m;Corrigir · distance_m é distância geral;—;Resumo · atividade;Amostra ou agregado identificado
+cycling_distance_m;METER;cycling_distance_m;Proposto · distância vinculada à sessão;—;Resumo · atividade;Amostra ou agregado identificado
+swimming_distance_m;METER;swimming_distance_m;Proposto · distância vinculada à sessão;—;Resumo · atividade;Amostra ou agregado identificado
+wheelchair_distance_m;METER;wheelchair_distance_m;—;—;Resumo · atividade;Amostra ou agregado identificado
+swimming_strokes;COUNT;swimming_stroke_count;—;—;Resumo · atividade;Amostra ou agregado identificado
+flights_climbed;COUNT;flights_climbed;Proposto · FloorsClimbedRecord;—;Resumo · atividade;Amostra ou agregado identificado
+exercise_minutes;MINUTE;exercise_minutes;exercise_minutes;—;Resumo · atividade;Amostra ou agregado identificado
+stand_minutes;MINUTE;stand_minutes;—;—;Resumo · atividade;Amostra ou agregado identificado
+daylight_minutes;MINUTE;time_in_daylight_minutes;—;—;Resumo · atividade;Amostra ou agregado identificado
+physical_effort;KCAL_PER_KG_HOUR;physical_effort;—;—;Resumo · atividade;Amostra ou agregado identificado
+resting_heart_rate;BPM;resting_hr;Proposto · RestingHeartRateRecord;—;Resumo · sinais vitais;Amostra ou agregado identificado
+heart_rate_avg;BPM;avg_hr;avg_hr;—;Resumo · sinais vitais;Amostra ou agregado identificado
+heart_rate_max;BPM;max_hr;max_hr;—;Resumo · sinais vitais;Amostra ou agregado identificado
+heart_rate_variability_sdnn;MILLISECOND;hrv_sdnn;—;—;Resumo · sinais vitais;Amostra ou agregado identificado
+oxygen_saturation_pct;PERCENT;spo2_avg;Proposto · OxygenSaturationRecord;—;Resumo · sinais vitais;Amostra ou agregado identificado
+respiratory_rate;BREATHS_PER_MINUTE;respiratory_rate;Proposto · RespiratoryRateRecord;—;Resumo · sinais vitais;Amostra ou agregado identificado
+vo2_max;ML_PER_KG_MINUTE;vo2max;Proposto · Vo2MaxRecord;vO2_max.vo2_max;Resumo · sinais vitais;Amostra ou agregado identificado
+heart_rate_recovery_1m;BPM;heart_rate_recovery_1m;—;—;Resumo · sinais vitais;Amostra ou agregado identificado
+sleeping_wrist_temperature;CELSIUS;sleeping_wrist_temperature_c;—;—;Resumo · sinais vitais;Amostra ou agregado identificado
+body_mass_kg;KILOGRAM;body_mass_kg;Proposto · WeightRecord;—;Histórico · avaliações;Medição datada
+body_mass_index;KG_PER_M2;body_mass_index;—;—;Histórico · avaliações;Medição datada
+body_fat_pct;PERCENT;body_fat_percent;Proposto · BodyFatRecord;—;Histórico · avaliações;Medição datada
+lean_body_mass_kg;KILOGRAM;lean_body_mass_kg;Proposto · LeanBodyMassRecord;—;Histórico · avaliações;Medição datada
+muscle_mass_kg;KILOGRAM;—;—;—;Histórico · avaliações;Medição datada
+body_water_pct;PERCENT;—;—;—;Histórico · avaliações;Medição datada
+visceral_fat_level;LEVEL;—;—;—;Histórico · avaliações;Medição datada
+basal_metabolic_rate_kcal;KCAL;—;—;—;Histórico · avaliações;Medição datada
+height_cm;CENTIMETER;height_m;Proposto · HeightRecord;—;Histórico · avaliações;Medição datada
+waist_cm;CENTIMETER;waist_cm;—;—;Histórico · avaliações;Medição datada
+abdomen_cm;CENTIMETER;—;—;—;Histórico · avaliações;Medição datada
+hip_cm;CENTIMETER;—;—;—;Histórico · avaliações;Medição datada
+chest_cm;CENTIMETER;—;—;—;Histórico · avaliações;Medição datada
+arm_cm;CENTIMETER;—;—;—;Histórico · avaliações;Medição datada
+thigh_cm;CENTIMETER;—;—;—;Histórico · avaliações;Medição datada
+calf_cm;CENTIMETER;—;—;—;Histórico · avaliações;Medição datada
+walking_heart_rate_avg;BPM;walking_hr_avg;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+walking_speed;METER_PER_SECOND;walking_speed_mps;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+walking_step_length_cm;CENTIMETER;walking_step_length_m;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+walking_asymmetry_pct;PERCENT;walking_asymmetry_percent;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+walking_double_support_pct;PERCENT;walking_double_support_percent;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+stair_ascent_speed;METER_PER_SECOND;stair_ascent_speed_mps;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+stair_descent_speed;METER_PER_SECOND;stair_descent_speed_mps;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+six_minute_walk_distance_m;METER;six_minute_walk_distance_m;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+walking_steadiness_pct;PERCENT;walking_steadiness_percent;—;—;Evolução · mobilidade;Amostra ou agregado identificado
+sleep_minutes;MINUTE;sleep_minutes;Proposto · SleepSessionRecord;sleep.total_sleep_duration;Resumo · sono;Episódio e fases
+sleep_core_minutes;MINUTE;sleep_core_minutes;Proposto · SleepSessionRecord · manter leve separado;—;Resumo · sono;Episódio e fases
+sleep_deep_minutes;MINUTE;sleep_deep_minutes;Proposto · SleepSessionRecord;sleep.deep_sleep_duration;Resumo · sono;Episódio e fases
+sleep_rem_minutes;MINUTE;sleep_rem_minutes;Proposto · SleepSessionRecord;sleep.rem_sleep_duration;Resumo · sono;Episódio e fases
+sleep_awake_minutes;MINUTE;sleep_awake_minutes;Proposto · SleepSessionRecord;sleep.awake_time;Resumo · sono;Episódio e fases
+water_ml;MILLILITER;dietary_water_ml;Proposto · HydrationRecord;—;Nutrição · água;Amostra ou agregado identificado
+glucose_mg_dl;MG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+hba1c_pct;PERCENT;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+cholesterol_total_mg_dl;MG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+hdl_mg_dl;MG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+ldl_mg_dl;MG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+triglycerides_mg_dl;MG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+creatinine_mg_dl;MG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+urea_mg_dl;MG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+tsh_uiu_ml;MICRO_IU_PER_ML;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+free_t4_ng_dl;NG_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+ferritin_ng_ml;NG_PER_ML;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+vitamin_d_ng_ml;NG_PER_ML;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+hemoglobin_g_dl;G_PER_DL;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+hematocrit_pct;PERCENT;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+platelets_per_mm3;PER_MM3;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado
+leukocytes_per_mm3;PER_MM3;Avaliar FHIR por exame;Avaliar FHIR por exame;—;Histórico · exames;Laudo e resultado

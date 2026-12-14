@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OnlyFit · Saúde</title>
+<style>body{background:#0b0c0e;color:#f5f8fc;font:15px system-ui;margin:4vw auto;padding:0 4vw;max-width:1360px}small{color:#9eaab8}nav{display:flex;flex-wrap:wrap;gap:18px;border-bottom:1px solid #26333d;margin:22px 0}button{background:none;border:0;padding:12px 0;color:#adbcc9;cursor:pointer;font:inherit}button[aria-pressed=true]{color:#55eed7;border-bottom:2px solid}main{display:flex;align-items:start;justify-content:center;flex-wrap:wrap;gap:24px}figure{margin:0;max-width:100%}img{width:100%;display:block;border-radius:16px;outline:1px solid #ffffff20}figcaption{margin:12px 0;color:#a5b4c8}</style>
+<small>OnlyFit / MyFit</small><h1>Saúde</h1><small>Capturas locais • Dados simulados • Toque na imagem para ampliar</small>
+<nav></nav><main></main>
+<script>
+let tab=0,size=390;
+function show(){
+document.querySelector('nav').innerHTML=['Resumo','Treinos','Histórico','Fontes',320,390,1200].map((x,i)=>'<button aria-pressed="'+(i<4?tab===i:size===x)+'" onclick="'+(i<4?'tab='+i:'size='+x)+';show()">'+x+(i<4?'':' px')+'</button>').join('')
+document.querySelector('main').innerHTML=(size===1200?[]:[['App · Flutter','qa'+size+(tab?'-'+tab:'')+'.png']]).concat([['Web','sa'+size+'-'+tab+'.png']]).map(([label,path])=>'<figure style="width:'+size+'px"><figcaption>'+label+'</figcaption><a href="'+path+'"><img alt="'+label+'" src="'+path+'"></a></figure>').join('')
+}show()
+</script></html>

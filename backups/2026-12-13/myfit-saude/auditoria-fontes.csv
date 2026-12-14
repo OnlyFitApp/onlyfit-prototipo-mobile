@@ -1,0 +1,245 @@
+﻿Fonte;Família;Identificador;Cobertura estática local;Chaves diárias;Documentação
+HealthKit;quantity;activeEnergyBurned;Diário;active_energy_kcal;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/activeenergyburned
+HealthKit;quantity;appleExerciseTime;Diário;exercise_minutes;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/appleexercisetime
+HealthKit;quantity;appleMoveTime;Diário;move_minutes;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applemovetime
+HealthKit;quantity;appleSleepingBreathingDisturbances;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applesleepingbreathingdisturbances
+HealthKit;quantity;appleSleepingWristTemperature;Diário;sleeping_wrist_temperature;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applesleepingwristtemperature
+HealthKit;quantity;appleStandTime;Diário;stand_minutes;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applestandtime
+HealthKit;quantity;appleWalkingSteadiness;Diário;walking_steadiness_pct;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applewalkingsteadiness
+HealthKit;quantity;atrialFibrillationBurden;Diário;afib_burden_percent;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/atrialfibrillationburden
+HealthKit;quantity;basalBodyTemperature;Diário;basal_body_temperature_c;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/basalbodytemperature
+HealthKit;quantity;basalEnergyBurned;Diário;basal_energy_kcal;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/basalenergyburned
+HealthKit;quantity;bloodAlcoholContent;Diário;blood_alcohol_percent;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodalcoholcontent
+HealthKit;quantity;bloodGlucose;Diário;blood_glucose_avg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodglucose
+HealthKit;quantity;bloodPressureDiastolic;Diário;blood_pressure_diastolic;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodpressurediastolic
+HealthKit;quantity;bloodPressureSystolic;Diário;blood_pressure_systolic;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bloodpressuresystolic
+HealthKit;quantity;bodyFatPercentage;Diário;body_fat_pct;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodyfatpercentage
+HealthKit;quantity;bodyMass;Diário;body_mass_kg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodymass
+HealthKit;quantity;bodyMassIndex;Diário;body_mass_index;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodymassindex
+HealthKit;quantity;bodyTemperature;Diário;body_temperature_c;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/bodytemperature
+HealthKit;quantity;crossCountrySkiingSpeed;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/crosscountryskiingspeed
+HealthKit;quantity;cyclingCadence;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingcadence
+HealthKit;quantity;cyclingFunctionalThresholdPower;Diário;cycling_ftp_w;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingfunctionalthresholdpower
+HealthKit;quantity;cyclingPower;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingpower
+HealthKit;quantity;cyclingSpeed;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingspeed
+HealthKit;quantity;dietaryBiotin;Diário;intake_biotin_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarybiotin
+HealthKit;quantity;dietaryCaffeine;Diário;intake_caffeine_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycaffeine
+HealthKit;quantity;dietaryCalcium;Diário;intake_calcium_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycalcium
+HealthKit;quantity;dietaryCarbohydrates;Diário;intake_total_carbohydrate_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycarbohydrates
+HealthKit;quantity;dietaryChloride;Diário;intake_chloride_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarychloride
+HealthKit;quantity;dietaryCholesterol;Diário;intake_cholesterol_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycholesterol
+HealthKit;quantity;dietaryChromium;Diário;intake_chromium_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarychromium
+HealthKit;quantity;dietaryCopper;Diário;intake_copper_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarycopper
+HealthKit;quantity;dietaryEnergyConsumed;Diário;intake_energy_kcal;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryenergyconsumed
+HealthKit;quantity;dietaryFatMonounsaturated;Diário;intake_monounsaturated_fat_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfatmonounsaturated
+HealthKit;quantity;dietaryFatPolyunsaturated;Diário;intake_polyunsaturated_fat_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfatpolyunsaturated
+HealthKit;quantity;dietaryFatSaturated;Diário;intake_saturated_fat_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfatsaturated
+HealthKit;quantity;dietaryFatTotal;Diário;intake_total_fat_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfattotal
+HealthKit;quantity;dietaryFiber;Diário;intake_dietary_fiber_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfiber
+HealthKit;quantity;dietaryFolate;Diário;intake_folate_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfolate
+HealthKit;quantity;dietaryIodine;Diário;intake_iodine_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryiodine
+HealthKit;quantity;dietaryIron;Diário;intake_iron_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryiron
+HealthKit;quantity;dietaryMagnesium;Diário;intake_magnesium_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarymagnesium
+HealthKit;quantity;dietaryManganese;Diário;intake_manganese_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarymanganese
+HealthKit;quantity;dietaryMolybdenum;Diário;intake_molybdenum_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarymolybdenum
+HealthKit;quantity;dietaryNiacin;Diário;intake_niacin_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryniacin
+HealthKit;quantity;dietaryPantothenicAcid;Diário;intake_pantothenic_acid_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarypantothenicacid
+HealthKit;quantity;dietaryPhosphorus;Diário;intake_phosphorus_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryphosphorus
+HealthKit;quantity;dietaryPotassium;Diário;intake_potassium_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarypotassium
+HealthKit;quantity;dietaryProtein;Diário;intake_protein_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryprotein
+HealthKit;quantity;dietaryRiboflavin;Diário;intake_riboflavin_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryriboflavin
+HealthKit;quantity;dietarySelenium;Diário;intake_selenium_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryselenium
+HealthKit;quantity;dietarySodium;Diário;intake_sodium_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarysodium
+HealthKit;quantity;dietarySugar;Diário;intake_sugar_g;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarysugar
+HealthKit;quantity;dietaryThiamin;Diário;intake_thiamin_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarythiamin
+HealthKit;quantity;dietaryVitaminA;Diário;intake_vitamin_a_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamina
+HealthKit;quantity;dietaryVitaminB12;Diário;intake_vitamin_b12_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitaminb12
+HealthKit;quantity;dietaryVitaminB6;Diário;intake_vitamin_b6_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitaminb6
+HealthKit;quantity;dietaryVitaminC;Diário;intake_vitamin_c_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitaminc
+HealthKit;quantity;dietaryVitaminD;Diário;intake_vitamin_d_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamind
+HealthKit;quantity;dietaryVitaminE;Diário;intake_vitamin_e_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamine
+HealthKit;quantity;dietaryVitaminK;Diário;intake_vitamin_k_mcg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryvitamink
+HealthKit;quantity;dietaryWater;Diário;water_ml;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietarywater
+HealthKit;quantity;dietaryZinc;Diário;intake_zinc_mg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryzinc
+HealthKit;quantity;distanceCrossCountrySkiing;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancecrosscountryskiing
+HealthKit;quantity;distanceCycling;Diário;cycling_distance_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancecycling
+HealthKit;quantity;distanceDownhillSnowSports;Diário;downhill_distance_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancedownhillsnowsports
+HealthKit;quantity;distancePaddleSports;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancepaddlesports
+HealthKit;quantity;distanceRowing;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancerowing
+HealthKit;quantity;distanceSkatingSports;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distanceskatingsports
+HealthKit;quantity;distanceSwimming;Diário;swimming_distance_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distanceswimming
+HealthKit;quantity;distanceWalkingRunning;Diário;walking_running_distance_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancewalkingrunning
+HealthKit;quantity;distanceWheelchair;Diário;wheelchair_distance_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/distancewheelchair
+HealthKit;quantity;electrodermalActivity;Diário;skin_conductance_us;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/electrodermalactivity
+HealthKit;quantity;environmentalAudioExposure;Diário;environment_audio_dba;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/environmentalaudioexposure
+HealthKit;quantity;environmentalSoundReduction;Diário;sound_reduction_db;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/environmentalsoundreduction
+HealthKit;quantity;estimatedWorkoutEffortScore;Diário;estimated_workout_effort;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/estimatedworkouteffortscore
+HealthKit;quantity;flightsClimbed;Diário;flights_climbed;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/flightsclimbed
+HealthKit;quantity;forcedExpiratoryVolume1;Diário;fev1_l;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/forcedexpiratoryvolume1
+HealthKit;quantity;forcedVitalCapacity;Diário;fvc_l;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/forcedvitalcapacity
+HealthKit;quantity;headphoneAudioExposure;Diário;headphone_audio_dba;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/headphoneaudioexposure
+HealthKit;quantity;heartRate;Diário;heart_rate_avg, heart_rate_max;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartrate
+HealthKit;quantity;heartRateRecoveryOneMinute;Diário;heart_rate_recovery_1m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartraterecoveryoneminute
+HealthKit;quantity;heartRateVariabilityRMSSD;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilityrmssd
+HealthKit;quantity;heartRateVariabilitySDNN;Diário;heart_rate_variability_sdnn;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn
+HealthKit;quantity;height;Diário;height_cm;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/height
+HealthKit;quantity;hipCircumference;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/hipcircumference
+HealthKit;quantity;inhalerUsage;Diário;inhaler_uses;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/inhalerusage
+HealthKit;quantity;insulinDelivery;Diário;insulin_iu;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/insulindelivery
+HealthKit;quantity;leanBodyMass;Diário;lean_body_mass_kg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/leanbodymass
+HealthKit;quantity;nikeFuel;Diário;nike_fuel;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/nikefuel
+HealthKit;quantity;numberOfAlcoholicBeverages;Diário;alcoholic_drinks;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/numberofalcoholicbeverages
+HealthKit;quantity;numberOfTimesFallen;Diário;falls_count;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/numberoftimesfallen
+HealthKit;quantity;oxygenSaturation;Diário;oxygen_saturation_pct;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/oxygensaturation
+HealthKit;quantity;paddleSportsSpeed;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/paddlesportsspeed
+HealthKit;quantity;peakExpiratoryFlowRate;Diário;peak_flow_l_min;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/peakexpiratoryflowrate
+HealthKit;quantity;peripheralPerfusionIndex;Diário;perfusion_index_percent;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/peripheralperfusionindex
+HealthKit;quantity;physicalEffort;Diário;physical_effort;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/physicaleffort
+HealthKit;quantity;pushCount;Diário;wheelchair_pushes;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/pushcount
+HealthKit;quantity;respiratoryRate;Diário;respiratory_rate;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/respiratoryrate
+HealthKit;quantity;restingHeartRate;Diário;resting_heart_rate;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/restingheartrate
+HealthKit;quantity;rowingSpeed;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/rowingspeed
+HealthKit;quantity;runningGroundContactTime;Diário;running_contact_ms;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runninggroundcontacttime
+HealthKit;quantity;runningPower;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningpower
+HealthKit;quantity;runningSpeed;Treino com campo;;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningspeed
+HealthKit;quantity;runningStrideLength;Diário;running_stride_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningstridelength
+HealthKit;quantity;runningVerticalOscillation;Diário;running_oscillation_cm;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningverticaloscillation
+HealthKit;quantity;sixMinuteWalkTestDistance;Diário;six_minute_walk_distance_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/sixminutewalktestdistance
+HealthKit;quantity;stairAscentSpeed;Diário;stair_ascent_speed;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/stairascentspeed
+HealthKit;quantity;stairDescentSpeed;Diário;stair_descent_speed;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/stairdescentspeed
+HealthKit;quantity;stepCount;Diário;steps;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/stepcount
+HealthKit;quantity;swimmingStrokeCount;Diário;swimming_strokes;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/swimmingstrokecount
+HealthKit;quantity;timeInDaylight;Diário;daylight_minutes;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/timeindaylight
+HealthKit;quantity;underwaterDepth;Diário;underwater_depth_m;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/underwaterdepth
+HealthKit;quantity;uvExposure;Diário;uv_index;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/uvexposure
+HealthKit;quantity;vo2Max;Diário;vo2_max;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/vo2max
+HealthKit;quantity;waistCircumference;Diário;waist_cm;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/waistcircumference
+HealthKit;quantity;walkingAsymmetryPercentage;Diário;walking_asymmetry_pct;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingasymmetrypercentage
+HealthKit;quantity;walkingDoubleSupportPercentage;Diário;walking_double_support_pct;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingdoublesupportpercentage
+HealthKit;quantity;walkingHeartRateAverage;Diário;walking_heart_rate_avg;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingheartrateaverage
+HealthKit;quantity;walkingSpeed;Diário;walking_speed;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingspeed
+HealthKit;quantity;walkingStepLength;Diário;walking_step_length_cm;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingsteplength
+HealthKit;quantity;waterTemperature;Diário;water_temperature_c;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/watertemperature
+HealthKit;quantity;workoutEffortScore;Diário;workout_effort;https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/workouteffortscore
+HealthKit;category;abdominalCramps;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/abdominalcramps
+HealthKit;category;acne;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/acne
+HealthKit;category;appetiteChanges;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/appetitechanges
+HealthKit;category;appleStandHour;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/applestandhour
+HealthKit;category;appleWalkingSteadinessEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/applewalkingsteadinessevent
+HealthKit;category;audioExposureEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/audioexposureevent
+HealthKit;category;bladderIncontinence;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/bladderincontinence
+HealthKit;category;bleedingAfterMenopause;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/bleedingaftermenopause
+HealthKit;category;bloating;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/bloating
+HealthKit;category;breastPain;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/breastpain
+HealthKit;category;cervicalMucusQuality;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/cervicalmucusquality
+HealthKit;category;chestTightnessOrPain;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/chesttightnessorpain
+HealthKit;category;chills;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/chills
+HealthKit;category;constipation;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/constipation
+HealthKit;category;contraceptive;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/contraceptive
+HealthKit;category;coughing;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/coughing
+HealthKit;category;diarrhea;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/diarrhea
+HealthKit;category;dizziness;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/dizziness
+HealthKit;category;drySkin;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/dryskin
+HealthKit;category;environmentalAudioExposureEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/environmentalaudioexposureevent
+HealthKit;category;fainting;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/fainting
+HealthKit;category;fatigue;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/fatigue
+HealthKit;category;fever;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/fever
+HealthKit;category;generalizedBodyAche;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/generalizedbodyache
+HealthKit;category;hairLoss;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/hairloss
+HealthKit;category;handwashingEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/handwashingevent
+HealthKit;category;headache;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/headache
+HealthKit;category;headphoneAudioExposureEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/headphoneaudioexposureevent
+HealthKit;category;heartburn;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/heartburn
+HealthKit;category;highHeartRateEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/highheartrateevent
+HealthKit;category;hotFlashes;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/hotflashes
+HealthKit;category;hypertensionEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/hypertensionevent
+HealthKit;category;infrequentMenstrualCycles;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/infrequentmenstrualcycles
+HealthKit;category;intermenstrualBleeding;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/intermenstrualbleeding
+HealthKit;category;irregularHeartRhythmEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/irregularheartrhythmevent
+HealthKit;category;irregularMenstrualCycles;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/irregularmenstrualcycles
+HealthKit;category;lactation;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lactation
+HealthKit;category;lossOfSmell;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lossofsmell
+HealthKit;category;lossOfTaste;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lossoftaste
+HealthKit;category;lowCardioFitnessEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lowcardiofitnessevent
+HealthKit;category;lowHeartRateEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lowheartrateevent
+HealthKit;category;lowerBackPain;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/lowerbackpain
+HealthKit;category;memoryLapse;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/memorylapse
+HealthKit;category;menopausalState;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/menopausalstate
+HealthKit;category;menstrualFlow;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/menstrualflow
+HealthKit;category;mindfulSession;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/mindfulsession
+HealthKit;category;moodChanges;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/moodchanges
+HealthKit;category;nausea;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/nausea
+HealthKit;category;nightSweats;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/nightsweats
+HealthKit;category;ovulationTestResult;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/ovulationtestresult
+HealthKit;category;pelvicPain;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/pelvicpain
+HealthKit;category;persistentIntermenstrualBleeding;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/persistentintermenstrualbleeding
+HealthKit;category;pregnancy;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/pregnancy
+HealthKit;category;pregnancyTestResult;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/pregnancytestresult
+HealthKit;category;progesteroneTestResult;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/progesteronetestresult
+HealthKit;category;prolongedMenstrualPeriods;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/prolongedmenstrualperiods
+HealthKit;category;rapidPoundingOrFlutteringHeartbeat;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/rapidpoundingorflutteringheartbeat
+HealthKit;category;runnyNose;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/runnynose
+HealthKit;category;sexualActivity;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sexualactivity
+HealthKit;category;shortnessOfBreath;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/shortnessofbreath
+HealthKit;category;sinusCongestion;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sinuscongestion
+HealthKit;category;skippedHeartbeat;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/skippedheartbeat
+HealthKit;category;sleepAnalysis;Diário;sleep_minutes, sleep_core_minutes, sleep_deep_minutes, sleep_rem_minutes, sleep_awake_minutes;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sleepanalysis
+HealthKit;category;sleepChanges;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sleepchanges
+HealthKit;category;soreThroat;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/sorethroat
+HealthKit;category;toothbrushingEvent;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/toothbrushingevent
+HealthKit;category;vaginalDryness;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/vaginaldryness
+HealthKit;category;vomiting;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/vomiting
+HealthKit;category;wheezing;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcategorytypeidentifier/wheezing
+HealthKit;characteristic;activityMoveMode;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/activitymovemode
+HealthKit;characteristic;biologicalSex;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/biologicalsex
+HealthKit;characteristic;bloodType;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/bloodtype
+HealthKit;characteristic;dateOfBirth;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/dateofbirth
+HealthKit;characteristic;fitzpatrickSkinType;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/fitzpatrickskintype
+HealthKit;characteristic;referenceSex;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/referencesex
+HealthKit;characteristic;wheelchairUse;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcharacteristictypeidentifier/wheelchairuse
+HealthKit;correlation;bloodPressure;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcorrelationtypeidentifier/bloodpressure
+HealthKit;correlation;food;Sem pedido;;https://developer.apple.com/documentation/healthkit/hkcorrelationtypeidentifier/food
+HealthKit;Treino;HKWorkout;Leitor nativo;;https://developer.apple.com/documentation/healthkit/hkworkout
+HealthKit;Treino;HKWorkoutRoute;Leitor nativo;;https://developer.apple.com/documentation/healthkit/hkworkoutroute
+Health Connect;Record;ActiveCaloriesBurnedRecord;Diário;active_energy_kcal;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;ActivityIntensityRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BasalBodyTemperatureRecord;Diário;basal_body_temperature_c;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BasalMetabolicRateRecord;Diário;basal_energy_kcal;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BloodGlucoseRecord;Diário;blood_glucose_avg;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BloodPressureRecord;Diário;blood_pressure_systolic, blood_pressure_diastolic;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BodyFatRecord;Diário;body_fat_pct;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BodyTemperatureRecord;Diário;body_temperature_c;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BodyWaterMassRecord;Diário;body_water_kg;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;BoneMassRecord;Diário;bone_mass_kg;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;CervicalMucusRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;CyclingPedalingCadenceRecord;Diário;cycling_cadence_avg, cycling_cadence_max;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;DistanceRecord;Diário;total_distance_m;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;ElevationGainedRecord;Diário;elevation_gain_m;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;ExerciseSessionRecord;Diário;exercise_minutes;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;FloorsClimbedRecord;Diário;flights_climbed;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;HeartRateRecord;Diário;heart_rate_avg, heart_rate_max;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;HeartRateVariabilityRmssdRecord;Diário;heart_rate_variability_rmssd;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;HeightRecord;Diário;height_cm;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;HydrationRecord;Diário;water_ml;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;IntermenstrualBleedingRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;LeanBodyMassRecord;Diário;lean_body_mass_kg;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;MenstruationFlowRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;MenstruationPeriodRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;MindfulnessSessionRecord;Diário;mindfulness_minutes;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;NutritionRecord;Diário;intake_energy_kcal, intake_protein_g, intake_total_carbohydrate_g, intake_total_fat_g, intake_saturated_fat_g, intake_monounsaturated_fat_g, intake_polyunsaturated_fat_g, intake_dietary_fiber_g, intake_sugar_g, intake_cholesterol_mg, intake_caffeine_mg, intake_sodium_mg, intake_potassium_mg, intake_calcium_mg, intake_magnesium_mg, intake_phosphorus_mg, intake_iron_mg, intake_zinc_mg, intake_copper_mg, intake_manganese_mg, intake_chloride_mg, intake_thiamin_mg, intake_riboflavin_mg, intake_niacin_mg, intake_pantothenic_acid_mg, intake_biotin_mcg, intake_folate_mcg, intake_iodine_mcg, intake_selenium_mcg, intake_chromium_mcg, intake_molybdenum_mcg, intake_vitamin_a_mcg, intake_vitamin_b6_mg, intake_vitamin_b12_mcg, intake_vitamin_c_mg, intake_vitamin_d_mcg, intake_vitamin_e_mg, intake_vitamin_k_mcg, intake_trans_fat_g, intake_unsaturated_fat_g, intake_folic_acid_mcg, intake_energy_from_fat_kcal;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;OvulationTestRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;OxygenSaturationRecord;Diário;oxygen_saturation_pct;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;PlannedExerciseSessionRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;PowerRecord;Diário;power_avg, power_max;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;RespiratoryRateRecord;Diário;respiratory_rate;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;RestingHeartRateRecord;Diário;resting_heart_rate;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;SexualActivityRecord;Sem pedido;;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;SkinTemperatureRecord;Diário;skin_temperature_delta_c;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;SleepSessionRecord;Diário;sleep_minutes, sleep_core_minutes, sleep_deep_minutes, sleep_rem_minutes, sleep_awake_minutes;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;SpeedRecord;Diário;speed_avg, speed_max;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;StepsCadenceRecord;Diário;steps_cadence_avg, steps_cadence_max;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;StepsRecord;Diário;steps;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;TotalCaloriesBurnedRecord;Diário;total_energy_kcal;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;Vo2MaxRecord;Diário;vo2_max;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;WeightRecord;Diário;body_mass_kg;https://developer.android.com/health-and-fitness/health-connect/data-types
+Health Connect;Record;WheelchairPushesRecord;Diário;wheelchair_pushes;https://developer.android.com/health-and-fitness/health-connect/data-types

@@ -1,0 +1,134 @@
+﻿Chave OnlyFit;Unidade;Grupo;Agregação diária;Chave nativa;Multiplicador no Flutter;HealthKit;Health Connect
+steps;COUNT;ACTIVITY;SUM;steps;1;"cumulative(.stepCount, .count(), key: ""steps"")";"put(date, ""steps"", values[StepsRecord.COUNT_TOTAL])"
+active_energy_kcal;KCAL;ACTIVITY;SUM;active_kcal;1;"cumulative(.activeEnergyBurned, .kilocalorie(), key: ""active_kcal"")";"put(date, ""active_kcal"", values[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories)"
+basal_energy_kcal;KCAL;ACTIVITY;SUM;resting_kcal;1;"cumulative(.basalEnergyBurned, .kilocalorie(), key: ""resting_kcal"")";"put(date, ""resting_kcal"", values[BasalMetabolicRateRecord.BASAL_CALORIES_TOTAL]?.inKilocalories)"
+walking_running_distance_m;METER;ACTIVITY;SUM;distance_m;1;"cumulative(.distanceWalkingRunning, .meter(), key: ""distance_m"")";
+cycling_distance_m;METER;ACTIVITY;SUM;cycling_distance_m;1;"cumulative(.distanceCycling, .meter(), key: ""cycling_distance_m"")";
+swimming_distance_m;METER;ACTIVITY;SUM;swimming_distance_m;1;"cumulative(.distanceSwimming, .meter(), key: ""swimming_distance_m"")";
+wheelchair_distance_m;METER;ACTIVITY;SUM;wheelchair_distance_m;1;"cumulative(.distanceWheelchair, .meter(), key: ""wheelchair_distance_m"")";
+swimming_strokes;COUNT;ACTIVITY;SUM;swimming_stroke_count;1;"cumulative(.swimmingStrokeCount, .count(), key: ""swimming_stroke_count"")";
+flights_climbed;COUNT;ACTIVITY;SUM;flights_climbed;1;"cumulative(.flightsClimbed, .count(), key: ""flights_climbed"")";"put(date, ""flights_climbed"", values[FloorsClimbedRecord.FLOORS_CLIMBED_TOTAL])"
+exercise_minutes;MINUTE;ACTIVITY;SUM;exercise_minutes;1;"cumulative(.appleExerciseTime, .minute(), key: ""exercise_minutes"")";"put(date, ""exercise_minutes"", values[ExerciseSessionRecord.EXERCISE_DURATION_TOTAL]?.toMinutes())"
+stand_minutes;MINUTE;ACTIVITY;SUM;stand_minutes;1;"cumulative(.appleStandTime, .minute(), key: ""stand_minutes"")";
+daylight_minutes;MINUTE;ACTIVITY;SUM;time_in_daylight_minutes;1;"cumulative(.timeInDaylight, .minute(), key: ""time_in_daylight_minutes"")";
+physical_effort;KCAL_PER_KG_HOUR;ACTIVITY;AVERAGE;physical_effort;1;"discrete(.physicalEffort, Self.metabolicEquivalentUnit, key: ""physical_effort"")";
+resting_heart_rate;BPM;VITAL;AVERAGE;resting_hr;1;"discrete(.restingHeartRate, HKUnit.count().unitDivided(by: .minute()), key: ""resting_hr"")";"put(date, ""resting_hr"", values[RestingHeartRateRecord.BPM_AVG])"
+heart_rate_avg;BPM;VITAL;AVERAGE;avg_hr;1;"discrete(.heartRate, HKUnit.count().unitDivided(by: .minute()), key: ""avg_hr"", options: [.discreteAverage, .discreteMax], maximumKey: ""max_hr"")";"put(date, ""avg_hr"", values[HeartRateRecord.BPM_AVG])"
+heart_rate_max;BPM;VITAL;MAXIMUM;max_hr;1;heartRate (max);"put(date, ""max_hr"", values[HeartRateRecord.BPM_MAX])"
+heart_rate_variability_sdnn;MILLISECOND;VITAL;AVERAGE;hrv_sdnn;1;"discrete(.heartRateVariabilitySDNN, .secondUnit(with: .milli), key: ""hrv_sdnn"")";
+oxygen_saturation_pct;PERCENT;VITAL;AVERAGE;spo2_avg;1;"discrete(.oxygenSaturation, .percent(), key: ""spo2_avg"", options: .discreteAverage, scale: 100)";"readDailyMeasure(OxygenSaturationRecord::class, ""spo2_avg"", { it.time }, { it.percentage.value })"
+respiratory_rate;BREATHS_PER_MINUTE;VITAL;AVERAGE;respiratory_rate;1;"discrete(.respiratoryRate, HKUnit.count().unitDivided(by: .minute()), key: ""respiratory_rate"", options: .discreteAverage)";"readDailyMeasure(RespiratoryRateRecord::class, ""respiratory_rate"", { it.time }, { it.rate })"
+vo2_max;ML_PER_KG_MINUTE;VITAL;LATEST;vo2max;1;"discrete(.vo2Max, HKUnit(from: ""ml/kg*min""), key: ""vo2max"", options: .mostRecent)";"readDailyMeasure(Vo2MaxRecord::class, ""vo2max"", { it.time }, { it.vo2MillilitersPerMinuteKilogram })"
+heart_rate_recovery_1m;BPM;VITAL;AVERAGE;heart_rate_recovery_1m;1;"discrete(.heartRateRecoveryOneMinute, HKUnit.count().unitDivided(by: .minute()), key: ""heart_rate_recovery_1m"")";
+sleeping_wrist_temperature;CELSIUS;VITAL;AVERAGE;sleeping_wrist_temperature_c;1;"discrete(.appleSleepingWristTemperature, .degreeCelsius(), key: ""sleeping_wrist_temperature_c"")";
+body_mass_kg;KILOGRAM;BODY;LATEST;body_mass_kg;1;"discrete(.bodyMass, .gramUnit(with: .kilo), key: ""body_mass_kg"", options: .mostRecent, metricKey: ""body.mass"")";"readDailyMeasure(WeightRecord::class, ""body_mass_kg"", { it.time }, { it.weight.inKilograms })"
+body_mass_index;KG_PER_M2;BODY;LATEST;body_mass_index;1;"discrete(.bodyMassIndex, .count(), key: ""body_mass_index"", options: .mostRecent, metricKey: ""body.mass_index"")";
+body_fat_pct;PERCENT;BODY;LATEST;body_fat_percent;1;"discrete(.bodyFatPercentage, .percent(), key: ""body_fat_percent"", options: .mostRecent, scale: 100, metricKey: ""body.fat_percent"")";"readDailyMeasure(BodyFatRecord::class, ""body_fat_percent"", { it.time }, { it.percentage.value })"
+lean_body_mass_kg;KILOGRAM;BODY;LATEST;lean_body_mass_kg;1;"discrete(.leanBodyMass, .gramUnit(with: .kilo), key: ""lean_body_mass_kg"", options: .mostRecent, metricKey: ""body.lean_mass"")";"readDailyMeasure(LeanBodyMassRecord::class, ""lean_body_mass_kg"", { it.time }, { it.mass.inKilograms })"
+height_cm;CENTIMETER;BODY;LATEST;height_m;100;"discrete(.height, .meter(), key: ""height_m"", options: .mostRecent, metricKey: ""body.height"")";"readDailyMeasure(HeightRecord::class, ""height_m"", { it.time }, { it.height.inMeters })"
+waist_cm;CENTIMETER;BODY;LATEST;waist_cm;1;"discrete(.waistCircumference, .meterUnit(with: .centi), key: ""waist_cm"", options: .mostRecent, metricKey: ""body.waist"")";
+walking_heart_rate_avg;BPM;GAIT;AVERAGE;walking_hr_avg;1;"discrete(.walkingHeartRateAverage, HKUnit.count().unitDivided(by: .minute()), key: ""walking_hr_avg"")";
+walking_speed;METER_PER_SECOND;GAIT;AVERAGE;walking_speed_mps;1;"discrete(.walkingSpeed, HKUnit.meter().unitDivided(by: .second()), key: ""walking_speed_mps"")";
+walking_step_length_cm;CENTIMETER;GAIT;AVERAGE;walking_step_length_m;100;"discrete(.walkingStepLength, .meter(), key: ""walking_step_length_m"")";
+walking_asymmetry_pct;PERCENT;GAIT;AVERAGE;walking_asymmetry_percent;1;"discrete(.walkingAsymmetryPercentage, .percent(), key: ""walking_asymmetry_percent"", scale: 100)";
+walking_double_support_pct;PERCENT;GAIT;AVERAGE;walking_double_support_percent;1;"discrete(.walkingDoubleSupportPercentage, .percent(), key: ""walking_double_support_percent"", scale: 100)";
+stair_ascent_speed;METER_PER_SECOND;GAIT;AVERAGE;stair_ascent_speed_mps;1;"discrete(.stairAscentSpeed, HKUnit.meter().unitDivided(by: .second()), key: ""stair_ascent_speed_mps"")";
+stair_descent_speed;METER_PER_SECOND;GAIT;AVERAGE;stair_descent_speed_mps;1;"discrete(.stairDescentSpeed, HKUnit.meter().unitDivided(by: .second()), key: ""stair_descent_speed_mps"")";
+six_minute_walk_distance_m;METER;GAIT;LATEST;six_minute_walk_distance_m;1;"discrete(.sixMinuteWalkTestDistance, .meter(), key: ""six_minute_walk_distance_m"", options: .mostRecent)";
+walking_steadiness_pct;PERCENT;GAIT;LATEST;walking_steadiness_percent;1;"discrete(.appleWalkingSteadiness, .percent(), key: ""walking_steadiness_percent"", options: .mostRecent, scale: 100)";
+sleep_minutes;MINUTE;SLEEP;SUM;sleep_minutes;1;sleepAnalysis;SleepSessionRecord
+sleep_core_minutes;MINUTE;SLEEP;SUM;sleep_core_minutes;1;sleepAnalysis;SleepSessionRecord
+sleep_deep_minutes;MINUTE;SLEEP;SUM;sleep_deep_minutes;1;sleepAnalysis;SleepSessionRecord
+sleep_rem_minutes;MINUTE;SLEEP;SUM;sleep_rem_minutes;1;sleepAnalysis;SleepSessionRecord
+sleep_awake_minutes;MINUTE;SLEEP;SUM;sleep_awake_minutes;1;sleepAnalysis;SleepSessionRecord
+water_ml;MILLILITER;NUTRITION_INTAKE;SUM;dietary_water_ml;1;"cumulative(.dietaryWater, .literUnit(with: .milli), key: ""dietary_water_ml"")";"put(date, ""dietary_water_ml"", values[HydrationRecord.VOLUME_TOTAL]?.inMilliliters)"
+intake_energy_kcal;KCAL;NUTRITION_INTAKE;SUM;intake_energy_kcal;1;"cumulative(.dietaryEnergyConsumed, .kilocalorie(), key: ""intake_energy_kcal"")";"put(date, ""intake_energy_kcal"", values[NutritionRecord.ENERGY_TOTAL]?.inKilocalories)"
+intake_protein_g;GRAM;NUTRITION_INTAKE;SUM;intake_protein_g;1;"cumulative(.dietaryProtein, .gram(), key: ""intake_protein_g"")";"put(date, ""intake_protein_g"", values[NutritionRecord.PROTEIN_TOTAL]?.inGrams)"
+intake_total_carbohydrate_g;GRAM;NUTRITION_INTAKE;SUM;intake_total_carbohydrate_g;1;"cumulative(.dietaryCarbohydrates, .gram(), key: ""intake_total_carbohydrate_g"")";"put(date, ""intake_total_carbohydrate_g"", values[NutritionRecord.TOTAL_CARBOHYDRATE_TOTAL]?.inGrams)"
+intake_total_fat_g;GRAM;NUTRITION_INTAKE;SUM;intake_total_fat_g;1;"cumulative(.dietaryFatTotal, .gram(), key: ""intake_total_fat_g"")";"put(date, ""intake_total_fat_g"", values[NutritionRecord.TOTAL_FAT_TOTAL]?.inGrams)"
+intake_saturated_fat_g;GRAM;NUTRITION_INTAKE;SUM;intake_saturated_fat_g;1;"cumulative(.dietaryFatSaturated, .gram(), key: ""intake_saturated_fat_g"")";"put(date, ""intake_saturated_fat_g"", values[NutritionRecord.SATURATED_FAT_TOTAL]?.inGrams)"
+intake_monounsaturated_fat_g;GRAM;NUTRITION_INTAKE;SUM;intake_monounsaturated_fat_g;1;"cumulative(.dietaryFatMonounsaturated, .gram(), key: ""intake_monounsaturated_fat_g"")";"put(date, ""intake_monounsaturated_fat_g"", values[NutritionRecord.MONOUNSATURATED_FAT_TOTAL]?.inGrams)"
+intake_polyunsaturated_fat_g;GRAM;NUTRITION_INTAKE;SUM;intake_polyunsaturated_fat_g;1;"cumulative(.dietaryFatPolyunsaturated, .gram(), key: ""intake_polyunsaturated_fat_g"")";"put(date, ""intake_polyunsaturated_fat_g"", values[NutritionRecord.POLYUNSATURATED_FAT_TOTAL]?.inGrams)"
+intake_dietary_fiber_g;GRAM;NUTRITION_INTAKE;SUM;intake_dietary_fiber_g;1;"cumulative(.dietaryFiber, .gram(), key: ""intake_dietary_fiber_g"")";"put(date, ""intake_dietary_fiber_g"", values[NutritionRecord.DIETARY_FIBER_TOTAL]?.inGrams)"
+intake_sugar_g;GRAM;NUTRITION_INTAKE;SUM;intake_sugar_g;1;"cumulative(.dietarySugar, .gram(), key: ""intake_sugar_g"")";"put(date, ""intake_sugar_g"", values[NutritionRecord.SUGAR_TOTAL]?.inGrams)"
+intake_cholesterol_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_cholesterol_mg;1;"cumulative(.dietaryCholesterol, .gramUnit(with: .milli), key: ""intake_cholesterol_mg"")";"put(date, ""intake_cholesterol_mg"", values[NutritionRecord.CHOLESTEROL_TOTAL]?.inMilligrams)"
+intake_caffeine_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_caffeine_mg;1;"cumulative(.dietaryCaffeine, .gramUnit(with: .milli), key: ""intake_caffeine_mg"")";"put(date, ""intake_caffeine_mg"", values[NutritionRecord.CAFFEINE_TOTAL]?.inMilligrams)"
+intake_sodium_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_sodium_mg;1;"cumulative(.dietarySodium, .gramUnit(with: .milli), key: ""intake_sodium_mg"")";"put(date, ""intake_sodium_mg"", values[NutritionRecord.SODIUM_TOTAL]?.inMilligrams)"
+intake_potassium_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_potassium_mg;1;"cumulative(.dietaryPotassium, .gramUnit(with: .milli), key: ""intake_potassium_mg"")";"put(date, ""intake_potassium_mg"", values[NutritionRecord.POTASSIUM_TOTAL]?.inMilligrams)"
+intake_calcium_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_calcium_mg;1;"cumulative(.dietaryCalcium, .gramUnit(with: .milli), key: ""intake_calcium_mg"")";"put(date, ""intake_calcium_mg"", values[NutritionRecord.CALCIUM_TOTAL]?.inMilligrams)"
+intake_magnesium_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_magnesium_mg;1;"cumulative(.dietaryMagnesium, .gramUnit(with: .milli), key: ""intake_magnesium_mg"")";"put(date, ""intake_magnesium_mg"", values[NutritionRecord.MAGNESIUM_TOTAL]?.inMilligrams)"
+intake_phosphorus_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_phosphorus_mg;1;"cumulative(.dietaryPhosphorus, .gramUnit(with: .milli), key: ""intake_phosphorus_mg"")";"put(date, ""intake_phosphorus_mg"", values[NutritionRecord.PHOSPHORUS_TOTAL]?.inMilligrams)"
+intake_iron_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_iron_mg;1;"cumulative(.dietaryIron, .gramUnit(with: .milli), key: ""intake_iron_mg"")";"put(date, ""intake_iron_mg"", values[NutritionRecord.IRON_TOTAL]?.inMilligrams)"
+intake_zinc_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_zinc_mg;1;"cumulative(.dietaryZinc, .gramUnit(with: .milli), key: ""intake_zinc_mg"")";"put(date, ""intake_zinc_mg"", values[NutritionRecord.ZINC_TOTAL]?.inMilligrams)"
+intake_copper_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_copper_mg;1;"cumulative(.dietaryCopper, .gramUnit(with: .milli), key: ""intake_copper_mg"")";"put(date, ""intake_copper_mg"", values[NutritionRecord.COPPER_TOTAL]?.inMilligrams)"
+intake_manganese_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_manganese_mg;1;"cumulative(.dietaryManganese, .gramUnit(with: .milli), key: ""intake_manganese_mg"")";"put(date, ""intake_manganese_mg"", values[NutritionRecord.MANGANESE_TOTAL]?.inMilligrams)"
+intake_chloride_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_chloride_mg;1;"cumulative(.dietaryChloride, .gramUnit(with: .milli), key: ""intake_chloride_mg"")";"put(date, ""intake_chloride_mg"", values[NutritionRecord.CHLORIDE_TOTAL]?.inMilligrams)"
+intake_thiamin_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_thiamin_mg;1;"cumulative(.dietaryThiamin, .gramUnit(with: .milli), key: ""intake_thiamin_mg"")";"put(date, ""intake_thiamin_mg"", values[NutritionRecord.THIAMIN_TOTAL]?.inMilligrams)"
+intake_riboflavin_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_riboflavin_mg;1;"cumulative(.dietaryRiboflavin, .gramUnit(with: .milli), key: ""intake_riboflavin_mg"")";"put(date, ""intake_riboflavin_mg"", values[NutritionRecord.RIBOFLAVIN_TOTAL]?.inMilligrams)"
+intake_niacin_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_niacin_mg;1;"cumulative(.dietaryNiacin, .gramUnit(with: .milli), key: ""intake_niacin_mg"")";"put(date, ""intake_niacin_mg"", values[NutritionRecord.NIACIN_TOTAL]?.inMilligrams)"
+intake_pantothenic_acid_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_pantothenic_acid_mg;1;"cumulative(.dietaryPantothenicAcid, .gramUnit(with: .milli), key: ""intake_pantothenic_acid_mg"")";"put(date, ""intake_pantothenic_acid_mg"", values[NutritionRecord.PANTOTHENIC_ACID_TOTAL]?.inMilligrams)"
+intake_biotin_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_biotin_mcg;1;"cumulative(.dietaryBiotin, .gramUnit(with: .micro), key: ""intake_biotin_mcg"")";"put(date, ""intake_biotin_mcg"", values[NutritionRecord.BIOTIN_TOTAL]?.inMicrograms)"
+intake_folate_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_folate_mcg;1;"cumulative(.dietaryFolate, .gramUnit(with: .micro), key: ""intake_folate_mcg"")";"put(date, ""intake_folate_mcg"", values[NutritionRecord.FOLATE_TOTAL]?.inMicrograms)"
+intake_iodine_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_iodine_mcg;1;"cumulative(.dietaryIodine, .gramUnit(with: .micro), key: ""intake_iodine_mcg"")";"put(date, ""intake_iodine_mcg"", values[NutritionRecord.IODINE_TOTAL]?.inMicrograms)"
+intake_selenium_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_selenium_mcg;1;"cumulative(.dietarySelenium, .gramUnit(with: .micro), key: ""intake_selenium_mcg"")";"put(date, ""intake_selenium_mcg"", values[NutritionRecord.SELENIUM_TOTAL]?.inMicrograms)"
+intake_chromium_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_chromium_mcg;1;"cumulative(.dietaryChromium, .gramUnit(with: .micro), key: ""intake_chromium_mcg"")";"put(date, ""intake_chromium_mcg"", values[NutritionRecord.CHROMIUM_TOTAL]?.inMicrograms)"
+intake_molybdenum_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_molybdenum_mcg;1;"cumulative(.dietaryMolybdenum, .gramUnit(with: .micro), key: ""intake_molybdenum_mcg"")";"put(date, ""intake_molybdenum_mcg"", values[NutritionRecord.MOLYBDENUM_TOTAL]?.inMicrograms)"
+intake_vitamin_a_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_vitamin_a_mcg;1;"cumulative(.dietaryVitaminA, .gramUnit(with: .micro), key: ""intake_vitamin_a_mcg"")";"put(date, ""intake_vitamin_a_mcg"", values[NutritionRecord.VITAMIN_A_TOTAL]?.inMicrograms)"
+intake_vitamin_b6_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_vitamin_b6_mg;1;"cumulative(.dietaryVitaminB6, .gramUnit(with: .milli), key: ""intake_vitamin_b6_mg"")";"put(date, ""intake_vitamin_b6_mg"", values[NutritionRecord.VITAMIN_B6_TOTAL]?.inMilligrams)"
+intake_vitamin_b12_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_vitamin_b12_mcg;1;"cumulative(.dietaryVitaminB12, .gramUnit(with: .micro), key: ""intake_vitamin_b12_mcg"")";"put(date, ""intake_vitamin_b12_mcg"", values[NutritionRecord.VITAMIN_B12_TOTAL]?.inMicrograms)"
+intake_vitamin_c_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_vitamin_c_mg;1;"cumulative(.dietaryVitaminC, .gramUnit(with: .milli), key: ""intake_vitamin_c_mg"")";"put(date, ""intake_vitamin_c_mg"", values[NutritionRecord.VITAMIN_C_TOTAL]?.inMilligrams)"
+intake_vitamin_d_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_vitamin_d_mcg;1;"cumulative(.dietaryVitaminD, .gramUnit(with: .micro), key: ""intake_vitamin_d_mcg"")";"put(date, ""intake_vitamin_d_mcg"", values[NutritionRecord.VITAMIN_D_TOTAL]?.inMicrograms)"
+intake_vitamin_e_mg;MILLIGRAM;NUTRITION_INTAKE;SUM;intake_vitamin_e_mg;1;"cumulative(.dietaryVitaminE, .gramUnit(with: .milli), key: ""intake_vitamin_e_mg"")";"put(date, ""intake_vitamin_e_mg"", values[NutritionRecord.VITAMIN_E_TOTAL]?.inMilligrams)"
+intake_vitamin_k_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_vitamin_k_mcg;1;"cumulative(.dietaryVitaminK, .gramUnit(with: .micro), key: ""intake_vitamin_k_mcg"")";"put(date, ""intake_vitamin_k_mcg"", values[NutritionRecord.VITAMIN_K_TOTAL]?.inMicrograms)"
+intake_trans_fat_g;GRAM;NUTRITION_INTAKE;SUM;intake_trans_fat_g;1;;"put(date, ""intake_trans_fat_g"", values[NutritionRecord.TRANS_FAT_TOTAL]?.inGrams)"
+intake_unsaturated_fat_g;GRAM;NUTRITION_INTAKE;SUM;intake_unsaturated_fat_g;1;;"put(date, ""intake_unsaturated_fat_g"", values[NutritionRecord.UNSATURATED_FAT_TOTAL]?.inGrams)"
+intake_folic_acid_mcg;MICROGRAM;NUTRITION_INTAKE;SUM;intake_folic_acid_mcg;1;;"put(date, ""intake_folic_acid_mcg"", values[NutritionRecord.FOLIC_ACID_TOTAL]?.inMicrograms)"
+intake_energy_from_fat_kcal;KCAL;NUTRITION_INTAKE;SUM;intake_energy_from_fat_kcal;1;;"put(date, ""intake_energy_from_fat_kcal"", values[NutritionRecord.ENERGY_FROM_FAT_TOTAL]?.inKilocalories)"
+blood_pressure_systolic;MMHG;VITAL;AVERAGE;blood_pressure_systolic;1;"discrete(.bloodPressureSystolic, .millimeterOfMercury(), key: ""blood_pressure_systolic"")";"readDailyMeasure(BloodPressureRecord::class, ""blood_pressure_systolic"", { it.time }, { it.systolic.inMillimetersOfMercury })"
+blood_pressure_diastolic;MMHG;VITAL;AVERAGE;blood_pressure_diastolic;1;"discrete(.bloodPressureDiastolic, .millimeterOfMercury(), key: ""blood_pressure_diastolic"")";"readDailyMeasure(BloodPressureRecord::class, ""blood_pressure_diastolic"", { it.time }, { it.diastolic.inMillimetersOfMercury })"
+blood_glucose_avg;MG_PER_DL;VITAL;AVERAGE;blood_glucose_avg;1;"discrete(.bloodGlucose, HKUnit(from: ""mg/dL""), key: ""blood_glucose_avg"")";"readDailyMeasure(BloodGlucoseRecord::class, ""blood_glucose_avg"", { it.time }, { it.level.inMilligramsPerDeciliter })"
+body_temperature_c;CELSIUS;VITAL;AVERAGE;body_temperature_c;1;"discrete(.bodyTemperature, .degreeCelsius(), key: ""body_temperature_c"")";"readDailyMeasure(BodyTemperatureRecord::class, ""body_temperature_c"", { it.time }, { it.temperature.inCelsius })"
+basal_body_temperature_c;CELSIUS;VITAL;AVERAGE;basal_body_temperature_c;1;"discrete(.basalBodyTemperature, .degreeCelsius(), key: ""basal_body_temperature_c"")";"readDailyMeasure(BasalBodyTemperatureRecord::class, ""basal_body_temperature_c"", { it.time }, { it.temperature.inCelsius })"
+heart_rate_variability_rmssd;MILLISECOND;VITAL;AVERAGE;heart_rate_variability_rmssd;1;;"readDailyMeasure(HeartRateVariabilityRmssdRecord::class, ""heart_rate_variability_rmssd"", { it.time }, { it.heartRateVariabilityMillis })"
+total_distance_m;METER;ACTIVITY;SUM;total_distance_m;1;;"put(date, ""total_distance_m"", values[DistanceRecord.DISTANCE_TOTAL]?.inMeters)"
+total_energy_kcal;KCAL;ACTIVITY;SUM;total_energy_kcal;1;;"put(date, ""total_energy_kcal"", values[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories)"
+elevation_gain_m;METER;ACTIVITY;SUM;elevation_gain_m;1;;"put(date, ""elevation_gain_m"", values[ElevationGainedRecord.ELEVATION_GAINED_TOTAL]?.inMeters)"
+body_water_kg;KILOGRAM;BODY;LATEST;body_water_kg;1;;"readDailyMeasure(BodyWaterMassRecord::class, ""body_water_kg"", { it.time }, { it.mass.inKilograms })"
+bone_mass_kg;KILOGRAM;BODY;LATEST;bone_mass_kg;1;;"readDailyMeasure(BoneMassRecord::class, ""bone_mass_kg"", { it.time }, { it.mass.inKilograms })"
+running_stride_m;METER;ACTIVITY;AVERAGE;running_stride_m;1;"discrete(.runningStrideLength, .meter(), key: ""running_stride_m"")";
+running_contact_ms;MILLISECOND;ACTIVITY;AVERAGE;running_contact_ms;1;"discrete(.runningGroundContactTime, .secondUnit(with: .milli), key: ""running_contact_ms"")";
+running_oscillation_cm;CENTIMETER;ACTIVITY;AVERAGE;running_oscillation_cm;1;"discrete(.runningVerticalOscillation, .meterUnit(with: .centi), key: ""running_oscillation_cm"")";
+cycling_ftp_w;WATT;ACTIVITY;LATEST;cycling_ftp_w;1;"discrete(.cyclingFunctionalThresholdPower, .watt(), key: ""cycling_ftp_w"", options: .mostRecent)";
+workout_effort;LEVEL;ACTIVITY;AVERAGE;workout_effort;1;"discrete(.workoutEffortScore, .appleEffortScore(), key: ""workout_effort"")";
+estimated_workout_effort;LEVEL;ACTIVITY;AVERAGE;estimated_workout_effort;1;"discrete(.estimatedWorkoutEffortScore, .appleEffortScore(), key: ""estimated_workout_effort"")";
+water_temperature_c;CELSIUS;ACTIVITY;AVERAGE;water_temperature_c;1;"discrete(.waterTemperature, .degreeCelsius(), key: ""water_temperature_c"")";
+underwater_depth_m;METER;ACTIVITY;AVERAGE;underwater_depth_m;1;"discrete(.underwaterDepth, .meter(), key: ""underwater_depth_m"")";
+move_minutes;MINUTE;ACTIVITY;SUM;move_minutes;1;"cumulative(.appleMoveTime, .minute(), key: ""move_minutes"")";
+downhill_distance_m;METER;ACTIVITY;SUM;downhill_distance_m;1;"cumulative(.distanceDownhillSnowSports, .meter(), key: ""downhill_distance_m"")";
+falls_count;COUNT;ACTIVITY;SUM;falls_count;1;"cumulative(.numberOfTimesFallen, .count(), key: ""falls_count"")";
+uv_index;LEVEL;ACTIVITY;AVERAGE;uv_index;1;"discrete(.uvExposure, .count(), key: ""uv_index"")";
+power_avg;WATT;ACTIVITY;AVERAGE;power_avg;1;;"put(date, ""power_avg"", values[PowerRecord.POWER_AVG]?.inWatts)"
+power_max;WATT;ACTIVITY;MAXIMUM;power_max;1;;"put(date, ""power_max"", values[PowerRecord.POWER_MAX]?.inWatts)"
+speed_avg;METER_PER_SECOND;ACTIVITY;AVERAGE;speed_avg;1;;"put(date, ""speed_avg"", values[SpeedRecord.SPEED_AVG]?.inMetersPerSecond)"
+speed_max;METER_PER_SECOND;ACTIVITY;MAXIMUM;speed_max;1;;"put(date, ""speed_max"", values[SpeedRecord.SPEED_MAX]?.inMetersPerSecond)"
+steps_cadence_avg;STEPS_PER_MINUTE;ACTIVITY;AVERAGE;steps_cadence_avg;1;;"put(date, ""steps_cadence_avg"", values[StepsCadenceRecord.RATE_AVG])"
+steps_cadence_max;STEPS_PER_MINUTE;ACTIVITY;MAXIMUM;steps_cadence_max;1;;"put(date, ""steps_cadence_max"", values[StepsCadenceRecord.RATE_MAX])"
+cycling_cadence_avg;RPM;ACTIVITY;AVERAGE;cycling_cadence_avg;1;;"put(date, ""cycling_cadence_avg"", values[CyclingPedalingCadenceRecord.RPM_AVG])"
+cycling_cadence_max;RPM;ACTIVITY;MAXIMUM;cycling_cadence_max;1;;"put(date, ""cycling_cadence_max"", values[CyclingPedalingCadenceRecord.RPM_MAX])"
+afib_burden_percent;PERCENT;VITAL;LATEST;afib_burden_percent;1;"discrete(.atrialFibrillationBurden, .percent(), key: ""afib_burden_percent"", options: .mostRecent, scale: 100)";
+sound_reduction_db;DBA;VITAL;LATEST;sound_reduction_db;1;"discrete(.environmentalSoundReduction, .decibelAWeightedSoundPressureLevel(), key: ""sound_reduction_db"", options: .mostRecent)";
+blood_alcohol_percent;PERCENT;VITAL;LATEST;blood_alcohol_percent;1;"discrete(.bloodAlcoholContent, .percent(), key: ""blood_alcohol_percent"", options: .mostRecent, scale: 100)";
+skin_conductance_us;MICROSIEMENS;VITAL;AVERAGE;skin_conductance_us;1;"discrete(.electrodermalActivity, .siemenUnit(with: .micro), key: ""skin_conductance_us"")";
+environment_audio_dba;DBA;VITAL;LATEST;environment_audio_dba;1;"discrete(.environmentalAudioExposure, .decibelAWeightedSoundPressureLevel(), key: ""environment_audio_dba"", options: .mostRecent)";
+headphone_audio_dba;DBA;VITAL;LATEST;headphone_audio_dba;1;"discrete(.headphoneAudioExposure, .decibelAWeightedSoundPressureLevel(), key: ""headphone_audio_dba"", options: .mostRecent)";
+fev1_l;LITER;VITAL;LATEST;fev1_l;1;"discrete(.forcedExpiratoryVolume1, .liter(), key: ""fev1_l"", options: .mostRecent)";
+fvc_l;LITER;VITAL;LATEST;fvc_l;1;"discrete(.forcedVitalCapacity, .liter(), key: ""fvc_l"", options: .mostRecent)";
+peak_flow_l_min;LITER_PER_MINUTE;VITAL;LATEST;peak_flow_l_min;1;"discrete(.peakExpiratoryFlowRate, HKUnit.liter().unitDivided(by: .minute()), key: ""peak_flow_l_min"", options: .mostRecent)";
+perfusion_index_percent;PERCENT;VITAL;AVERAGE;perfusion_index_percent;1;"discrete(.peripheralPerfusionIndex, .percent(), key: ""perfusion_index_percent"", scale: 100)";
+inhaler_uses;COUNT;VITAL;SUM;inhaler_uses;1;"cumulative(.inhalerUsage, .count(), key: ""inhaler_uses"")";
+insulin_iu;INTERNATIONAL_UNIT;VITAL;SUM;insulin_iu;1;"cumulative(.insulinDelivery, .internationalUnit(), key: ""insulin_iu"")";
+nike_fuel;COUNT;ACTIVITY;SUM;nike_fuel;1;"cumulative(.nikeFuel, .count(), key: ""nike_fuel"")";
+alcoholic_drinks;COUNT;VITAL;SUM;alcoholic_drinks;1;"cumulative(.numberOfAlcoholicBeverages, .count(), key: ""alcoholic_drinks"")";
+mindfulness_minutes;MINUTE;VITAL;SUM;mindfulness_minutes;1;;"put(date, ""mindfulness_minutes"", values[MindfulnessSessionRecord.MINDFULNESS_DURATION_TOTAL]?.toMillis()?.div(60000.0))"
+skin_temperature_delta_c;CELSIUS;VITAL;AVERAGE;skin_temperature_delta_c;1;;"put(date, ""skin_temperature_delta_c"", values[SkinTemperatureRecord.TEMPERATURE_DELTA_AVG]?.inCelsius)"
+wheelchair_pushes;COUNT;ACTIVITY;SUM;wheelchair_pushes;1;"cumulative(.pushCount, .count(), key: ""wheelchair_pushes"")";"put(date, ""wheelchair_pushes"", values[WheelchairPushesRecord.COUNT_TOTAL])"
