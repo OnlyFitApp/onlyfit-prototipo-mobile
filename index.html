@@ -678,6 +678,9 @@ h1,h2,h3,p,ul{margin:0}
 .egico{width:34px;height:34px;margin-bottom:14px;color:var(--g1)}
 .vtools{display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:48px;gap:12px}.vtools>span{font-size:13px;color:var(--mute)}.vtools .fbt{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--ink2)}.vtools .fbt svg{width:22px;height:22px;stroke-width:1.8}.vtools .fbt.on{color:var(--on)}.vit .vkind{font-size:11px;line-height:1.4;color:var(--mute);margin-bottom:4px}.vit .name{overflow-wrap:anywhere}.vit .grid2{align-items:stretch}.vit .grid2>button .name{font-size:15px;line-height:1.45}.vit{padding-top:8px}.vit .h2:first-child{padding-top:0}
 .vmedia{position:relative;background-size:cover;background-position:center}.vback{position:absolute;top:54px;left:8px;width:44px;height:44px;display:grid;place-items:center;color:white;background:none;border:0;border-radius:0}.vback svg{width:25px;height:25px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.vmedia-caption{margin-top:auto;padding:72px 20px 40px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:white}.vmedia-caption p{margin:8px 0 0}
+.rhmain time,.rhstamp{font:600 13px Sora;color:var(--ink2);font-variant-numeric:tabular-nums}.rhrow,.rhmain,.rhopt{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px}.rhmain{flex:1;font-size:15px;font-weight:600}.rhmain small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:3px}.rhact,.rhsheet .cpf button{display:grid;place-items:center;width:42px;height:42px;color:var(--ink2)}.rhact.rhon,.rhmain svg,.rhopt svg{color:var(--qp)}.rhrow+.rhrow,.rhopt+.rhopt{border-top:1px solid var(--line)}.rhopt,.rhfull{width:100%;justify-content:space-between}.rhsheet{max-height:82%;overflow:auto}.rhsheet p{color:var(--mute);line-height:1.5}.rhin{width:100%;padding:14px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;font-size:18px}.rhtime{font:600 44px Sora;text-align:center;padding:24px}
+.rhsheet label:not([hidden]){display:block;font-size:14px;color:var(--ink2);margin:10px 0}.rhsheet label .rhin{display:block;margin-top:5px;color:var(--ink);font-size:16px}.rhsheet [data-a=createR]{color:var(--qp);font-weight:650}
+.rhmain{min-width:0;gap:9px;flex-wrap:wrap;row-gap:2px}.rhname{overflow-wrap:anywhere}.rhmain small{margin:0 0 0 auto;color:var(--ink2);font-variant-numeric:tabular-nums}.rhrow{gap:3px;min-height:51px}.rhmain{min-height:51px}.rhpin{padding:0 12px 11px}.rhpin .qbar{margin:0}.rhpin .rhmain small{font-size:14px}.rhins,.rhcap,.rhins span,.rhsleep{display:flex;align-items:center;gap:9px}.rhins{width:calc(100% - 24px);margin:0 12px;padding:13px 14px;border-radius:16px;background:linear-gradient(105deg,rgba(44,180,152,.14),rgba(76,137,188,.10));font-size:14px}.rhins span{font-weight:700}.rhins svg{color:var(--qp);width:18px}.rhins b{margin-left:auto;color:var(--ink2);font-size:13px;font-weight:500}.rhcap{justify-content:space-between;margin:2px 16px;font:600 16px Sora}.rhcap button{min-height:44px;font:600 14px Manrope;color:var(--qp)}.rhfocus{padding:18px;background:linear-gradient(130deg,rgba(44,180,152,.14),rgba(76,137,188,.1));border-radius:16px;margin:12px 0}.rhfocus strong{display:block;font:600 34px Sora;margin:6px 0}.rhfocus p{margin-bottom:0}.rhsleep{min-height:36px;font-size:14px}.rhsleep b{width:34px}.rhsleep .qbar,.rhsleep span{flex:1;margin:0}.rhsheet h3{font-size:17px;margin:16px 0 0}.rhsheet p{margin:8px 0}.rhmain time{font-size:12px}
 </style>
 </head>
 <body>
@@ -1204,19 +1207,145 @@ function mus(s){
 /* Protocolos e Nutrição: hora, nome, tipo, ícone. Por dia, uma letra por item: o feito, n não feito, p programado */
 const PN={pro:{T:'Protocolos',img:'pro',l:[['07:00','Alongar ao acordar','Protocolo','bell'],['10:00','Beber água','2000 ml','drop'],['22:00','Desligar as telas','Protocolo','bell']],w:[['ooo','oon','','nnn','ooo','ono','opp'],['ppp','ppp','ppp','ppp','ppp','','']]},
 nut:{T:'Nutrição',img:'nut',l:[['07:30','Café da manhã','Plano alimentar','salad'],['08:00','Creatina','Suplementação','pill'],['12:30','Almoço','Plano alimentar','salad'],['19:30','Jantar','Plano alimentar','salad']],w:[['oooo','oono','','nonn','oooo','ooon','oopp'],['pppp','','pppp','pppp','pppp','','']]}};
+const routineSeed=[
+ ['07:00','Sono','watch',8,'h',7.5],
+ ['07:30','Alongamento','bell',1,'',1],
+ ['08:00','Suplementação','pill',1,'',1],
+ ['08:30','Luz natural','sun',20,'min',20],
+ ['09:00','Meditação','waves',10,'min',10],
+ ['10:00','Hidratação','drop',2000,'ml',1250],
+ ['12:00','Pausa visual','eye',3,'pausas',1],
+ ['14:00','Estudo','timer',2,'sessões',1],
+ ['17:00','Leitura','file',20,'páginas',12],
+ ['19:00','Disposição','pulse',1,'nota',null],
+ ['21:00','Diário','pen',1,'',0],
+ ['22:00','Desligar as telas','bell',1,'',0]
+];
+const rhChoices=[
+ ['Saúde e rotina',['Caminhada ao sol','min'],['Cuidados pessoais','vezes']],
+ ['Recuperação e performance',['Sauna','min'],['Mobilidade','min']],
+ ['Bem-estar mental',['Respiração guiada','min'],['Gratidão','registros']],
+ ['Foco e vida digital',['Foco profundo','min'],['Tempo sem celular','min']]
+];
+function routine(s){
+  return s.routine??=routineSeed.map(([time,name,icon,target,unit,value])=>({time,name,icon:icon==='sun'?'compass':icon,target,unit,value}))
+}
+const routineDone=h=>h.value!=null&&h.value>=h.target;
+const routineText=h=>h.unit==='nota'?(h.value==null?'Avaliar':h.value+' / 10'):h.unit?(h.unit==='h'?Math.floor(h.value)+'h'+String(Math.round(h.value%1*60)).padStart(2,'0'):String(h.value).replace('.',','))+' de '+h.target+' '+h.unit:routineDone(h)?'Feito':'Pendente';
+function routineHome(s,head,graph,total,week){
+ const past=week.slice(0,6).filter(d=>d.items.length);
+ const perfect=past.filter(d=>d.items.every(j=>j[4]==='ok'));
+ const hits=past.reduce((n,d)=>n+d.items.filter(j=>j[4]==='ok').length,0);
+ const scheduled=past.reduce((n,d)=>n+d.items.length,0);
+ const ratio=scheduled?Math.round(hits*100/scheduled):0;
+ const misses=new Map();
+ for(const d of past)for(const [,name,,,status] of d.items)if(status!=='ok')misses.set(name,(misses.get(name)||0)+1);
+ const gap=[...misses].sort((a,b)=>b[1]-a[1])[0];
+ const note=gap?esc(gap[0])+' ficou abaixo da meta em '+gap[1]+(gap[1]===1?' dia':' dias'):perfect.length+' dias com todas as metas cumpridas';
+ const hours=v=>Math.floor(v)+'h'+String(Math.round(v*60)%60).padStart(2,'0');
+
+ const list=routine(s),pins=s.pins??=[5,0],done=list.filter(routineDone).length;
+ const act=(a,i='')=>'data-a="'+a+'" data-x="'+i+'"';
+ const bars=['Manhã','Tarde','Noite'].map((name,j)=>{
+   const items=list.filter(h=>part(h)===j),n=items.filter(routineDone).length;
+   return `<div class="qm" style="--c:var(--${QM[j][1]})"><span><b>${name}</b><em>${n} de ${items.length}</em></span><i><s style="width:${items.length?100*n/items.length:0}%"></s></i></div>`
+ }).join('');
+ function part(h){return h.time<'12:00'?0:h.time<'18:00'?1:2}
+ const top=`<button class="cbx qbd qdb" ${act('rh','stats')}><span class="cpf">Hoje<b class="sm">${done} de ${list.length} feitos</b></span><div class="qtop">${qRing(Math.round(100*done/list.length),100).replace(/<b>[^<]*<\/b><small>kcal restantes/, '<b>'+Math.round(100*done/list.length)+'%</b><small>concluído')}${bars?'<div class="qmac">'+bars+'</div>':''}</div></button>`;
+ function entry(i,pinned){
+   const h=list[i],yes=routineDone(h);
+   const label=i===0?hours(h.value)+' de '+h.target+'h':routineText(h);
+   const time=pinned?'':'<time>'+h.time+'</time>';
+   const action=yes?'toggle':h.unit===''?'toggle':h.unit==='min'||i===7?'timer':'entry';
+   return `<div class="rhrow"><button class="rhmain" ${act('detailR',i)}>${time}<span class="rhname">${esc(h.name)}</span><small>${label}</small></button><button class="rhact ${yes?'rhon':''}" aria-label="${yes&&h.unit?'Editar':yes?'Desfazer':action==='timer'?'Iniciar':'Registrar'} ${esc(h.name)}" ${act(yes&&h.unit?'entryR':action+'R',i)}>${I(yes?'check':action==='timer'?'play':h.unit?'plus':'right')}</button></div>`
+ }
+ const featured=pins.map(i=>i===5?`<div class="cbx qag"><button class="cpf rhfull" ${act('detailR',5)}>Hidratação<b class="sm">${qL(list[5].value/1000)} de 2 L</b></button><div class="qcp">${Array.from({length:8},(_,n)=>`<button ${act('glassR',n)} aria-label="Copo ${n+1} de 250 ml" aria-pressed="${list[5].value>n*250}">${qCup(list[5].value>n*250)}</button>`).join('')}</div></div>`:`<div class="cbx rhpin">${entry(i,true)}<i class="qbar"><s style="width:${Math.min(100,list[i].value/list[i].target*100)}%"></s></i></div>`).join('');
+ const insight=`<button class="rhins" data-a="rh" data-x="insights"><span>${I('pulse')} Insights</span><b>${ratio}% até ontem</b>${I('right')}</button>`;
+ const rows=['Manhã','Tarde','Noite'].map((t,j)=>{
+   const items=list.map((h,i)=>i).filter(i=>part(list[i])===j&&!pins.includes(i)).sort((a,b)=>list[a].time.localeCompare(list[b].time)).map(i=>entry(i)).join('');
+   return items?`<div class="cbx"><div class="cpf">${t}</div>${items}</div>`:''
+ }).join('');
+ const sheet=s.sheet;
+ let content='',title='';
+ const option=(label,a,x,icon='right')=>`<button class="rhopt" ${act(a,x)}>${label}${I(icon)}</button>`;
+ if(sheet){
+   const i=sheet.idx,h=list[i];
+   switch(sheet.t){
+   case 'insights':
+    title='Insights';
+    content=`<div class="rhfocus"><small>Dias encerrados · esta semana</small><strong>${ratio}%</strong><b>${hits} de ${scheduled} hábitos concluídos</b><p>${note}.</p></div><h3>Hoje</h3><p>${done} de ${list.length} hábitos concluídos. ${list[5].value>=2000?'Meta de hidratação atingida.':'Faltam '+(2000-list[5].value)+' ml para a meta de água.'}</p>`+option('Ver desempenho por dia','rh','stats')+option('Ver histórico de sono','rh','sleep');
+    break;
+   case 'sleep':{
+    title='Histórico de sono';
+    const sleep=[7,7.5,8,6.5,8.25,8,list[0].value];
+    content=`<div class="rhfocus"><small>Média de 7 noites · exemplo</small><strong>${hours(sleep.reduce((a,b)=>a+b,0)/7)}</strong><b>${sleep.filter(v=>v>=8).length} noites com a meta atingida</b></div>`+sleep.map((v,j)=>`<div class="rhsleep"><b>${week[j].day}</b><i class="qbar"><s style="width:${Math.min(100,v*10)}%"></s></i>${hours(v)}</div>`).join('')+option('Editar sono de hoje','entryR',0,'pen');
+    break}
+   case 'stats':
+    title='Constância';
+    content=`<div class="cpf">Semana até agora<b class="sm">${total}</b></div>${graph}`+week.map(d=>`<div class="rhsleep"><b>${d.day}</b><span></span>${d.items.length?d.items.filter(j=>j[4]==='ok').length+' de '+d.items.length:'Sem metas'}</div>`).join('')+option('Insights','rh','insights','pulse');break;
+   case 'pins':
+    title='Destaques · '+pins.length+' de 2';content=list.map((a,n)=>option(esc(a.name),'pinR',n,pins.includes(n)?'check':'plus')).join('');break;
+   case 'detail':
+    title=esc(h.name);content='<p>Hoje · '+routineText(h)+'</p>'+(i===0?option('Histórico de sono','rh','sleep','clock'):'')+option('Editar registro','entryR',i,'pen')+option(pins.includes(i)?'Retirar dos destaques':'Destacar na rotina','pinR',i,'pin')+option(h.later?'Cancelar lembrete de 15 min':'Lembrar em 15 minutos','laterR',i,'bell')+(i===5?option('Participando de 2 desafios','rh','challenges','flag'):'');break;
+   case 'challenges':
+    title='Meus desafios';content=['Hábitos saudáveis','Hidratação em equipe'].map(n=>'<div class="rhopt">'+n+'<b>'+Math.min(100,Math.round(list[5].value/20))+'%</b></div>').join('')+'<p>O mesmo registro de água atualiza os dois desafios.</p>';break;
+   case 'entry':
+    title=esc(h.name);content=h.unit?'<p>'+(h.unit==='nota'?'Disposição de 1 a 10':i===7?'Minutos de estudo · mínimo de 25 por sessão':'Total do dia em '+h.unit)+'</p><input class="rhin" type="number" min="'+(h.unit==='nota'?1:0)+'" max="'+(h.unit==='nota'?10:i===0?24:99999)+'" step="'+(i===0?'0.01':'1')+'" required value="'+(i===7?'':h.value??'')+'">'+option('Salvar','saveR',i,'check')+option('Limpar registro','clearR',i,'undo'):option(h.value?'Desmarcar':'Marcar como feito','toggleR',i,'check');break;
+   case 'timer':
+    title=esc(h.name);content='<p>'+(i===7?'Sessão de 25 min':routineText(h))+'</p><div class="rhtime">'+routineClock(s)+'</div>'+option(s.rt.start?'Pausar':'Retomar','pauseR',i,s.rt.start?'pause':'play')+option('Encerrar e registrar','finishR',i,'check');break;
+   case 'library':
+    title='Biblioteca';content=option('Rotina de bem-estar','rh','routineList')+option('Criar protocolo','rh','new');break;
+   case 'routineList':
+    title='Rotina de bem-estar';content=list.map((h,i)=>option(esc(h.name)+' · '+h.time,'detailR',i)).join('');break;
+   case 'new':
+    title='Criar protocolo';content='<h3>Escolha um grupo</h3>'+rhChoices.map(([name],j)=>option(name,'categoryR',j)).join('')+option('Personalizado','setupR','custom','pen');break;
+   case 'category':
+    title=rhChoices[i][0];content=rhChoices[i].slice(1).map(([name],j)=>option(name,'setupR',i+'-'+(j+1))).join('')+option('Outros grupos','rh','new','left');break;
+   case 'setup':{
+    const [name,unit]=sheet.choice;
+    title='Meta de hoje';
+    content=`<label>Hábito<input class="rhin" required maxlength="45" value="${name}" placeholder="Nome do hábito"></label><label>Medida<select class="rhin">${['min','vezes','páginas','registros','ml','Sim ou não'].map(u=>'<option '+(unit===u?'selected':'')+'>'+u+'</option>').join('')}</select></label><label>Meta<input class="rhin" type="number" required min="1" max="99999" value="1"></label><label>Horário<input class="rhin" type="time" required value="09:00"></label>`+option('Adicionar à rotina','createR','','check')+option('Voltar aos grupos','rh','new','left');break}
+   case 'models':case 'ai':
+    title=sheet.t==='ai'?'Criar com IA':'Modelos';content='<p>'+(sheet.t==='ai'?'Simulação · escolha uma sugestão':'Escolha um modelo para hoje')+'</p>'+['Respiração guiada','Gratidão','Foco profundo'].map((n,j)=>option(n,'addR',j,'plus')).join('');break;
+   default:title='Adicionar em Protocolos';content=option('Biblioteca','rh','library','list')+option('Criar protocolo','rh','new','pen')+option('Explorar modelos','rh','models','grid')+option('Criar com IA','rh','ai','crown')
+   }
+ }
+ const overlay=sheet?`<div class="scrim" data-a="close"></div><div class="sheet rhsheet"><div class="grab"></div><div class="cpf">${title}<button data-a="close" aria-label="Fechar">${I('x')}</button></div>${content}</div>`:'';
+ return `<div class="app"><div class="ctop">${bkM}Protocolos<button style="margin-left:auto;color:var(--qp)" data-a="rh" data-x="add" aria-label="Adicionar em Protocolos">${I('plus')}</button></div><div class="scroll" data-s="pro">${top}${insight}<div class="rhcap">Destaques<button data-a="rh" data-x="pins">Editar</button></div>${featured}<div class="cbx">${head}</div><button class="cbx qbd" data-a="rh" data-x="stats"><span class="cpf">Desempenho<b class="sm">${total}</b></span>${graph}</button><div class="cdh"><h2>Minha rotina</h2></div>${rows}<div class="cend"></div></div>${NAV('my')}</div>${overlay}${TO}${CHROME}`
+}
+const routineSeconds=s=>s.rt.elapsed+(s.rt.start?Math.floor((Date.now()-s.rt.start)/1000):0);
+const routineClock=s=>[Math.floor(routineSeconds(s)/60),routineSeconds(s)%60].map(x=>String(x).padStart(2,'0')).join(':');
+function protocolPanel(s,items,label){
+  if(!items.length)return '';
+  const done=items.filter(i=>i[4]==='ok').length;
+  const remaining=items.length-done;
+  const ring=qRing(done,items.length).replace('kcal restantes',remaining===1?'restante':'restantes');
+  const bars=items.map(([time,name,,icon,status],j)=>{
+    const water=icon==='drop',cups=water?(s.pCups?.[s.cw+':'+s.cd]??(status==='ok'?8:!s.cw&&s.cd===6?5:0)):0;
+    const pct=water?cups*12.5:status==='ok'?100:0;
+    return `<div class="qm" style="--c:var(--${QM[j%4][1]})"><span><b>${water?'Água':name==='Alongar ao acordar'?'Alongamento':'Sem telas'}</b><em>${water?qL(cups*.25)+' L':status==='ok'?'Feito':status==='no'?'Não feito':time}</em></span><i><s style="width:${pct}%"></s></i></div>`
+  }).join('');
+  const water=items.find(i=>i[3]==='drop');
+  const cups=s.pCups?.[s.cw+':'+s.cd]??(water?.[4]==='ok'?8:!s.cw&&s.cd===6?5:0);
+  const glasses=water?`<div class="cbx qag"><div class="cpf">Hidratação<b class="sm">${qL(cups*.25)} de 2 L</b></div><div class="qcp">${Array.from({length:8},(_,i)=>`<button data-a="pcup" data-x="${i}" aria-label="Copo ${i+1} de 250 ml" aria-pressed="${i<cups}" ${s.cw?'disabled':''}>${qCup(i<cups)}</button>`).join('')}</div><p class="qsub">Cada copo equivale a 250 ml</p></div>`:'';
+  return `<div class="cbx qdb"><div class="cpf">${label}<b class="sm">${done} de ${items.length} feitos</b></div><div class="qtop">${ring}<div class="qmac">${bars}</div></div></div>${glasses}`
+}
 function pn(s){
   const N=s.view==='nut',D=PN[s.view],W=CW[s.cw],td=!s.cw&&s.cd===6,fut=!!s.cw,near=!s.cw&&s.cd>=5&&s.cd<30,K={o:'ok',n:'no',p:'pro'},S={ok:'Feito',no:'Não feito',pro:'Programado'};
-  const of=x=>{if(s.ce&&x[1]===6)return[];const w=CW[0].includes(x)?0:1,c=D.w[w][CW[w].indexOf(x)],l=[...c].map((k,j)=>[...D.l[j],ovr(s,x[1],D.l[j][1],K[k])]);if(N&&x[1]===5)l.splice(3,0,['16:00','Bolo na casa da família','Refeição livre','salad','ok',1]);if(N&&x[1]===6&&!s.cw&&s.qsv==='l')l.splice(3,0,['13:10',QT,'Refeição livre','salad','ok',1,1]);return l};
+  const of=x=>{if(s.ce&&x[1]===6)return[];
+    if(!N&&x===CW[0][6])return routine(s).map(h=>[h.time,h.name,h.unit,h.icon,routineDone(h)?'ok':'pro']);
+    const w=CW[0].includes(x)?0:1,c=D.w[w][CW[w].indexOf(x)],l=[...c].map((k,j)=>[...D.l[j],ovr(s,x[1],D.l[j][1],K[k])]);if(!N&&l[1]&&s.pCups?.[w+':'+x[1]]!=null)l[1][4]=s.pCups[w+':'+x[1]]===8?'ok':'pro';if(N&&x[1]===5)l.splice(3,0,['16:00','Bolo na casa da família','Refeição livre','salad','ok',1]);if(N&&x[1]===6&&!s.cw&&s.qsv==='l')l.splice(3,0,['13:10',QT,'Refeição livre','salad','ok',1,1]);return l};
   const d=W.find(x=>x[1]===s.cd),L=of(d),ok=l=>l.filter(i=>i[4]==='ok').length,pc=x=>{const l=of(x);return l.length?Math.round(ok(l)/l.length*100):0};
   const mk=x=>{const p=pc(x);return p===100?'ok':p?'par':'nil'},all=W.flatMap(of);
   const head=chd(s,mk,x=>of(x).map(i=>i[4]),['ok','no','pro'],'Atualiza o calendário.');
   const tot=`${ok(all)} de ${all.length} realizados`,gr=`<div class="cgr pct"><u style="top:17px"><span>100%</span></u><u style="top:92px"><span>0%</span></u>${W.map(x=>`<div class="${x[1]===s.cd?'on':''}"><i>${pc(x)?`${pc(x)<100?`<q>${pc(x)}%</q>`:''}<s style="height:${pc(x)*.75}px"></s>`:''}</i>${x[0]}</div>`).join('')}</div>`;
+  if(!N&&td&&L.length)return routineHome(s,head,gr,tot,W.map(x=>({day:x[0],items:of(x)})));
   const go=x=>`data-a="toast" data-x="${x}"`;
   const when=td?'hoje':`${d[0]}, ${d[1]} de ${s.cw||d[1]<30?'dez.':'nov.'}`;
-  const it=(i,j)=>{const m=mkB(i[0],i[1],N?i[3]==='salad'?'m':'s':'p'),op=i[5]?go('Abre a refeição livre.'):i[3]==='salad'?go('Abre a refeição.'):m;const r=cwI(s,j,i[3],i[5]||i[3]==='salad'&&!near?op:m,op,i[1],`${i[0]} · ${i[2]}`,`<span class="stt ${i[4]}">${i[4]==='pro'?'':'<i></i>'}${i[4]==='ok'?I('check'):''}${S[i[4]]}</span>`);return N&&td&&s.qsv&&(i[6]||i[1]===s.qsm)?r.replace('class="mk"','class="mk qth"'):r};
+  const it=(i,j)=>{const m=mkB(i[0],i[1],N?i[3]==='salad'?'m':'s':'p'),op=i[5]?go('Abre a refeição livre.'):i[3]==='salad'?go('Abre a refeição.'):m;const r=cwI(s,j,i[3],i[5]||i[3]==='salad'&&!near?op:m,op,i[1],`${i[0]} · ${i[2]}`,`<span class="stt ${i[4]}">${i[4]==='pro'?'':'<i></i>'}${i[4]==='ok'?I('check'):''}${S[i[4]]}</span>`);if(!N)return r.replace(I(i[3]),'<time class="rhstamp">'+i[0]+'</time>').replace(i[0]+' · '+i[2],i[2]);return N&&td&&s.qsv&&(i[6]||i[1]===s.qsm)?r.replace('class="mk"','class="mk qth"'):r};
   const lib='Abre a Biblioteca em tela própria.',empty=N?`<div class="cno nut"><b>${td?'Nenhuma refeição para hoje':fut?'Dia livre por enquanto':'Nenhuma refeição neste dia'}</b><p>Escolha uma dieta na Biblioteca.</p><button class="fo" data-a="toast" data-x="${lib}">Escolher dieta</button></div>`:`<div class="cno pro"><b>${td?'Nenhum protocolo para hoje':fut?'Dia livre por enquanto':'Nenhum protocolo neste dia'}</b><p>Veja os modelos prontos na Biblioteca.</p><button class="fo" data-a="toast" data-x="${lib}">Escolher protocolo</button></div>`;
   const sh=!s.sheet?'':s.sheet.t==='mark'?mkS(s):s.sheet.t==='qpr'?qPr():`<div class="scrim" data-a="close"></div><div class="sheet csh" role="dialog" aria-modal="true" aria-label="Adicionar em ${D.T}"><div class="grab"></div><h3 style="margin:0">Adicionar em ${D.T}</h3><p>Para ${when}</p>${N?`${fut?'':`<button class="qcam" data-a="qfoto">${I('cam')}<span>Fotografar prato<small>${s.qfree?`${I('crown')}Premium`:'Calorias e macros pela foto'}</small></span>${I('right')}</button>`}<div class="lib2"><button class="lib nut" data-a="ckdo" data-x="${lib}"><span>Biblioteca<small>Suas dietas</small></span></button><button class="lib spl" data-a="ckdo" data-x="Abre Suplementação em tela própria."><span>Suplementação<small>Seus suplementos</small></span></button></div>${near?`<div class="pays"><button class="payr" data-a="ckdo" data-x="Abre Registrar refeição neste dia.">${I('pen')}<span>Registrar refeição</span></button></div>`:''}`:`<button class="lib pro" data-a="ckdo" data-x="${lib}"><span>Biblioteca<small>Seus protocolos e modelos prontos</small></span>${I('right')}</button><div class="pays"><button class="payr" data-a="ckdo" data-x="Abre a criação de protocolo.">${I('pen')}<span>Criar protocolo</span></button></div>`}</div>`;
-  return `<div class="app"><div class="ctop">${bkM}${D.T}</div><div class="scroll" data-s="${s.view}">${N?qDash(s,td?'Hoje':when[0].toUpperCase()+when.slice(1)):''}<div class="cbx">${head}</div>${N?`<div class="cbx"><div class="cpf">Desempenho<b class="sm">${tot}</b></div>${gr}</div>`:''}${L.length?`<div class="cdh"><h2>${N?'Nutrição do dia':'Protocolos do dia'}</h2>${ok(L)} de ${L.length} feitos</div>${L.map(it).join('')}`:empty}<div class="cend"></div></div><button class="fab" data-a="csh" aria-label="Adicionar em ${D.T} ou abrir a Biblioteca">${I('plus')}</button>${NAV('my')}</div>${sh}${TO}${CHROME}`;
+  return `<div class="app"><div class="ctop">${bkM}${D.T}</div><div class="scroll" data-s="${s.view}">${N?qDash(s,td?'Hoje':when[0].toUpperCase()+when.slice(1)):protocolPanel(s,L,td?'Hoje':when)}<div class="cbx">${head}</div>${N||all.length?`<div class="cbx"><div class="cpf">Desempenho<b class="sm">${tot}</b></div>${gr}</div>`:''}${L.length?`<div class="cdh"><h2>${N?'Nutrição do dia':'Rotina do dia'}</h2>${N?ok(L)+' de '+L.length+' feitos':''}</div>${L.map((i,j)=>!N&&i[3]==='drop'?'':it(i,j)).join('')}`:empty}<div class="cend"></div></div><button class="fab" data-a="csh" aria-label="Adicionar em ${D.T} ou abrir a Biblioteca">${I('plus')}</button>${NAV('my')}</div>${sh}${TO}${CHROME}`;
 }
 /* Nutrição, metas do dia: kcal, proteína, carboidrato, gordura e fibras. As suas e as da Helena Prado Nutrição */
 const QG={eu:[2000,120,254,56,28],pro:[1900,130,210,60,27]},QM=[['Proteína','qp'],['Carboidrato','qc'],['Gordura','qg'],['Fibras','qf']],QPRE=[181,18,14,6,2];
@@ -2061,10 +2190,68 @@ function mount(el,view){
   el.addEventListener('input',e=>{const t=e.target,a=t.dataset;if(a.ndd){const d=ndGet(s);d[a.ndd]=t.value;if(a.ndd==='dias')el.querySelector('[data-ndfim]').textContent=ndFim(d);if(a.ndd==='wn')d.wn=Math.min(100,Math.max(1,parseInt(t.value)||1));if(a.ndd==='lim')d.lim=Math.min(20,Math.max(1,parseInt(t.value)||1))}else if(a.ndv){const d=ndGet(s),v=d[a.ndv];v[a.k]=t.value;el.querySelector(`[data-ndo=${a.ndv}]`).innerHTML=ndOut(d,v,a.ndv==='ck'?'Você vai ganhar':'Este check-in vale')}else if(a.ndh)s.sheet[a.ndh]=t.value;else if(a.ndc)s.sheet.c[a.ndc][a.j]=t.value;else if(a.ndl)s.sheet.l[a.ndl][a.j]=t.value});
   el.addEventListener('input',e=>{const t=e.target,a=t.dataset,r=()=>el.querySelector('[data-qres]');if('qq' in a){const v=low(t.value.trim());el.querySelectorAll('.qcr[data-n]').forEach(b=>b.hidden=!!v&&!b.dataset.n.includes(v));el.querySelector('[data-qt]').textContent=t.value.trim();el.querySelector('[data-x="-1"]').hidden=!v}else if(a.qp){qPf(s)[a.qp]=t.value;if(r())r().innerHTML=qRes(s)}else if(a.qm){qMd(s)[a.qm]=t.value;if(r())r().innerHTML=qMr(qMd(s))}});
   el.addEventListener('change',e=>{const t=e.target,a=t.dataset;if(t.tagName!=='SELECT'||!(a.ndh||a.ndc))return;if(a.ndc&&a.j==='0'){const sn=ndType(ndGet(s),t.value)==='sn';s.sheet.c[a.ndc]=[t.value,'>=',sn?1:10]}draw()});
+  el.addEventListener('change',e=>{
+    if(!e.target.matches('.rhsheet select.rhin'))return;
+    const v=el.querySelector('.rhsheet input[type=number]');
+    v.disabled=e.target.value==='Sim ou não';v.parentElement.hidden=v.disabled
+  });
   const A={
     /* Nutrição (OF-172): painel, foto do prato, metas e medidas */
     qgo(x){s.sheet=null;kgo(x,x)},
     qfoto(){if(s.qfree){s.sheet={t:'qpr'};return draw()}s.sheet=null;s.qi=null;kgo('qan','qan');setTimeout(()=>{if(s.view==='qan'){s.view='qck';draw()}},2400)},
+    categoryR(x){s.sheet={t:'category',idx:+x};draw()},
+    setupR(x){const [g,j]=x.split('-');s.sheet={t:'setup',choice:x==='custom'?['','min']:rhChoices[g][j]};draw()},
+    createR(){
+      const [n,u,v,t]=el.querySelectorAll('.rhsheet .rhin'),name=n.value.trim();
+      n.setCustomValidity(!name?'Informe o hábito':routine(s).some(h=>low(h.name)===low(name))?'Já está na sua rotina':'');
+      if(!n.reportValidity()||!v.reportValidity()||!t.reportValidity())return;
+      routine(s).push({name,time:t.value,unit:u.value==='Sim ou não'?'':u.value,value:0,target:v.disabled?1:+v.value});
+      s.sheet=null;draw();toast('Adicionado à rotina')
+    },
+    rh(t){s.sheet={t};draw()},
+    detailR(x){s.sheet={t:'detail',idx:+x};draw()},
+    entryR(x){s.sheet={t:'entry',idx:+x};draw()},
+    toggleR(x){const h=routine(s)[x];h.value=h.value?0:1;s.sheet=null;draw()},
+    glassR(x){const h=routine(s)[5],v=+x*250;h.value=h.value>v?v:v+250;draw()},
+    clearR(x){const h=routine(s)[x];h.value=h.unit==='nota'?null:0;s.sheet=null;draw()},
+    saveR(x){
+      const input=el.querySelector('.rhin');if(!input.reportValidity())return;
+      const h=routine(s)[x],v=+input.value;
+      if(+x===7&&v<25)return toast('A sessão precisa de 25 minutos');
+      h.value=+x===7?h.value+1:v;s.sheet=null;draw()
+    },
+    laterR(x){const h=routine(s)[x];h.later=!h.later;draw();toast(h.later?'Lembrete adiado · simulação':'Lembrete cancelado')},
+    pinR(x){
+      const n=+x,p=s.pins;
+      if(p.includes(n))p.splice(p.indexOf(n),1);
+      else if(p.length<2)p.push(n);
+      else return toast('Retire um destaque para escolher outro');
+      s.sheet={t:'pins'};draw()
+    },
+    addR(x){
+      const name=['Respiração guiada','Gratidão','Foco profundo'][x];
+      if(routine(s).some(h=>h.name===name))return toast('Já está na rotina');
+      routine(s).push({name,time:'21:30',icon:'bell',unit:+x===1?'':'min',value:0,target:[5,1,25][x]});s.sheet=null;draw();toast('Adicionado à rotina')
+    },
+    timerR(x){
+      if(s.rt&&s.rt.idx!==+x)return toast('Encerre a sessão de '+routine(s)[s.rt.idx].name);
+      s.rt??={idx:+x,start:Date.now(),elapsed:0};s.sheet={t:'timer',idx:+x};draw();
+      const tick=()=>{const clock=el.querySelector('.rhtime');if(!clock||!s.rt)return;clock.textContent=routineClock(s);setTimeout(tick,500)};tick()
+    },
+    pauseR(){s.rt.elapsed=routineSeconds(s);s.rt.start=s.rt.start?0:Date.now();draw()},
+    finishR(x){
+      const h=routine(s)[x],minutes=Math.floor(routineSeconds(s)/60);
+      h.value+=+x===7?Number(minutes>=25):minutes;s.rt=null;s.sheet=null;draw();
+      toast(+x===7&&minutes<25?'Sessão abaixo de 25 min':minutes+' min registrados')
+    },
+    pcup(x){
+      if(s.cw)return;
+      const key=s.cw+':'+s.cd;
+      s.pCups??={};
+      const current=s.pCups[key]??(s.cd===6?5:PN.pro.w[0][CW[0].findIndex(d=>d[1]===s.cd)][1]==='o'?8:0);
+      s.pCups[key]=+x<current?+x:+x+1;
+      draw()
+    },
     qcup(x){if(s.cw||s.cd!==6)return toast('Registra o copo no protocolo de água deste dia');const w=s.qw??5,n=+x<w?+x:+x+1;s.qw=n;draw();toast(n>w?`Registra ${n-w>1?`${(n-w)*250} ml`:'250 ml'} no protocolo de água`:`Tira ${(w-n)*250} ml do protocolo de água`)},
     qgr(x){const[i,d]=x.split('|'),it=qItems(s)[+i];it[1]=Math.max(5,it[1]+ +d);draw()},
     qrm(x){qItems(s).splice(+x,1);draw()},
@@ -2512,7 +2699,7 @@ const IW=(()=>{
   const A=iaW('','costas biceps'),B={...A,l:['Puxada alta',...A.l.slice(1).map(e=>e[0])].map(iaE)},T=A.t,q=[['u','Monte um treino para mim'],['a',IAT.q,'q'],['u','Costas e bíceps, uns 40 minutos']],p=[...q,...iaP(A)],aj=[...q,iaP(A)[0],['w',4,A],['u','Troca a remada curvada por outro de costas'],['a','Troquei **Remada curvada** por **Puxada alta**.\n\nPosso criar este treino na sua Biblioteca?']],w=x=>[...aj,['w',x,B]],ok=[...w(1),iaOk('w',B)],D={t:T,a:iaDt(2026,11,10)},P={t:T,a:iaDt(2026,11,7),b:iaDt(2027,0,28),w:[1,4]},F={t:'Força A: pernas',a:iaDt(2026,11,8)},dp=[...ok,['u','Sim, esse que você criou'],['a',IAT.d,'d',T]],pe=x=>[...dp,['u','Segundas e quintas, até 28 de janeiro'],iaC(P)[0],['c',x,P]];
   return [['Pedir um treino',{ms:q.slice(0,2)}],['Treino proposto',{ms:p}],['Vídeo grande',{ms:p,tb:{k:[{t:'vid',x:'Remada curvada',p:0,on:0,s:''}]}}],['Treino ajustado',{ms:w(0)}],['Criando o treino',{ms:w(5)}],['Treino criado',{ms:ok}],['Treino desfeito',{ms:[...w(6),iaOk('w',B),iaUn('w',B)]}],['Treino recusado',{ms:[...w(2),iaNo('w')]}],['Falha ao criar',{ms:w(3)}],['Biblioteca cheia',{ms:w(7)}],['Um treino por vez',{ms:[['u','Monte três treinos para a minha semana'],['a','Crio um treino por vez. Por qual começamos?','q']]}],['Dia ou período',{ms:dp}],['Agendar um dia',{ms:[...dp,['u','Só na quinta'],...iaC(D)]}],['Agendar um período',{ms:pe(0)}],['Treino agendado',{ms:[...pe(1),iaOk('c',P)]}],['Agenda desfeita',{ms:[...pe(6),iaOk('c',P),iaUn('c',P)]}],['Outro treino da Biblioteca',{ms:[['u','Coloca o Força A na terça'],...iaC(F)]}],['Agenda recusada',{ms:[...pe(2),iaNo('c')]}],['Falha ao agendar',{ms:pe(3)}],['Sem Premium: pedir',{free:8,ms:q.slice(0,2)}],['Sem Premium: treino',{free:8,ms:[...q,...iaP(A,8)]}],['Sem Premium: calendário',{free:8,ms:[...q,...iaP(A,8),['u','Coloca na quinta'],['a','Consigo, sim. Criar o treino e colocar no calendário fazem parte do Premium.'],['g']]}],['Sem Business: treino',{free:9,ms:[...q,...iaP(A,9)]}]]})();
 const jump=document.getElementById('jump'),JK=[['Concluído',{}],['Em andamento',{cx:'run'}],['Refeito',{cx:'ref'}],['Mês aberto',{mo:1}],['Incompleto',{cd:4}],['Não feito',{cd:3}],['Importado e outros dois',{cd:5}],['Marcar treino',{cd:4,sheet:{t:'mark',h:'',n:'Corrida progressiva 50 min',k:'w',v:'no',m:'Esqueci'}}],['Deslizar para editar',{sw:'ed'}],['Deslizar para excluir',{sw:'ex2'}],['Programado',{cw:1,cd:7}],['Hoje sem treino',{ce:1}],['Dia futuro sem treino',{cw:1,cd:8}],['Dia passado sem treino',{cd:1}],['Botão +',{sheet:{t:'cal'}}],['Botão + em dia passado',{cd:1,sheet:{t:'cal'}}],['Atividade livre',{view:'fre'}],['Atividade pausada',{view:'fre',fp:1}],['Sem sinal do GPS',{view:'fre',fg:'wait'}],['Atividade sem distância',{view:'fre',fm:1}],['Controles da atividade',{view:'fre',fc:1}],['Encerrar atividade',{view:'fre',me:1}],['Encerrar atividade sem distância',{view:'fre',me:1,fm:1}],['Corrida: encerrar',{view:'fre',me:1,mr:1}],['Musculação',{view:'mus'}],['Musculação: Como executar',{view:'mus',mg:1}],['Musculação: feito, incompleto e pendente',{view:'mus',mx:2,md:[[1,1,1,1],[1,1,0],[0,0,0],[0,0,0],[0,0,0]]}],['Musculação: menu',{view:'mus',sheet:{t:'mmn'}}],['Musculação: descartar',{view:'mus',sheet:{t:'mdis'}}],['Musculação: encerrar incompleto',{view:'mus',me:1,md:[[1,1,1,1],[1,1,0],[0,0,0],[0,0,0],[0,0,0]]}],['Musculação: encerrar completo',{view:'mus',me:1,md:[[1,1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1]]}],['Musculação: encerrar, pesado',{view:'mus',me:1,mf:'hard',md:[[1,1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1]]}],['Descartar execução',{view:'fre',fc:1,sheet:{t:'fdis'}}]].map(j=>[j[0],{view:'cal',...j[1]}]),vw=(v,l)=>l.map(j=>[j[0],{view:v,...j[1]}]),
-JR=vw('pro',[['Hoje',{}],['Mês aberto',{mo:1}],['Marcar protocolo',{sheet:{t:'mark',h:'22:00',n:'Desligar as telas',k:'p',v:'',m:''}}],['Tudo feito',{cd:4}],['Feito em parte',{cd:1}],['Não feito',{cd:3}],['Programado',{cw:1,cd:7}],['Dia sem protocolo',{ce:1}],['Botão +',{sheet:{t:'cal'}}]]),
+JR=vw('pro',[['Hoje',{}],['Mês aberto',{mo:1}],['Destaques',{sheet:{t:'pins'}}],['Insights',{sheet:{t:'insights'}}],['Histórico de sono',{sheet:{t:'sleep'}}],['Constância',{sheet:{t:'stats'}}],['Desafios',{sheet:{t:'challenges'}}],['Marcar protocolo',{sheet:{t:'detail',idx:11}}],['Tudo feito',{cd:4}],['Feito em parte',{cd:1}],['Não feito',{cd:3}],['Programado',{cw:1,cd:7}],['Dia sem protocolo',{ce:1}],['Botão +',{sheet:{t:'cal'}}]]),
 JN=vw('nut',[['Hoje',{}],['Mês aberto',{mo:1}],['Marcar refeição',{sheet:{t:'mark',h:'12:30',n:'Almoço',k:'m',v:'no',m:''}}],['Tudo feito',{cd:4}],['Feito em parte',{cd:1}],['Refeição livre',{cd:5}],['Programado',{cw:1,cd:7}],['Hoje sem refeição',{ce:1}],['Dia futuro vazio',{cw:1,cd:8}],['Botão +',{sheet:{t:'cal'}}],['Botão + em dia futuro',{cw:1,cd:8,sheet:{t:'cal'}}],['Painel acima da meta',{cd:5}],['Painel com metas do profissional',{qpro:1}],['Painel sem metas',{qng:1}],['Água sem protocolo',{qnw:1}],['Corpo longe da meta',{qfar:1}],['Corpo sem medida',{qbe:1}],['Foto: analisando',{view:'qan'}],['Foto: confira o prato',{view:'qck'}],['Foto: adicionar alimento',{view:'qck',sheet:{t:'qadd'}}],['Foto: resultado',{view:'qrs'}],['Foto: refeição salva',{qsv:1,qsm:'Almoço',ov:{'nut6Almoço':'ok'}}],['Foto: salva como refeição livre',{qsv:'l'}],['Foto: falha na análise',{view:'qer'}],['Foto: sem Premium',{qfree:1,sheet:{t:'qpr'}}],['Botão + sem Premium',{qfree:1,sheet:{t:'cal'}}],['Metas',{view:'qmt'}],['Metas do profissional',{view:'qmt',qpro:1}],['Editar metas',{view:'qed'}],['Editar metas: digitar',{view:'qed',qman:1}],['Composição corporal',{view:'qbc'}],['Composição: longe da meta',{view:'qbc',qfar:1}],['Composição: sem medida',{view:'qbc',qbe:1}],['Nova medida: fita métrica',{view:'qbm'}],['Nova medida: bioimpedância',{view:'qbm',qmm:'bio'}],['Nova medida: outro valor',{view:'qbm',qmm:'out'}]]),
 JH=vw('sau',[['Ficha de saúde',{}],['Anamnese respondida',{an:1}],['Filtro Exame',{sf:'Exame'}],['Filtro sem registro',{sf:'Lesão'}],['Ficha vazia',{se:1,hc:1}],['Novo registro',{sheet:{t:'reg'}}],['Autorização da ficha',{rg:'Exame',se:1,hc:1}],['Detalhes do registro',{rg:'Exame'}],['Registro salvo',{sheet:{t:'regok'}}],['Anamnese',{aq:1}],['Fim da anamnese',{aq:2}]]),
 JI=vw('ia',[['Conversa',{ms:IAC}],['Conversa nova',{}],['Pensando',{ms:[...IAC,['u','E se eu só tiver 20 minutos?']],wt:1}],['Resposta chegando',{ms:[...IAC,['u',IAL[0]],['a',IAL[1]]],say:1}],['Mascote treina',{ms:IAC,mw:1}],['Mascote treina, conversa nova',{mw:1}],['Permissão da IA',{ip:1}],['Proposta da IA',{ms:IAP}],['Proposta com vários itens',{ms:IAM}],['Proposta de saúde',{ms:IAH}],['Proposta desfeita',{ms:[...IAP.slice(0,-1),['p',3,'t']]}],['Menu',{ms:IAC,sheet:{t:'ia'}}],['Perto do limite',{ms:IAC,lim:1}],['IA do mês acabou',{ms:IAC,lim:2}],...IW]),
@@ -2533,7 +2720,7 @@ let T='dk';
 const paint=()=>{const lt=mq.matches&&T==='lt';col.classList.toggle('lt',lt);col.firstElementChild.textContent=lt?'Claro':'Escuro';th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===T))};
 th.onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;paint()}};
 const fit=()=>{paint();phones.forEach(p=>p.sync())};
-mq.addEventListener('change',fit);fit();setS('perf');jump.querySelectorAll('button')[5].click();
+mq.addEventListener('change',fit);fit();if(location.hash==='#protocolos')setS('pro');else{setS('perf');jump.querySelectorAll('button')[5].click()}
 }
 </script>
 </body>
