@@ -1,0 +1,411 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OnlyFit · Lugares no celular</title><style>
+@font-face{font-family:Sora;src:url(fonts/Sora.ttf) format("truetype");font-weight:100 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#08090a;--ink:#f2f3f4;--mute:#a3a8ae;--line:rgba(255,255,255,.1);--g1:#2CB498;--g2:#4C89BC;--red:#ff8f82;--amber:#f0c67c;--page:#0c0d0f;--card:#16181b;--w:255 255 255;--ink2:#d0d3d7;--card2:#1d1f22;--sheet:#1a1c1f;--pop:#26292e;--btn:#111417;--nav:#000;--navi:#9b9ea3;--on:#4fb5b0;--star:#8b9097;--ph:#1d2024;--rnd:rgba(12,13,15,.62)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button:not(.map *),input,textarea{font:inherit;color:inherit}
+button:not(.map *){cursor:pointer;border:0;background:none;padding:0;text-align:left}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #7fc9c4;outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,p,ul{margin:0}
+/* Mesa de revisão */
+.desk{max-width:1120px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top h1{font:600 28px/1.1 Sora,sans-serif;letter-spacing:-.02em}
+.seg{display:flex;gap:4px;padding:4px;border-radius:24px;background:#16181b}
+.seg button{min-height:40px;padding:0 16px;border-radius:20px;font-weight:600;font-size:14.5px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#2a2d32;color:var(--ink)}
+.pair{display:flex;justify-content:center;gap:56px}
+.col{flex:none}
+.col>p{text-align:center;margin-bottom:12px;font:600 16px Sora,sans-serif}
+.phone{width:390px;height:844px;border-radius:56px;padding:12px;background:linear-gradient(145deg,#2c2e31,#0c0d0e);box-shadow:0 0 0 1px #3a3d41,0 30px 70px rgba(0,0,0,.55)}
+.screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;overflow:clip;isolation:isolate;background:var(--page)}
+.status{position:absolute;top:0;inset-inline:0;height:48px;padding:14px 28px 0;display:flex;justify-content:space-between;font:600 15.5px Manrope;z-index:20;pointer-events:none}
+.status i{display:flex;gap:6px;align-items:center}
+.island{position:absolute;top:10px;left:50%;translate:-50% 0;width:112px;height:32px;border-radius:18px;background:#000;z-index:21}
+.hbar{position:absolute;bottom:7px;left:50%;translate:-50% 0;width:130px;height:5px;border-radius:3px;background:rgb(var(--w)/.8);z-index:22;pointer-events:none}
+.screen{color:var(--ink)}
+.lt .screen{color-scheme:light;--w:20 22 25;--ink:#17191b;--ink2:#3d4247;--mute:#62686e;--line:rgba(20,22,25,.11);--page:#f7f7f6;--card:#fff;--card2:#fff;--sheet:#fff;--pop:#24272b;--btn:#fff;--nav:#fff;--navi:#666b71;--on:#087f8c;--star:#8a9096;--ph:#e4e5e5;--rnd:rgba(255,255,255,.86);--red:#b3261e;--amber:#875500}
+.desk{padding:12px 8px}.top,.seg{justify-content:center;flex-wrap:wrap}.pair{gap:36px}.seg button{min-height:44px}
+.fine{text-align:center;color:var(--mute);font-size:13px;margin:10px}
+.screen{display:flex;flex-direction:column;padding:52px 0 22px}
+.body{overflow:auto;scrollbar-width:none;flex:1;padding:0 16px}
+header,.row,.search,.tabs,.tools,.bottom{display:flex;align-items:center;gap:10px}
+header{gap:0;min-height:54px}h2{font:600 18px Sora;flex:1;letter-spacing:-.4px}
+.screen button:where(:not(.map *)){min-width:44px;min-height:44px;display:grid;place-items:center}
+.create{color:var(--on)}.create svg.i{width:24px;height:24px}
+.tabs{border-bottom:1px solid var(--line);margin:12px 0 16px}
+.tabs button{flex:1;color:var(--mute);position:relative}
+.tabs [aria-pressed=true]{color:var(--ink)}
+.tabs [aria-pressed=true]:after{content:"";position:absolute;bottom:0;width:40px;height:2px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.search,input,select{background:rgb(var(--w)/.07);border-radius:12px;border:none;padding:12px;width:100%;color:var(--ink)}
+.search{padding:2px 4px 2px 14px;gap:8px;color:var(--mute);margin-bottom:14px}.search input{background:none;padding:0;flex:1}
+input::placeholder{color:var(--mute)}option{background:var(--card)}
+.map{color:initial;height:370px;border-radius:18px;overflow:hidden;background:var(--ph)}
+.screen button.row{display:flex;text-align:left;width:100%;padding:17px 0;border-bottom:1px solid var(--line);gap:14px}
+.row span{flex:1}.row b,article b{font:650 16px Manrope}
+small{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.row i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgb(var(--w)/.06);color:var(--on)}
+.bottom{background:var(--page);flex:none;border-top:1px solid var(--line);justify-content:space-around;padding:10px 4px 0;color:var(--mute);font-size:10px}
+.bottom span{display:grid;justify-items:center;gap:5px}.bottom span:nth-child(2){color:var(--on)}
+.post{width:100%;height:180px;object-fit:cover;border-radius:16px;margin:12px 0}
+.action{border:1px solid var(--on);border-radius:30px;background:rgb(var(--w)/.05);font-weight:700;flex:1;text-align:center;padding:10px 14px}
+.tools{margin:16px 0}label{display:block;font-size:14px;margin:18px 0}label input,label select{margin-top:6px;font-size:16px}
+#themes{display:none}.hidden,[hidden]{display:none!important}
+@media(max-width:835px){#themes{display:flex}.desk[data-mode=dark] .lt,.desk[data-mode=light] .col:not(.lt){display:none}.phone{width:min(390px,calc(100vw - 16px));height:min(844px,calc(100dvh - 184px));min-height:580px}.map{height:300px}.seg button{padding:0 10px}}
+
+.search{margin:8px 0 16px}.search input{min-width:0}
+.map{height:clamp(260px,34dvh,302px)}.open .map{height:155px}
+.sheet{margin:18px 0 8px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+
+h3{font:600 18px/1.3 Sora;letter-spacing:-.45px;padding:16px 44px 0 16px}
+.sheet{position:relative}.sheet .close{position:absolute;top:4px;right:2px;color:var(--mute)}
+.identity{display:flex;align-items:center;gap:14px;padding:16px 34px 0 16px}
+.identity img{width:94px;aspect-ratio:1;object-fit:cover;border-radius:16px;flex:none}
+.identity h3{padding:0}
+.identity small{font-size:13px;margin-top:4px}
+.identity em,.author em{font:600 13px Manrope;color:var(--on)}
+.screen button.visit,.screen button.business{display:flex;align-items:center;gap:8px;color:var(--on);font:650 14px Manrope}
+.screen button.visit{border-top:1px solid var(--line);width:100%;justify-content:center;min-height:52px}
+.visit svg.i,.business svg.i{width:15px}
+.summary{display:flex;gap:10px;align-items:start;font-size:14px;line-height:1.55;margin-bottom:12px}
+.summary svg.i{color:var(--mute);width:17px;height:21px}
+.summary small{margin:2px 0 0}
+.place header button{margin-left:-12px}.place header{margin-bottom:6px}
+.place .identity{padding:0;gap:16px}
+.place .identity img{width:114px;border-radius:20px}
+.place .identity h3{font-size:21px}
+.place .business{margin:-4px 0 -8px}
+.place .about{font-size:15px;line-height:1.55;margin:18px 0 16px}
+.facts{background:var(--card);padding:14px 16px 2px;border-radius:18px;box-shadow:0 0 0 1px var(--line)}
+.facts details{border-top:1px solid var(--line);font-size:14px}
+.facts summary{min-height:46px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.facts summary::-webkit-details-marker{display:none}
+.facts summary svg{width:16px;color:var(--mute);transform:rotate(90deg)}
+.facts details[open] svg{transform:rotate(-90deg)}
+.facts details p{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;color:var(--ink2)}
+.facts details b{white-space:nowrap}
+.place .tabs{margin:18px -16px 10px;gap:0}
+.author{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.author img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.author small{margin:0}
+.entry img.post{display:block;height:auto}
+.place .profile-photo{border-radius:50%}
+@media(max-width:355px){.identity img{width:56px}.place .identity img{width:70px}.identity{gap:10px}.identity h3{font-size:16px}.place .identity h3{font-size:18px}}
+.info{padding:16px 16px 0;font-size:14px;line-height:1.45}
+.info summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:600}
+.info>small{margin:5px 0 14px}.info details{border-top:1px solid var(--line)}
+.info strong{font-weight:600;color:var(--on)}
+.links{display:flex;align-items:center;margin:0 12px;border-top:1px solid var(--line)}
+.links a,.links button[data-go]{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);font:600 13px Manrope;text-decoration:none;min-height:54px;text-align:center}
+.links svg.i{width:17px;color:var(--on)}.links button+ a{border-left:1px solid var(--line)}
+.links a:only-child{justify-content:start}
+.row img{width:60px;height:60px;border-radius:15px;object-fit:cover}
+.row svg.i{width:17px;color:var(--mute)}.row i{width:60px;height:60px;border-radius:15px}
+.entry{padding:6px 0 18px;border-bottom:1px solid var(--line);font-size:14px}
+.entry p{margin-top:6px}.entry .post{margin-bottom:0}
+@media(max-width:835px){.desk{padding:4px 0}.col>p,.fine,.island,.hbar,.status{display:none}.phone{padding:0;border-radius:0;width:min(100vw,430px);height:calc(100dvh - 120px);min-height:480px}.screen{border-radius:0;padding:0 0 10px}.top{gap:4px;margin-bottom:4px}.seg{flex-wrap:nowrap;overflow-x:auto;justify-content:start;scrollbar-width:none}.seg button{flex:none;font-size:13px}.open .map{height:136px}}
+.rows{padding:4px 0 12px}.row small{margin-top:5px;line-height:1.5}
+.info details[open]{padding-bottom:16px}.info summary{padding:15px 0;list-style:none}
+.info summary::-webkit-details-marker{display:none}
+.info summary::after{content:"";float:right;width:7px;height:7px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:4px}
+.info details[open] summary::after{transform:rotate(225deg)}
+section select{margin-bottom:16px;font:500 14px Manrope}
+.entry,.sheet,.row,article p{overflow-wrap:anywhere}
+@media(max-width:350px){.links{margin:0 4px}.links a,.links button[data-go]{gap:4px;font-size:12px}}
+
+.kinds{display:flex;justify-content:space-between;gap:12px;overflow:auto;scrollbar-width:none;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);margin-bottom:12px}
+.kinds span{padding:9px 0 12px}.kinds strong{padding:9px 0 12px;color:var(--on);border-bottom:2px solid var(--on)}
+.screen .stars,.screen button.review-link{display:flex;align-items:center;gap:8px;color:var(--on)}
+.stars{justify-content:space-between}.stars button{font-size:34px;color:var(--on)}
+.reviews input[type=checkbox]{width:18px;height:18px}.reviews label{display:flex;align-items:center;gap:10px;margin:12px 0}
+.reviews .action{width:100%;margin:16px 0}.reviews .line{border-bottom:1px solid var(--line);padding:14px 0}.reviews .line b{float:right;color:var(--on)}
+.row small em{color:var(--on);font-style:normal}
+ .kinds{gap:6px;font-size:clamp(11px,3vw,12px)}
+.screen .reviews button[data-star]{width:48px;height:48px}
+.reviews .line{overflow-wrap:anywhere}
+.reviews .line small{display:block;margin-top:6px}
+.screen .line button{font-size:13px;color:var(--on);margin-right:12px;min-height:44px}
+.filters{display:grid;gap:10px;margin-bottom:14px}
+.filters select{font-size:14px}
+.filters label{display:flex;align-items:center;gap:10px}
+.filters input{width:18px;height:18px}
+.seg{flex-wrap:wrap}
+@media(max-width:835px){#steps{flex-wrap:nowrap}}
+.screen .reviews button.action{background:linear-gradient(110deg,var(--g1),var(--g2));color:#0C0D0F;border-radius:16px;font-weight:700;min-height:46px}
+.screen .reviews button.action:disabled{background:rgb(var(--w)/.07);color:var(--mute)}
+.place .links{border:0;margin:8px 0}
+.place .links a,.place .links button[data-go]{color:var(--on);border:none}
+</style>
+<main class="desk" data-mode="dark"><div class="top"><nav class="seg" id="steps"></nav><div class="seg" id="themes"><button data-mode="dark">Escuro</button><button data-mode="light">Claro</button></div></div>
+<div class="pair"></div><p class="fine">Protótipo de Lugares · Dados fictícios de Macapá · Nenhuma ação é enviada à OnlyFit.</p></main>
+<script type="module">
+const CHROME=`<div class="island"></div><div class="status"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.500" width="3" height="6.500" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg width="26" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.500" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.500" y="2.500" width="19" height="8" rx="2" fill="currentColor"/></svg></i></div><div class="hbar"></div>`;
+const glyphs={pin:'M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0',plus:'M4 12H20M12 4V20',back:'M15 5L8 12L15 19',next:'M9 5L16 12L9 19',history:'M3 4V10H9M3 10A9 9 0 1 1 5 18M12 7V12L16 14',search:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M16 16L22 22',filter:'M3 6H12M16 6H21M14 3V9M3 17H7M11 17H21M9 14V20',feed:'M3 5H21V19H3ZM10 9L15 12L10 15Z',explore:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M16 8L14 14L8 16L10 10Z',pulse:'M2 12H7L10 3L14 21L17 12H22',shop:'M4 7H20L21 21H3ZM4 7L7 3H17L20 7M9 10Q12 17 15 10',profile:'M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21Q4 14 12 14Q20 14 20 21'}
+Object.assign(glyphs,{close:'M6 6L18 18M6 18L18 6',route:'M3 11L21 3L13 21L11 13Z',tick:'M4 12L10 18L20 6'})
+const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${glyphs[k]}"/></svg>`
+const fold=value=>value.trim().replace(/\s+/g,' ').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR')
+const brands=new Map(['CrossFit','OnlyFit','FAB','CT','ACM','AP','MMA','DNA','VIP','Pilates'].map(word=>[fold(word),word]))
+function displayName(value){
+ if(!value.trim())return ''
+ return value.trim().split(/\s+/).map((word,index)=>{
+   const key=fold(word)
+   if(brands.has(key))return brands.get(key)
+   if(index && /^(da|de|do|das|dos|e|em|na|no)$/.test(key))return key
+   if(word!==word.toUpperCase()&&word!==word.toLowerCase())return word
+   return word[0]?.toLocaleUpperCase('pt-BR')+word.slice(1).toLocaleLowerCase('pt-BR')
+ }).join(' ')
+}
+const categories=['Academia','Box de CrossFit','Centro aquático','Estúdio de Pilates','Estúdio de yoga','Estúdio de dança','Restaurante saudável','Café saudável','Loja de suplementos','Loja de artigos esportivos','Clínica de fisioterapia','Consultório de nutrição','Centro de recuperação','Centro de artes marciais','Arena de areia','Quadra esportiva','Pista de corrida','Parque','Ciclovia','Clube esportivo','Centro de treinamento'].sort((a,b)=>a.localeCompare(b,'pt-BR'))
+const options=categories.map(label=>'<option>'+label+'</option>').join('')
+const places=[
+ ['ARENA ORLA','Academia','Av. Beira Rio',.036,-51.055],
+ ['estúdio equador','Estúdio de Pilates','Rua São José',.039,-51.065],
+ ['Centro Aquático Norte','Centro aquático','Av. FAB',.031,-51.06],
+ ['verde da orla','Restaurante saudável','Rua Cândido Mendes',.043,-51.058],
+ ['CROSSFIT DO NORTE','Box de CrossFit','Av. Mendonça Júnior',.032,-51.069],
+ ['Parque do Sol','Parque','Rua das Flores',.046,-51.069],
+ ['Casa do Movimento','Estúdio de yoga','Av. Amazonas',.026,-51.056]
+].map(([name,...data])=>[displayName(name),...data])
+const steps=['Mapa','Ficha','Página','Avaliações','Empresa','Cockpit','Social','Restaurante','Sem vínculo','Sugerir','Histórico']
+const button=(name,k)=>`<button data-go="${name}" aria-label="${name}">${icon(k)}</button>`
+const bar=['Feed','Explorar','My Fit','Mercado','Perfil'].map((x,i)=>`<span>${icon(['feed','explore','pulse','shop','profile'][i])}${x}</span>`).join('')
+const pair=document.querySelector('.pair'),nav=document.querySelector('#steps')
+nav.innerHTML=steps.map(s=>`<button data-go="${s}">${s}</button>`).join('')
+const official=[
+ {photo:'forca_male',address:'Av. Beira Rio, 380 · Centro',hours:'Seg a sex · 5h às 22h',weekend:'Sáb · 7h às 14h · Domingo fechado',services:'Musculação e funcional',facilities:'Vestiários, armários e bicicletário',handle:'@arenaorla'},
+ null,
+ {photo:'natacao_neutral',address:'Av. FAB, 920 · Centro',hours:'Seg a sex · 6h às 20h',weekend:'Sáb · 7h às 12h · Domingo fechado',services:'Natação e hidroginástica',facilities:'Piscina de 25 m, duchas e vestiários',handle:'@aquaticonorte'},
+ {photo:'diet',address:'Rua Cândido Mendes, 105 · Centro',hours:'Seg a sex · 11h às 20h',weekend:'Sáb · 11h às 16h · Domingo fechado',services:'Saladas e pratos com ingredientes da região.',facilities:'Mesas ao ar livre e retirada no balcão',handle:'@verdedaorla',menu:[['Bowl de peixe e legumes','R$ 38'],['Salada de grão-de-bico','R$ 26'],['Suco de cupuaçu','R$ 12']]}
+]
+glyphs.clock='M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 2'
+const scores=['4,8','4,3','4,6','4,9']
+const mine={},responses={},pending={},removed={}
+const distances=[.4,1.2,2.3,3.8,5.1,7,12]
+const counts=[18,12,26,31,0,0,0]
+const average=i=>mine[i]?((Number(scores[i].replace(',','.'))*counts[i]+mine[i].stars)/(counts[i]+1)).toFixed(1).replace('.',','):scores[i]
+let role='Avaliações'
+
+function ratings(i){
+ const old=mine[i]
+ if(role!=='Avaliações')return `<div class="reviews"><header>${button('Página','back')}<h2>${role==='Empresa'?'Meus locais':'Cockpit'}</h2></header><small>${places[i][0]}</small><h3>${role==='Empresa'?'Avaliações':'Pedidos de remoção'}</h3><select aria-label="Ordenar avaliações" data-sort><option>Mais recentes</option><option>Melhores</option><option>Piores</option></select><div class="opinions"></div></div>`
+ return `<div class="reviews"><header>${button('Página','back')}<h2>Avaliações</h2></header>
+ <p>Avalie o local</p><div class="stars">${[1,2,3,4,5].map(n=>`<button aria-label="${n} estrelas" data-star="${n}">${n<=(old?.stars||0)?'★':'☆'}</button>`).join('')}</div>
+ <label><input type="checkbox" data-extra>Adicionar comentário</label>
+ <input hidden maxlength="500" placeholder="Comentário" data-note>
+ <button class="action" data-send ${old?'':'disabled'}>Enviar</button>
+ <select aria-label="Ordenar avaliações" data-sort><option>Mais recentes</option><option>Melhores</option><option>Piores</option></select><div class="opinions"></div></div>`
+}
+function opinions(v){
+ const items=[['Larissa',5,'Ótima estrutura e equipe atenciosa.'],['Felipe',4,'Bom atendimento.']]
+ if(mine[active])items.unshift(['Você',mine[active].stars,mine[active].note])
+ const order=v.find('[data-sort]').selectedIndex
+ if(order)items.sort((a,b)=>(a[1]-b[1])*(order===1?-1:1))
+ const list=v.find('.opinions');list.replaceChildren()
+ for(const [name,stars,text] of items){
+ const key=active+'-'+name
+ if(removed[key]||role==='Cockpit'&&!pending[key])continue
+ const row=document.createElement('div');row.className='line'
+ const score=document.createElement('b');score.textContent='★'.repeat(stars)
+ const note=document.createElement('small');note.textContent=text
+ row.append(score,name,note);list.append(row)
+ const info=t=>{const n=document.createElement('small');n.textContent=t;row.append(n)}
+ if(responses[key])info('Resposta da empresa · '+responses[key])
+ const action=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;row.append(b)}
+ const refresh=()=>views.forEach(opinions)
+ const edit=(label,store)=>{
+ row.querySelectorAll('button').forEach(b=>b.remove())
+ const field=document.createElement('input');field.placeholder=label;field.maxLength=500;field.value=store[key]||'';row.append(field);field.focus()
+ action('Enviar',()=>{if(field.value.trim()){store[key]=field.value.trim();refresh()}})
+ action('Cancelar',refresh)}
+ if(role==='Empresa'){
+ action(responses[key]?'Editar resposta':'Responder',()=>edit('Resposta da empresa',responses))
+ if(pending[key])info('Em análise');else action('Pedir remoção',()=>edit('Motivo do pedido',pending))
+ }else if(role==='Cockpit'){
+ info('Motivo · '+pending[key])
+ action('Manter',()=>{delete pending[key];refresh()})
+ action('Remover',()=>{if(name==='Você')delete mine[active];else removed[key]=true;delete pending[key];refresh()})
+ }
+ }
+ if(!list.children.length)list.textContent=role==='Cockpit'?'Nenhum pedido pendente.':'Sem avaliações.'
+}
+const ids=['arena-orla','estudio-equador','centro-aquatico','verde-da-orla']
+const picture=o=>'img/'+o.photo+'.webp'
+const business=o=>`<button class="business" data-go="Perfil">${o.handle}${icon('next')}</button>`
+function facts(o){
+ return `<div class="summary">${icon('pin')}<span>${o.address}, Macapá</span></div><div class="summary">${icon('clock')}<span>${o.hours}<small>${o.weekend}</small></span></div>`
+}
+function placePage(i){
+ const [name,cat]=places[i],o=official[i],social=mode==='Social',profile=mode==='Perfil'
+ const author=social?'Sofia Neves':name
+ const post=social?(o.menu?'Meu almoço de hoje na orla.':'Treino de sábado com a turma!'):o.menu?'O bowl de peixe com legumes voltou ao cardápio.':i===2?'Neste sábado, a piscina abre às 7h.':'Neste sábado, a aula de funcional começa às 8h. Traga sua garrafa de água!'
+ const media=o.menu?'img/nutrition-editorial.jpg':i===2?picture(o):social?'img/funcional_female.webp':'img/forca_female.webp'
+ return `<div class="place"><header><button data-go="Voltar" aria-label="Voltar">${icon('back')}</button><h2>${profile?'Perfil empresarial':'Local'}</h2></header>
+ <div class="identity"><img class="${profile?'profile-photo':''}" src="${picture(o)}" alt=""><div><h3>${name}</h3><small>${cat}</small>${profile?o.handle:business(o)}</div></div>
+ ${profile?'':`<button class="review-link" data-go="Avaliações">★ ${average(i)} (${counts[i]+Number(!!mine[i])}) · Ver avaliações ${icon('next')}</button>`}
+ <p class="about">${o.services}${o.menu?'':' para todos os níveis, no centro de Macapá.'}</p>
+ ${profile?'<h2>Publicações</h2>':`<div class="facts">${facts(o)}
+ <details><summary>Estrutura${icon('next')}</summary><p>${o.facilities}</p></details>
+ ${o.menu?`<details><summary>Cardápio${icon('next')}</summary>${o.menu.map(([dish,price])=>`<p>${dish}<b>${price}</b></p>`).join('')}</details>`:''}</div>
+ <div class="links"><button data-go="Presença">${icon('pin')}Fazer check-in</button><a href="https://www.google.com/maps/dir/?api=1&destination=${places[i][3]},${places[i][4]}" target="_blank" rel="noreferrer">${icon('route')}Como chegar</a></div>
+ <div class="tabs"><button data-go="Página" aria-pressed="${!social}">Oficial</button><button data-go="Social" aria-pressed="${social}">Social</button></div>`}
+ <div class="entry"><div class="author"><img src="${social?'img/corrida_female.webp':picture(o)}" alt=""><div><b>${author}</b><small><em>${social?'Em '+name:'Equipe'}</em> · Hoje, 08:05</small></div></div><p>${post}</p><img class="post" alt="" src="${media}"></div></div>`
+}
+
+let active=-1, mode='Mapa',previous='Mapa',submitted=''
+const views=['Escuro','Claro'].map((theme,i)=>{
+ const col=document.createElement('div');col.className='col'+(i?' lt':'')
+ col.innerHTML=`<p>${theme}</p><div class="phone"><div class="screen">${CHROME}<div class="body"><section>
+ <div class="search">${icon('search')}<input placeholder="Buscar no OnlyFit" aria-label="Buscar no OnlyFit">${button('Filtrar','filter')}</div>
+ <div class="kinds"><span>Conteúdo</span><span>Desafios</span><span>Comunidades</span><span>Pessoas</span><strong>Lugares</strong></div>
+ <div class="filters" hidden><select aria-label="Categoria"><option value="">Todas as categorias</option>${options}</select>
+ <select aria-label="Distância" data-km><option value="99">Qualquer distância</option>${[1,3,5,10,25,50].map(k=>`<option value="${k}">Até ${k} km</option>`).join('')}</select>
+ <select aria-label="Avaliação mínima" data-min><option value="0">Qualquer avaliação</option><option value="3">3 estrelas ou mais</option><option value="4">4 estrelas ou mais</option><option value="4.5">4,5 estrelas ou mais</option></select>
+ <select aria-label="Ordenar lugares" data-order><option>Mais próximos</option><option>Melhor avaliados</option><option>Mais avaliados</option></select>
+ <label><input type="checkbox" data-open>Aberto agora</label></div>
+ <div class="map">Carregando mapa…</div><div class="expanded"></div><header><h2>Resultados</h2>${button('Histórico','history')}<span class="create">${button('Sugerir','plus')}</span></header><div class="rows"></div></section><article></article></div><div class="bottom">${bar}</div></div></div>`
+ pair.append(col)
+ const find=s=>col.querySelector(s)
+
+ return {col,find,i,markers:[]}
+})
+function rows(v){
+ const term=fold(v.find('input').value),filter=v.find('select').value
+ let html=''
+ const rank=i=>Number(average(i)?.replace(',','.')||0)
+ const order=v.find('[data-order]').selectedIndex
+ places.map((_,i)=>i).sort((a,b)=>order===1?rank(b)-rank(a):order===2?counts[b]-counts[a]:distances[a]-distances[b]).forEach(i=>{
+ const [name,cat,street]=places[i]
+ const visible=distances[i]<=+v.find("[data-km]").value&&rank(i)>=+v.find("[data-min]").value&&(!v.find("[data-open]").checked||[0,2,3].includes(i))&&(!filter||cat===filter)&&fold([name,cat,street].join(' ')).includes(term)
+ v.markers[i]?.setVisible(visible)
+ if(visible&&active!==i)html+=`<button class="row" data-go="Ficha" data-id="${i}">${official[i]?'<img alt="" src="img/'+official[i].photo+'.webp">':"<i>"+icon('pin')+"</i>"}<span><b>${name}</b><small>${scores[i]?`<em>★ ${average(i)}</em> · `:''}${distances[i].toLocaleString('pt-BR')} km · ${cat}</small><small>${street}</small></span>${icon('next')}</button>`
+ })
+ v.find('.rows').innerHTML=html||(active<0?'<p>Nenhum lugar encontrado.</p>':'')
+}
+function ficha(i){
+ const [name,cat,street,lat,lng]=places[i],o=official[i]
+ const route=`<a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" target="_blank" rel="noreferrer">${icon('route')}Como chegar</a>`
+ const close=`<button class="close" aria-label="Fechar ficha" data-go="Mapa">${icon('close')}</button>`
+ if(!o)return `<div class="sheet"><h3>${name}</h3>${close}<div class="info">${cat} · ${street}, Macapá<small>Este lugar ainda não foi reivindicado pela empresa.</small></div><div class="links">${route}</div></div>`
+ return `<div class="sheet"><div class="identity"><img src="${picture(o)}" alt=""><div><h3>${name}</h3><small>${cat}</small><em>${o.handle}</em></div></div>${close}
+ <div class="info"><p style="margin-bottom:14px">${o.services}</p>${facts(o)}</div>
+ <div class="links"><button data-go="Presença">${icon('pin')}Fazer check-in</button>${route}</div>
+ <button class="visit" data-go="Página">Ver página do local ${icon('next')}</button></div>`
+}
+const pages=['Página','Social','Perfil']
+function restore(){
+ const [,kind,id,tab]=location.hash.split('/')
+ active=ids.indexOf(id)
+ const valid=!!official[active]
+ draw(valid&&kind==='lugar'?(tab==='social'?'Social':'Página'):valid&&kind==='perfil'?'Perfil':valid?'Ficha':'Mapa',false)
+}
+window.addEventListener('popstate',restore)
+function draw(next,write=true){
+ const from=mode
+ mode=next
+ const page=pages.includes(mode),detail=page||['Sugerir','Histórico'].includes(mode)
+ if(!page&&(detail||mode==='Mapa'))active=-1
+ if(write){
+ const path=page?(mode==='Perfil'?'perfil/':'lugar/')+ids[active]+(mode==='Social'?'/social':''):official[active]?'ficha/'+ids[active]:'mapa'
+ const push=page&&(mode==='Perfil'||!pages.includes(from))
+ history[push?'pushState':'replaceState']({back:push||!!(page&&history.state?.back)},'', '#/'+path)
+ }
+ nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===mode)))
+ for(const v of views){
+ const f=v.find
+ f('section').hidden=detail;f('article').hidden=!detail
+ f('section').classList.toggle('open',active>=0)
+ if(page)f('article').innerHTML=placePage(active)
+ f('.expanded').innerHTML=active<0||detail?'':ficha(active)
+ if(!v.keepScroll)f('.body').scrollTop=0
+ v.keepScroll=false
+ if(active>=0)v.map?.panTo({lat:places[active][3],lng:places[active][4]})
+ rows(v)
+ const head=title=>`<header>${button(previous,'back')}<h2>${title}</h2></header>`
+ if(mode==='Histórico')f('article').innerHTML=head('Minhas sugestões')+`<p>${submitted?'Sugestão em análise':'Nenhuma sugestão enviada.'}</p><small>Simulação local</small>`
+ if(mode==='Histórico'&&submitted)f('article p').textContent=submitted+' · Em análise'
+ else if(mode==='Sugerir')f('article').innerHTML=head('Sugerir lugar')+`<form><label>Nome do lugar<input required maxlength="150" placeholder="Nome do espaço"></label><label>Categoria<select required><option value="">Escolha a categoria</option>${options}</select></label><label>Endereço<input required placeholder="Rua, número e cidade"></label><small>Simulação de envio para análise</small><div class="tools"><button class="action">Enviar sugestão</button></div></form>`
+
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ if(b.dataset.mode){document.querySelector('.desk').dataset.mode=b.dataset.mode;document.querySelectorAll('#themes button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
+ if(b.dataset.star){const wrap=b.closest('.reviews');wrap.querySelectorAll('[data-star]').forEach(x=>x.textContent=x.dataset.star<=b.dataset.star?'★':'☆');wrap.querySelector('[data-send]').disabled=false;wrap.querySelector('[data-send]').textContent='Enviar';return}
+ if(b.hasAttribute('data-send')){
+ const wrap=b.closest('.reviews');mine[active]={stars:[...wrap.querySelectorAll('[data-star]')].filter(x=>x.textContent==='★').length,note:wrap.querySelector('[data-extra]').checked?wrap.querySelector('[data-note]').value:''}
+ for(const v of views){v.find('article').innerHTML=ratings(active);opinions(v);if(mine[active].note){v.find('[data-extra]').checked=true;v.find('[data-note]').hidden=false;v.find('[data-note]').value=mine[active].note}v.find('[data-send]').textContent='Enviado';v.find('[data-send]').disabled=true}return}
+ const next=b.dataset.go;if(!next)return
+ if(next==='Voltar'){
+ if(history.state?.back)history.back()
+ else draw(mode==='Perfil'?'Página':'Ficha')
+ return
+ }
+ if(next==='Filtrar'){for(const v of views){const select=v.find('.filters');select.hidden=!select.hidden;v.find('[data-go="Filtrar"]').setAttribute('aria-expanded',String(!select.hidden))}return}
+ if(['Presença','Avaliações','Empresa','Cockpit'].includes(next)){
+ role=next
+ if(!official[active])active=0
+ nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.go===next)))
+ for(const v of views){
+ v.find('section').hidden=true;v.find('article').hidden=false;v.find('.body').scrollTop=0
+ v.find('article').innerHTML=next!=='Presença'?ratings(active):`<header>${button(pages.includes(mode)?'Página':'Ficha','back')}<h2>Estúdio</h2></header><p>${icon('pin')} ${places[active][0]}</p><small>Local marcado · Simulação</small>`
+ if(next!=='Presença'){
+ opinions(v)
+ if(v.find('[data-note]')&&mine[active]?.note){v.find('[data-note]').value=mine[active].note;v.find('[data-note]').hidden=false;v.find('[data-extra]').checked=true}
+ }
+ }
+ return}
+ if(b.closest('.tabs')){
+ mode=next
+ history.replaceState(history.state,'','#/lugar/'+ids[active]+(mode==='Social'?'/social':''))
+ for(const v of views){
+ const page= document.createElement('div')
+ page.innerHTML=placePage(active)
+ v.find('article .entry').replaceWith(page.querySelector('.entry'))
+ v.find('article .tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.go===mode)))
+ }
+ nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.go===mode)))
+ return
+ }
+ if(b.closest('#steps')&&['Ficha','Página','Social','Restaurante','Sem vínculo'].includes(next)){
+ active=next==='Sem vínculo'?1:next==='Restaurante'?3:0
+ for(const v of views){v.find('input').value='';v.find('select').value=''}
+ }
+ if(b.dataset.id!==undefined)active=Number(b.dataset.id)
+ draw(next==='Restaurante'?'Página':next==='Ficha'&&!official[active]?'Sem vínculo':next)
+})
+document.addEventListener('change',e=>{
+ if(e.target.closest('.reviews')&&e.target.matches('[data-note],[data-extra]')){const send=e.target.closest('.reviews').querySelector('[data-send]');send.textContent='Enviar';send.disabled=![...e.target.closest('.reviews').querySelectorAll('[data-star]')].some(x=>x.textContent==='★')}
+ if(e.target.hasAttribute('data-extra'))e.target.closest('.reviews').querySelector('[data-note]').hidden=!e.target.checked
+ if(e.target.hasAttribute('data-sort'))opinions(views.find(v=>v.col.contains(e.target)))
+})
+document.addEventListener('submit',e=>{e.preventDefault();submitted=displayName(e.target.querySelector('input').value);if(!submitted.trim())return;draw('Histórico')})
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-note]')){const send=e.target.closest('.reviews').querySelector('[data-send]');send.textContent='Enviar';send.disabled=![...e.target.closest('.reviews').querySelectorAll('[data-star]')].some(x=>x.textContent==='★')}
+ const section=e.target.closest('section');if(!section)return
+ const index=[...section.querySelectorAll('.search input,.filters select,.filters input')].indexOf(e.target)
+ if(index<0)return
+ if(active>=0)draw('Mapa')
+ for(const v of views){
+ const target=v.col.querySelectorAll('.search input,.filters select,.filters input')[index]
+ target.value=e.target.value;target.checked=e.target.checked;rows(v)
+ }
+})
+restore()
+const key=import.meta.env?.VITE_ONLYFIT_GOOGLE_MAPS_KEY
+if(key){
+ const script=document.createElement('script')
+ script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)
+ script.onload=()=>views.forEach(v=>{
+ const map=v.map=new google.maps.Map(v.find('.map'),{center:{lat:.036,lng:-51.06},zoom:14,colorScheme:v.i?"LIGHT":"DARK",disableDefaultUI:true,clickableIcons:false,styles:[
+ ...['poi','transit'].map(featureType=>({featureType,stylers:[{visibility:'off'}]})),{elementType:'labels.icon',stylers:[{visibility:'off'}]}]})
+ const css=getComputedStyle(v.col)
+ v.markers=places.map(([name,,,lat,lng],i)=>{
+ const pin=new google.maps.Marker({map,position:{lat,lng},title:name,icon:{path:google.maps.SymbolPath.CIRCLE,scale:6,fillColor:css.getPropertyValue('--g1').trim(),fillOpacity:1,strokeColor:'white',strokeWeight:1.5}})
+ pin.addListener('click',()=>{active=i;draw(official[i]?'Ficha':'Sem vínculo')});return pin})
+ rows(v)
+ })
+ document.head.append(script)
+}else{for(const v of views)v.find('.map').textContent='Mapa indisponível nesta prévia.';}
+</script></html>

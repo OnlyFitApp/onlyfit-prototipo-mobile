@@ -46,3 +46,6 @@ Abra [links.html](links.html) para testar a escolha do destino, a configuração
 - [Saúde clara](./myfit.html?saude&claro) · [Dia sem rotina](./myfit.html?protocolos&vazio)
 
 Prévia isolada com dados fictícios. O sol alterna o tema. As abas navegam entre seções e o registro da rotina modifica o exemplo em memória. Não há gravação, autenticação ou conexão de dispositivos. As páginas anteriores ficam disponíveis para comparar fluxos secundários. Ícones Lucide sob a licença em myfit-icons-LICENSE.txt.
+## Lugares
+
+[Abrir os dois celulares](./lugares.html). Use a origem local autorizada e o Vite com VITE_ONLYFIT_GOOGLE_MAPS_KEY para o mapa. Sem chave, a prévia abre a lista. Os lugares e as ações são fictícios.
