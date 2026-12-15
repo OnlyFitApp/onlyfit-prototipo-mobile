@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OnlyFit · Publicar atividade</title><style>@font-face{font-family:Sora;src:url(fonts/Sora.ttf) format("truetype");font-weight:100 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#08090a;--ink:#f2f3f4;--mute:#a3a8ae;--line:rgba(255,255,255,.1);--g1:#2CB498;--g2:#4C89BC;--red:#ff8f82;--amber:#f0c67c;--page:#0c0d0f;--card:#16181b;--w:255 255 255;--ink2:#d0d3d7;--card2:#1d1f22;--sheet:#1a1c1f;--pop:#26292e;--btn:#111417;--nav:#000;--navi:#9b9ea3;--on:#4fb5b0;--star:#8b9097;--ph:#1d2024;--rnd:rgba(12,13,15,.62)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #7fc9c4;outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,p,ul{margin:0}
+/* Mesa de revisão */
+.desk{max-width:1120px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top h1{font:600 28px/1.1 Sora,sans-serif;letter-spacing:-.02em}
+.seg{display:flex;gap:4px;padding:4px;border-radius:24px;background:#16181b}
+.seg button{min-height:40px;padding:0 16px;border-radius:20px;font-weight:600;font-size:14.5px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#2a2d32;color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.jump>button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);font-size:14px;color:#d3d6da}
+.jump>button:hover{background:#16181b}
+#th{display:none}
+.pair{display:flex;justify-content:center;gap:56px}
+.col{flex:none}
+.col>p{text-align:center;margin-bottom:12px;font:600 16px Sora,sans-serif}
+.phone{width:390px;height:844px;border-radius:56px;padding:12px;background:linear-gradient(145deg,#2c2e31,#0c0d0e);box-shadow:0 0 0 1px #3a3d41,0 30px 70px rgba(0,0,0,.55)}
+.screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;overflow:clip;isolation:isolate;background:var(--page)}
+.status{position:absolute;top:0;inset-inline:0;height:48px;padding:14px 28px 0;display:flex;justify-content:space-between;font:600 15.5px Manrope;z-index:20;pointer-events:none}
+.status i{display:flex;gap:6px;align-items:center}
+.island{position:absolute;top:10px;left:50%;translate:-50% 0;width:112px;height:32px;border-radius:18px;background:#000;z-index:21}
+.hbar{position:absolute;bottom:7px;left:50%;translate:-50% 0;width:130px;height:5px;border-radius:3px;background:rgb(var(--w)/.8);z-index:22;pointer-events:none}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:52px}
+</style><link rel="stylesheet" href="jornada.css"><div id="root"></div><script defer src="jornada.js"></script></html>

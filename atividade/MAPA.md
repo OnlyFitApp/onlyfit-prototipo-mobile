@@ -1,0 +1,2 @@
+Amostra de demonstração do Parque Ibirapuera, São Paulo. Dados © OpenStreetMap contributors, sob ODbL 1.0 (https://www.openstreetmap.org/copyright). A base derivada ibirapuera.json é distribuída sob ODbL 1.0. Fonte https://api.openstreetmap.org/api/0.6/map?bbox=-46.668,-23.595,-46.649,-23.579
+Coordenadas locais em metros com origem em -46.658, -23.587, eixo Y para sul. Ruas, parques, água e caminhos. Percurso de exemplo calculado sobre segmentos conectados, sem GPS pessoal. A amostra não deve ser usada para qualquer outra atividade.

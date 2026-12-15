@@ -1,5 +1,6 @@
 # Protótipo do app OnlyFit
 
+[Guia de identidade visual · referência Desafios](./DESIGN.md)
 Base das telas do app `onlyfit-mobile`. Toda mudança de tela começa aqui e só vai para o app depois da aprovação do Daniel.
 
 ## Abrir
@@ -38,3 +39,10 @@ Use só pessoas, negócios e preços inventados.
 ## Estúdio — adicionar link
 
 Abra [links.html](links.html) para testar a escolha do destino, a configuração e os nove estilos. Os destinos e a verificação de endereços usam dados de demonstração.
+
+### MyFit — revisão visual de Saúde e Protocolos
+
+- [Saúde](./myfit.html?saude) · [Protocolos](./myfit.html?protocolos)
+- [Saúde clara](./myfit.html?saude&claro) · [Dia sem rotina](./myfit.html?protocolos&vazio)
+
+Prévia isolada com dados fictícios. O sol alterna o tema. As abas navegam entre seções e o registro da rotina modifica o exemplo em memória. Não há gravação, autenticação ou conexão de dispositivos. As páginas anteriores ficam disponíveis para comparar fluxos secundários. Ícones Lucide sob a licença em myfit-icons-LICENSE.txt.

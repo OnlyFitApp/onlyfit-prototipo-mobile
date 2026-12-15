@@ -2608,6 +2608,84 @@ const paint=()=>{const lt=mq.matches&&T==='lt';col.classList.toggle('lt',lt);col
 th.onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;paint()}};
 const fit=()=>{paint();phones.forEach(p=>p.sync())};
 mq.addEventListener('change',fit);fit();setS('my');
+if(new URLSearchParams(location.search).get('desafios')==='276-278'){
+  tabS('soc');
+  const style=document.createElement('style');
+  style.textContent=`
+    .desk{padding-top:12px}.top{justify-content:center}.pair{margin-top:10px}
+    #scr{flex-wrap:wrap;justify-content:center}#jump{display:none}
+    .safari276{flex:none;display:flex;align-items:center;gap:10px;background:rgb(var(--w)/.05);padding:10px 14px;border-bottom:1px solid var(--line);font:14px system-ui}
+    .safari276 img{width:40px;height:40px;border-radius:10px}
+    .safari276 small{display:block;color:var(--mute)}
+    .safari276 button:last-child{margin-left:auto;color:#fff;background:#0879ed;padding:6px 14px;border-radius:24px;font:600 12px system-ui}
+    .safari276 button:first-child{color:var(--mute);font-size:20px}
+    .kdd .kbar.public276{padding:0 16px;height:auto;min-height:48px}
+    .public276 b{white-space:normal;line-height:1.25}
+    .kdd .publicInfo{margin:0 16px 10px;color:var(--mute);font-size:14px}
+    .review276{display:flex;justify-content:center;gap:18px;font:13px Manrope;color:#aebaca;margin:8px auto}
+    .review276 button{color:inherit;font:inherit}.review276 button[aria-pressed=true]{color:#00e3c6}
+    @media(min-width:901px) and (max-height:960px){.pair{zoom:clamp(.65,calc((100vh - 110px) / 885px),.95)}}
+    @media(max-width:900px){.top{flex-wrap:wrap}#scr{max-width:100%;border-radius:14px}#scr button{font-size:12px;padding:8px}.review276{gap:10px}}
+  `;
+  document.head.append(style);
+  const options={link:'Link recebido',inside:'Dentro do desafio',alert:'Notificação',rank:'Ranking',prefs:'Preferências'};
+  let enabled=true,installed=true,dismiss=false,stage='link';
+  scr.innerHTML=Object.entries(options).map(([k,v])=>`<button data-demo="${k}">${v}</button>`).join('');
+  const tools=document.createElement('div');tools.className='review276';jump.after(tools);
+  function renderDemo(next){
+    stage=next;
+    const guest=next==='link'||next==='login',web=guest||next==='web'||next==='check'||next==='store';
+    scr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.demo===(guest?'link':web?'inside':next)));
+    tools.innerHTML=web?`<span>Safari · simulação</span><button data-demo="installed" aria-pressed="${installed}">Com app</button><button data-demo="download" aria-pressed="${!installed}">Sem app</button>`:'Aplicativo OnlyFit';
+    phones.forEach((phone,i)=>{
+      const el=document.getElementById(i?'pl':'pp');
+      const tab=next==='rank'?'Ranking':guest?'Regras':'Mural';
+      phone.go({view:next==='app'?'dnew':'ddet',ndm:'corrida',kt:tab,en:guest?'open':undefined});
+      const root=el.querySelector('.app');
+      if(next==='app')return;
+      if(next==='alert'||next==='prefs'){
+        root.className='app kv kms';
+        root.innerHTML=kbar('ddet','Notificações')+`<div class="scroll"><div style="padding:16px"><div class="ndg">${next==='alert'?`<button class="kme ndnt" data-demo="rank">${kav('noa')}<span><b>${MD[0][0]}</b><p style="margin:6px 0;line-height:1.5">Olha quem passou! 👀 @noa te ultrapassou. Você está em 4º lugar. Bora voltar ao pódio?</p><small>Agora · Ver ranking →</small></span></button>`:`<button class="kad" style="color:var(--ink);width:100%;padding:16px;gap:12px;text-align:left" data-demo="toggle" role="switch" aria-checked="${enabled}"><span style="flex:1">Notificações de ultrapassagem</span><u class="ksw"></u></button>`}</div></div></div>`;
+        root.querySelector('.kbar button').dataset.demo='inside';return;
+      }
+      const tabs=root.querySelector('.tabs.kst');
+      if(tabs)for(const name of ['Mural','Ranking','Regras'])tabs.append(tabs.querySelector('[data-x="'+name+'"]'));
+      if(guest){
+        const bar=root.querySelector('.kbar');bar.classList.add('public276');bar.querySelectorAll('button').forEach(x=>x.remove());
+        root.querySelector('.ndhl').outerHTML='<p class="publicInfo">Por '+MD[0][8]+' · Em andamento</p>';
+        root.querySelector('.kdt div').innerHTML='<em>'+I('pulse')+'</em>Modalidade<b>Corrida</b>';
+        const box=root.querySelector('.kdc'),about=root.querySelector('.ndab');
+        if(about){box.after(about);while(about.nextElementSibling)about.nextElementSibling.remove()}
+        root.querySelector('.go').dataset.demo='login';
+      }
+      if(web&&!dismiss)root.insertAdjacentHTML('afterbegin',`<div class="safari276"><button data-demo="hide" aria-label="Fechar barra">×</button><img src="img/icone-app.webp" alt=""><span><b>OnlyFit</b><small>${installed?'Abrir no app OnlyFit':'Disponível na App Store'}</small></span><button data-demo="${installed?(next==='check'?'app':'inside'):'store'}">${installed?'ABRIR':'VER'}</button></div>`);
+      if(next==='login'||next==='check'||next==='store'){
+        const auth=next==='login',store=next==='store';
+        root.querySelector('.cta,.fab')?.remove();
+        root.insertAdjacentHTML('beforeend',`<div class="cta" style="flex-direction:column"><b>${auth?'Participar do desafio':store?'Após instalar, volte a este link':'Faça o check-in pelo app'}</b><button class="go" data-demo="${auth?'web':store?'installed':installed?'app':'store'}">${auth?'Criar conta':store?'Já instalei':installed?'Abrir no app':'Baixar app'}</button><button style="padding:8px;color:var(--on)" data-demo="${auth?'web':'link'}">${auth?'Já tenho conta · Entrar':'Voltar'}</button></div>`);
+      }
+      if(next==='rank'){const me=root.querySelector('.krk.me'),sc=root.querySelector('.scroll');if(me&&sc)sc.scrollTop=Math.max(0,me.offsetTop-sc.clientHeight*.7)}
+    });
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    let dest=b.dataset.demo;
+    if(b.dataset.a==='ktb')dest=({Mural:'inside',Ranking:'rank',Regras:'rules'})[b.dataset.x];
+    if(stage==='web'&&b.classList.contains('fab'))dest='check';
+    if(!dest)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(dest==='rules'){phones.forEach(p=>p.go({view:'ddet',kt:'Regras',ndm:'corrida'}));return}
+    if(dest==='toggle'){enabled=!enabled;dest='prefs'}
+    if(dest==='hide'){dismiss=true;dest=stage}
+    if(dest==='installed'||dest==='download'){installed=dest==='installed';dismiss=false;dest=stage==='store'?'link':stage}
+    renderDemo(dest);
+  },true);
+  renderDemo('link');
+}
+
+if(location.search==='?desafios=ao-vivo'){
+  import('./disputa.js').then(({startRaceDemo})=>startRaceDemo({tabS,scr,phones,av,GA,kav,I,CHROME}))
+}
 }
 </script>
 </body>
