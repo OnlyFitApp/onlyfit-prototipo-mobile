@@ -2626,10 +2626,10 @@ JU=[['Android: Google Play abre sozinho',{os:'and',cs:'gp'}],['Android: atualiza
 JS={emp:JA,atu:JU,nd:JD,ncm:JCM,pla:JL,tre:JT,cfg:JZ,ia:JI,pro:JR,nut:JN,sau:JH,cal:JK,soc:JC,my:JM,exp:JE,merc:J,ofe:JO,perf:JP};
 const scr=document.getElementById('scr');
 const tabS=k=>{SCR=k;scr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));document.querySelectorAll('.screen').forEach(n=>n.classList.toggle('ex',k==='exp'||k==='perf'||k==='pla'));
-  jump.innerHTML=JS[k].map((j,n)=>`<button data-n="${n}">${j[0]}</button>`).join('')};
+  jump.innerHTML=(k==='merc'?'<button data-preview="mercado-hero.html">Mercado imersivo</button>':'')+JS[k].map((j,n)=>`<button data-n="${n}">${j[0]}</button>`).join('')};
 const setS=k=>{tabS(k);const o=['emp','atu','nd','pla','cfg','ofe','soc','cal','tre','pro','nut','sau','ia'].includes(k)?JS[k][0][1]:{};phones.forEach(p=>p.go(o))};
 scr.onclick=e=>{const b=e.target.closest('button');if(b)setS(b.dataset.k)};
-jump.onclick=e=>{const b=e.target.closest('button');if(b){const o=JS[SCR][b.dataset.n][1];phones.forEach(p=>p.go(o))}};
+jump.onclick=e=>{const b=e.target.closest('button');if(b?.dataset.preview){location.assign(b.dataset.preview);return}if(b){const o=JS[SCR][b.dataset.n][1];phones.forEach(p=>p.go(o))}};
 /* Em tela estreita há um telefone só, e o seletor troca o tema dele */
 const mq=matchMedia('(max-width:900px)'),col=document.querySelector('.col'),th=document.getElementById('th');
 let T='dk';
