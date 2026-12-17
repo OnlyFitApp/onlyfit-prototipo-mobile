@@ -630,6 +630,7 @@ if(location.hash==='#meus-locais'){change(0);view=2}
 if(location.hash==='#revisoes'||location.hash==='#pedido'){change(0);view=1;who=0;revisionView=location.hash==='#pedido'?'detail':'queue';revisionSelected=0}
 if(['#vendas','#expedicao'].includes(location.hash)){change(0);view=7}
 if(location.hash==='#parcelas'){change(0);view=1;who=0;revisionView='external'}
+if(location.hash==='#conferencia'){change(0);view=1;leadMode=true}
 if(new URLSearchParams(location.search).get('tema')==='claro')light=true
 draw()
 if(location.hash==='#expedicao')professionalSaleAction('saleOpen',salesDemo.length-1)
