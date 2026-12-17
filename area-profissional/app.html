@@ -203,7 +203,24 @@ case 'configMemo':notes[b+'-'+(n?'method':'msg')]=val('note');break
 case 'external':return show('Parcela externa',field('Identificação','reference')+field('Valor em reais','price','','number')+field('Vencimento','date','','date')+'<small>Registro de demonstração, separado das vendas OnlyFit.</small>'+cta('saveExternal','Registrar previsão'))
 case 'saveExternal':for(let k of ['reference','price','date'])if(!val(k)||k==='price'&&+val(k)<=0)return document.getElementById(k).focus();(external[b]??=[]).push([val('reference'),val('price'),val('date')]);break
 case 'import':return show('Adicionar clientes',item('newLead','UserRound','Cadastrar interessado')+item('exceptions','FileText','Importar planilha','Revisar vínculos antes de confirmar'))
-case 'exceptions':return show('Conferência da importação','<p>Exemplo · 1 linha sem identificação única.</p><small>Nenhum cliente será vinculado apenas pelo nome.</small>')
+case 'exceptions':return contactImportPreview()
+case 'importFix':return show('Corrigir contato',
+  field('Nome','importPerson','Davi Rocha')+field('E-mail','importEmail','','email')+
+  '<p id="importFeedback" role="status"></p>'+cta('importSaveRow','Salvar correção'))
+case 'importSaveRow':{
+  const name=val('importPerson').trim(),email=val('importEmail').trim()
+  if(!name||!document.querySelector('#importEmail').checkValidity()||!email){
+    document.querySelector('#importFeedback').textContent='Confira o nome e o e-mail.'
+    return
+  }
+  contactImport.pending={name,email,ready:true}
+  return contactImportPreview()
+}
+case 'importConfirm':{
+  if(!contactImport.first){contactImport.first=true;contactImport.created++}
+  if(contactImport.pending.ready&&!contactImport.second){contactImport.second=true;contactImport.created++}
+  return contactImportPreview()
+}
 case 'purchase':return show('Planilha de corrida','<p>Acesso ao PDF e ao programa de treino pela biblioteca.</p>')
 case 'past':return show('Contrato encerrado','<p>Não há entregas pendentes.</p>')
 default:return false
@@ -532,6 +549,24 @@ function renewalPreview(role, state) {
   return show(title,context+action+demo)
 }
 const sampleRenewal={renewProgress:'pending',renewDraft:'Podemos seguir para um novo ciclo de corrida.'}
+const contactImport={first:false,second:false,created:0,pending:{name:'Davi Rocha',email:'',ready:false}}
+function contactImportPreview(){
+  const {first,second,created,pending}=contactImport
+  const canImport=!first||(pending.ready&&!second)
+  const row=(icon,name,detail)=>'<div class="item">'+I[icon]+
+    '<span class="fill"><b>'+esc(name)+'</b><small>'+esc(detail)+'</small></span></div>'
+  return show('Importar contatos',
+    '<div class="dash revisionSummary"><span class="label">Conferência da planilha</span>'+
+    '<h2>'+(created?created+' importado'+(created===1?'':'s'):'3 contatos')+'</h2>'+
+    '<small>Leads-corrida.csv · Sem oferta vinculada'+(first?' · 1 duplicado':'')+'</small></div>'+
+    (!first?row('UserRound','Sofia Neves','Pronto para importar'):'')+
+    (!first?row('Check','Lia Costa','Duplicado · já consta nos contatos'):'')+
+    (!second?(pending.ready?row('UserRound',pending.name,'Pronto para importar'):
+      item('importFix','UserRound',pending.name,'Identificação incompleta · corrigir e-mail')):'')+
+    (canImport?cta('importConfirm',first?'Importar contato corrigido':'Importar contatos válidos'):
+      second?cta('close','Concluir'):''))
+}
+
 function show(t,c,el){
 sheet.innerHTML='<div class="between"><h2>'+t+'</h2>'+ic('close','X','Fechar')+'</div>'+c
 sheet.setAttribute('aria-label',t);sheet.className='';sheet.style.left=''
@@ -598,6 +633,7 @@ if(location.hash==='#parcelas'){change(0);view=1;who=0;revisionView='external'}
 if(new URLSearchParams(location.search).get('tema')==='claro')light=true
 draw()
 if(location.hash==='#expedicao')professionalSaleAction('saleOpen',salesDemo.length-1)
+if(location.hash==='#conferencia')contactImportPreview()
 if(location.hash==='#renovacao'){
   const demoPhase=new URLSearchParams(location.search).get('estado')
   if(demoPhase==='expirada')sampleRenewal.renewProgress='expired'
