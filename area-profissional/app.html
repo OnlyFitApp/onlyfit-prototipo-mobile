@@ -531,6 +531,65 @@ document.addEventListener('input', event=>{
   document.getElementById('salesResults').innerHTML=professionalSaleRows()
 })
 
+const communityOfferDraft = {
+  offer: 'Clube de corrida da Performe', name: 'Corrida em grupo',
+  description: 'Treinos em grupo, recados e encontros da equipe.',
+  listed: true, writers: 'Equipe', rules: '', published: false,
+}
+function showCommunityOffer(step) {
+  const draft = communityOfferDraft
+  const terms = '<div class="saleComponent"><div class="fill"><b>'+draft.offer+'</b><small>Performe · Assinatura trimestral</small></div><strong>R$ 149,90</strong></div>'
+  if (step===0) {
+    show(draft.offer,'<small>Comunidade · '+(draft.published?'Publicada':'Rascunho')+'</small>'+terms+
+      block('Entrega')+item(draft.published?'communityPublic':'communityOffer:1','UsersRound',
+        draft.published?'Ver comunidade':'Criar comunidade',draft.published?esc(draft.name):'Vincular à oferta'))
+    return
+  }
+  let body = ''
+  if (step===1) {
+    body = '<div class="saleComponent"><img src="../img/running.jpg" alt="" width="72" height="48" style="object-fit:cover;border-radius:8px"><div class="fill"><b>Capa da comunidade</b><small>Corrida no parque</small></div></div>'+
+      '<label>Nome<input id="communityName" maxlength="120" value="'+esc(draft.name).replaceAll('"','&quot;')+'"></label>'+
+      '<label>Descrição<textarea id="communityDescription" class="sheetText">'+esc(draft.description)+'</textarea></label>'+
+      '<p id="communityNameError" role="alert" hidden>Informe pelo menos três caracteres.</p>'
+  } else if (step===2) {
+    body = terms+'<label><input id="communityListed" type="checkbox" '+(draft.listed?'checked':'')+'> Mostrar comunidade em Explorar</label>'
+  } else if (step===3) {
+    body = '<label>Quem pode publicar<select id="communityWriters"><option '+(draft.writers==='Equipe'?'selected':'')+'>Equipe</option><option '+(draft.writers==='Participantes'?'selected':'')+'>Participantes</option></select></label>'+
+      '<label>Regras<textarea id="communityRules" class="sheetText">'+esc(draft.rules)+'</textarea></label>'
+  } else {
+    body = '<img src="../img/running.jpg" alt="" style="width:100%;height:148px;object-fit:cover;border-radius:16px">'+
+      block(esc(draft.name))+'<p>'+esc(draft.description)+'</p>'+terms+
+      '<div class="saleComponent"><div class="fill"><b>Quem pode publicar</b><small>'+draft.writers+'</small></div></div>'
+  }
+  show('Criar comunidade','<small>'+['','Identidade','Acesso','Participação','Revisão'][step]+' · '+step+' de 4</small>'+body+
+    cta('communityNext:'+step,step===4?'Publicar comunidade':'Continuar')+link('communityOffer:'+(step-1),'Voltar'))
+  sheet.classList.add('formDeadline')
+}
+function nextCommunityOffer(step) {
+  const draft = communityOfferDraft
+  if (step===1) {
+    const name = document.getElementById('communityName')
+    if(name.value.trim().length<3) {
+      document.getElementById('communityNameError').hidden=false
+      name.focus()
+      return
+    }
+    draft.name=name.value.trim()
+    draft.description=document.getElementById('communityDescription').value.trim()
+  } else if (step===2) {
+    draft.listed=document.getElementById('communityListed').checked
+  } else if (step===3) {
+    draft.writers=document.getElementById('communityWriters').value
+    draft.rules=document.getElementById('communityRules').value.trim()
+  } else {
+    draft.published=true
+    draw()
+    showCommunityOffer(0)
+    return
+  }
+  showCommunityOffer(step+1)
+}
+
 function scene(){
 if(!pro)return '<div class="narrow"><div class="cover"><div class="photo"><span class="label">My Fit</span><h2>Corrida progressiva</h2><p>Hoje · 35 min</p></div></div>'+block('Minha conta')+item('pro','BriefcaseBusiness','Área profissional','Acessar meus negócios')+item('area','UserRound','Área pessoal','Trocar de área')+'</div>'
 if(view===0)return home()
@@ -539,7 +598,7 @@ if(view===3)return agenda()
 if(view===2&&placesAccess())return places()
 if(view===1)return board()
 if(view===7)return professionalSalesScene()
-if(view===6&&!b)return offers.map((x,i)=>item('offer:'+i,'Store',x,i===3?'Planilha':'Consultoria')).join('')
+if(view===6&&!b)return item('communityOffer:0','UsersRound',communityOfferDraft.offer,communityOfferDraft.published?'Comunidade · Publicada':'Comunidade · Rascunho')+offers.map((x,i)=>item('offer:'+i,'Store',x,i===3?'Planilha':'Consultoria')).join('')
 if(view===8)return item('external','Plus','Registrar parcela externa','Controle separado da receita OnlyFit')+(external[b]||[]).map(x=>'<p>'+x[0]+' · R$ '+x[1]+' · '+x[2].split('-').reverse().join('/')+'</p>').join('')
 if(view===4)return item('go:5','FileText','Formulários','Anamnese e avaliações')+['Treinos e programas','Dietas','Protocolos'].filter((_,i)=>!b||b!==1||i>0).map(x=>item('preview','BookOpen',x)).join('')
 if(view===10)return item('automation','Zap','Automações','Prazos, mensagens e metodologia')+item('access','UserRoundCheck','Meu acesso',orgs[b][2]?'Titular':'Equipe')+item('business','Building2',orgs[b][0],orgs[b][1])+item('plan','Sparkles','OnlyFit Business',orgs[b][3]?'Assinatura ativa':'Sem assinatura')+item('go:9','UsersRound','Equipe')
@@ -657,6 +716,9 @@ function change(n){setDefaults();metric=0;b=n;day=2;pro=true;view=0;try{sessionS
 document.onclick=e=>{
 let el=e.target.closest('[data-a]');if(!el)return
 let [a,v]=el.dataset.a.split(':'),n=+v,o=orgs[b]
+if(pro&&!b&&orgs[b][2]&&a==='communityOffer')return showCommunityOffer(n)
+if(pro&&!b&&orgs[b][2]&&a==='communityNext')return nextCommunityOffer(n)
+if(pro&&!b&&orgs[b][2]&&a==='communityPublic')return show(esc(communityOfferDraft.name),'<small>Performe</small>'+block('Mural')+'<p>As publicações da comunidade aparecem aqui.</p>'+link('communityOffer:0','Voltar à oferta'))
 if(a.startsWith('deadline'))return questionnaireDeadlineAction(a,v)
 if(pro&&['externalPanel','externalDetail','externalConfirm','externalCommit'].includes(a))return contractExternalAction(a,n)
 if(pro&&['saleOpen','saleRetry','saleShipment'].includes(a))return professionalSaleAction(a,n)
@@ -706,6 +768,7 @@ sheet.close();if(a==='close')return;draw();if(!['theme','collapse','day'].includ
 }
 matchMedia('(max-width:880px)').onchange=draw;if(location.hash==='#clientes'){change(0);view=1}
 if(location.hash==='#retomar'&&sessionStorage.getItem('resume-'+app)){let data=JSON.parse(sessionStorage.getItem('resume-'+app));if(data.b===b){({scope,who,kind,bucket,query,light,view}=data);requestAnimationFrame(()=>scrollTo(0,data.scroll))}}
+if(location.hash==='#oferta-comunidade'){change(0);view=6}
 if(location.hash==='#meus-locais'){change(0);view=2}
 if(location.hash==='#revisoes'||location.hash==='#pedido'){change(0);view=1;who=0;revisionView=location.hash==='#pedido'?'detail':'queue';revisionSelected=0}
 if(['#vendas','#expedicao'].includes(location.hash)){change(0);view=7}
@@ -714,6 +777,7 @@ if(location.hash==='#conferencia'){change(0);view=1;leadMode=true}
 if(['#prazos','#formulario-revisao'].includes(location.hash)){change(0);view=1;who=0}
 if(new URLSearchParams(location.search).get('tema')==='claro')light=true
 draw()
+if(location.hash==='#oferta-comunidade')showCommunityOffer(0)
 if(location.hash==='#expedicao')professionalSaleAction('saleOpen',salesDemo.length-1)
 if(location.hash==='#conferencia')contactImportPreview()
 if(location.hash==='#prazos')questionnaireDeadline()
