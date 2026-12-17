@@ -568,6 +568,55 @@ function contactImportPreview(){
       second?cta('close','Concluir'):''))
 }
 
+const questionnaireHours = { business: 48, offer: 24, contract: null }
+const deadlineLabels = {
+  send: 'Este envio', contract: 'Contrato', offer: 'Oferta', business: 'Negócio', platform: 'Plataforma'
+}
+const deadlineScopes = ['send', 'contract', 'offer', 'business', 'platform']
+function questionnaireDeadline(scope = 'send') {
+  const source = deadlineScopes.slice(deadlineScopes.indexOf(scope))
+    .find(level => questionnaireHours[level] != null) || 'platform'
+  const effective = questionnaireHours[source] ?? 72
+  const title = scope === 'send' ? 'Enviar formulário' : 'Prazo do formulário'
+  const context = scope === 'offer' ? offers[0] : personName(0) + ' · ' + offers[0]
+  const next = scope === 'offer' ? 'contract' : 'offer'
+  const restore = '<p id="deadlineRestore"'+(questionnaireHours[scope] == null ? ' hidden' : '')+
+    '><button class="link" data-a="deadlineRestore:'+scope+'">'+
+    (scope === 'send' ? 'Usar prazo padrão' : 'Restaurar padrão')+'</button></p>'
+  show(title,
+    '<div class="revisionContext"><b>'+esc(context)+'</b><small>'+deadlineLabels[scope]+'</small></div>'+
+    (scope === 'send' ? block('Acompanhamento semanal') : '')+
+    '<label>Prazo em horas<input id="questionnaireHours" type="number" inputmode="numeric" min="1" max="720" value="'+effective+'"></label>'+
+    '<p><small id="deadlineSource">Origem · '+deadlineLabels[source]+'</small></p>'+
+    '<p id="deadlineError" role="alert" hidden>Use um prazo entre 1 e 720 horas.</p>'+restore+
+    cta('deadlineSave:'+scope,scope === 'send' ? 'Enviar formulário' : 'Salvar prazo')+
+    (scope === 'send' ? item('deadline:contract','Clock3','Prazo do contrato','') :
+      item('deadline:'+next,'Clock3','Prazo da '+(next === 'offer' ? 'oferta' : 'consultoria'),'')+
+      item('deadline:send','ChevronLeft','Voltar ao formulário','')))
+  const field = document.querySelector('#questionnaireHours')
+  if (scope === 'send') field.oninput = () => {
+    document.querySelector('#deadlineSource').textContent = 'Origem · Este envio'
+    document.querySelector('#deadlineRestore').hidden = false
+  }
+}
+function questionnaireDeadlineAction(action, scope) {
+  if (!['send','contract','offer'].includes(scope)) return
+  if (action === 'deadlineSave') {
+    const field = document.querySelector('#questionnaireHours')
+    const hours = field.valueAsNumber
+    if (!Number.isInteger(hours) || hours < 1 || hours > 720) {
+      document.querySelector('#deadlineError').hidden = false
+      field.focus()
+      return
+    }
+    if (scope === 'send') return show('Formulário enviado',
+      '<p>Acompanhamento semanal · '+hours+' h</p>'+cta('close','Concluir'))
+    questionnaireHours[scope] = hours
+  }
+  if (action === 'deadlineRestore' && scope !== 'send') questionnaireHours[scope] = null
+  questionnaireDeadline(scope)
+}
+
 function showContactImport(title, content){
   show(title, content)
   sheet.classList.add('contactImport')
@@ -583,6 +632,7 @@ function change(n){setDefaults();metric=0;b=n;day=2;pro=true;view=0;try{sessionS
 document.onclick=e=>{
 let el=e.target.closest('[data-a]');if(!el)return
 let [a,v]=el.dataset.a.split(':'),n=+v,o=orgs[b]
+if(a.startsWith('deadline'))return questionnaireDeadlineAction(a,v)
 if(pro&&['externalPanel','externalDetail','externalConfirm','externalCommit'].includes(a))return contractExternalAction(a,n)
 if(pro&&['saleOpen','saleRetry','saleShipment'].includes(a))return professionalSaleAction(a,n)
 if(pro&&a.startsWith('revision')&&revisionAction(a,n)!==false)return
@@ -640,6 +690,7 @@ if(new URLSearchParams(location.search).get('tema')==='claro')light=true
 draw()
 if(location.hash==='#expedicao')professionalSaleAction('saleOpen',salesDemo.length-1)
 if(location.hash==='#conferencia')contactImportPreview()
+if(location.hash==='#prazos')questionnaireDeadline()
 if(location.hash==='#renovacao'){
   const demoPhase=new URLSearchParams(location.search).get('estado')
   if(demoPhase==='expirada')sampleRenewal.renewProgress='expired'
