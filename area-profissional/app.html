@@ -423,6 +423,8 @@ const salesDemo = [
     status: 'Confirmado', access: true, components: [] },
   { id: 'OF-2037', buyer: 'Inês Faria', offer: 'Treino de força', type: 'Treino', amount: 89,
     status: 'Estornado', access: false, components: [['Treino', 'Treino de força', 'Indisponível']] },
+  { id: 'OF-2030', buyer: 'Noah Ribeiro', offer: 'Camiseta de corrida', type: 'Produto físico', amount: 119,
+    status: 'Confirmado', components: [], shipment: { id: 'PED-2030', method: 'Envio', state: 'Enviado', tracking: 'QA-2030' } },
 ]
 const saleMoney = amount => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(amount)
 let saleSearch = '', saleType = '', saleStatus = '', saleNotice = '', saleFailNext = true
@@ -431,7 +433,7 @@ function professionalSalesScene() {
   if (!managed() || b !== 0) return '<p class="empty">Nenhum pedido neste negócio.</p>'
   return '<div class="salesFilters"><label>Buscar pedido, comprador ou produto<input type="search" id="saleSearch" value="'+
     esc(saleSearch).replaceAll('"','&quot;')+'"></label>'+
-    '<label>Tipo de oferta<select id="saleType">'+salesOptions(['','Planilha','Consultoria','Treino'],saleType)+'</select></label>'+
+    '<label>Tipo de oferta<select id="saleType">'+salesOptions(['','Planilha','Consultoria','Treino','Produto físico'],saleType)+'</select></label>'+
     '<label>Situação<select id="saleStatus">'+salesOptions(['','Confirmado','Estornado'],saleStatus)+'</select></label></div>'+
     '<div id="salesResults">'+professionalSaleRows()+'</div>'
 }
@@ -451,6 +453,13 @@ function professionalSaleAction(action, index) {
   if (!managed() || b !== 0 || view !== 7) return
   const sale = salesDemo[index]
   if (!sale) return
+  if (action === 'saleShipment') {
+    if (!sale.shipment) return
+    return show('Pedido da oferta','<div class="saleBody"><h3>'+esc(sale.offer)+'</h3><small>'+esc(sale.shipment.id)+'</small>'+
+      '<div class="saleComponent"><div class="fill"><small>'+esc(sale.shipment.method)+'</small><b>'+
+      esc(sale.shipment.state)+'</b><small>Rastreio · '+esc(sale.shipment.tracking)+'</small></div></div>'+
+      link('saleOpen:'+index,'Voltar aos detalhes')+'</div>')
+  }
   if (action === 'saleRetry') {
     if (saleFailNext) { saleFailNext=false; saleNotice='A entrega continua pendente. Tente novamente.' }
     else {
@@ -461,8 +470,12 @@ function professionalSaleAction(action, index) {
   } else saleNotice=''
   show('Detalhes do pedido','<div class="saleBody"><h3>'+esc(sale.offer)+'</h3><small>'+sale.id+'</small>'+
     '<dl class="saleFacts"><div><dt>Pagamento</dt><dd>'+saleMoney(sale.amount)+'</dd><small>'+sale.status+'</small></div>'+
-    '<div><dt>Acesso</dt><dd>'+(sale.access?'Ativo':'Inativo')+'</dd></div></dl>'+
-    block('Entrega')+(sale.components.length ? sale.components.map(([kind,title,status])=>
+    (sale.shipment?'<div><dt>Modalidade</dt><dd>'+esc(sale.shipment.method)+'</dd></div></dl>':
+      '<div><dt>Acesso</dt><dd>'+(sale.access?'Ativo':'Inativo')+'</dd></div></dl>')+
+    block('Entrega')+(sale.shipment?
+      '<div class="saleComponent"><div class="fill"><small>Expedição</small><b>'+esc(sale.shipment.state)+'</b><small>Rastreio · '+
+      esc(sale.shipment.tracking)+'</small></div>'+link('saleShipment:'+index,'Abrir pedido')+'</div>':
+      sale.components.length ? sale.components.map(([kind,title,status])=>
       '<div class="saleComponent"><div class="fill"><small>'+kind+'</small><b>'+esc(title)+'</b><small>'+status+'</small></div>'+
       (status==='Pendente de entrega'&&sale.access?link('saleRetry:'+index,'Reprocessar'):'')+'</div>').join('') :
       '<p class="empty">Este pedido não inclui conteúdo complementar.</p>')+
@@ -531,7 +544,7 @@ document.onclick=e=>{
 let el=e.target.closest('[data-a]');if(!el)return
 let [a,v]=el.dataset.a.split(':'),n=+v,o=orgs[b]
 if(pro&&['externalPanel','externalDetail','externalConfirm','externalCommit'].includes(a))return contractExternalAction(a,n)
-if(pro&&['saleOpen','saleRetry'].includes(a))return professionalSaleAction(a,n)
+if(pro&&['saleOpen','saleRetry','saleShipment'].includes(a))return professionalSaleAction(a,n)
 if(pro&&a.startsWith('revision')&&revisionAction(a,n)!==false)return
 if(['case','directory','pick','person','go','personal'].includes(a))revisionView=''
 if(pro&&drawer(a,n)!==false)return
@@ -580,10 +593,11 @@ matchMedia('(max-width:880px)').onchange=draw;if(location.hash==='#clientes'){ch
 if(location.hash==='#retomar'&&sessionStorage.getItem('resume-'+app)){let data=JSON.parse(sessionStorage.getItem('resume-'+app));if(data.b===b){({scope,who,kind,bucket,query,light,view}=data);requestAnimationFrame(()=>scrollTo(0,data.scroll))}}
 if(location.hash==='#meus-locais'){change(0);view=2}
 if(location.hash==='#revisoes'||location.hash==='#pedido'){change(0);view=1;who=0;revisionView=location.hash==='#pedido'?'detail':'queue';revisionSelected=0}
-if(location.hash==='#vendas'){change(0);view=7}
+if(['#vendas','#expedicao'].includes(location.hash)){change(0);view=7}
 if(location.hash==='#parcelas'){change(0);view=1;who=0;revisionView='external'}
 if(new URLSearchParams(location.search).get('tema')==='claro')light=true
 draw()
+if(location.hash==='#expedicao')professionalSaleAction('saleOpen',salesDemo.length-1)
 if(location.hash==='#renovacao'){
   const demoPhase=new URLSearchParams(location.search).get('estado')
   if(demoPhase==='expirada')sampleRenewal.renewProgress='expired'
