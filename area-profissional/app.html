@@ -125,7 +125,7 @@ sheet.close();draw()
 let scope=-1,kind=0,bucket=-1,query='',who=null,scrollList=0,leadMode=false
 const offers=['Performance integrada','Força e movimento','Nutrição esportiva','Planilha de corrida']
 const group=[0,1,2,0,0,2,0,1],queues=[[0,2,4],[0,1,5],[3]],actionNames=['Avaliação semanal','Novo ciclo de treino','Revisão alimentar','Renovar consultoria','Relato de treino','Revisar refeições','Acompanhamento em dia','Acompanhamento em dia']
-const leadData={0:[{name:'Camila Andrade',stage:'Proposta enviada',source:'Indicação',next:'Hoje'},{name:'Bruno Castro',stage:'Primeiro contato',source:'Instagram',next:'Amanhã'}]}
+const leadData={0:[{name:'Camila Andrade',stage:'Proposta enviada',source:'Indicação',next:'Hoje',goal:'Preparar a primeira corrida',availability:'Terças e quintas após as 18h'},{name:'Bruno Castro',stage:'Primeiro contato',source:'Instagram',next:'Amanhã'}]}
 const rules={},records={},external={},notes={}
 const normName=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const managed=()=>orgs[b][2]
@@ -155,7 +155,7 @@ if(revisionView==='external' && !leadMode)return contractExternalPanel()
 if(revisionView && !leadMode)return revisionPanel()
 const x=leadMode?leadData[b][n]:null,s=stateFor(n)
 let h='<div class="row caseHeader">'+(small()?ic('directory','ChevronLeft',leadMode?'Voltar aos leads':'Voltar à lista'):'')+(x||n===8?I.UserRound:avatar(n))+'<div class="fill"><h2>'+(x?x.name:personName(n))+'</h2><small>'+(x?x.source:n===8?offers[3]:offers[offerFor(n)]+(!b&&n===0&&scope<0?' · +1 produto':''))+'</small></div></div>'
-if(x)return h+'<div class="dash"><span class="label">Próximo contato · '+x.next+'</span><h2>'+x.stage+'</h2>'+cta('leadEdit','Atualizar contato')+'</div>'+item('leadNote','NotebookPen','Histórico comercial',x.note||'Registrar conversa ou objeção')+item('convert','BriefcaseBusiness','Vincular oferta',x.offer||'Selecionar proposta')
+if(x)return h+'<div class="dash"><span class="label">Próximo contato · '+x.next+'</span><h2>'+x.stage+'</h2>'+cta('leadEdit','Atualizar contato')+'</div>'+(x.goal?'<p style="overflow-wrap:anywhere"><small>Objetivo</small>'+esc(x.goal)+'</p>':'')+(x.availability?'<p style="overflow-wrap:anywhere"><small>Disponibilidade</small>'+esc(x.availability)+'</p>':'')+item('leadNote','NotebookPen','Histórico comercial',x.note||'Registrar conversa ou objeção')+item('convert','BriefcaseBusiness','Vincular oferta',x.offer||'Selecionar proposta')
 if(asBuyer(n))return h+item('purchase','ShoppingBag','Compra · Planilha de corrida','Pagamento confirmado · Entrega liberada')+(n===0?item('from:0','ClipboardList','Ver consultoria','Performance integrada'):'')
 if(n===7)return h+item('past','History','Histórico do contrato','Encerrado em novembro')
 let title=b===1&&n===4?'Avaliação alimentar':bucket===1&&n===0?'Atualizar plano alimentar':actionNames[n]
@@ -183,8 +183,11 @@ case 'terms':return show(offers[n],'<p>'+['Treino, dieta e protocolos','Treino e
 case 'from':setDefaults();scope=n;view=1;break
 case 'newLead':return show('Novo lead',field('Nome','leadName')+field('Origem','origin')+cta('addLead','Salvar lead'))
 case 'addLead':leadMode=true;leadData[b]??=[];if(!val('leadName'))return document.querySelector('#leadName').focus();leadData[b].unshift({name:val('leadName'),source:val('origin')||'Contato direto',next:'Hoje',stage:'Primeiro contato'});query='';who=0;break
-case 'leadEdit':return show('Próximo contato',field('Etapa','stage',lead.stage)+field('Quando','when',lead.next)+cta('updateLead','Salvar'))
-case 'updateLead':lead.stage=val('stage')||lead.stage;lead.next=val('when')||lead.next;break
+case 'leadEdit':{
+const triageField=(label,id,value)=>'<label>'+label+'<textarea class="sheetText" id="'+id+'" maxlength="500">'+esc(value||'')+'</textarea></label>'
+return show('Atualizar contato',field('Etapa','stage',lead.stage)+field('Quando','when',lead.next)+triageField('Objetivo comercial','leadGoal',lead.goal)+triageField('Disponibilidade','leadAvailability',lead.availability)+cta('updateLead','Salvar'))
+}
+case 'updateLead':lead.stage=val('stage')||lead.stage;lead.next=val('when')||lead.next;lead.goal=val('leadGoal').trim();lead.availability=val('leadAvailability').trim();break
 case 'leadNote':return memo('Nota comercial','saveLead',lead.note)
 case 'saveLead':lead.note=val('note');break
 case 'convert':return b?show('Proposta','<p>Cadastre uma oferta antes de criar uma proposta.</p>'):pick('Oferta da proposta',offers,'proposal',-1)
@@ -783,7 +786,8 @@ if(a==='theme')light=!light
 if(a==='collapse')compact=!compact
 sheet.close();if(a==='close')return;draw();if(!['theme','collapse','day'].includes(a))scrollTo(0,0)
 }
-matchMedia('(max-width:880px)').onchange=draw;if(location.hash==='#clientes'){change(0);view=1}
+matchMedia('(max-width:880px)').onchange=draw;if(location.hash==='#triagem'){change(0);view=1;leadMode=true;who=0}
+if(location.hash==='#clientes'){change(0);view=1}
 if(location.hash==='#retomar'&&sessionStorage.getItem('resume-'+app)){let data=JSON.parse(sessionStorage.getItem('resume-'+app));if(data.b===b){({scope,who,kind,bucket,query,light,view}=data);requestAnimationFrame(()=>scrollTo(0,data.scroll))}}
 if(['#oferta-comunidade','#oferta-desafio'].includes(location.hash)){change(0);view=6}
 if(location.hash==='#meus-locais'){change(0);view=2}
