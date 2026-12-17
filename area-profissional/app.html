@@ -596,6 +596,15 @@ function nextCommunityOffer(step) {
   showCommunityOffer(step+1)
 }
 
+const challengeOfferPublished = new URLSearchParams(location.search).get('desafio') === 'publicado';
+function showChallengeOffer() {
+  const state = challengeOfferPublished ? 'Publicado' : 'Rascunho';
+  const cover = '<div class="cover"><div class="photo" style="background-image:linear-gradient(0deg,#051013e0,transparent 83%),linear-gradient(90deg,#032a2dab,transparent 82%),url(../img/running.jpg)"><span class="label">Performe</span><h2>Corrida da Performe</h2><p>Desafio · '+state+'</p></div></div>';
+  const terms = '<div class="saleComponent"><div class="fill"><b>Inscrição por edição</b></div><strong>R$ 49,90</strong></div>';
+  show('Oferta do desafio',cover+terms+(challengeOfferPublished
+    ? item('close','Check','Desafio vinculado','A oferta está disponível para inscrição')
+    : cta('challengeWizard','Criar desafio')));
+}
 function scene(){
 if(!pro)return '<div class="narrow"><div class="cover"><div class="photo"><span class="label">My Fit</span><h2>Corrida progressiva</h2><p>Hoje · 35 min</p></div></div>'+block('Minha conta')+item('pro','BriefcaseBusiness','Área profissional','Acessar meus negócios')+item('area','UserRound','Área pessoal','Trocar de área')+'</div>'
 if(view===0)return home()
@@ -604,7 +613,7 @@ if(view===3)return agenda()
 if(view===2&&placesAccess())return places()
 if(view===1)return board()
 if(view===7)return professionalSalesScene()
-if(view===6&&!b)return item('communityOffer:0','UsersRound',communityOfferDraft.offer,communityOfferDraft.published?'Comunidade · Publicada':'Comunidade · Rascunho')+offers.map((x,i)=>item('offer:'+i,'Store',x,i===3?'Planilha':'Consultoria')).join('')
+if(view===6&&!b)return item('challengeOffer','Trophy','Corrida da Performe','Desafio · '+(challengeOfferPublished?'Publicado':'Rascunho'))+item('communityOffer:0','UsersRound',communityOfferDraft.offer,communityOfferDraft.published?'Comunidade · Publicada':'Comunidade · Rascunho')+offers.map((x,i)=>item('offer:'+i,'Store',x,i===3?'Planilha':'Consultoria')).join('')
 if(view===8)return item('external','Plus','Registrar parcela externa','Controle separado da receita OnlyFit')+(external[b]||[]).map(x=>'<p>'+x[0]+' · R$ '+x[1]+' · '+x[2].split('-').reverse().join('/')+'</p>').join('')
 if(view===4)return item('go:5','FileText','Formulários','Anamnese e avaliações')+['Treinos e programas','Dietas','Protocolos'].filter((_,i)=>!b||b!==1||i>0).map(x=>item('preview','BookOpen',x)).join('')
 if(view===10)return item('automation','Zap','Automações','Prazos, mensagens e metodologia')+item('access','UserRoundCheck','Meu acesso',orgs[b][2]?'Titular':'Equipe')+item('business','Building2',orgs[b][0],orgs[b][1])+item('plan','Sparkles','OnlyFit Business',orgs[b][3]?'Assinatura ativa':'Sem assinatura')+item('go:9','UsersRound','Equipe')
@@ -722,6 +731,8 @@ function change(n){setDefaults();metric=0;b=n;day=2;pro=true;view=0;try{sessionS
 document.onclick=e=>{
 let el=e.target.closest('[data-a]');if(!el)return
 let [a,v]=el.dataset.a.split(':'),n=+v,o=orgs[b]
+if(pro&&!b&&orgs[b][2]&&a==='challengeOffer')return showChallengeOffer()
+if(pro&&!b&&orgs[b][2]&&a==='challengeWizard'){location.assign('../index.html#desafio-da-oferta');return}
 if(pro&&!b&&orgs[b][2]&&a==='communityOffer')return showCommunityOffer(n)
 if(pro&&!b&&orgs[b][2]&&a==='communityNext')return nextCommunityOffer(n)
 if(pro&&!b&&orgs[b][2]&&a==='communityPublic')return show(esc(communityOfferDraft.name),'<small>Performe</small>'+block('Mural')+'<p>As publicações da comunidade aparecem aqui.</p>'+link('communityOffer:0','Voltar à oferta'))
@@ -774,7 +785,7 @@ sheet.close();if(a==='close')return;draw();if(!['theme','collapse','day'].includ
 }
 matchMedia('(max-width:880px)').onchange=draw;if(location.hash==='#clientes'){change(0);view=1}
 if(location.hash==='#retomar'&&sessionStorage.getItem('resume-'+app)){let data=JSON.parse(sessionStorage.getItem('resume-'+app));if(data.b===b){({scope,who,kind,bucket,query,light,view}=data);requestAnimationFrame(()=>scrollTo(0,data.scroll))}}
-if(location.hash==='#oferta-comunidade'){change(0);view=6}
+if(['#oferta-comunidade','#oferta-desafio'].includes(location.hash)){change(0);view=6}
 if(location.hash==='#meus-locais'){change(0);view=2}
 if(location.hash==='#revisoes'||location.hash==='#pedido'){change(0);view=1;who=0;revisionView=location.hash==='#pedido'?'detail':'queue';revisionSelected=0}
 if(['#vendas','#expedicao'].includes(location.hash)){change(0);view=7}
@@ -784,6 +795,7 @@ if(['#prazos','#formulario-revisao'].includes(location.hash)){change(0);view=1;w
 if(new URLSearchParams(location.search).get('tema')==='claro')light=true
 draw()
 if(location.hash==='#oferta-comunidade')showCommunityOffer(0)
+if(location.hash==='#oferta-desafio')showChallengeOffer()
 if(location.hash==='#expedicao')professionalSaleAction('saleOpen',salesDemo.length-1)
 if(location.hash==='#conferencia')contactImportPreview()
 if(location.hash==='#prazos')questionnaireDeadline()
