@@ -182,7 +182,7 @@ case 'leadNote':return memo('Nota comercial','saveLead',lead.note)
 case 'saveLead':lead.note=val('note');break
 case 'convert':return b?show('Proposta','<p>Cadastre uma oferta antes de criar uma proposta.</p>'):pick('Oferta da proposta',offers,'proposal',-1)
 case 'proposal':lead.offer=offers[n];lead.stage='Aguardando contratação';break
-case 'assess':return show('Avaliações e evolução',(!b?item('demo:'+who,'FileText','Formulários e devolutivas','Consultar respostas ou enviar avaliação'):'')+item('progress','Activity','Evolução','Métricas e fotos autorizadas')+item('obstacles','MessageSquareText','Obstáculos','Registrar dificuldades do ciclo'))
+case 'assess':return show('Avaliações e evolução',(!b&&who===0?item('revisionSource','FileText','Acompanhamento semanal','Resposta enviada em 16 dez.'):'')+(!b?item('demo:'+who,'FileText','Formulários e devolutivas','Consultar respostas ou enviar avaliação'):'')+item('progress','Activity','Evolução','Métricas e fotos autorizadas')+item('obstacles','MessageSquareText','Obstáculos','Registrar dificuldades do ciclo'))
 case 'progress':return show('Evolução','<p>Sem fotos compartilhadas neste ciclo.</p>'+(!b?item('demo:'+who,'Activity','Abrir ficha e evolução'):''))
 case 'deliveries':return pick('Preparar entrega',offerFor(who)===2?['Dieta','Protocolo']:offerFor(who)===1?['Treino','Programa de treino','Protocolo']:['Treino','Programa de treino','Dieta','Protocolo'],'prepareDelivery',-1)
 case 'prepareDelivery':s.delivery=(offerFor(who)===2?['Dieta','Protocolo']:offerFor(who)===1?['Treino','Programa de treino','Protocolo']:['Treino','Programa de treino','Dieta','Protocolo'])[n]+' · Em preparação';break
@@ -286,6 +286,7 @@ function revisionPanel(header) {
     '<div class="revisionFacts"><div><small>Prazo</small><b>'+revisionDate(request.date)+'</b></div>'+
     '<div><small>Responsável</small><b>'+esc(request.owner)+'</b></div></div></section>'+
     '<div class="revisionShared"><div class="item">'+I.BookOpen+'<span class="fill"><b>Versão anterior</b><small>'+esc(request.previous)+'</small></span></div>'+
+    (request.source ? item('revisionSourceRead','FileText','Formulário de origem',esc(request.source)) : '')+
     item('revisionHistory','History','Histórico',esc(request.events.at(-1)))+
     (revisionEditable() && request.status !== 'Concluído'
       ? item('revisionAssign','Users','Responsável e prazo','Editar atribuição') : '')+'</div>'+
@@ -326,6 +327,28 @@ function revisionAction(action, index) {
     case 'revisionHistory':
       return show('Histórico',request.events.map(event =>
         '<div class="item">'+I.Check+'<b>'+esc(event)+'</b></div>').join(''))
+    case 'revisionSource':
+    case 'revisionSourceRead':
+      show('Acompanhamento semanal','<div class="revisionContext"><b>'+esc(personName(who))+'</b><small>'+esc(offers[offerFor(who)])+'</small></div>'+
+        block('O que dificultou sua semana?')+'<p>Meu horário de trabalho mudou. Preciso de treinos mais curtos.</p>'+
+        (action==='revisionSource'&&revisionEditable()?item('revisionFromResponse','ClipboardList','Abrir revisão',''):''))
+      sheet.classList.add('formDeadline')
+      return
+    case 'revisionFromResponse':
+      show('Abrir revisão','<div class="revisionContext"><b>'+esc(offers[offerFor(who)])+'</b><small>Acompanhamento semanal · formulário de origem</small></div>'+
+        '<label>Tipo de entrega<select id="revisionType">'+options(availableKinds)+'</select></label>'+dateField('')+
+        cta('revisionSaveResponse','Abrir pedido'))
+      sheet.classList.add('formDeadline')
+      return
+    case 'revisionSaveResponse': {
+      const type=revisionKinds.indexOf(value('revisionType'))
+      if(type<0||!revisionEditable())return
+      revisionSelected=revisionRecords.push({business:b, client:who, contract:offerFor(who), type,
+        title:'Revisão de '+revisionKinds[type].toLowerCase(), date:value('revisionDate'), status:'Em aberto',
+        owner:'Sem responsável', previous:'Última entrega no contrato', source:'Acompanhamento semanal',
+        events:['Pedido aberto a partir da resposta']})-1
+      revisionView='detail'; revisionNotice='Revisão aberta.'; break
+    }
     case 'revisionNew':
       return show('Novo pedido','<label>Tipo de entrega<select id="revisionType">'+options(availableKinds)+'</select></label>'+
         '<label>O que precisa mudar?<textarea class="sheetText" id="revisionTitle" maxlength="120"></textarea></label>'+dateField('')+
@@ -687,12 +710,13 @@ if(location.hash==='#revisoes'||location.hash==='#pedido'){change(0);view=1;who=
 if(['#vendas','#expedicao'].includes(location.hash)){change(0);view=7}
 if(location.hash==='#parcelas'){change(0);view=1;who=0;revisionView='external'}
 if(location.hash==='#conferencia'){change(0);view=1;leadMode=true}
-if(location.hash==='#prazos'){change(0);view=1;who=0}
+if(['#prazos','#formulario-revisao'].includes(location.hash)){change(0);view=1;who=0}
 if(new URLSearchParams(location.search).get('tema')==='claro')light=true
 draw()
 if(location.hash==='#expedicao')professionalSaleAction('saleOpen',salesDemo.length-1)
 if(location.hash==='#conferencia')contactImportPreview()
 if(location.hash==='#prazos')questionnaireDeadline()
+if(location.hash==='#formulario-revisao')revisionAction('revisionSource')
 if(location.hash==='#renovacao'){
   const demoPhase=new URLSearchParams(location.search).get('estado')
   if(demoPhase==='expirada')sampleRenewal.renewProgress='expired'
