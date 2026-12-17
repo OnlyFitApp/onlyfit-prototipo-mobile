@@ -42,3 +42,10 @@ Abra [links.html](links.html) para testar a escolha do destino, a configuração
 ## Mercado
 
 Abra **Mercado → Mercado imersivo** no seletor de telas ou abra [mercado-hero.html](./mercado-hero.html) diretamente no navegador. A prévia inclui as fotos e fontes e funciona offline. Veja os [estados e critérios da capa](./mercado-hero.md).
+
+## Área profissional
+
+- [Prévia do app](./area-profissional/app.html)
+- [Prévia da Web](./area-profissional/web.html)
+
+Escolha um negócio, abra **Clientes** e selecione Sofia para conferir a fila de revisões e as parcelas externas. Em **Vendas**, abra o pedido **OF-2048** para conferir pagamento, acesso e entrega por componente. O primeiro reprocessamento da dieta simula uma falha temporária. Os dados são demonstrativos.
