@@ -176,10 +176,10 @@ case 'from':setDefaults();scope=n;view=1;break
 case 'newLead':return show('Novo lead',field('Nome','leadName')+field('Origem','origin')+cta('addLead','Salvar lead'))
 case 'addLead':leadMode=true;leadData[b]??=[];if(!val('leadName'))return document.querySelector('#leadName').focus();leadData[b].unshift({name:val('leadName'),source:val('origin')||'Contato direto',next:'Hoje',stage:'Primeiro contato'});query='';who=0;break
 case 'leadEdit':{
-const triageField=(label,id,value)=>'<label>'+label+'<textarea class="sheetText" id="'+id+'" maxlength="500">'+esc(value||'')+'</textarea></label>'
+const triageField=(label,id,value)=>'<label>'+label+'<textarea class="sheetText" id="'+id+'" aria-label="'+label+'" maxlength="500">'+esc(value||'')+'</textarea></label>'
 return show('Atualizar contato',field('Etapa','stage',lead.stage)+field('Quando','when',lead.next)+triageField('Objetivo comercial','leadGoal',lead.goal)+triageField('Disponibilidade','leadAvailability',lead.availability)+cta('updateLead','Salvar'))
 }
-case 'updateLead':lead.stage=val('stage')||lead.stage;lead.next=val('when')||lead.next;lead.goal=val('leadGoal').trim();lead.availability=val('leadAvailability').trim();break
+case 'updateLead':lead.stage=val('stage')||lead.stage;lead.next=val('when')||lead.next;lead.goal=document.getElementById('leadGoal').value.trim();lead.availability=document.getElementById('leadAvailability').value.trim();break
 case 'leadNote':return memo('Nota comercial','saveLead',lead.note)
 case 'saveLead':lead.note=val('note');break
 case 'convert':return b?show('Proposta','<p>Cadastre uma oferta antes de criar uma proposta.</p>'):pick('Oferta da proposta',offers,'proposal',-1)
