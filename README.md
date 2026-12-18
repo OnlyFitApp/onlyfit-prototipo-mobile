@@ -42,3 +42,7 @@ Abra [links.html](links.html) para testar a escolha do destino, a configuração
 ## Mercado
 
 Abra **Mercado → Mercado imersivo** no seletor de telas ou abra [mercado-hero.html](./mercado-hero.html) diretamente no navegador. A prévia inclui as fotos e fontes e funciona offline. Veja os [estados e critérios da capa](./mercado-hero.md).
+
+## Página de venda em vídeo
+
+Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, compra sem cadastro, Pix, cartão, obrigado e e-mail. O e-mail também abre sozinho em [venda-email.html](venda-email.html). Como o modelo aprovado, a página existe só no escuro. O aviso da compra no app fica em **My Fit → Compra na página de venda**.

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlyFit • Página de venda em vídeo</title>
+<style>
+@font-face{font-family:Sora;src:url(fonts/Sora.ttf);font-weight:100 800}@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07151b;--bg2:#0a1c22;--glow:#0e3230;--ink:#fff;--muted:#9aa9b1;--dim:#6f7f88;--teal:#23b39b;--tl:#2cc4ab;--blue:#3a8dc2;--line:rgba(255,255,255,.08);--card:rgba(15,31,39,.72);--grad:linear-gradient(120deg,#3a8dc2,#23b39b);--btn:linear-gradient(120deg,#2f7fb0,#178f7d)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(80% 40% at 100% 0%,var(--glow) 0%,rgba(7,21,27,0) 60%),linear-gradient(160deg,var(--bg2),var(--bg) 50%);background-attachment:fixed;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
+h1,h2,p{margin:0}
+a{color:inherit}
+.wrap{width:100%;max-width:480px;padding:24px 20px 40px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.logo{display:block;line-height:0}.logo img{width:132px;height:auto}
+.cta{width:100%;max-width:420px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:var(--btn);color:#fff;font-weight:700;font-size:20px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 22px rgba(35,179,155,.35);transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--tl);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.mail{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;font-weight:700;overflow-wrap:anywhere}.mail button{border:0;background:none;color:var(--tl);font:700 14px Manrope,sans-serif;min-height:44px;cursor:pointer}
+.help a{color:var(--tl)}
+.veil{position:fixed;inset:0;z-index:20;background:rgba(3,10,13,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.buy{position:fixed;z-index:21;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;max-height:calc(100dvh - 24px);overflow:auto;padding:20px 20px 28px;border-radius:24px 24px 0 0;background:linear-gradient(180deg,#0d2229,#081820);border:1px solid var(--line);border-bottom:0;box-shadow:0 -30px 80px rgba(0,0,0,.5);animation:sobe .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes sobe{from{transform:translate(-50%,40px);opacity:0}}
+@media(min-width:700px){.buy{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:24px;border-bottom:1px solid var(--line)}@keyframes sobe{from{transform:translate(-50%,-46%);opacity:0}}}
+.prod{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding-right:44px;margin-bottom:18px}
+.prod img{width:56px;height:56px;border-radius:14px;object-fit:cover;object-position:28% 50%}
+.prod b{display:block;font:600 16px/1.25 Sora,sans-serif}.prod small{color:var(--muted);font-size:13px}.prod strong{font:600 20px Sora,sans-serif;white-space:nowrap}
+.x{position:absolute;top:18px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer}
+.buy form,.pay{display:flex;flex-direction:column;gap:12px}
+.f{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.f input{display:block;width:100%;height:52px;margin-top:6px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:600 16px Manrope,sans-serif}
+.f input:focus{outline:2px solid var(--tl);outline-offset:0}.f.bad input{border-color:#ff8f82}
+.er{display:block;margin-top:6px;color:#ffaca2;font-size:13px;font-weight:600}.er button{border:0;background:none;color:var(--tl);font:700 13px Manrope,sans-serif;padding:6px 0;cursor:pointer;text-decoration:underline}
+.ok{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;line-height:1.45;color:var(--muted);padding:4px 0}.ok input{width:22px;height:22px;margin:0;accent-color:#23b39b}.ok a{color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06)}
+.seg button{min-height:46px;border:0;border-radius:12px;background:none;color:var(--muted);font:700 15px Manrope,sans-serif;cursor:pointer}.seg [aria-pressed=true]{background:rgba(44,196,171,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(44,196,171,.5)}
+.qr{align-self:center;width:200px;height:200px;padding:12px;border-radius:18px;background:#fff}.qr svg{display:block;width:100%;height:100%}
+.st{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--muted)}.st i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(44,196,171,.3);border-top-color:var(--tl);animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+.stripe{display:grid;gap:10px;padding:16px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);color:var(--muted);font-size:14px;text-align:center}.stripe b{color:#fff}
+.alert{padding:12px 14px;border-radius:14px;background:rgba(255,143,130,.1);border:1px solid rgba(255,143,130,.35);color:#ffc5be;font-size:14px}
+button.cta{font-family:Manrope,system-ui,sans-serif}
+.buy .cta{max-width:none;min-height:56px;font-size:17px;margin-top:4px}.leg{font-size:12.5px;color:var(--muted);text-align:center}
+.who{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;overflow-wrap:anywhere}.who button{border:0;background:none;color:var(--tl);font:700 14px Manrope,sans-serif;min-height:44px;cursor:pointer}
+.proto{position:sticky;top:0;z-index:30;width:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 12px;background:#050f13;border-bottom:1px solid var(--line)}.proto::-webkit-scrollbar{display:none}
+.proto button,.proto a{flex:none;min-height:38px;padding:8px 13px;border:0;border-radius:99px;background:none;color:var(--muted);font:700 13px Manrope,sans-serif;text-decoration:none;cursor:pointer}.proto [aria-pressed=true]{color:#fff;background:var(--btn)}
+#correio{width:100%;height:calc(100dvh - 60px);border:0;background:#0f0f0f}
+</style>
+</head>
+<body>
+<div class="proto" id="proto" role="group" aria-label="Estados do protótipo"><a href="index.html">← App</a></div>
+
+<style>
+h1.hero{font:400 22px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.2px;max-width:440px;margin-top:4px}
+.player{position:relative;width:100%;max-width:420px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0c0d0f;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 70px rgba(35,179,155,.16)}
+.shot{position:absolute;inset:0;background:radial-gradient(60% 40% at 30% 30%,rgba(58,141,194,.28),transparent 70%),radial-gradient(60% 45% at 75% 75%,rgba(35,179,155,.24),transparent 70%),#0c0d0f;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:20px -30px,-20px 30px,0 0}}
+.ring{position:absolute;left:50%;top:44%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:14px solid transparent;background:var(--grad) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.35}
+@media (min-width:700px){.player{max-width:min(420px,calc((100vh - 200px)*9/16));min-width:300px}}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(7,21,27,.1),rgba(7,21,27,.35) 60%,rgba(7,21,27,.6))}
+.cap{position:absolute;left:0;right:0;bottom:18px;font-size:12px;color:var(--dim)}
+.sound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 30px;border-radius:20px;border:1px solid rgba(44,196,171,.3);background:rgba(7,21,27,.82);color:#fff;font:700 22px/1.2 Manrope,system-ui,sans-serif;cursor:pointer}
+.on{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(7,21,27,.7);font-size:13px;color:var(--tl)}
+</style>
+<main class="wrap" id="vendas">
+  <a class="logo" href="#"><img src="img/marca.webp" alt="OnlyFit" width="132" height="41"></a>
+  <h1 class="hero">Agachamento do zero, com Marina Duarte, agora dentro da OnlyFit.</h1>
+
+  <div class="player">
+    <img class="poster" src="img/forca_female.webp" style="object-position:57% 50%" alt="Marina Duarte treinando com barra">
+    <div class="shade" aria-hidden="true"></div>
+    <button class="sound" id="sound" type="button">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2cc4ab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>
+      Toque para ouvir
+    </button>
+    <p class="on" id="on" hidden>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      Som ligado
+    </p>
+  </div>
+
+<style>
+.offer{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:4px;animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.price{font-size:16px;color:var(--muted)}
+.price b{color:#fff;font-size:22px}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.timer div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.timer span{font:400 24px/1.1 Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.timer small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tl)}
+.full{font:400 30px/1 Sora,system-ui,sans-serif}
+.app{font-size:13px;color:var(--muted)}
+.wait{font-size:13px;color:var(--dim)}
+</style>
+  <p class="wait" id="wait">A oferta aparece no momento certo do vídeo.</p>
+  <section class="offer" id="offer" aria-label="Oferta" hidden>
+    <button class="cta" type="button" data-go="dados">Quero começar agora</button>
+    <div id="fundadora">
+      <p class="price">De <s>R$ 97</s> por <b>R$ 47</b>.<br>Condição de fundadora até domingo, 23h59.</p>
+    </div>
+    <div class="timer" id="timer" role="timer" aria-label="Tempo restante da condição de fundadora"></div>
+    <p class="full" id="cheio" hidden>R$ 97.</p>
+    <p class="app">Acesso pelo app OnlyFit, grátis na App Store e no Google Play</p>
+  </section>
+</main>
+
+<style>
+#obrigado-v .badge{margin-top:16px;width:72px;height:72px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(35,179,155,.35)}
+#obrigado-v h1{font:400 30px/1.15 Sora,system-ui,sans-serif;letter-spacing:-.3px}
+#obrigado-v h1 span{color:var(--tl)}
+.note{width:100%;max-width:420px;padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid rgba(44,196,171,.3)}
+.note b{color:var(--tl)}
+.welcome{width:100%;max-width:260px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.welcome small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tl)}
+.welcome div{position:relative;aspect-ratio:9/16;border-radius:16px;background:radial-gradient(60% 40% at 50% 40%,rgba(58,141,194,.22),transparent 70%),#0c0d0f;border:1px solid var(--line)}
+.welcome div{overflow:hidden}
+.welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.welcome div::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(7,21,27,0) 55%,rgba(7,21,27,.55))}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:64px;height:64px;border-radius:50%;background:rgba(7,21,27,.6);border:1px solid rgba(44,196,171,.45);display:flex;align-items:center;justify-content:center}
+.help{font-size:14px;color:var(--muted)}
+.back{font-size:13px;color:var(--dim)}
+</style>
+<main class="wrap" id="obrigado-v" hidden>
+  <a class="logo" href="#"><img src="img/marca.webp" alt="OnlyFit" width="132" height="41"></a>
+  <div class="badge"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#07151b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+  <h1>Pronto, seu curso <span>está liberado.</span></h1>
+  <a class="cta" id="store" href="https://apps.apple.com/br/app/id6796879711" target="_blank" rel="noopener">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+    Baixar o app OnlyFit
+  </a>
+  <div class="note"><p>Entre com o <b>mesmo e-mail</b> que você usou na compra.</p><p class="mail"><span id="mail">ana.lima@exemplo.com</span><button type="button" data-go="corrigir">Corrigir</button></p></div>
+  <div class="welcome">
+    <small>Boas-vindas da Marina</small>
+    <div><img src="img/funcional_female.webp" style="object-position:28% 50%" alt="Marina Duarte em um agachamento"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2cc4ab"><path d="M8 5v14l11-7z"/></svg></span></div>
+  </div>
+  <p class="help">Precisa de ajuda? <a href="mailto:contato@onlyfitapp.com">contato@onlyfitapp.com</a></p>
+</main>
+
+<style>
+footer{width:100%;max-width:480px;margin-top:auto;padding:24px 20px 32px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--muted);text-align:center}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer em{font-style:normal;color:var(--dim)}
+</style>
+<div id="compra"></div>
+<iframe id="correio" title="E-mail de compra confirmada" src="venda-email.html" hidden></iframe>
+<footer>
+  <span>OnlyFit · CNPJ 00.000.000/0001-00</span>
+  <nav aria-label="Informações legais"><a href="#">Termos de uso</a><a href="#">Política de privacidade</a><a href="#">Contato</a></nav>
+</footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const ESTADOS = [['pagina', 'Página'], ['oferta', 'Oferta no vídeo'], ['prazo', 'Depois do prazo'], ['dados', 'Seus dados'], ['erro', 'E-mail diferente'], ['sugere', 'E-mail com erro comum'], ['pix', 'Pix'], ['vencido', 'Pix vencido'], ['cartao', 'Cartão'], ['recusado', 'Cartão recusado'], ['confirma', 'Confirmando'], ['obrigado', 'Obrigado'], ['corrigir', 'Corrigir e-mail'], ['email', 'E-mail de compra']];
+  $('proto').insertAdjacentHTML('beforeend', ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join(''));
+  /* No protótipo, o prazo é sempre daqui a três dias */
+  const fim = Date.now() + 3 * 864e5 + 4 * 36e5;
+  let estado = 'pagina', timer, mail = 'ana.lima@exemplo.com';
+
+  const preco = () => estado === 'prazo' ? 'R$ 97' : 'R$ 47';
+  const topo = () => `<button class="x" type="button" data-go="oferta" aria-label="Fechar">×</button><div class="prod"><img src="img/funcional_female.webp" alt=""><div><b>Agachamento do zero</b><small>Curso · Marina Duarte</small></div><strong>${preco()}</strong></div>`;
+  const campo = (l, v, t = 'email', ruim = '', extra = '') => `<label class="f ${ruim ? 'bad' : ''}">${l}<input type="${t}" value="${v}" autocomplete="${t === 'email' ? 'email' : 'name'}" ${extra} ${ruim ? 'aria-invalid="true"' : ''}></label>${ruim ? `<span class="er" role="alert">${ruim}</span>` : ''}`;
+  const caixa = (t, corpo) => `<div class="veil" data-go="oferta"></div><section class="buy" role="dialog" aria-modal="true" aria-label="${t}">${corpo}</section>`;
+  const dados = () => caixa('Seus dados', `${topo()}<form novalidate>${campo('Nome', 'Ana Lima', 'text')}${campo('E-mail', estado === 'sugere' ? 'ana.lima@gmial.com' : mail, 'email', estado === 'sugere' ? 'Você quis dizer <button type="button" data-go="dados">ana.lima@gmail.com</button>?' : '')}${campo('Confirme o e-mail', estado === 'erro' ? 'ana.lma@exemplo.com' : estado === 'sugere' ? '' : mail, 'email', estado === 'erro' ? 'Os dois e-mails estão diferentes.' : '', 'data-confirma')}<label class="ok"><input type="checkbox" checked><span>Tenho 18 anos ou mais e aceito os <a href="#">Termos de uso</a> e a <a href="#">Política de privacidade</a>.</span></label><button class="cta" type="button" data-go="pix">Ir para o pagamento</button></form>`);
+  const seg = (m) => `<div class="who"><span>${mail}</span><button type="button" data-go="dados">Alterar</button></div><div class="seg" role="group" aria-label="Forma de pagamento"><button type="button" data-go="pix" aria-pressed="${m === 'pix'}">Pix</button><button type="button" data-go="cartao" aria-pressed="${m === 'cartao'}">Cartão</button></div>`;
+  const leg = '<p class="leg">Vendido por Marina Duarte. Você tem 7 dias para desistir da compra.</p>';
+  /* Desenho ilustrativo: não é um Pix de verdade */
+  const qr = () => { let r = ''; const olho = (x, y) => `<path d="M${x} ${y}h7v7h-7z"/><path fill="#fff" d="M${x + 1} ${y + 1}h5v5h-5z"/><path d="M${x + 2} ${y + 2}h3v3h-3z"/>`; for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) if (!((x < 8 || x > 16) && y < 8) && !(x < 8 && y > 16) && (x * 7 + y * 13 + x * y) % 5 < 2) r += `<path d="M${x} ${y}h1v1h-1z"/>`; return `<div class="qr" role="img" aria-label="QR Code do Pix"><svg viewBox="0 0 25 25" fill="#07151b">${r}${olho(0, 0)}${olho(18, 0)}${olho(0, 18)}</svg></div>`; };
+  const pix = () => caixa('Pagamento com Pix', `${topo()}<div class="pay">${seg('pix')}${estado === 'vencido' ? '<div class="alert" role="alert">O código Pix venceu. Nada foi cobrado.</div><button class="cta" type="button" data-go="pix">Gerar novo código</button>' : `${qr()}<button class="cta" type="button" id="copia">Copiar código Pix</button><p class="st" role="status"><i></i>Aguardando o pagamento · 29:41</p>`}${leg}</div>`);
+  const cartao = () => caixa('Pagamento com cartão', `${topo()}<div class="pay">${seg('cartao')}${estado === 'recusado' ? '<div class="alert" role="alert">O banco recusou o cartão. Nada foi cobrado. Tente outro cartão ou pague com Pix.</div>' : ''}<div class="stripe"><b>Formulário do Stripe</b>Número, validade e código do cartão</div><button class="cta" type="button" data-go="confirma">Pagar ${preco()}</button>${leg}</div>`);
+  const confirma = () => caixa('Confirmando', `<div class="pay" style="padding:40px 0"><p class="st" role="status" style="font-size:17px;color:#fff"><i></i>Confirmando o pagamento</p></div>`);
+  const corrigir = () => caixa('Corrigir e-mail', `<button class="x" type="button" data-go="obrigado" aria-label="Fechar">×</button><h2 style="font:600 20px Sora,sans-serif;margin-bottom:16px">Corrigir e-mail</h2><form novalidate>${campo('E-mail', mail)}${campo('Confirme o e-mail', mail)}<button class="cta" type="button" data-go="obrigado">Salvar e reenviar</button></form>`);
+
+  const tick = () => {
+    let s = Math.floor((fim - Date.now()) / 1000);
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60); s -= m * 60;
+    $('timer').innerHTML = [[d, 'dias'], [h, 'horas'], [m, 'min'], [s, 'seg']].map(([v, l]) => '<div><span>' + String(v).padStart(2, '0') + '</span><small>' + l + '</small></div>').join('');
+  };
+  const ir = (k) => {
+    clearTimeout(timer); estado = k;
+    const fimDaCompra = ['obrigado', 'corrigir'].includes(k), correio = k === 'email';
+    $('vendas').hidden = fimDaCompra || correio; $('obrigado-v').hidden = !fimDaCompra; $('correio').hidden = !correio;
+    document.querySelector('footer').hidden = correio;
+    const abre = k !== 'pagina';
+    $('offer').hidden = !abre; $('wait').hidden = abre;
+    $('fundadora').hidden = $('timer').hidden = k === 'prazo'; $('cheio').hidden = k !== 'prazo';
+    $('compra').innerHTML = { dados, erro: dados, sugere: dados, pix, vencido: pix, cartao, recusado: cartao, confirma, corrigir }[k]?.() || '';
+    $('mail').textContent = mail;
+    document.querySelectorAll('#proto button').forEach((b) => { const on = b.dataset.go === k; b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    if (!$('compra').innerHTML) window.scrollTo(0, 0);
+    if (k === 'oferta') $('offer').scrollIntoView({ block: 'end' });
+    if (k === 'pagina') timer = setTimeout(() => ir('oferta'), 6000);
+    if (k === 'confirma') timer = setTimeout(() => ir('obrigado'), 1600);
+    history.replaceState(null, '', '#' + k);
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go]');
+    if (b) { e.preventDefault(); ir(b.dataset.go); return; }
+    if (e.target.closest('#copia')) { $('copia').textContent = 'Código copiado'; timer = setTimeout(() => ir('obrigado'), 2600); return; }
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+  document.addEventListener('submit', (e) => e.preventDefault());
+  $('sound').addEventListener('click', () => { $('sound').hidden = true; $('on').hidden = false; });
+  if (/Android/.test(navigator.userAgent)) $('store').href = 'https://play.google.com/store/apps/details?id=com.onlyfitapp.app';
+  tick(); setInterval(tick, 1000);
+  const ini = location.hash.slice(1); ir(ESTADOS.some(([k]) => k === ini) ? ini : 'pagina');
+}
+</script>
+</body>
+</html>
