@@ -45,7 +45,7 @@ Abra **My Fit e Feed → Fotos do app sem degradê** ou [fotos-do-app.html](foto
 
 ## Mercado
 
-Abra **Mercado** no seletor de telas. **Com campanha** mostra o topo com a foto do anúncio: sem degradê, sem faixa de identificação e com pontos no pé da foto. Ela passa sozinha, aceita arrastar e para enquanto o dedo segura. **Sem campanha** mostra o topo com busca e abas. As opções A, B e C comparam o lugar de **Minhas compras**: cartão no Mercado, aba no Mercado ou cartão no My Fit.
+Abra **Mercado** no seletor de telas. **Com campanha** mostra o topo com a foto do anúncio: sem degradê, sem faixa de identificação e com pontos no pé da foto. Ela passa sozinha, aceita arrastar e para enquanto o dedo segura. **Sem campanha** mostra o topo com busca e categorias. **Minhas compras** abre pelo cartão abaixo da busca, para quem já comprou, e tem busca com filtro e volta ao Mercado.
 
 ## Página de venda em vídeo
 
