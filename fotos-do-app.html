@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos do app sem degradê</title>
+<style>
+@font-face{font-family:Sora;src:url(fonts/Sora.ttf) format("truetype");font-weight:100 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#08090a;color:#f2f3f4;font:15px/1.45 Manrope,sans-serif;padding:28px 20px 60px}
+h1,h2,h3,.t{font-family:Sora,sans-serif;letter-spacing:-.02em;line-height:1.22}
+body>a,h1,section{display:block;width:min(100%,828px);margin-inline:auto}
+body>a{color:#a3a8ae;text-decoration:none;min-height:44px}
+h1{font-size:26px;font-weight:600}
+section{margin-top:44px}section>h2{font-size:18px;font-weight:600;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* Mesmas cores do protótipo principal */
+.dk{--page:#0c0d0f;--card:#16181b;--ink:#f2f3f4;--ink2:#d0d3d7;--mute:#a3a8ae;--line:rgba(255,255,255,.1);--wash:rgba(255,255,255,.07);--btn:#111417}
+.lt{--page:#f7f7f6;--card:#fff;--ink:#17191b;--ink2:#3d4247;--mute:#62686e;--line:rgba(20,22,25,.11);--wash:rgba(20,22,25,.07);--btn:#fff}
+.s{background:var(--page);color:var(--ink);border-radius:24px;overflow:hidden;min-width:0}
+.pad{padding:16px}
+.f{background-size:cover;background-position:50% 30%}
+.k{border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.k>div:last-child,.b{padding:15px 16px 17px}
+small{display:block;font-size:13px;color:var(--mute)}.t{display:block;font-size:20px;font-weight:600;margin:2px 0 3px}
+.go{display:grid;place-items:center;min-height:50px;margin-top:12px;border-radius:25px;font-weight:700;border:1.5px solid transparent;background:linear-gradient(var(--btn),var(--btn)) padding-box,linear-gradient(90deg,#2cb498,#4c89bc) border-box}
+.q{background:var(--wash);border:0}
+.id{display:flex;align-items:center;gap:12px}.id i{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--wash);font:600 15px Sora,sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips span{padding:5px 10px;border-radius:15px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink2)}
+.w{display:flex;min-height:116px}.w .f{flex:none;width:128px}.w+.w{margin-top:12px}.w>div:last-child{align-self:center}
+.cam{position:relative;height:440px;color:#fff}.cam p,.cam nav{position:absolute;inset-inline:16px;display:flex;justify-content:space-between;align-items:center}.cam nav{top:16px}.cam p{bottom:20px}
+.cam span{min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:22px;background:rgba(8,9,10,.62);font-weight:700;font-size:14px}.cam b{width:66px;height:66px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.35)}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="./index.html">‹ Telas do OnlyFit</a>
+<h1>Fotos do app sem degradê</h1>
+<div id="r"></div>
+<script>
+const f=(u,h,p='50% 30%')=>`<div class="f" style="height:${h}px;background-image:url(img/${u});background-position:${p}"></div>`;
+const S=[
+['Entrada no app',`${f('app/login-bodybuilding.webp',330,'55% 0')}<div class="b"><b class="t" style="font-size:26px">OnlyFit</b><div class="go">Entrar</div><div class="go q">Criar conta</div></div>`,1],
+['Detalhe do treino',`${f('funcional_female.webp',260,'50% 20%')}<div class="b"><b class="t" style="font-size:24px">Agachamento e core</b><div class="chips"><span>Funcional</span><span>6 exercícios</span><span>40 min</span></div><div class="go">Iniciar treino</div></div>`],
+['Treinos e Biblioteca',`<div class="pad">${[['forca_male.webp','Força','12 treinos'],['corrida_female.webp','Corrida','8 treinos'],['yoga_neutral.webp','Yoga','5 treinos']].map(x=>`<div class="k w">${f(x[0],116).replace('height:116px;','')}<div><b class="t">${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div>`],
+['Saúde',`<div class="pad"><div class="k">${f('app/saude.jpg',150,'70% 50%')}<div><small>19 de dezembro</small><b class="t">Sua última semana</b><small>5/7 · Dias com medidas</small></div></div></div>`],
+['Prova ao vivo',`<div class="pad"><div class="k">${f('corrida_female.webp',170,'50% 14%')}<div><small>Competição</small><b class="t">Escolha sua distância</b><small>20 de dezembro, 7:00</small></div></div></div>`],
+['Áreas de membros e negócios',`<div class="pad"><div class="k">${f('crossfit_male.webp',170,'50% 22%')}<div class="id"><i>EP</i><div><b class="t">Estúdio Passada</b><small>3 conteúdos</small></div></div></div></div>`],
+['Convite de coprodução',`<div class="pad"><div class="k">${f('funcional_male.webp',170,'50% 22%')}<div><small>Marina Duarte</small><b class="t">Superior em 40 minutos</b></div></div></div>`],
+['Página de venda: capa grande',`${f('hiit_neutral.webp',330,'50% 25%')}<div class="b"><small>Programa</small><b class="t" style="font-size:26px">Hyrox em 12 semanas</b><p style="color:var(--ink2)">Força e corrida na mesma semana.</p><div class="go">Comprar</div></div>`],
+['Câmera e editor do Estúdio',`<div class="f cam" style="background-image:url(img/desafios-light.webp);background-position:50% 20%"><nav><span>Fechar</span><span>Texto</span></nav><p><span>Galeria</span><b></b><span>Avançar</span></p></div>`]
+];
+r.innerHTML=S.map(x=>`<section><h2>${x[0]}</h2><div class="two"><div class="s dk">${x[1]}</div><div class="s ${x[2]?'dk':'lt'}">${x[2]?x[1].replace('login-bodybuilding','login-running'):x[1]}</div></div></section>`).join('');
+</script>
+</body>
+</html>
