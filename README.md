@@ -47,6 +47,10 @@ Abra **Mercado → Mercado imersivo** no seletor de telas ou abra [mercado-hero.
 
 Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, identificação (Google, Apple ou e-mail digitado), Pix, cartão, obrigado e e-mail de compra. O e-mail também abre sozinho em [venda-email.html](venda-email.html). Como o modelo aprovado, a página existe só no escuro. **Página comum** mostra a mesma compra nas outras páginas de venda, no escuro e no claro. **Mensalidade** mostra a compra com cobrança mensal. O aviso da compra no app fica em **My Fit → Compra na página de venda**.
 
+No celular, o vídeo 9:16 cabe inteiro na tela, e **Comprar** desce até a oferta. A oferta aparece desde o início, salvo quando o vendedor marca um momento do vídeo.
+
+[venda-modelos.html](venda-modelos.html) mostra a escolha do modelo e o editor, no escuro e no claro. **Vídeo de vendas (VSL)** vem primeiro, com borda e o selo "Mais usado". O vendedor só coloca o vídeo no espaço 9:16 e publica; o resto fica em **Personalizar**. O envio aceita MP4, MOV e WebM e é simulado: o arquivo não sai do navegador.
+
 Regras de toda página de venda, aprovadas em 19/12/2026:
 
 - A pessoa se identifica antes de pagar, sem código, com Google, Apple ou nome e e-mail digitado duas vezes. Uma caixa única, desmarcada, reúne a maioridade e o aceite dos termos.

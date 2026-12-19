@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlyFit • Modelos da página de venda</title>
+<style>
+@font-face{font-family:Sora;src:url(fonts/Sora.ttf);font-weight:100 800}@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800}
+:root{color-scheme:light;--bg:#f7f7f5;--ink:#16181b;--mute:#5a6068;--line:rgba(20,22,25,.14);--panel:#fff;--soft:#efefed;--pri:#0f7a68;--bad:#b3261e;--wait:#8a5500;--sh:0 24px 60px -30px rgba(20,22,25,.35);--btn:linear-gradient(120deg,#2f7fb0,#178f7d)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0c0e;--ink:#f3f5f7;--mute:#a3adb8;--line:rgba(255,255,255,.13);--panel:#17181c;--soft:#22252a;--pri:#2cc4ab;--bad:#ffaca2;--wait:#f0b65c;--sh:0 24px 60px -20px rgba(0,0,0,.7)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,p{margin:0}h1,h2{font-family:Sora,sans-serif;font-weight:600}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:is(button,input,select,summary,a):focus-visible,.vaga:focus-within{outline:2px solid var(--pri);outline-offset:3px}
+.proto{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#050f13;scrollbar-width:none}.proto :is(a,button){flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:99px;color:#a3adb8;font-weight:700;font-size:13px;text-decoration:none}.proto [aria-pressed=true]{background:var(--btn);color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px}.b.p{border:0;background:var(--btn);color:#fff}.b:disabled{opacity:.45;cursor:default}
+/* Modelos */
+.modelos{max-width:1120px;margin:24px auto;padding:26px;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:var(--sh)}
+.modelos h1{font-size:22px;margin-bottom:20px}.duas{display:grid;grid-template-columns:1fr 320px;gap:26px;align-items:start}
+.lista{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{position:relative;display:flex;flex-direction:column;padding:6px;border:2px solid var(--line);border-radius:16px;text-align:left}
+.mod .capa{display:flex;flex-direction:column;justify-content:space-between;height:132px;padding:14px;border-radius:11px;overflow:hidden;font:600 17px/1.15 Sora}.mod .capa i{height:6px;width:66%;border-radius:9px;background:currentColor;opacity:.55}
+.mod .nome{display:flex;justify-content:space-between;gap:6px;padding:10px 6px 2px;font-weight:700}.mod small{padding:0 6px 8px;color:var(--mute);font-size:13px;line-height:1.4}.mod .ok{flex:none;color:var(--pri);visibility:hidden}.mod[aria-checked=true] .ok{visibility:visible}.mod[aria-checked=true]{border-color:var(--pri)}
+.mod.vsl{border:2px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,#3a8dc2,#23b39b) border-box}.mod.vsl[aria-checked=true]{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 30%,transparent)}
+.mod.vsl .capa{display:grid;place-content:center;padding:8px;background:radial-gradient(80% 80% at 90% 0,#0e3230,#07151b)}.mini{position:relative;height:116px;aspect-ratio:9/16;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}.mini img{width:100%;height:100%;object-fit:cover;object-position:57% 50%}.mini svg{position:absolute;inset:0;margin:auto;width:30px;height:30px;padding:8px;border-radius:50%;background:rgba(7,21,27,.75);color:#2cc4ab}
+.selo{position:absolute;top:-10px;left:12px;padding:2px 10px;border-radius:99px;background:#0f7a68;color:#fff;font-size:11.5px;font-weight:700}
+.acoes{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+/* Editor */
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel)}.barra h1{flex:1 1 200px;font-size:17px}
+.ed{display:grid;grid-template-columns:1fr 380px;min-height:calc(100vh - 130px)}.tela{display:grid;place-items:start center;padding:28px 16px 44px}.lado{padding:22px;border-left:1px solid var(--line);background:var(--panel);display:grid;gap:18px;align-content:start}
+.fone{width:100%;max-width:320px;padding:8px;border-radius:34px;background:#000;box-shadow:var(--sh),0 0 0 1px rgba(255,255,255,.14)}.dentro{border-radius:27px;overflow:hidden;background:linear-gradient(160deg,#0a1c22,#07151b);color:#fff}
+.vaga{position:relative;display:grid;place-items:center;aspect-ratio:9/16;overflow:hidden;background:#0c0d0f}.vaga.vazia{margin:8px;border:2px dashed rgba(44,196,171,.65);border-radius:20px;background:rgba(44,196,171,.07)}.vaga.sobre{background:rgba(44,196,171,.2)}
+.vaga :is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 50%}.vaga.deitado :is(video,img){object-fit:contain;object-position:center}.vaga.deitado img{height:auto;aspect-ratio:16/9;inset:50% 0 auto;translate:0 -50%;object-fit:cover}
+.vaga label{position:relative;z-index:1;display:grid;justify-items:center;gap:12px;padding:20px;text-align:center;cursor:pointer}.vaga label::after{content:'';position:absolute;inset:-300px}.vaga label b{font:600 18px/1.3 Sora}.vaga label small{color:#9aa9b1;font-size:13px}.vaga label .b{position:relative;z-index:1;border:0;background:var(--btn);color:#fff}.vaga svg.up{width:44px;height:44px;color:#2cc4ab}
+.vaga .trocar{position:absolute;z-index:2;top:12px;right:12px;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(7,21,27,.8);color:#fff;font-weight:700;font-size:13px}
+.leva{position:relative;z-index:1;width:74%;padding:16px;border-radius:16px;background:rgba(7,21,27,.86);text-align:center;font-weight:700}.leva div{height:8px;margin-top:10px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}.leva i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#3a8dc2,#2cc4ab)}
+.compra{display:grid;gap:10px;justify-items:center;padding:18px 16px 24px;text-align:center}.compra b{font:400 19px/1.3 Sora}.compra span{width:100%;padding:15px;border-radius:99px;background:var(--btn);font-weight:700}.compra strong{font:400 24px Sora}
+.arq{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px}.arq b{overflow-wrap:anywhere}.arq small{display:block;color:var(--mute);font-size:13px}.msg{font-size:14px;font-weight:600}.msg.bad{color:var(--bad)}.msg.wait{color:var(--wait)}.arq .b{position:relative;cursor:pointer}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+details{border:1px solid var(--line);border-radius:16px}summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:22px;color:var(--mute)}details[open] summary::after{content:'–'}.campos{display:grid;gap:14px;padding:4px 16px 18px}
+.f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.f :is(input,select){width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);font-weight:500;font-size:15px}.lin{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}.lin small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:980px){.duas{grid-template-columns:1fr}.previa{justify-self:center}.ed{grid-template-columns:1fr}.lado{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:620px){.modelos{margin:0;padding:20px 16px;border:0;border-radius:0}.lista{grid-template-columns:1fr 1fr;gap:16px 10px}.mod.vsl{grid-column:1/-1}.acoes .b{flex:1}}
+</style>
+</head>
+<body>
+<div class="proto" id="proto" role="group" aria-label="Estados do protótipo"><a href="index.html">← App</a></div>
+<main id="tela"></main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const ESTADOS = [['modelos', 'Modelos'], ['vazio', 'Sem vídeo'], ['enviando', 'Enviando'], ['pronto', 'Vídeo pronto'], ['deitado', 'Vídeo deitado'], ['formato', 'Formato não aceito'], ['tamanho', 'Arquivo grande demais'], ['personalizar', 'Personalizar']];
+  $('proto').insertAdjacentHTML('beforeend', '<button type="button" id="tema">Claro</button>' + ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join('') + '<a href="venda-video.html">Página publicada →</a>');
+  const PLAY = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const SOBE = '<svg class="up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>';
+  const OUTROS = [['Palco', 'A foto ou o vídeo ocupa a capa, com o texto em vidro.', '#07151b', '#fff'], ['Autoridade', 'A foto vem primeiro, em arco, e quem vende aparece logo depois.', '#f4efe6', '#3a2d22'], ['Vitrine', 'Texto e mídia lado a lado, com os benefícios em mosaico.', '#141414', '#d9ff5b'], ['Essencial', 'Página curta, com o círculo da marca no centro.', '#e8eef0', '#24424a'], ['Passo a passo', 'Os benefícios formam uma linha de passos.', '#efe7f5', '#46305e'], ['Começar do zero', 'Uma tela limpa, com preço e informações legais já conectados.', '#f1f1ef', '#16181b']];
+  const ACEITA = 'video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm', LIMITE = 1024 ** 3;
+  let estado = 'modelos', escolhido = 0, video = null, pct = 64, timer;
+  const esc = (v = '') => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const arquivo = (id) => `<input type="file" id="${id}" data-video accept="${ACEITA}">`;
+  const midia = () => video ? `<video src="${video.url}" autoplay muted loop playsinline aria-label="Vídeo escolhido"></video>` : `<img src="img/${estado === 'deitado' ? 'funcional' : 'forca'}_female.webp" alt="Marina Duarte treinando">`;
+  const vaga = () => ['vazio', 'formato', 'tamanho', 'modelos'].includes(estado)
+    ? `<div class="vaga vazia" id="vaga">${estado === 'modelos' ? `<label style="cursor:default">${SOBE}<b>Seu vídeo</b><small>9:16</small></label>` : `<label>${SOBE}<b>Coloque seu vídeo aqui</b><small>Em pé, 9:16</small><span class="b">Escolher vídeo</span>${arquivo('v1')}</label>`}</div>`
+    : `<div class="vaga ${estado === 'deitado' ? 'deitado' : ''}" id="vaga">${midia()}${estado === 'enviando' ? `<div class="leva" role="status"><span id="pct">Enviando ${pct}%</span><div><i id="bar" style="width:${pct}%"></i></div></div>` : `<label class="trocar" style="display:flex;align-items:center">Trocar${arquivo('v1')}</label>`}</div>`;
+  const fone = () => `<div class="fone"><div class="dentro">${vaga()}<div class="compra"><b>Agachamento do zero</b><span>Quero começar agora</span><strong>R$ 47</strong></div></div></div>`;
+
+  const modelos = () => `<section class="modelos"><h1>Modelos</h1><div class="duas"><div class="lista" role="radiogroup" aria-label="Modelos">
+    <button type="button" class="mod vsl" role="radio" aria-checked="${escolhido === 0}" data-mod="0"><span class="selo">Mais usado</span><span class="capa"><span class="mini"><img src="img/forca_female.webp" alt="">${PLAY}</span></span><span class="nome">Vídeo de vendas (VSL)<span class="ok" aria-hidden="true">✓</span></span><small>Seu vídeo em tela cheia e o botão de compra logo abaixo.</small></button>
+    ${OUTROS.map(([n, d, f, c], i) => `<button type="button" class="mod" role="radio" aria-checked="${escolhido === i + 1}" data-mod="${i + 1}"><span class="capa" style="background:${f};color:${c}">Agachamento do zero<i></i></span><span class="nome">${n}<span class="ok" aria-hidden="true">✓</span></span><small>${d}</small></button>`).join('')}
+    </div><div class="previa">${escolhido === 0 ? fone() : `<div class="fone"><div class="dentro" style="display:grid;place-items:center;align-content:center;gap:14px;aspect-ratio:9/17;padding:24px;text-align:center;background:${OUTROS[escolhido - 1][2]};color:${OUTROS[escolhido - 1][3]}"><b style="font:600 24px/1.2 Sora">Agachamento do zero</b><span>R$ 47</span></div></div>`}</div></div>
+    <div class="acoes"><button class="b" type="button">Cancelar</button><button class="b p" type="button" ${escolhido === 0 ? 'data-go="vazio"' : ''}>Usar este modelo</button></div></section>`;
+
+  const tem = () => ['pronto', 'deitado', 'personalizar'].includes(estado);
+  const editor = () => {
+    const nome = video ? esc(video.nome) : estado === 'deitado' ? 'IMG_2041.MOV' : 'IMG_2038.MOV';
+    const aviso = { formato: ['bad', 'Use um vídeo MP4, MOV ou WebM.'], tamanho: ['bad', 'O vídeo passa de 1 GB.'], deitado: ['wait', 'O vídeo está deitado e aparece menor no celular.'] }[estado];
+    return `<header class="barra"><h1>Agachamento do zero</h1><button class="b" type="button" data-go="modelos">Modelos</button><a class="b" href="venda-video.html" style="text-decoration:none;color:inherit">Ver página</a><button class="b p" type="button" id="publica" ${tem() ? '' : 'disabled'}>Publicar</button></header>
+    <div class="ed"><div class="tela">${fone()}</div><aside class="lado" aria-label="Vídeo de vendas (VSL)"><h2 style="font-size:18px">Vídeo de vendas (VSL)</h2>
+    <div class="arq"><div><b>${tem() || estado === 'enviando' ? nome : 'Vídeo'}</b><small>${estado === 'enviando' ? 'Enviando' : tem() ? 'Pronto' : 'MP4, MOV ou WebM, até 1 GB'}</small></div>${aviso ? `<p class="msg ${aviso[0]}" role="alert">${aviso[1]}</p>` : ''}${estado === 'enviando' ? '<button class="b" type="button" data-go="vazio">Cancelar</button>' : `<label class="b">${tem() ? 'Trocar vídeo' : 'Escolher vídeo'}${arquivo('v2')}</label>`}</div>
+    <details ${estado === 'personalizar' ? 'open' : ''}><summary>Personalizar</summary><div class="campos">
+      <label class="f">Título<input value="Agachamento do zero"></label><label class="f">Texto do botão<input value="Quero começar agora"></label>
+      <div class="lin"><div><b>Capa</b><small>Primeiro quadro do vídeo</small></div><button class="b" type="button">Trocar</button></div>
+      <label class="f">Botão de compra aparece<select id="quando"><option>Desde o início</option><option>Em um momento do vídeo</option></select></label><label class="f" id="segundo" hidden>Momento do vídeo<input value="1:30" inputmode="numeric"></label>
+      <div class="lin"><div><b>Vídeo de boas-vindas</b><small>Opcional</small></div><button class="b" type="button">Escolher</button></div>
+    </div></details></aside></div>`;
+  };
+  const desenha = () => { $('tela').innerHTML = estado === 'modelos' ? modelos() : editor(); };
+  const ir = (k, mantem) => {
+    clearInterval(timer); if (!mantem && video) { URL.revokeObjectURL(video.url); video = null; }
+    estado = k; pct = mantem ? 0 : 64; desenha();
+    document.querySelectorAll('#proto [data-go]').forEach((b) => { const on = b.dataset.go === k; b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    if (!mantem) window.scrollTo(0, 0); history.replaceState(null, '', '#' + k);
+  };
+  /* O arquivo fica só neste navegador: o envio é simulado. */
+  const recebe = (f) => {
+    if (!f) return;
+    if (!/\.(mp4|mov|webm)$/i.test(f.name) && !ACEITA.split(',').includes(f.type)) { ir('formato'); return; }
+    if (f.size > LIMITE) { ir('tamanho'); return; }
+    if (video) URL.revokeObjectURL(video.url);
+    video = { url: URL.createObjectURL(f), nome: f.name }; let deitado = false;
+    const mede = document.createElement('video'); mede.preload = 'metadata'; mede.onloadedmetadata = () => { deitado = mede.videoWidth > mede.videoHeight; }; mede.src = video.url;
+    ir('enviando', true);
+    timer = setInterval(() => { pct = Math.min(100, pct + 7); if (pct === 100) { ir(deitado ? 'deitado' : 'pronto', true); return; } $('pct').textContent = `Enviando ${pct}%`; $('bar').style.width = pct + '%'; }, 120);
+  };
+  document.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go]'), mod = e.target.closest('[data-mod]');
+    if (go) ir(go.dataset.go); else if (mod) { escolhido = +mod.dataset.mod; desenha(); document.querySelector(`[data-mod="${escolhido}"]`).focus(); }
+    else if (e.target.closest('#publica')) location.href = 'venda-video.html';
+    else if (e.target.closest('#tema')) { const r = document.documentElement, claro = r.dataset.theme === 'dark'; r.dataset.theme = claro ? 'light' : 'dark'; $('tema').textContent = claro ? 'Escuro' : 'Claro'; }
+  });
+  document.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && e.target.matches?.('[data-mod]')) { e.preventDefault(); escolhido = (escolhido + d + 7) % 7; desenha(); document.querySelector(`[data-mod="${escolhido}"]`).focus(); } });
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-video]')) recebe(e.target.files[0]); if (e.target.id === 'quando') $('segundo').hidden = !e.target.selectedIndex; });
+  document.addEventListener('dragover', (e) => { e.preventDefault(); $('vaga')?.classList.toggle('sobre', !!e.target.closest?.('#vaga')); });
+  document.addEventListener('drop', (e) => { e.preventDefault(); if (estado !== 'modelos' && estado !== 'enviando' && e.target.closest('#vaga')) recebe(e.dataTransfer.files[0]); });
+  const ini = location.hash.slice(1); ir(ESTADOS.some(([k]) => k === ini) ? ini : 'modelos');
+}
+</script>
+</body>
+</html>
