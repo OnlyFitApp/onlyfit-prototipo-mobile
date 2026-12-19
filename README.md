@@ -45,4 +45,10 @@ Abra **Mercado → Mercado imersivo** no seletor de telas ou abra [mercado-hero.
 
 ## Página de venda em vídeo
 
-Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, compra sem cadastro, Pix, cartão, obrigado e e-mail. O e-mail também abre sozinho em [venda-email.html](venda-email.html). Como o modelo aprovado, a página existe só no escuro. O aviso da compra no app fica em **My Fit → Compra na página de venda**.
+Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, dados, código do e-mail, Pix, cartão, obrigado e e-mails. O e-mail também abre sozinho em [venda-email.html](venda-email.html). O e-mail do código fica em [venda-email-codigo.html](venda-email-codigo.html). Como o modelo aprovado, a página existe só no escuro. **Página comum** mostra a mesma compra nas outras páginas de venda, no escuro e no claro. O aviso da compra no app fica em **My Fit → Compra na página de venda**.
+
+Regras de toda página de venda: nome e e-mail são obrigatórios; o e-mail é confirmado por um código de 6 números antes do pagamento; quem já entrou com e-mail confirmado pula o código; o aviso no app aparece uma vez, na primeira entrada depois da compra.
+
+## Capacidade de acessos
+
+Abra **Menu do Perfil → Capacidade: padrão**. O profissional vê a capacidade atual, calcula se ela atende e solicita mais. A equipe responde em [capacidade-cockpit.html](capacidade-cockpit.html), que também reúne os usuários liberados e as ofertas criadas em nome do usuário. O limite de 20 acessos por segundo é provisório até a nova medição.

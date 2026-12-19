@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlyFit • Cockpit: capacidade de acessos</title>
+<style>
+@font-face{font-family:Sora;src:url(fonts/Sora.ttf);font-weight:100 800}@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800}
+/* Claro: cores de src/theme/themes.css do cockpit, grupo Moderação. */
+:root{color-scheme:light;--bg:#f3f7fc;--ink:#0b2540;--mute:#4b627a;--line:#d8e2ee;--panel:#fff;--field:#fff;--soft:#e4edf7;--pri:#be185d;--de:#ec4899;--para:#f97316;--ok:#0a7a57;--wait:#8a5500;--bad:#c01f40;--sh:0 20px 50px -30px rgba(11,37,64,.35)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d10;--ink:#f3f5f7;--mute:#a3adb8;--line:#272c33;--panel:#15181d;--field:#1c2026;--soft:#252a31;--pri:#f472b6;--ok:#45cfa4;--wait:#f0b65c;--bad:#ff8fa0;--sh:none}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-family:Sora,sans-serif;font-weight:600}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.proto{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#0b0d10;scrollbar-width:none}.proto :is(a,button){flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:99px;color:#a3adb8;font-weight:700;font-size:13px;text-decoration:none}.proto [aria-pressed=true]{background:#2a3038;color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:30px 24px 60px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}.top span{color:var(--mute);font-size:14px}.top h1{font-weight:300;font-size:clamp(26px,3vw,34px);line-height:1.2}
+.tabs{display:inline-flex;max-width:100%;overflow-x:auto;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--panel);margin-bottom:18px;scrollbar-width:none}.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;color:var(--mute);font-weight:600;font-size:14px}.tabs [aria-selected=true]{background:linear-gradient(120deg,#c02673,#c2410c);color:#fff}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--sh);padding:6px 10px;overflow-x:auto}
+table{width:100%;min-width:820px;border-collapse:collapse;text-align:left}th{padding:12px;font-size:12px;color:var(--mute);font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:14px 12px;font-size:14px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td b{display:block}td small,.who small{display:block;color:var(--mute);font-size:13px}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td:last-child{text-align:right}
+.tag{display:inline-flex;padding:4px 10px;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:700;white-space:nowrap}.tag.ok{color:var(--ok)}.tag.wait{color:var(--wait)}.tag.bad{color:var(--bad)}.tag.ok,.tag.wait,.tag.bad{background:color-mix(in srgb,currentColor 12%,transparent)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--panel)}.b.p{border:0;background:linear-gradient(125deg,#c02673,#c2410c);color:#fff}.b.d{color:var(--bad)}.b:disabled{opacity:.5;cursor:default}
+.veil{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.55)}.draw{position:fixed;z-index:9;inset:56px 0 0 auto;width:min(540px,100%);display:flex;flex-direction:column;background:var(--bg);border-radius:24px 0 0 0;overflow:hidden}
+.draw header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}.draw h2{font-size:20px}.draw header span{font-size:13px;color:var(--mute)}.draw header button{width:44px;height:44px;font-size:26px;color:var(--mute)}
+.body{flex:1;overflow-y:auto;padding:22px 24px;display:grid;gap:18px;align-content:start}.draw footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:16px 24px;border-top:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:12px}.av{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--soft);font:600 14px Sora}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kv div{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.kv dt{font-size:12.5px;color:var(--mute)}.kv dd{margin-top:3px;font-weight:700}
+.warn{padding:14px 16px;border-radius:14px;color:var(--wait);background:color-mix(in srgb,var(--wait) 11%,var(--panel));font-size:14px}.warn b{display:block}.warn span{color:var(--ink)}
+.f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.f :is(input,select,textarea){width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font-weight:500;font-size:15px}.f textarea{padding:12px 14px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-weight:700}.sw input{width:22px;height:22px;accent-color:#c02673}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}.row .f{flex:1;min-width:220px}
+.hit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:16px}
+.toast{position:fixed;z-index:12;left:50%;bottom:26px;translate:-50% 0;padding:13px 20px;border-radius:99px;background:#0b2540;color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:600px){.wrap{padding:22px 16px 50px}.draw{border-radius:0}.two{grid-template-columns:1fr}.draw footer .b{flex:1}}
+</style>
+</head>
+<body>
+<div class="proto" id="proto" role="group" aria-label="Estados do protótipo"><a href="index.html">← App</a></div>
+<main class="wrap">
+  <header class="top"><div><span>Moderação</span><h1>Capacidade de acessos</h1></div><button class="b p" data-go="criar" id="novo">Criar oferta para usuário</button></header>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="lista"></div>
+</main>
+<div id="gaveta"></div><div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const ESTADOS = [['pedidos', 'Pedidos'], ['pedido', 'Pedido com outro lançamento'], ['recusar', 'Recusar'], ['respondidos', 'Respondidos'], ['liberados', 'Usuários liberados'], ['liberar', 'Liberar usuário'], ['nome', 'Ofertas em nome do usuário'], ['criar', 'Criar oferta'], ['gerir', 'Gerenciar oferta'], ['vazio', 'Sem pedidos']];
+  const ABAS = [['pedidos', 'Pedidos (2)'], ['respondidos', 'Respondidos'], ['liberados', 'Usuários liberados'], ['nome', 'Ofertas em nome do usuário']];
+  $('proto').insertAdjacentHTML('beforeend', '<button type="button" id="tema">Escuro</button>' + ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join(''));
+  const tag = (t, c = '') => `<span class="tag ${c}">${t}</span>`;
+  const quem = (n, u) => `<div class="who"><span class="av">${n.split(' ').map((p) => p[0]).slice(0, 2).join('')}</span><span><b>${n}</b><small>@${u}</small></span></div>`;
+  const tabela = (cab, linhas) => `<div class="card"><table><thead><tr>${cab.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${linhas.map((l) => `<tr>${l.map((c, i) => `<td class="${i > 1 ? 'n' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const CAB = ['Oferta', 'Vendedor', 'Lançamento', 'Pessoas', 'Pico por segundo', 'Vendas'];
+  const pedidos = () => tabela([...CAB, ''], [
+    ['<b>Agachamento do zero</b><small>Curso · R$ 47,00</small>', quem('Marina Duarte', 'marinaduarte'), '14/01/2027<small>20:00</small>', '100.000<small>em 10 minutos</small>', '167', '3.000', '<button class="b" data-go="pedido">Analisar</button>'],
+    ['<b>Corrida em 8 semanas</b><small>Programa de treino · R$ 89,00</small>', quem('Caio Prado', 'caioprado'), '02/02/2027<small>19:00</small>', '40.000<small>em 30 minutos</small>', '23', '800', '<button class="b" data-go="pedido">Analisar</button>']]);
+  const respondidos = () => tabela([...CAB, 'Resposta'], [
+    ['<b>Mobilidade em casa</b><small>Curso · R$ 59,00</small>', quem('Lívia Rocha', 'liviarocha'), '14/01/2027<small>20:30</small>', '60.000<small>em 10 minutos</small>', '100', '1.500', tag('Aprovado', 'ok') + '<small>18/12/2026, Equipe OnlyFit</small>'],
+    ['<b>Força para iniciantes</b><small>Curso · R$ 39,00</small>', quem('Reis Treinamento', 'reistreinamento'), '10/01/2027<small>12:00</small>', '2.000<small>em 1 hora</small>', '1', '50', tag('Recusado', 'bad') + '<small>A capacidade padrão atende</small>']]);
+  const liberados = () => `<form class="row"><label class="f">Buscar conta<input type="search" placeholder="Nome, @usuário ou e-mail"></label><button class="b p" type="button" data-go="liberar">Liberar</button></form>` + tabela(['Usuário', 'Liberado por', 'Desde', 'Ofertas ativas', ''], [
+    [quem('Lívia Rocha', 'liviarocha'), 'Equipe OnlyFit', '10/12/2026', '3', '<button class="b d" data-toast="Lívia Rocha voltou para a capacidade padrão.">Remover</button>'],
+    [quem('Reis Treinamento', 'reistreinamento'), 'Equipe OnlyFit', '02/12/2026', '2', '<button class="b d" data-toast="Reis Treinamento voltou para a capacidade padrão.">Remover</button>']]);
+  const nome = () => tabela(['Oferta', 'Usuário', 'Criada em', 'Capacidade', 'Situação', ''], [
+    ['<b>Agachamento do zero</b><small>Curso · R$ 47,00</small>', quem('Marina Duarte', 'marinaduarte'), '19/12/2026<small>por Equipe OnlyFit</small>', 'Alta', tag('Publicada', 'ok'), '<button class="b" data-go="gerir">Gerenciar</button>'],
+    ['<b>Treino em casa</b><small>Programa de treino · R$ 69,00</small>', quem('Lívia Rocha', 'liviarocha'), '17/12/2026<small>por Equipe OnlyFit</small>', 'Padrão', tag('Rascunho'), '<button class="b" data-go="gerir">Gerenciar</button>']]);
+  const vazio = () => '<div class="card" style="padding:60px 20px;text-align:center"><h3>Nenhum pedido</h3></div>';
+  const gaveta = (sobre, t, corpo, pe, volta) => `<div class="veil" data-go="${volta}"></div><aside class="draw" role="dialog" aria-modal="true" aria-label="${t}"><header><div><span>${sobre}</span><h2>${t}</h2></div><button type="button" data-go="${volta}" aria-label="Fechar">×</button></header><div class="body">${corpo}</div><footer>${pe}</footer></aside>`;
+  const kv = (l) => `<dl class="kv">${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const pedido = () => gaveta('Curso · R$ 47,00', 'Agachamento do zero', `${quem('Marina Duarte', 'marinaduarte')}<div class="warn" role="status"><b>Outro lançamento perto deste horário</b><span>Mobilidade em casa, de Lívia Rocha: 14/01/2027, 20:30, 60.000 pessoas e 1.500 vendas.</span></div>${kv([['Lançamento', '14/01/2027, 20:00'], ['Pessoas esperadas', '100.000'], ['Maioria chega em', '10 minutos'], ['Pico por segundo', '167'], ['Vendas esperadas', '3.000'], ['Capacidade padrão', '20 por segundo']])}<label class="sw">Liberar todas as ofertas deste usuário<input type="checkbox"></label>`, '<button class="b d" data-go="recusar">Recusar</button><button class="b p" data-go="respondidos" data-toast="Alta capacidade liberada. Marina Duarte foi avisada.">Aprovar</button>', 'pedidos');
+  const recusar = () => gaveta('Agachamento do zero', 'Recusar pedido', '<label class="f">Motivo enviado ao usuário<textarea rows="5">Já existe um grande lançamento neste horário. Escolha outro dia ou um horário depois das 22h.</textarea></label>', '<button class="b" data-go="pedido">Voltar</button><button class="b p" data-go="respondidos" data-toast="Pedido recusado. Marina Duarte foi avisada.">Recusar pedido</button>', 'pedidos');
+  const liberar = () => gaveta('Usuários liberados', 'Liberar usuário', `${quem('Marina Duarte', 'marinaduarte')}${kv([['Ofertas publicadas', '4'], ['Capacidade atual', 'Padrão']])}<p>Todas as ofertas deste usuário passam a usar alta capacidade, as atuais e as novas.</p>`, '<button class="b" data-go="liberados">Cancelar</button><button class="b p" data-go="liberados" data-toast="Marina Duarte liberada.">Liberar</button>', 'liberados');
+  const campos = () => `<div class="two"><label class="f">Tipo<select><option>Curso</option><option>Programa de treino</option><option>Protocolo</option><option>Dieta</option></select></label><label class="f">Preço<input value="R$ 47,00"></label></div><label class="f">Nome da oferta<input value="Agachamento do zero"></label><label class="f">Página de venda<select><option>Vídeo</option><option>Comum</option></select></label><label class="sw">Alta capacidade<input type="checkbox" checked></label>`;
+  const criar = () => gaveta('Em nome do usuário', 'Criar oferta', `<div class="hit">${quem('Marina Duarte', 'marinaduarte')}<button class="b" type="button" data-toast="Abre a busca de conta.">Trocar</button></div><label class="f">Negócio<select><option>Marina Duarte Treinamento</option></select></label>${campos()}`, '<button class="b" data-go="nome">Cancelar</button><button class="b p" data-go="gerir" data-toast="Rascunho criado na conta de Marina Duarte.">Criar rascunho</button>', 'nome');
+  const gerir = () => gaveta('Na conta de Marina Duarte', 'Agachamento do zero', `${quem('Marina Duarte', 'marinaduarte')}${campos()}<div class="two"><button class="b" type="button" data-toast="Abre a edição das aulas.">Conteúdo</button><button class="b" type="button" data-toast="Abre a edição da página de venda.">Página de venda</button></div>${kv([['Vendas', '0'], ['Último a alterar', 'Equipe OnlyFit']])}`, '<button class="b" data-toast="Rascunho salvo.">Salvar</button><button class="b p" data-go="nome" data-toast="Oferta publicada na conta de Marina Duarte.">Publicar</button>', 'nome');
+  const ABA = { pedido: 'pedidos', recusar: 'pedidos', vazio: 'pedidos', liberar: 'liberados', criar: 'nome', gerir: 'nome' };
+  const avisa = (t) => { const c = $('toast'); c.textContent = t; c.hidden = false; clearTimeout(avisa.t); avisa.t = setTimeout(() => { c.hidden = true; }, 2600); };
+  const ir = (k) => {
+    const aba = ABA[k] || k;
+    $('tabs').innerHTML = ABAS.map(([c, t]) => `<button type="button" role="tab" data-go="${c}" aria-selected="${c === aba}">${k === 'vazio' && c === 'pedidos' ? 'Pedidos' : t}</button>`).join('');
+    $('novo').hidden = aba !== 'nome';
+    $('lista').innerHTML = (k === 'vazio' ? vazio : { pedidos, respondidos, liberados, nome }[aba])();
+    $('gaveta').innerHTML = { pedido, recusar, liberar, criar, gerir }[k]?.() || '';
+    document.querySelectorAll('#proto [data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === k));
+    history.replaceState(null, '', '#' + k);
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#tema')) { const r = document.documentElement, d = r.dataset.theme !== 'dark'; r.dataset.theme = d ? 'dark' : 'light'; $('tema').textContent = d ? 'Claro' : 'Escuro'; return; }
+    const b = e.target.closest('[data-go],[data-toast]'); if (!b) return;
+    if (b.dataset.go) ir(b.dataset.go);
+    if (b.dataset.toast) avisa(b.dataset.toast);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('gaveta').innerHTML) document.querySelector('.veil').click(); });
+  document.addEventListener('submit', (e) => e.preventDefault());
+  const ini = location.hash.slice(1); ir(ESTADOS.some(([k]) => k === ini) ? ini : 'pedidos');
+}
+</script>
+</body>
+</html>

@@ -45,9 +45,14 @@ a{color:inherit}
 .alert{padding:12px 14px;border-radius:14px;background:rgba(255,143,130,.1);border:1px solid rgba(255,143,130,.35);color:#ffc5be;font-size:14px}
 button.cta{font-family:Manrope,system-ui,sans-serif}
 .buy .cta{max-width:none;min-height:56px;font-size:17px;margin-top:4px}.leg{font-size:12.5px;color:var(--muted);text-align:center}
-.who{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;overflow-wrap:anywhere}.who button{border:0;background:none;color:var(--tl);font:700 14px Manrope,sans-serif;min-height:44px;cursor:pointer}
+.who{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;overflow-wrap:anywhere}.who button{flex:none;border:0;background:none;color:var(--tl);font:700 14px Manrope,sans-serif;min-height:44px;cursor:pointer}
 .proto{position:sticky;top:0;z-index:30;width:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 12px;background:#050f13;border-bottom:1px solid var(--line)}.proto::-webkit-scrollbar{display:none}
 .proto button,.proto a{flex:none;min-height:38px;padding:8px 13px;border:0;border-radius:99px;background:none;color:var(--muted);font:700 13px Manrope,sans-serif;text-decoration:none;cursor:pointer}.proto [aria-pressed=true]{color:#fff;background:var(--btn)}
+.tit{font:600 20px/1.3 Sora,sans-serif}.cod input{height:64px;text-align:center;font:600 28px Sora,sans-serif;letter-spacing:.34em;text-indent:.34em;font-variant-numeric:tabular-nums}.cod input::placeholder{color:rgba(255,255,255,.18)}.re{min-height:44px;border:0;background:none;color:var(--tl);font:700 14px Manrope,sans-serif;cursor:pointer}.re:disabled{color:var(--muted);cursor:default}
+.capa{width:100%;aspect-ratio:4/3;border-radius:20px;object-fit:cover;object-position:28% 40%}.resumo{width:100%;text-align:left}.resumo h1{font:600 24px/1.25 Sora,sans-serif}.resumo p{color:var(--muted)}.resumo strong{display:block;margin-top:10px;font:600 24px Sora,sans-serif}
+/* A mesma compra nas páginas comuns, que existem no escuro e no claro */
+.comum:not(.claro){background:#0b0c0e}.comum:not(.claro) .buy{background:#17181c}
+.claro{--ink:#16181b;--muted:#5a6068;--dim:#6b7178;--tl:#0f7a68;--line:rgba(20,22,25,.12);--card:#fff;background:#f7f7f5}.claro .buy{background:#fff}.claro .f input{background:#f1f1ef;border-color:rgba(20,22,25,.14);color:var(--ink)}.claro .cod input::placeholder{color:rgba(20,22,25,.22)}.claro .ok a{color:var(--ink)}.claro .er{color:#b3261e}.claro .er button{color:var(--tl)}.claro .f.bad input{border-color:#b3261e}.claro .seg{background:#efefed}.claro .seg [aria-pressed=true]{color:var(--ink)}.claro .st{color:var(--muted)}.claro .stripe{border-color:rgba(20,22,25,.25)}.claro .stripe b{color:var(--ink)}.claro .alert{color:#8c1d18;background:#fdecea}.claro .veil{background:rgba(0,0,0,.45)}.claro .logo img{filter:invert(1) hue-rotate(180deg)}.claro footer a:hover{color:var(--ink)}
 #correio{width:100%;height:calc(100dvh - 60px);border:0;background:#0f0f0f}
 </style>
 </head>
@@ -133,7 +138,7 @@ h1.hero{font:400 22px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.2px;max-wi
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     Baixar o app OnlyFit
   </a>
-  <div class="note"><p>Entre com o <b>mesmo e-mail</b> que você usou na compra.</p><p class="mail"><span id="mail">ana.lima@exemplo.com</span><button type="button" data-go="corrigir">Corrigir</button></p></div>
+  <div class="note"><p>Entre com o <b>mesmo e-mail</b> que você usou na compra.</p><p class="mail"><span id="mail">ana.lima@exemplo.com</span></p></div>
   <div class="welcome">
     <small>Boas-vindas da Marina</small>
     <div><img src="img/funcional_female.webp" style="object-position:28% 50%" alt="Marina Duarte em um agachamento"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2cc4ab"><path d="M8 5v14l11-7z"/></svg></span></div>
@@ -147,6 +152,11 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 footer em{font-style:normal;color:var(--dim)}
 </style>
+<main class="wrap" id="pagina-comum" hidden>
+  <img class="capa" src="img/funcional_female.webp" alt="Marina Duarte em um agachamento">
+  <div class="resumo"><h1>Agachamento do zero</h1><p>Curso · Marina Duarte</p><strong>R$ 47,00</strong></div>
+  <button class="cta" type="button" data-go="dados">Comprar</button>
+</main>
 <div id="compra"></div>
 <iframe id="correio" title="E-mail de compra confirmada" src="venda-email.html" hidden></iframe>
 <footer>
@@ -157,8 +167,8 @@ footer em{font-style:normal;color:var(--dim)}
 <script>
 {
   const $ = (id) => document.getElementById(id);
-  const ESTADOS = [['pagina', 'Página'], ['oferta', 'Oferta no vídeo'], ['prazo', 'Depois do prazo'], ['dados', 'Seus dados'], ['erro', 'E-mail diferente'], ['sugere', 'E-mail com erro comum'], ['pix', 'Pix'], ['vencido', 'Pix vencido'], ['cartao', 'Cartão'], ['recusado', 'Cartão recusado'], ['confirma', 'Confirmando'], ['obrigado', 'Obrigado'], ['corrigir', 'Corrigir e-mail'], ['email', 'E-mail de compra']];
-  $('proto').insertAdjacentHTML('beforeend', ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join(''));
+  const ESTADOS = [['pagina', 'Página'], ['oferta', 'Oferta no vídeo'], ['prazo', 'Depois do prazo'], ['dados', 'Seus dados'], ['sugere', 'E-mail com erro comum'], ['codigo', 'Código do e-mail'], ['errado', 'Código errado'], ['expirado', 'Código vencido'], ['limite', 'Muitas tentativas'], ['pix', 'Pix'], ['vencido', 'Pix vencido'], ['cartao', 'Cartão'], ['recusado', 'Cartão recusado'], ['confirma', 'Confirmando'], ['obrigado', 'Obrigado'], ['email', 'E-mail de compra'], ['emailcodigo', 'E-mail do código']];
+  $('proto').insertAdjacentHTML('beforeend', '<button type="button" id="comum" aria-pressed="false">Página comum</button><button type="button" id="tema" hidden>Claro</button>' + ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join(''));
   /* No protótipo, o prazo é sempre daqui a três dias */
   const fim = Date.now() + 3 * 864e5 + 4 * 36e5;
   let estado = 'pagina', timer, mail = 'ana.lima@exemplo.com';
@@ -167,7 +177,9 @@ footer em{font-style:normal;color:var(--dim)}
   const topo = () => `<button class="x" type="button" data-go="oferta" aria-label="Fechar">×</button><div class="prod"><img src="img/funcional_female.webp" alt=""><div><b>Agachamento do zero</b><small>Curso · Marina Duarte</small></div><strong>${preco()}</strong></div>`;
   const campo = (l, v, t = 'email', ruim = '', extra = '') => `<label class="f ${ruim ? 'bad' : ''}">${l}<input type="${t}" value="${v}" autocomplete="${t === 'email' ? 'email' : 'name'}" ${extra} ${ruim ? 'aria-invalid="true"' : ''}></label>${ruim ? `<span class="er" role="alert">${ruim}</span>` : ''}`;
   const caixa = (t, corpo) => `<div class="veil" data-go="oferta"></div><section class="buy" role="dialog" aria-modal="true" aria-label="${t}">${corpo}</section>`;
-  const dados = () => caixa('Seus dados', `${topo()}<form novalidate>${campo('Nome', 'Ana Lima', 'text')}${campo('E-mail', estado === 'sugere' ? 'ana.lima@gmial.com' : mail, 'email', estado === 'sugere' ? 'Você quis dizer <button type="button" data-go="dados">ana.lima@gmail.com</button>?' : '')}${campo('Confirme o e-mail', estado === 'erro' ? 'ana.lma@exemplo.com' : estado === 'sugere' ? '' : mail, 'email', estado === 'erro' ? 'Os dois e-mails estão diferentes.' : '', 'data-confirma')}<label class="ok"><input type="checkbox" checked><span>Tenho 18 anos ou mais e aceito os <a href="#">Termos de uso</a> e a <a href="#">Política de privacidade</a>.</span></label><button class="cta" type="button" data-go="pix">Ir para o pagamento</button></form>`);
+  const dados = () => caixa('Seus dados', `${topo()}<form novalidate>${campo('Nome', 'Ana Lima', 'text')}${campo('E-mail', estado === 'sugere' ? 'ana.lima@gmial.com' : mail, 'email', estado === 'sugere' ? 'Você quis dizer <button type="button" data-go="dados">ana.lima@gmail.com</button>?' : '')}<label class="ok"><input type="checkbox" checked><span>Tenho 18 anos ou mais e aceito os <a href="#">Termos de uso</a> e a <a href="#">Política de privacidade</a>.</span></label><button class="cta" type="button" data-go="codigo">Continuar</button></form>`);
+  /* Seis números enviados ao e-mail, iguais em toda página de venda. Quem entrou na conta com e-mail confirmado pula esta etapa. */
+  const codigo = () => { const ruim = { errado: 'Código errado. Confira os 6 números.', expirado: 'Este código venceu.', limite: 'Muitas tentativas. Peça um novo código em 15 minutos.' }[estado]; return caixa('Confirme seu e-mail', `${topo()}<form novalidate><div><h2 class="tit">Confirme seu e-mail</h2><div class="who"><span>Código enviado para ${mail}</span><button type="button" data-go="dados">Alterar</button></div></div><label class="f cod ${ruim ? 'bad' : ''}">Código de 6 números<input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" value="${estado === 'errado' ? '482910' : ''}" ${ruim ? 'aria-invalid="true"' : ''} ${estado === 'limite' ? 'disabled' : ''}></label>${ruim ? `<span class="er" role="alert">${ruim}</span>` : ''}${estado === 'expirado' ? '<button class="cta" type="button" data-go="codigo">Enviar novo código</button>' : estado === 'limite' ? '<a class="cta" href="mailto:contato@onlyfitapp.com">Falar com a OnlyFit</a>' : '<button class="cta" type="button" id="valida">Ir para o pagamento</button><button class="re" type="button" id="re" disabled></button>'}</form>`); };
   const seg = (m) => `<div class="who"><span>${mail}</span><button type="button" data-go="dados">Alterar</button></div><div class="seg" role="group" aria-label="Forma de pagamento"><button type="button" data-go="pix" aria-pressed="${m === 'pix'}">Pix</button><button type="button" data-go="cartao" aria-pressed="${m === 'cartao'}">Cartão</button></div>`;
   const leg = '<p class="leg">Vendido por Marina Duarte. Você tem 7 dias para desistir da compra.</p>';
   /* Desenho ilustrativo: não é um Pix de verdade */
@@ -175,7 +187,6 @@ footer em{font-style:normal;color:var(--dim)}
   const pix = () => caixa('Pagamento com Pix', `${topo()}<div class="pay">${seg('pix')}${estado === 'vencido' ? '<div class="alert" role="alert">O código Pix venceu. Nada foi cobrado.</div><button class="cta" type="button" data-go="pix">Gerar novo código</button>' : `${qr()}<button class="cta" type="button" id="copia">Copiar código Pix</button><p class="st" role="status"><i></i>Aguardando o pagamento · 29:41</p>`}${leg}</div>`);
   const cartao = () => caixa('Pagamento com cartão', `${topo()}<div class="pay">${seg('cartao')}${estado === 'recusado' ? '<div class="alert" role="alert">O banco recusou o cartão. Nada foi cobrado. Tente outro cartão ou pague com Pix.</div>' : ''}<div class="stripe"><b>Formulário do Stripe</b>Número, validade e código do cartão</div><button class="cta" type="button" data-go="confirma">Pagar ${preco()}</button>${leg}</div>`);
   const confirma = () => caixa('Confirmando', `<div class="pay" style="padding:40px 0"><p class="st" role="status" style="font-size:17px;color:#fff"><i></i>Confirmando o pagamento</p></div>`);
-  const corrigir = () => caixa('Corrigir e-mail', `<button class="x" type="button" data-go="obrigado" aria-label="Fechar">×</button><h2 style="font:600 20px Sora,sans-serif;margin-bottom:16px">Corrigir e-mail</h2><form novalidate>${campo('E-mail', mail)}${campo('Confirme o e-mail', mail)}<button class="cta" type="button" data-go="obrigado">Salvar e reenviar</button></form>`);
 
   const tick = () => {
     let s = Math.floor((fim - Date.now()) / 1000);
@@ -184,18 +195,22 @@ footer em{font-style:normal;color:var(--dim)}
     const m = Math.floor(s / 60); s -= m * 60;
     $('timer').innerHTML = [[d, 'dias'], [h, 'horas'], [m, 'min'], [s, 'seg']].map(([v, l]) => '<div><span>' + String(v).padStart(2, '0') + '</span><small>' + l + '</small></div>').join('');
   };
+  const espera = () => { let n = 45; const b = $('re'), mostra = () => { b.disabled = n > 0; b.textContent = n > 0 ? `Enviar de novo em ${n} s` : 'Enviar de novo'; if (n-- > 0) timer = setTimeout(mostra, 1000); }; mostra(); };
   const ir = (k) => {
     clearTimeout(timer); estado = k;
-    const fimDaCompra = ['obrigado', 'corrigir'].includes(k), correio = k === 'email';
-    $('vendas').hidden = fimDaCompra || correio; $('obrigado-v').hidden = !fimDaCompra; $('correio').hidden = !correio;
+    const fimDaCompra = k === 'obrigado', correio = k.startsWith('email');
+    if (correio) $('correio').src = k === 'email' ? 'venda-email.html' : 'venda-email-codigo.html';
+    const comum = document.body.classList.contains('comum');
+    $('vendas').hidden = fimDaCompra || correio || comum; $('pagina-comum').hidden = fimDaCompra || correio || !comum; $('obrigado-v').hidden = !fimDaCompra; $('correio').hidden = !correio;
     document.querySelector('footer').hidden = correio;
     const abre = k !== 'pagina';
     $('offer').hidden = !abre; $('wait').hidden = abre;
     $('fundadora').hidden = $('timer').hidden = k === 'prazo'; $('cheio').hidden = k !== 'prazo';
-    $('compra').innerHTML = { dados, erro: dados, sugere: dados, pix, vencido: pix, cartao, recusado: cartao, confirma, corrigir }[k]?.() || '';
+    $('compra').innerHTML = { dados, sugere: dados, codigo, errado: codigo, expirado: codigo, limite: codigo, pix, vencido: pix, cartao, recusado: cartao, confirma }[k]?.() || '';
     $('mail').textContent = mail;
     document.querySelectorAll('#proto button').forEach((b) => { const on = b.dataset.go === k; b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
     if (!$('compra').innerHTML) window.scrollTo(0, 0);
+    if (k === 'codigo' || k === 'errado') espera();
     if (k === 'oferta') $('offer').scrollIntoView({ block: 'end' });
     if (k === 'pagina') timer = setTimeout(() => ir('oferta'), 6000);
     if (k === 'confirma') timer = setTimeout(() => ir('obrigado'), 1600);
@@ -204,10 +219,15 @@ footer em{font-style:normal;color:var(--dim)}
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
     if (b) { e.preventDefault(); ir(b.dataset.go); return; }
+    if (e.target.closest('#comum')) { const on = document.body.classList.toggle('comum'); $('comum').setAttribute('aria-pressed', on); $('tema').hidden = !on; document.body.classList.remove('claro'); $('tema').textContent = 'Claro'; ir(estado); return; }
+    if (e.target.closest('#tema')) { $('tema').textContent = document.body.classList.toggle('claro') ? 'Escuro' : 'Claro'; return; }
+    if (e.target.closest('#re')) { ir('codigo'); return; }
+    if (e.target.closest('#valida')) { const v = $('cod').value; if (v.length === 6) ir(v === '482910' ? 'errado' : 'pix'); else $('cod').focus(); return; }
     if (e.target.closest('#copia')) { $('copia').textContent = 'Código copiado'; timer = setTimeout(() => ir('obrigado'), 2600); return; }
     if (e.target.closest('a[href="#"]')) e.preventDefault();
   });
   document.addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener('input', (e) => { if (e.target.id === 'cod') e.target.value = e.target.value.replace(/\D/g, ''); });
   $('sound').addEventListener('click', () => { $('sound').hidden = true; $('on').hidden = false; });
   if (/Android/.test(navigator.userAgent)) $('store').href = 'https://play.google.com/store/apps/details?id=com.onlyfitapp.app';
   tick(); setInterval(tick, 1000);
