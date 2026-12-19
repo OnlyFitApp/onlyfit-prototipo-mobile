@@ -45,7 +45,7 @@ Abra **My Fit e Feed → Fotos do app sem degradê** ou [fotos-do-app.html](foto
 
 ## Mercado
 
-Abra **Mercado → Mercado imersivo** no seletor de telas ou abra [mercado-hero.html](./mercado-hero.html) diretamente no navegador. A prévia inclui as fotos e fontes e funciona offline. Veja os [estados e critérios da capa](./mercado-hero.md).
+Abra **Mercado** no seletor de telas. **Com campanha** mostra o topo com a foto do anúncio: sem degradê, sem faixa de identificação e com pontos no pé da foto. Ela passa sozinha, aceita arrastar e para enquanto o dedo segura. **Sem campanha** mostra o topo com busca e abas. As opções A, B e C comparam o lugar de **Minhas compras**: cartão no Mercado, aba no Mercado ou cartão no My Fit.
 
 ## Página de venda em vídeo
 
