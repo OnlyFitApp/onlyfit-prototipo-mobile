@@ -39,6 +39,10 @@ Use só pessoas, negócios e preços inventados.
 
 Abra [links.html](links.html) para testar a escolha do destino, a configuração e os nove estilos. Os destinos e a verificação de endereços usam dados de demonstração.
 
+## Fotos do app sem degradê
+
+Abra **My Fit e Feed → Fotos do app sem degradê** ou [fotos-do-app.html](fotos-do-app.html). Reúne as fotos que no app têm degradê e não aparecem nas telas do `index.html`: entrada, detalhe do treino, Biblioteca, Saúde, prova ao vivo, áreas de membros, coprodução, página de venda e Estúdio.
+
 ## Mercado
 
 Abra **Mercado → Mercado imersivo** no seletor de telas ou abra [mercado-hero.html](./mercado-hero.html) diretamente no navegador. A prévia inclui as fotos e fontes e funciona offline. Veja os [estados e critérios da capa](./mercado-hero.md).
