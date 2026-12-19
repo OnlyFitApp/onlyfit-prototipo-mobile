@@ -45,9 +45,19 @@ Abra **Mercado → Mercado imersivo** no seletor de telas ou abra [mercado-hero.
 
 ## Página de venda em vídeo
 
-Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, dados, código do e-mail, Pix, cartão, obrigado e e-mails. O e-mail também abre sozinho em [venda-email.html](venda-email.html). O e-mail do código fica em [venda-email-codigo.html](venda-email-codigo.html). Como o modelo aprovado, a página existe só no escuro. **Página comum** mostra a mesma compra nas outras páginas de venda, no escuro e no claro. O aviso da compra no app fica em **My Fit → Compra na página de venda**.
+Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, identificação (Google, Apple ou e-mail digitado), Pix, cartão, obrigado e e-mail de compra. O e-mail também abre sozinho em [venda-email.html](venda-email.html). Como o modelo aprovado, a página existe só no escuro. **Página comum** mostra a mesma compra nas outras páginas de venda, no escuro e no claro. **Mensalidade** mostra a compra com cobrança mensal. O aviso da compra no app fica em **My Fit → Compra na página de venda**.
 
-Regras de toda página de venda: nome e e-mail são obrigatórios; o e-mail é confirmado por um código de 6 números antes do pagamento; quem já entrou com e-mail confirmado pula o código; o aviso no app aparece uma vez, na primeira entrada depois da compra.
+Regras de toda página de venda, aprovadas em 19/12/2026:
+
+- A pessoa se identifica antes de pagar, sem código, com Google, Apple ou nome e e-mail digitado duas vezes. Uma caixa única, desmarcada, reúne a maioridade e o aceite dos termos.
+- Com Google ou Apple, o nome e o e-mail voltam preenchidos e travados. O link **Trocar conta** vale até seguir para o pagamento, também quando o navegador já estava logado.
+- A Apple sem nome pede só o nome. O e-mail oculto da Apple é recusado.
+- Dentro do Instagram, o Google não aparece, porque ele bloqueia esse navegador. A Apple só entra ali se passar no teste.
+- O e-mail digitado precisa ter formato válido e ser igual nos dois campos. Não há sugestão de correção.
+- Do pagamento em diante, o e-mail não muda. O suporte corrige quando for preciso.
+- O e-mail liga a compra à conta, entrando no app por e-mail, Google ou Apple.
+- A mensalidade segue a mesma jornada, só no cartão.
+- O aviso no app aparece uma vez, na primeira entrada depois da compra.
 
 ## Capacidade de acessos
 
