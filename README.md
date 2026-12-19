@@ -55,6 +55,8 @@ No celular, o vídeo 9:16 cabe inteiro na tela, e **Comprar** desce até a ofert
 
 [venda-modelos.html](venda-modelos.html) mostra a escolha do modelo e o editor, no escuro e no claro. **Vídeo de vendas (VSL)** vem primeiro, com borda e o selo "Mais usado". O vendedor só coloca o vídeo no espaço 9:16 e publica; o resto fica em **Personalizar**. O envio aceita MP4, MOV e WebM e é simulado: o arquivo não sai do navegador.
 
+O modelo em vídeo é recurso do plano Business (OF-191). Estados: **Sem plano**, **Planos Business**, **Limite de páginas** e **Fora do ar**. Os outros modelos seguem livres.
+
 Regras de toda página de venda, aprovadas em 19/12/2026:
 
 - A pessoa se identifica antes de pagar, sem código, com Google, Apple ou nome e e-mail digitado duas vezes. Uma caixa única, desmarcada, reúne a maioridade e o aceite dos termos.

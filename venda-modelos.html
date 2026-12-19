@@ -41,41 +41,51 @@ details{border:1px solid var(--line);border-radius:16px}summary{display:flex;jus
 .f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.f :is(input,select){width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);font-weight:500;font-size:15px}.lin{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}.lin small{display:block;color:var(--mute);font-size:13px}
 @media(max-width:980px){.duas{grid-template-columns:1fr}.previa{justify-self:center}.ed{grid-template-columns:1fr}.lado{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:620px){.modelos{margin:0;padding:20px 16px;border:0;border-radius:0}.lista{grid-template-columns:1fr 1fr;gap:16px 10px}.mod.vsl{grid-column:1/-1}.acoes .b{flex:1}}
+.mod .pla{flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--pri);font-size:13px}.pla svg,.gema svg{width:16px;height:16px}
+dialog{width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:26px;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--ink);box-shadow:var(--sh)}dialog::backdrop{background:rgba(5,10,13,.62)}dialog h2{font-size:20px;text-align:center}dialog>p{margin-top:8px;text-align:center;color:var(--mute)}.gema{display:grid;justify-items:center;margin-bottom:8px;color:var(--pri)}.gema svg{width:26px;height:26px}
+.per{display:flex;justify-content:center;gap:8px;margin:12px 0}.per button{min-height:44px;padding:0 14px;color:var(--mute);font-weight:700;border-bottom:2px solid transparent}.per [aria-pressed=true]{color:var(--ink);border-color:var(--pri)}
+.plano{display:grid;gap:4px;width:100%;margin-top:12px;padding:16px;border:2px solid var(--line);border-radius:18px;text-align:left}.plano[aria-pressed=true]{border-color:var(--pri)}.plano>span{display:flex;justify-content:space-between;gap:10px}.plano em{font-style:normal;font-size:13px;font-weight:700;color:var(--pri)}.plano strong{font:400 24px/1.3 Sora}.plano small{color:var(--mute);font-size:13.5px}.plano strong small{margin-left:7px;font-family:Manrope}.plano ul{display:grid;gap:7px;margin:8px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none;font-size:14px}.plano li::before{content:'✓';margin-right:9px;color:var(--pri);font-weight:700}
+dialog .b{width:100%;margin-top:12px}dialog .b.p{margin-top:20px}.faixa{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--soft)}.faixa div{flex:1 1 240px}.faixa small{display:block;color:var(--mute);font-size:13.5px}
 </style>
 </head>
 <body>
 <div class="proto" id="proto" role="group" aria-label="Estados do protótipo"><a href="index.html">← App</a></div>
 <main id="tela"></main>
+<dialog id="jan"></dialog>
 <script>
 {
   const $ = (id) => document.getElementById(id);
-  const ESTADOS = [['modelos', 'Modelos'], ['vazio', 'Sem vídeo'], ['enviando', 'Enviando'], ['pronto', 'Vídeo pronto'], ['deitado', 'Vídeo deitado'], ['formato', 'Formato não aceito'], ['tamanho', 'Arquivo grande demais'], ['personalizar', 'Personalizar']];
+  const ESTADOS = [['modelos', 'Modelos'], ['vazio', 'Sem vídeo'], ['enviando', 'Enviando'], ['pronto', 'Vídeo pronto'], ['deitado', 'Vídeo deitado'], ['formato', 'Formato não aceito'], ['tamanho', 'Arquivo grande demais'], ['personalizar', 'Personalizar'], ['semplano', 'Sem plano'], ['planos', 'Planos Business'], ['limite', 'Limite de páginas'], ['fora', 'Fora do ar']];
   $('proto').insertAdjacentHTML('beforeend', '<button type="button" id="tema">Claro</button>' + ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join('') + '<a href="venda-video.html">Página publicada →</a>');
   const PLAY = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const SOBE = '<svg class="up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>';
+  const GEMA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9 9l3 11 3-11-3-5z"/></svg>';
+  /* Recurso do plano Business (OF-191). Planos e preços inventados, iguais aos do app. */
+  const PLANOS = [['Business Start', 'Para começar a atender.', '59,90', '599,00', ['150.000 tokens de IA por mês', 'IA para alunos', 'Relatórios com a sua marca']], ['Business Pro', 'Para crescer a carteira de alunos.', '89,90', '899,00', ['3 páginas de venda em vídeo no ar', '300.000 tokens de IA por mês', 'IA para alunos', 'Relatórios com a sua marca']]];
   const OUTROS = [['Palco', 'A foto ou o vídeo ocupa a capa, com o texto em vidro.', '#07151b', '#fff'], ['Autoridade', 'A foto vem primeiro, em arco, e quem vende aparece logo depois.', '#f4efe6', '#3a2d22'], ['Vitrine', 'Texto e mídia lado a lado, com os benefícios em mosaico.', '#141414', '#d9ff5b'], ['Essencial', 'Página curta, com o círculo da marca no centro.', '#e8eef0', '#24424a'], ['Passo a passo', 'Os benefícios formam uma linha de passos.', '#efe7f5', '#46305e'], ['Começar do zero', 'Uma tela limpa, com preço e informações legais já conectados.', '#f1f1ef', '#16181b']];
   const ACEITA = 'video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm', LIMITE = 1024 ** 3;
-  let estado = 'modelos', escolhido = 0, video = null, pct = 64, timer;
+  let estado = 'modelos', escolhido = 0, plano = 1, anual = true, video = null, pct = 64, timer;
   const esc = (v = '') => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const arquivo = (id) => `<input type="file" id="${id}" data-video accept="${ACEITA}">`;
+  const lista = () => ['modelos', 'semplano', 'planos'].includes(estado), livre = () => estado === 'semplano' || estado === 'planos';
   const midia = () => video ? `<video src="${video.url}" autoplay muted loop playsinline aria-label="Vídeo escolhido"></video>` : `<img src="img/${estado === 'deitado' ? 'funcional' : 'forca'}_female.webp" alt="Marina Duarte treinando">`;
-  const vaga = () => ['vazio', 'formato', 'tamanho', 'modelos'].includes(estado)
-    ? `<div class="vaga vazia" id="vaga">${estado === 'modelos' ? `<label style="cursor:default">${SOBE}<b>Seu vídeo</b><small>9:16</small></label>` : `<label>${SOBE}<b>Coloque seu vídeo aqui</b><small>Em pé, 9:16</small><span class="b">Escolher vídeo</span>${arquivo('v1')}</label>`}</div>`
+  const vaga = () => ['vazio', 'formato', 'tamanho', 'modelos', 'semplano', 'planos'].includes(estado)
+    ? `<div class="vaga vazia" id="vaga">${lista() ? `<label style="cursor:default">${SOBE}<b>Seu vídeo</b><small>9:16</small></label>` : `<label>${SOBE}<b>Coloque seu vídeo aqui</b><small>Em pé, 9:16</small><span class="b">Escolher vídeo</span>${arquivo('v1')}</label>`}</div>`
     : `<div class="vaga ${estado === 'deitado' ? 'deitado' : ''}" id="vaga">${midia()}${estado === 'enviando' ? `<div class="leva" role="status"><span id="pct">Enviando ${pct}%</span><div><i id="bar" style="width:${pct}%"></i></div></div>` : `<label class="trocar" style="display:flex;align-items:center">Trocar${arquivo('v1')}</label>`}</div>`;
   const fone = () => `<div class="fone"><div class="dentro">${vaga()}<div class="compra"><b>Agachamento do zero</b><span>Quero começar agora</span><strong>R$ 47</strong></div></div></div>`;
 
   const modelos = () => `<section class="modelos"><h1>Modelos</h1><div class="duas"><div class="lista" role="radiogroup" aria-label="Modelos">
-    <button type="button" class="mod vsl" role="radio" aria-checked="${escolhido === 0}" data-mod="0"><span class="selo">Mais usado</span><span class="capa"><span class="mini"><img src="img/forca_female.webp" alt="">${PLAY}</span></span><span class="nome">Vídeo de vendas (VSL)<span class="ok" aria-hidden="true">✓</span></span><small>Seu vídeo em tela cheia e o botão de compra logo abaixo.</small></button>
+    <button type="button" class="mod vsl" role="radio" aria-checked="${escolhido === 0}" data-mod="0"><span class="selo">Mais usado</span><span class="capa"><span class="mini"><img src="img/forca_female.webp" alt="">${PLAY}</span></span><span class="nome">Vídeo de vendas (VSL)${livre() ? `<span class="pla">${GEMA}Business</span>` : '<span class="ok" aria-hidden="true">✓</span>'}</span><small>Seu vídeo em tela cheia e o botão de compra logo abaixo.</small></button>
     ${OUTROS.map(([n, d, f, c], i) => `<button type="button" class="mod" role="radio" aria-checked="${escolhido === i + 1}" data-mod="${i + 1}"><span class="capa" style="background:${f};color:${c}">Agachamento do zero<i></i></span><span class="nome">${n}<span class="ok" aria-hidden="true">✓</span></span><small>${d}</small></button>`).join('')}
     </div><div class="previa">${escolhido === 0 ? fone() : `<div class="fone"><div class="dentro" style="display:grid;place-items:center;align-content:center;gap:14px;aspect-ratio:9/17;padding:24px;text-align:center;background:${OUTROS[escolhido - 1][2]};color:${OUTROS[escolhido - 1][3]}"><b style="font:600 24px/1.2 Sora">Agachamento do zero</b><span>R$ 47</span></div></div>`}</div></div>
-    <div class="acoes"><button class="b" type="button">Cancelar</button><button class="b p" type="button" ${escolhido === 0 ? 'data-go="vazio"' : ''}>Usar este modelo</button></div></section>`;
+    <div class="acoes"><button class="b" type="button">Cancelar</button><button class="b p" type="button" ${escolhido === 0 ? `data-go="${livre() ? 'planos' : 'vazio'}"` : ''}>${escolhido === 0 && livre() ? 'Ver planos' : 'Usar este modelo'}</button></div></section>`;
 
-  const tem = () => ['pronto', 'deitado', 'personalizar'].includes(estado);
+  const tem = () => ['pronto', 'deitado', 'personalizar', 'limite', 'fora'].includes(estado);
   const editor = () => {
     const nome = video ? esc(video.nome) : estado === 'deitado' ? 'IMG_2041.MOV' : 'IMG_2038.MOV';
     const aviso = { formato: ['bad', 'Use um vídeo MP4, MOV ou WebM.'], tamanho: ['bad', 'O vídeo passa de 1 GB.'], deitado: ['wait', 'O vídeo está deitado e aparece menor no celular.'] }[estado];
-    return `<header class="barra"><h1>Agachamento do zero</h1><button class="b" type="button" data-go="modelos">Modelos</button><a class="b" href="venda-video.html" style="text-decoration:none;color:inherit">Ver página</a><button class="b p" type="button" id="publica" ${tem() ? '' : 'disabled'}>Publicar</button></header>
+    return `<header class="barra"><h1>Agachamento do zero</h1><button class="b" type="button" data-go="modelos">Modelos</button><a class="b" href="venda-video.html" style="text-decoration:none;color:inherit">Ver página</a><button class="b p" type="button" id="publica" ${tem() && estado !== 'fora' ? '' : 'disabled'}>Publicar</button></header>${estado === 'fora' ? '<div class="faixa" role="status"><div><b>Página em vídeo fora do ar</b><small>Sem plano Business. O link abre a página comum da oferta.</small></div><button class="b p" type="button" data-jan="planos">Ver planos</button></div>' : ''}
     <div class="ed"><div class="tela">${fone()}</div><aside class="lado" aria-label="Vídeo de vendas (VSL)"><h2 style="font-size:18px">Vídeo de vendas (VSL)</h2>
     <div class="arq"><div><b>${tem() || estado === 'enviando' ? nome : 'Vídeo'}</b><small>${estado === 'enviando' ? 'Enviando' : tem() ? 'Pronto' : 'MP4, MOV ou WebM, até 1 GB'}</small></div>${aviso ? `<p class="msg ${aviso[0]}" role="alert">${aviso[1]}</p>` : ''}${estado === 'enviando' ? '<button class="b" type="button" data-go="vazio">Cancelar</button>' : `<label class="b">${tem() ? 'Trocar vídeo' : 'Escolher vídeo'}${arquivo('v2')}</label>`}</div>
     <details ${estado === 'personalizar' ? 'open' : ''}><summary>Personalizar</summary><div class="campos">
@@ -85,12 +95,18 @@ details{border:1px solid var(--line);border-radius:16px}summary{display:flex;jus
       <div class="lin"><div><b>Vídeo de boas-vindas</b><small>Opcional</small></div><button class="b" type="button">Escolher</button></div>
     </div></details></aside></div>`;
   };
-  const desenha = () => { $('tela').innerHTML = estado === 'modelos' ? modelos() : editor(); };
+  const janela = (k) => {
+    const j = $('jan');
+    j.innerHTML = k === 'limite' ? `<span class="gema">${GEMA}</span><h2 id="jt">Limite de páginas em vídeo</h2><p>Seu plano tem 3 páginas no ar.</p><button class="b p" type="button" data-jan="planos">Trocar de plano</button><button class="b" type="button" data-fecha>Voltar</button>`
+      : `<span class="gema">${GEMA}</span><h2 id="jt">Planos Business</h2><div class="per" role="group" aria-label="Período"><button type="button" data-per="0" aria-pressed="${!anual}">Mensal</button><button type="button" data-per="1" aria-pressed="${anual}">Anual</button></div>${PLANOS.map((x, i) => `<button type="button" class="plano" data-plano="${i}" aria-pressed="${plano === i}"><span><b>${x[0]}</b>${i ? '<em>Recomendado</em>' : ''}</span><strong>R$ ${x[anual ? 3 : 2]}<small>${anual ? 'por ano' : 'por mês'}</small></strong><small>${x[1]}</small>${plano === i ? `<ul>${x[4].map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}</button>`).join('')}<button class="b p" type="button" data-fecha>Assinar ${PLANOS[plano][0]}</button><button class="b" type="button" data-fecha>Agora não</button>`;
+    j.setAttribute('aria-labelledby', 'jt'); if (!j.open) j.showModal();
+  };
+  const desenha = () => { $('tela').innerHTML = lista() ? modelos() : editor(); };
   const ir = (k, mantem) => {
     clearInterval(timer); if (!mantem && video) { URL.revokeObjectURL(video.url); video = null; }
-    estado = k; pct = mantem ? 0 : 64; desenha();
+    $('jan').close(); if (k === 'semplano' || k === 'planos') escolhido = 0; estado = k; pct = mantem ? 0 : 64; desenha();
     document.querySelectorAll('#proto [data-go]').forEach((b) => { const on = b.dataset.go === k; b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-    if (!mantem) window.scrollTo(0, 0); history.replaceState(null, '', '#' + k);
+    if (!mantem) window.scrollTo(0, 0); history.replaceState(null, '', '#' + k); if (k === 'planos' || k === 'limite') janela(k);
   };
   /* O arquivo fica só neste navegador: o envio é simulado. */
   const recebe = (f) => {
@@ -105,14 +121,17 @@ details{border:1px solid var(--line);border-radius:16px}summary{display:flex;jus
   };
   document.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]'), mod = e.target.closest('[data-mod]');
-    if (go) ir(go.dataset.go); else if (mod) { escolhido = +mod.dataset.mod; desenha(); document.querySelector(`[data-mod="${escolhido}"]`).focus(); }
-    else if (e.target.closest('#publica')) location.href = 'venda-video.html';
+    const jan = e.target.closest('[data-jan]'), per = e.target.closest('[data-per]'), pl = e.target.closest('[data-plano]');
+    if (jan) janela(jan.dataset.jan); else if (e.target.closest('[data-fecha]')) $('jan').close();
+    else if (per) { anual = per.dataset.per === '1'; janela('planos'); document.querySelector(`[data-per="${+anual}"]`).focus(); } else if (pl) { plano = +pl.dataset.plano; janela('planos'); document.querySelector(`[data-plano="${plano}"]`).focus(); }
+    else if (go) ir(go.dataset.go); else if (mod && livre() && mod.dataset.mod === '0') ir('planos'); else if (mod) { escolhido = +mod.dataset.mod; desenha(); document.querySelector(`[data-mod="${escolhido}"]`).focus(); }
+    else if (e.target.closest('#publica')) { if (estado === 'limite') janela('limite'); else location.href = 'venda-video.html'; }
     else if (e.target.closest('#tema')) { const r = document.documentElement, claro = r.dataset.theme === 'dark'; r.dataset.theme = claro ? 'light' : 'dark'; $('tema').textContent = claro ? 'Escuro' : 'Claro'; }
   });
   document.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && e.target.matches?.('[data-mod]')) { e.preventDefault(); escolhido = (escolhido + d + 7) % 7; desenha(); document.querySelector(`[data-mod="${escolhido}"]`).focus(); } });
   document.addEventListener('change', (e) => { if (e.target.matches('[data-video]')) recebe(e.target.files[0]); if (e.target.id === 'quando') $('segundo').hidden = !e.target.selectedIndex; });
   document.addEventListener('dragover', (e) => { e.preventDefault(); $('vaga')?.classList.toggle('sobre', !!e.target.closest?.('#vaga')); });
-  document.addEventListener('drop', (e) => { e.preventDefault(); if (estado !== 'modelos' && estado !== 'enviando' && e.target.closest('#vaga')) recebe(e.dataTransfer.files[0]); });
+  document.addEventListener('drop', (e) => { e.preventDefault(); if (!lista() && estado !== 'enviando' && e.target.closest('#vaga')) recebe(e.dataTransfer.files[0]); });
   const ini = location.hash.slice(1); ir(ESTADOS.some(([k]) => k === ini) ? ini : 'modelos');
 }
 </script>
