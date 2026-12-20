@@ -39,6 +39,13 @@ Use só pessoas, negócios e preços inventados.
 
 Abra **Criar desafio → Convite: ninguém convidado ainda** (OF-200). Em desafio só por convite, quem administra vê **Convide a primeira pessoa** no lugar da linha de participantes, até convidar alguém. O toque abre os participantes já com a busca. A lista filtra por nome ou usuário a partir de duas letras, e por e-mail só com o endereço completo. O e-mail nunca aparece na lista.
 
+## Conteúdos que inspiram: foto ou vídeo e troca
+
+Abra **My Fit e Feed**. O box aceita foto ou vídeo horizontal de até 15 s; o vídeo toca sem som, em repetição, e o toque abre o post.
+
+- **Conteúdos que inspiram com vídeo**: o box do My Fit com um item de vídeo.
+- **Estúdio: My Fit cheio, troca de foto** e **troca por vídeo**: a conta já está no limite de itens ao mesmo tempo. Ao publicar com capa ou vídeo, a folha mostra o item que sai e o que entra. **Trocar** publica e o mais antigo sai do box; **Cancelar** volta ao Estúdio sem publicar.
+
 ## Estúdio — adicionar link
 
 Abra [links.html](links.html) para testar a escolha do destino, a configuração e os nove estilos. Os destinos e a verificação de endereços usam dados de demonstração.
