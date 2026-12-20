@@ -47,6 +47,14 @@ Abra **My Fit e Feed → Fotos do app sem degradê** ou [fotos-do-app.html](foto
 
 Abra **Mercado** no seletor de telas. **Com campanha** mostra o topo com a foto do anúncio: sem degradê, sem faixa de identificação e com pontos no pé da foto. Ela passa sozinha, aceita arrastar e para enquanto o dedo segura. **Sem campanha** mostra o topo com busca e categorias. **Minhas compras** abre pelo cartão abaixo da busca, para quem já comprou, e tem busca com filtro e volta ao Mercado.
 
+## Exercícios de um treino
+
+Toda lista de exercícios mostra o vídeo ao lado do nome, em 100 × 75, sem ícone de play (OF-199). Tocar no vídeo abre o vídeo grande. O nome aparece inteiro. Exercício sem vídeo mostra o halter no mesmo espaço e não abre nada.
+
+O componente é um só: `exV` desenha o vídeo e `exR` a linha. Tocam sem som só os dois vídeos mais visíveis, como no app; os outros ficam parados.
+
+Estados: **Treino** (Biblioteca, ficha, treino feito e musculação), **Criar treino** (com exercícios, blocos, etapa e revisão), **Assistente** (treino proposto) e **Saúde** (evolução por exercício). A montagem do treino dentro de uma oferta usa o mesmo cartão de **Criar treino → Com exercícios**.
+
 ## Página de venda em vídeo
 
 Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, identificação (Google, Apple ou e-mail digitado), Pix, cartão, obrigado e e-mail de compra. O e-mail também abre sozinho em [venda-email.html](venda-email.html). Como o modelo aprovado, a página existe só no escuro. **Página comum** mostra a mesma compra nas outras páginas de venda, no escuro e no claro. **Mensalidade** mostra a compra com cobrança mensal. O aviso da compra no app fica em **My Fit → Compra na página de venda**.
