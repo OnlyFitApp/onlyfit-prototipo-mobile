@@ -35,6 +35,10 @@ Cada área é uma função que recebe o estado e devolve a tela. As ações fica
 
 Use só pessoas, negócios e preços inventados.
 
+## Convidar pessoa para um desafio
+
+Abra **Criar desafio → Convite: ninguém convidado ainda** (OF-200). Em desafio só por convite, quem administra vê **Convide a primeira pessoa** no lugar da linha de participantes, até convidar alguém. O toque abre os participantes já com a busca. A lista filtra por nome ou usuário a partir de duas letras, e por e-mail só com o endereço completo. O e-mail nunca aparece na lista.
+
 ## Estúdio — adicionar link
 
 Abra [links.html](links.html) para testar a escolha do destino, a configuração e os nove estilos. Os destinos e a verificação de endereços usam dados de demonstração.
