@@ -69,6 +69,6 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 - A mensalidade segue a mesma jornada, só no cartão.
 - O aviso no app aparece uma vez, na primeira entrada depois da compra.
 
-## Capacidade de acessos
+## Ofertas em nome do usuário
 
-Abra **Menu do Perfil → Capacidade: padrão**. O profissional vê a capacidade atual, calcula se ela atende e solicita mais. A equipe responde em [capacidade-cockpit.html](capacidade-cockpit.html), que também reúne os usuários liberados e as ofertas criadas em nome do usuário. O limite de 20 acessos por segundo é provisório até a nova medição.
+A equipe cria e gerencia ofertas na conta do usuário em [ofertas-em-nome-cockpit.html](ofertas-em-nome-cockpit.html).
