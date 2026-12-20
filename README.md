@@ -46,6 +46,10 @@ Abra **My Fit e Feed**. O box tem proporção 16:9 e a largura dos outros cartõ
 - **Conteúdos que inspiram com vídeo**: o box do My Fit com um item de vídeo.
 - **Estúdio: My Fit cheio, troca de foto** e **troca por vídeo**: a conta já está no limite de itens ao mesmo tempo. Ao publicar com capa ou vídeo, a folha mostra o item que sai e o que entra. **Trocar** publica e o mais antigo sai do box; **Cancelar** volta ao Estúdio sem publicar.
 
+## My Fit: títulos de Treino e Nutrição
+
+Abra **My Fit e Feed → My Fit**. O nome do treino de hoje e o da refeição usam Sora 600 de 18 pt, com entrelinha 1,25, no lugar de Sora 400 de 24 pt.
+
 ## Estúdio — adicionar link
 
 Abra [links.html](links.html) para testar a escolha do destino, a configuração e os nove estilos. Os destinos e a verificação de endereços usam dados de demonstração.
