@@ -242,7 +242,7 @@ h1,h2,h3,p,ul{margin:0}
 .ms{padding:0 16px 24px;display:grid;gap:16px}.p .ms{padding-top:8px}
 .g{position:relative;border-radius:16px;overflow:hidden;background:var(--gf);text-align:left;display:block;width:100%}
 .rim:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#2CB498,#4C89BC);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.4;pointer-events:none}
-.ih{aspect-ratio:1}.my .bans{margin:0;height:100%}.ib{flex:none;width:100%;height:100%;scroll-snap-align:start;position:relative;color:#fff;background-size:cover;display:flex;align-items:flex-end;padding:24px 24px 30px;text-align:left}
+.ih{aspect-ratio:16/9}.my .bans{margin:0;height:100%}.ib{flex:none;width:100%;height:100%;scroll-snap-align:start;position:relative;color:#fff;background-size:cover;display:flex;align-items:flex-end;padding:24px 24px 30px;text-align:left}
 .ib span{position:relative;padding-left:10px}.ib span,.amb,.post,.mini,.vft,.pcStory,.ndview,.ndcap.ndcp,.p:not(.lt) :is(.ph,.afx,.cno,.lib){text-shadow:0 0 3px rgba(0,0,0,.7),0 0 8px rgba(0,0,0,.5)}:is(.ib,.amb,.post,.mini,.vft,.ph,.afx,.cno,.lib) button{text-shadow:none}.ib span:before{content:"";position:absolute;left:0;inset-block:0;width:2px;background:linear-gradient(90deg,var(--g1),var(--g2))}.ib b{display:block;font:700 14px/1.35 Manrope,sans-serif}.ib small{display:block;font-size:11px;color:#fff}
 :is(.ih,.hro) .dots{position:absolute;inset:auto 0 0;margin:0;pointer-events:none}:is(.ih,.hro) .dots button{pointer-events:auto}.p :is(.ih,.hro) .dots i{background:#fff;box-shadow:0 0 3px rgba(0,0,0,.6)}.p :is(.ih,.hro) .dots .on i{background:linear-gradient(90deg,#3fd0b2,#6aa9de)}
 .ph{background-size:cover}
@@ -561,7 +561,7 @@ h1,h2,h3,p,ul{margin:0}
 .pc .coverPreview,.pc .publishPreview{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px}
 .pc .publishPreview{width:85px;flex:none;align-self:start}
 .pc .captionRow{display:flex;gap:12px}.pc .captionRow .field{flex:1;margin:0}
-.pc .coverPreview{width:min(100%,240px);margin:8px auto}
+.pc .coverPreview{width:100%;aspect-ratio:16/9;margin:8px 0}
 .pc .pcDialog{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:#0009;padding:22px}
 .pcDialog section{background:var(--pc-bg);border-radius:18px;padding:18px;width:100%}
 .pcDialog section button{margin:8px 6px 0 0}
@@ -1147,7 +1147,7 @@ function postComposer(d){
     ${d.panel==='category'?options(postCategories,'pcChooseCategory',d.category)+(d.category?postRow('pcClearCategory','Remover categoria','×'):''):''}
     ${postRow('pcLocation',d.location||'Adicionar localização')}
     ${d.panel==='location'?`<label class="field">Buscar cidade ou lugar<input type="text" data-pc-search placeholder="Ex.: São Paulo ou Parque do Ibirapuera"></label><div class="choices" data-pc-places>${options(postPlaces,'pcChoosePlace',d.location)}</div>${d.location?postRow('pcClearPlace','Remover localização','×'):''}`:''}
-    ${d.coverAllowed?(d.cover?`<label class="pick row">${d.cover.type==='video'?'Trocar vídeo do My Fit':'Trocar capa do My Fit'}<span>${d.cover.type==='video'?'até 15 s':'1:1'}</span><input type="file" data-pc-cover accept="image/*,video/*"></label>`:`<label class="pick row">Adicionar capa para o My Fit<span>1:1</span><input type="file" data-pc-cover accept="image/*"></label><label class="pick row">Adicionar vídeo para o My Fit<span>até 15 s</span><input type="file" data-pc-cover accept="video/*"></label><button class="row" data-a="pcSampleVideo"><span>Vídeo de exemplo</span><span>›</span></button>`)+`
+    ${d.coverAllowed?(d.cover?`<label class="pick row">${d.cover.type==='video'?'Trocar vídeo do My Fit':'Trocar capa do My Fit'}<span>${d.cover.type==='video'?'16:9 · até 15 s':'16:9'}</span><input type="file" data-pc-cover accept="image/*,video/*"></label>`:`<label class="pick row">Adicionar capa para o My Fit<span>16:9</span><input type="file" data-pc-cover accept="image/*"></label><label class="pick row">Adicionar vídeo para o My Fit<span>16:9 · até 15 s</span><input type="file" data-pc-cover accept="video/*"></label><button class="row" data-a="pcSampleVideo"><span>Vídeo de exemplo</span><span>›</span></button>`)+`
     ${d.cover?`<div class="coverPreview">${postCover(d.cover)}</div><label class="field">Posição horizontal<input type="range" data-pc-cover-pos="x" value="${d.cover.x}"></label><label class="field">Posição vertical<input type="range" data-pc-cover-pos="y" value="${d.cover.y}"></label>${postRow('pcClearCover',d.cover.type==='video'?'Remover vídeo':'Remover capa','×')}`:''}`:''}
     ${d.offerAccess?postRow('pcOffers',d.offer||'Vincular oferta')+(d.panel==='offer'?(d.offerAccess==='empty'?'<p role="status">Você ainda não tem ofertas no Mercado.</p>':options(postOffers,'pcChooseOffer',d.offer)+(d.offer?postRow('pcClearOffer','Remover oferta','×'):'')):''):''}
   </div><button class="next" data-a="pcPublish">Publicar</button>${confirm}</div>${TO}${CHROME}`;

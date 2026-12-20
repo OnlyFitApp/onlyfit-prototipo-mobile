@@ -41,7 +41,7 @@ Abra **Criar desafio → Convite: ninguém convidado ainda** (OF-200). Em desafi
 
 ## Conteúdos que inspiram: foto ou vídeo e troca
 
-Abra **My Fit e Feed**. O box aceita foto ou vídeo horizontal de até 15 s; o vídeo toca sem som, em repetição, e o toque abre o post.
+Abra **My Fit e Feed**. O box tem proporção 16:9 e a largura dos outros cartões do My Fit (em tela de 390 pt: 358 × 201 pt); a prévia da capa no Estúdio usa o mesmo 16:9. O box aceita foto ou vídeo horizontal de até 15 s; o vídeo toca sem som, em repetição, e o toque abre o post.
 
 - **Conteúdos que inspiram com vídeo**: o box do My Fit com um item de vídeo.
 - **Estúdio: My Fit cheio, troca de foto** e **troca por vídeo**: a conta já está no limite de itens ao mesmo tempo. Ao publicar com capa ou vídeo, a folha mostra o item que sai e o que entra. **Trocar** publica e o mais antigo sai do box; **Cancelar** volta ao Estúdio sem publicar.
