@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atendimentos do time · OnlyFit</title>
+  <style>
+    @font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800;font-display:swap}
+    @font-face{font-family:Sora;src:url(fonts/Sora.ttf);font-weight:100 900;font-display:swap}
+    :root{color-scheme:dark;font:500 16px/1.5 Manrope,sans-serif;background:#0a0b0c;color:#f3f5f6;--brand:linear-gradient(110deg,#2cb498,#4c89bc)}
+    *{box-sizing:border-box}
+    body{margin:0}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button:focus-visible{outline:2px solid #4c89bc;outline-offset:3px}
+    nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:20px 12px 12px}
+    nav button{border:0;border-radius:999px;background:#16181b;color:#a8adb6;min-height:44px;padding:8px 16px;font-size:.875rem}
+    nav button[aria-pressed=true]{background:#202629;color:#55dfcf}
+    .compare{display:grid;grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:28px;padding:0 16px 18px}
+    figure{margin:0;min-width:0}
+    figcaption{text-align:center;font-weight:800;margin-bottom:10px}
+    .phone{--page:#0c0d0f;--surface:#16181b;--ink:#f3f5f6;--muted:#a8adb6;--line:#292d30;--accent:#55dfcf;--fill-start:#163130;--fill-end:#1b2b37;position:relative;background:var(--page);color:var(--ink);border:8px solid #292c2e;border-radius:46px;min-height:690px;display:flex;flex-direction:column;overflow:hidden}
+    .phone.light{color-scheme:light;--page:#f7f7f6;--surface:#fff;--ink:#16181b;--muted:#59656f;--line:#d9dfe2;--accent:#00766c;--fill-start:#daf2ed;--fill-end:#dfeaf4}
+    .system{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 24px;font-size:.8125rem;font-weight:800}
+    .system::after{content:'';border:1px solid currentColor;border-radius:3px;width:20px;height:10px;background:linear-gradient(currentColor,currentColor) center/15px 6px no-repeat}
+    .header{display:flex;align-items:center;gap:8px;padding:4px 16px 12px}
+    .header button{display:grid;place-items:center;width:44px;height:44px;margin-left:-8px;border:0;border-radius:50%;background:transparent}
+    .header button:hover{background:var(--surface)}
+    h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+    h1,h2,h3{font-family:Sora,sans-serif}
+    h1{font-size:1.0625rem;letter-spacing:-.035em}
+    h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.04em}
+    .content{flex:1;display:flex;flex-direction:column;min-width:0;padding:12px 16px 16px;gap:16px}
+    .card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px}
+    .identity{display:flex;gap:12px;align-items:center}
+    .initials{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.8125rem;font-weight:800;background:var(--page);color:var(--accent)}
+    .identity p,.status p{font-size:.875rem;color:var(--muted)}
+    .offer{margin-top:16px}
+    .permission{margin:18px 0 0;border-top:1px solid var(--line)}
+    .permission div{min-height:52px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.875rem}
+    dt{display:flex;align-items:center;gap:9px;font-weight:800}
+    dd{margin:0;color:var(--muted)}
+    svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    dt svg,.status>svg{color:var(--accent);flex:none}
+    .actions{margin-top:auto;padding-top:8px;display:grid;gap:4px}
+    .primary{width:100%;min-height:54px;padding:8px 12px;border:1px solid transparent;border-radius:999px;background:linear-gradient(110deg,var(--fill-start),var(--fill-end)) padding-box,var(--brand) border-box;font-size:1rem;font-weight:800}
+    .primary:hover{filter:brightness(1.06)}
+    .secondary{min-height:44px;justify-self:center;background:none;border:0;padding:8px 12px;color:var(--muted);font-size:.875rem;font-weight:800}
+    .status{display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding:12px 0 18px}
+    .status h2{margin-bottom:4px}
+    .client{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:800}
+    .home{height:4px;width:105px;background:currentColor;opacity:.76;margin:0 auto 8px;border-radius:9px}
+    footer{text-align:center;color:#a8adb6;font-size:.8125rem;padding:0 16px 18px}
+    @media(max-width:740px){.compare{grid-template-columns:minmax(0,390px);gap:20px;padding-inline:8px}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Estados do protótipo">
+    <button type="button" data-state="invitation">Convite</button>
+    <button type="button" data-state="accepted">Aceito</button>
+    <button type="button" data-state="expired">Indisponível</button>
+    <button type="button" data-state="error">Falha de rede</button>
+  </nav>
+  <div class="compare">
+    <figure><figcaption>Escuro</figcaption><div class="phone" data-phone></div></figure>
+    <figure><figcaption>Claro</figcaption><div class="phone light" data-phone></div></figure>
+  </div>
+  <footer>Prévia interativa · Dados simulados</footer>
+  <template id="invitation">
+    <article class="card">
+      <div class="identity"><span class="initials" aria-hidden="true">SN</span><p>Studio Norte</p></div>
+      <h2 class="offer">Consultoria de corrida e preparação física</h2>
+      <dl class="permission">
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Treinos</dt><dd>Editar</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4.9a5.4 5.4 0 0 0-7.6 0l-.4.4-.4-.4a5.4 5.4 0 0 0-7.6 7.6l8 7.9 8-7.9a5.4 5.4 0 0 0 0-7.6Z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg>Saúde</dt><dd>Visualizar</dd></div>
+      </dl>
+    </article>
+    <div class="actions">
+      <button class="primary" data-next="accepted" type="button">Aceitar convite</button>
+      <button class="secondary" data-next="declined" type="button">Recusar convite</button>
+    </div>
+  </template>
+  <template id="accepted">
+    <div class="status" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><h2>Consultoria de corrida e preparação física</h2><p>Studio Norte</p></div></div>
+    <h3>Alunos</h3>
+    <div class="client"><span class="initials" aria-hidden="true">L</span>Lia</div>
+  </template>
+  <template id="expired"><div class="status" role="status"><div><h2>Convite indisponível</h2><p>Esta solicitação não está mais disponível.</p></div></div></template>
+  <template id="declined"><div class="status" role="status"><div><h2>Convite recusado</h2><p>Esta solicitação foi encerrada.</p></div></div></template>
+  <template id="error"><div class="status" role="alert"><div><h2>Não foi possível carregar</h2><p>Confira sua conexão e tente novamente.</p></div></div><div class="actions"><button class="primary" data-next="invitation" type="button">Tentar novamente</button></div></template>
+  <script>
+    const stateButtons = document.querySelectorAll('[data-state]');
+    function render(state) {
+      for (const button of stateButtons) button.setAttribute('aria-pressed', String(button.dataset.state === state));
+      for (const phone of document.querySelectorAll('[data-phone]')) {
+        phone.innerHTML = '<div class="system" aria-hidden="true">9:41</div><header class="header"><button type="button" data-next="invitation" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Atendimentos do time</h1></header><div class="content"></div><div class="home" aria-hidden="true"></div>';
+        phone.querySelector('.content').append(document.getElementById(state).content.cloneNode(true));
+      }
+    }
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-state],[data-next]');
+      if (button) render(button.dataset.state ?? button.dataset.next);
+    });
+    render('invitation');
+  </script>
+</body>
+</html>
