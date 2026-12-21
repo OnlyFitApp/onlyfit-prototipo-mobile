@@ -38,6 +38,7 @@ h1,h2,p{margin:0}h1,h2{font-family:Sora,sans-serif;font-weight:600}button,input,
 .arq{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px}.arq b{overflow-wrap:anywhere}.arq small{display:block;color:var(--mute);font-size:13px}.msg{font-size:14px;font-weight:600}.msg.bad{color:var(--bad)}.msg.wait{color:var(--wait)}.arq .b{position:relative;cursor:pointer}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 details{border:1px solid var(--line);border-radius:16px}summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:22px;color:var(--mute)}details[open] summary::after{content:'–'}.campos{display:grid;gap:14px;padding:4px 16px 18px}
+.grupo{margin:10px 0 -4px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.f :is(input,select){width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);font-weight:500;font-size:15px}.lin{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}.lin small{display:block;color:var(--mute);font-size:13px}
 @media(max-width:980px){.duas{grid-template-columns:1fr}.previa{justify-self:center}.ed{grid-template-columns:1fr}.lado{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:620px){.modelos{margin:0;padding:20px 16px;border:0;border-radius:0}.lista{grid-template-columns:1fr 1fr;gap:16px 10px}.mod.vsl{grid-column:1/-1}.acoes .b{flex:1}}
@@ -92,6 +93,8 @@ dialog .b{width:100%;margin-top:12px}dialog .b.p{margin-top:20px}.faixa{display:
       <label class="f">Título<input value="Agachamento do zero"></label><label class="f">Texto do botão<input value="Quero começar agora"></label>
       <div class="lin"><div><b>Capa</b><small>Primeiro quadro do vídeo</small></div><button class="b" type="button">Trocar</button></div>
       <label class="f">Botão de compra aparece<select id="quando"><option>Desde o início</option><option>Em um momento do vídeo</option></select></label><label class="f" id="segundo" hidden>Momento do vídeo<input value="1:30" inputmode="numeric"></label>
+      <h3 class="grupo">Página de obrigado</h3>
+      <label class="f">Título<input value="Pronto, seu curso está liberado."></label>
       <div class="lin"><div><b>Vídeo de boas-vindas</b><small>Opcional</small></div><button class="b" type="button">Escolher</button></div>
     </div></details></aside></div>`;
   };

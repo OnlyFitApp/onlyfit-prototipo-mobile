@@ -138,6 +138,7 @@ h1.hero{font:400 22px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.2px;max-wi
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:64px;height:64px;border-radius:50%;background:rgba(7,21,27,.6);border:1px solid rgba(44,196,171,.45);display:flex;align-items:center;justify-content:center}
 .help{font-size:14px;color:var(--muted)}
 .back{font-size:13px;color:var(--dim)}
+.cta.sec{background:transparent;border:1px solid rgba(44,196,171,.45);box-shadow:none}
 </style>
 <main class="wrap" id="obrigado-v" hidden>
   <a class="logo" href="#"><img src="img/marca.webp" alt="OnlyFit" width="132" height="41"></a>
@@ -147,8 +148,9 @@ h1.hero{font:400 22px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.2px;max-wi
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     Baixar o app OnlyFit
   </a>
+  <a class="cta sec" id="compras" href="#" hidden>Ver minhas compras</a>
   <div class="note"><p>Entre com o <b>mesmo e-mail</b> que você usou na compra.</p><p class="mail"><span id="mail">ana.lima@exemplo.com</span></p></div>
-  <div class="welcome">
+  <div class="welcome" id="boas">
     <small>Boas-vindas da Marina</small>
     <div><img src="img/funcional_female.webp" style="object-position:28% 50%" alt="Marina Duarte em um agachamento"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2cc4ab"><path d="M8 5v14l11-7z"/></svg></span></div>
   </div>
@@ -176,9 +178,9 @@ footer em{font-style:normal;color:var(--dim)}
 <script>
 {
   const $ = (id) => document.getElementById(id);
-  const ESTADOS = [['pagina', 'Página'], ['oferta', 'Oferta'], ['espera', 'Oferta marcada para depois'], ['prazo', 'Depois do prazo'], ['dados', 'Identificação'], ['janela', 'Janela do Google'], ['google', 'Com Google'], ['apple', 'Com Apple'], ['semnome', 'Apple sem nome'], ['oculto', 'Apple com e-mail oculto'], ['logado', 'Já logado no navegador'], ['propria', 'Oferta do próprio negócio'], ['instagram', 'Dentro do Instagram'], ['digitado', 'E-mail digitado'], ['invalido', 'E-mail inválido'], ['diferentes', 'E-mails diferentes'], ['aceite', 'Sem o aceite'], ['pix', 'Código Pix'], ['vencido', 'Pix vencido'], ['cartao', 'Cartão'], ['recusado', 'Cartão recusado'], ['confirma', 'Confirmando'], ['obrigado', 'Obrigado'], ['email', 'E-mail de compra']];
+  const ESTADOS = [['pagina', 'Página'], ['oferta', 'Oferta'], ['espera', 'Oferta marcada para depois'], ['prazo', 'Depois do prazo'], ['dados', 'Identificação'], ['janela', 'Janela do Google'], ['google', 'Com Google'], ['apple', 'Com Apple'], ['semnome', 'Apple sem nome'], ['oculto', 'Apple com e-mail oculto'], ['logado', 'Já logado no navegador'], ['propria', 'Oferta do próprio negócio'], ['instagram', 'Dentro do Instagram'], ['digitado', 'E-mail digitado'], ['invalido', 'E-mail inválido'], ['diferentes', 'E-mails diferentes'], ['aceite', 'Sem o aceite'], ['pix', 'Código Pix'], ['vencido', 'Pix vencido'], ['cartao', 'Cartão'], ['recusado', 'Cartão recusado'], ['confirma', 'Confirmando'], ['obrigadosem', 'Obrigado'], ['obrigadoconta', 'Obrigado, com conta'], ['email', 'E-mail de compra']];
   const SO_AVULSA = ['pagina', 'oferta', 'espera', 'prazo', 'pix', 'vencido', 'email'];
-  $('proto').insertAdjacentHTML('beforeend', '<button type="button" id="comum" aria-pressed="false">Página comum</button><button type="button" id="mensal" aria-pressed="false">Mensalidade</button><button type="button" id="consult" aria-pressed="false">Consultoria</button><button type="button" id="tema" hidden>Claro</button>' + ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join(''));
+  $('proto').insertAdjacentHTML('beforeend', '<button type="button" id="comum" aria-pressed="false">Página comum</button><button type="button" id="mensal" aria-pressed="false">Mensalidade</button><button type="button" id="consult" aria-pressed="false">Consultoria</button><button type="button" id="semboas" aria-pressed="false">Sem vídeo de obrigado</button><button type="button" id="tema" hidden>Claro</button>' + ESTADOS.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join(''));
   /* No protótipo, o prazo é sempre daqui a três dias */
   const fim = Date.now() + 3 * 864e5 + 4 * 36e5;
   let metodo = 'cartao', estado = 'pagina', timer, mail = 'ana.lima@exemplo.com', form = {}, erros = {}, conta = null;
@@ -243,6 +245,8 @@ footer em{font-style:normal;color:var(--dim)}
     $('timer').innerHTML = [[d, 'dias'], [h, 'horas'], [m, 'min'], [s, 'seg']].map(([v, l]) => '<div><span>' + String(v).padStart(2, '0') + '</span><small>' + l + '</small></div>').join('');
   };
   const ir = (k) => {
+    const pedido = k;
+    if (k === 'obrigadoconta') { conta = CHEGADA.logado.conta; mail = conta.mail; k = 'obrigado'; } else if (k === 'obrigadosem') { conta = null; k = 'obrigado'; }
     if (mensal() && SO_AVULSA.includes(k)) k = k === 'pix' || k === 'vencido' ? 'cartao' : 'oferta';
     if (k === 'cartao' || k === 'recusado') metodo = 'cartao';
     clearTimeout(timer); estado = k; erros = {};
@@ -258,12 +262,12 @@ footer em{font-style:normal;color:var(--dim)}
     $('offer').hidden = !abre; $('wait').hidden = abre;
     $('fundadora').hidden = $('timer').hidden = k === 'prazo'; $('cheio').hidden = k !== 'prazo';
     $('compra').innerHTML = { dados, janela, google: dados, apple: dados, semnome: dados, oculto: dados, logado: dados, instagram: dados, digitado: dados, invalido: dados, diferentes: dados, aceite: dados, pix, vencido: pix, cartao: dados, recusado: dados, confirma, propria }[k]?.() || '';
-    $('mail').textContent = mail;
-    document.querySelectorAll('#proto button[data-go]').forEach((b) => { b.hidden = mensal() && SO_AVULSA.includes(b.dataset.go) && b.dataset.go !== 'oferta'; const on = b.dataset.go === k; b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    $('mail').textContent = mail; $('compras').hidden = !conta; $('boas').hidden = $('semboas').getAttribute('aria-pressed') === 'true';
+    document.querySelectorAll('#proto button[data-go]').forEach((b) => { b.hidden = mensal() && SO_AVULSA.includes(b.dataset.go) && b.dataset.go !== 'oferta'; const on = b.dataset.go === pedido || (b.dataset.go === k && k !== 'obrigado'); b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
     if (!$('compra').innerHTML) window.scrollTo(0, 0);
     if (k === 'oferta') $('offer').scrollIntoView({ block: 'end' });
     if (k === 'confirma') timer = setTimeout(() => ir('obrigado'), 1600);
-    history.replaceState(null, '', '#' + k);
+    history.replaceState(null, '', '#' + (k === 'obrigado' ? (conta ? 'obrigadoconta' : 'obrigadosem') : k));
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
@@ -278,6 +282,7 @@ footer em{font-style:normal;color:var(--dim)}
       $('comum').setAttribute('aria-pressed', c.contains('comum')); $('mensal').setAttribute('aria-pressed', mensal() && !consult()); $('consult').setAttribute('aria-pressed', consult()); $('tema').hidden = !c.contains('comum');
       ir(estado); return;
     }
+    if (e.target.closest('#semboas')) { $('semboas').setAttribute('aria-pressed', $('semboas').getAttribute('aria-pressed') !== 'true'); ir(estado); return; }
     if (e.target.closest('#tema')) { $('tema').textContent = document.body.classList.toggle('claro') ? 'Escuro' : 'Claro'; return; }
     const m = e.target.closest('[data-metodo]');
     if (m) { guarda(); metodo = m.dataset.metodo; $('compra').innerHTML = dados(); return; }
