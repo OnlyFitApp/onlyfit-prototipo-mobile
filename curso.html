@@ -20,7 +20,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .desk{max-width:1180px;margin:0 auto;padding:24px 16px 56px}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}.top h1{font:600 24px/1.15 Sora,sans-serif;letter-spacing:-.02em}
 .seg{display:flex;gap:4px;padding:4px;border-radius:24px;background:#16181b}.seg button{min-height:40px;padding:0 16px;border-radius:20px;font-weight:600;font-size:14px;color:#a3a8ae}.seg [aria-pressed=true]{background:#2a2d32;color:#fff}
-.jump{margin-bottom:24px}.jump div{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px 0}.jump b{flex:0 0 92px;font:600 13px Sora,sans-serif;color:#a3a8ae}
+.wl{margin-left:auto;color:#d3d6da;font-weight:600;font-size:14px;line-height:44px}.jump{margin-bottom:24px}.jump div{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px 0}.jump b{flex:0 0 92px;font:600 13px Sora,sans-serif;color:#a3a8ae}
 .jump button{flex:none;min-height:38px;padding:0 13px;border-radius:19px;border:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#d3d6da}.jump [aria-pressed=true]{border-color:#4fb5b0;color:#fff;background:#12211f}
 .pair{display:flex;justify-content:center;gap:48px}.col>p{text-align:center;margin-bottom:10px;font:600 15px Sora,sans-serif}
 .phone{width:390px;height:844px;border-radius:56px;padding:12px;background:linear-gradient(145deg,#2c2e31,#0c0d0e);box-shadow:0 0 0 1px #3a3d41,0 30px 70px rgba(0,0,0,.5)}
@@ -99,7 +99,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 </head>
 <body>
 <main class="desk">
- <div class="top"><h1>Assistir a um curso</h1><div class="seg" id="md"><button data-m="one">Navegar</button><button data-m="all">Todas as telas</button></div><div class="seg" id="th"><button data-t="">Escuro</button><button data-t="lt">Claro</button></div></div>
+ <div class="top"><h1>Assistir a um curso</h1><a class="wl" href="curso-web.html">Ver na web</a><div class="seg" id="md"><button data-m="one">Navegar</button><button data-m="all">Todas as telas</button></div><div class="seg" id="th"><button data-t="">Escuro</button><button data-t="lt">Claro</button></div></div>
  <nav class="jump" id="jump"></nav>
  <div class="pair" id="pair"><div class="col"><p>Escuro</p><div class="phone live" id="p0"><div class="screen"></div></div></div><div class="col"><p>Claro</p><div class="phone live lt" id="p1"><div class="screen"></div></div></div></div>
  <div class="all" id="all" hidden></div>

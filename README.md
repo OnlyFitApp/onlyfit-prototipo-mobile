@@ -80,6 +80,7 @@ Proposta de 21/12/2026, à espera da aprovação do Daniel. Abra **Mercado → A
 - **Abaixo do vídeo:** Sobre, Materiais e Comentários ficam em abas. Materiais só aparece quando a aula tem arquivo. A página do curso reúne os materiais de todas as aulas.
 - **Troca de aula:** o lugar do vídeo não muda de tamanho e mostra a aula que está abrindo. O aviso de outro aparelho só aparece quando há mesmo outro aparelho.
 - **Fim:** a última aula tem **Concluir curso**. Se ficou aula para trás, a folha mostra qual falta e permite concluir mesmo assim. Depois, o curso e a compra mostram **Rever curso**.
+- **Web:** abra [curso-web.html](curso-web.html). No computador, a aula horizontal usa o vídeo grande com a lista de aulas ao lado. A aula vertical usa o vídeo em pé, com o texto e a lista ao lado. No celular, a web segue o desenho do app. As regras e os textos são os mesmos.
 - **Folhas:** fundo opaco nos dois modos, inclusive a lista de aulas com a reprodução automática.
 
 ## Página de venda em vídeo
