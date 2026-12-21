@@ -66,6 +66,7 @@ button.cta{font-family:Manrope,system-ui,sans-serif}
 </style>
 </head>
 <body>
+<div class="fundo" aria-hidden="true"><img class="simbolo" src="img/onlyfit-simbolo.svg" alt="" width="250" height="250"><div class="linhas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="proto" id="proto" role="group" aria-label="Estados do protótipo"><a href="index.html">← App</a><a href="venda-modelos.html">← Modelos</a></div>
 
 <style>
@@ -296,5 +297,26 @@ footer em{font-style:normal;color:var(--dim)}
   const ini = location.hash.slice(1); ir(ESTADOS.some(([k]) => k === ini) ? ini : 'pagina');
 }
 </script>
+<style>
+/* Novo visual (20/12/2026): o símbolo do OnlyFit gira devagar e linhas da marca passam atrás de tudo; o vídeo fica com margem. */
+body{isolation:isolate;background:radial-gradient(70% 45% at 100% 0%,rgba(44,196,171,.2) 0%,rgba(7,21,27,0) 65%),radial-gradient(70% 45% at 0% 100%,rgba(76,137,188,.22) 0%,rgba(7,21,27,0) 65%),linear-gradient(160deg,var(--bg2),var(--bg) 50%);background-attachment:fixed}
+.fundo{position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.simbolo{position:absolute;top:50%;left:50%;width:clamp(440px,92vh,980px);height:auto;opacity:.32;filter:drop-shadow(0 0 40px rgba(44,196,171,.6));translate:-50% -50%;animation:gira-devagar 48s linear infinite}
+@keyframes gira-devagar{to{rotate:360deg}}
+.linhas{position:absolute;inset:-25%;rotate:-16deg}
+.linhas i{position:absolute;left:0;width:max(220px,38vw);height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(44,196,171,0),#2cc4ab,rgba(44,196,171,0));filter:drop-shadow(0 0 6px rgba(44,196,171,.8));opacity:0;animation:passa 10s linear infinite}
+.linhas i:nth-child(even){background:linear-gradient(90deg,rgba(76,137,188,0),#4c89bc,rgba(76,137,188,0))}
+.linhas i:nth-child(1){top:14%;animation-duration:9s;animation-delay:-2s}.linhas i:nth-child(2){top:24%;width:max(160px,26vw);animation-duration:12s;animation-delay:-7s}.linhas i:nth-child(3){top:35%;height:2px;animation-duration:8s;animation-delay:-4s}.linhas i:nth-child(4){top:44%;animation-duration:13s;animation-delay:-10s}.linhas i:nth-child(5){top:55%;width:max(180px,30vw);animation-duration:10s;animation-delay:-1s}.linhas i:nth-child(6){top:64%;height:2px;animation-duration:11s;animation-delay:-6s}.linhas i:nth-child(7){top:75%;animation-duration:9.5s;animation-delay:-8s}.linhas i:nth-child(8){top:86%;width:max(160px,24vw);animation-duration:14s;animation-delay:-3s}
+@keyframes passa{0%{opacity:0;translate:-60vw 0}15%,80%{opacity:.85}100%{opacity:0;translate:170vw 0}}
+@media (prefers-reduced-motion:reduce){.linhas{display:none}}
+.player{border-color:rgba(44,196,171,.3);border-radius:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(44,196,171,.06),0 0 90px rgba(44,196,171,.28)}
+@media (max-width:699px){
+.simbolo{width:112vw}
+#vendas{--video:min(calc(100vw - 32px),calc((100vh - var(--barra) - 36px)*9/16));padding-top:16px}
+@supports (height:100svh){#vendas{--video:min(calc(100vw - 32px),calc((100svh - var(--barra) - 36px)*9/16))}}
+#vendas .player{width:var(--video);margin:0;border:1px solid rgba(44,196,171,.3);border-radius:22px;box-shadow:0 24px 60px -24px rgba(0,0,0,.8),0 0 48px rgba(44,196,171,.3)}
+#vendas .logo{top:calc(var(--barra) + 30px);left:calc(50% - var(--video)/2 + 14px)}
+}
+</style>
 </body>
 </html>
