@@ -86,7 +86,7 @@ h1.hero{font:400 22px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.2px;max-wi
 }
 @media (min-width:700px){.player{max-width:min(420px,calc((100vh - 200px)*9/16));min-width:300px}}
 .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(rgba(7,21,27,.1),rgba(7,21,27,.35) 60%,rgba(7,21,27,.6))}
+.som{position:absolute;top:12px;right:12px;display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(44,196,171,.35);border-radius:50%;background:rgba(7,21,27,.7);color:var(--tl);cursor:pointer}.som svg{width:20px;height:20px}
 .cap{position:absolute;left:0;right:0;bottom:18px;font-size:12px;color:var(--dim)}
 </style>
 <main class="wrap" id="vendas">
@@ -95,7 +95,7 @@ h1.hero{font:400 22px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.2px;max-wi
 
   <div class="player">
     <img class="poster" src="img/forca_female.webp" style="object-position:57% 50%" alt="Marina Duarte treinando com barra">
-    <div class="shade" aria-hidden="true"></div>
+    <button class="som" type="button" id="som" aria-label="Desligar o som"></button>
   </div>
 
 <style>
@@ -294,6 +294,10 @@ footer em{font-style:normal;color:var(--dim)}
     mail = conta ? conta.mail : form.email.trim().toLowerCase(); ir(metodo === 'pix' && !mensal() ? 'pix' : 'confirma');
   });
   if (/Android/.test(navigator.userAgent)) $('store').href = 'https://play.google.com/store/apps/details?id=com.onlyfitapp.app';
+  /* O vídeo sempre começa com som. Só quem assiste desliga o som ou pausa. */
+  let mudo = false;
+  const som = () => { $('som').setAttribute('aria-label', mudo ? 'Ligar o som' : 'Desligar o som'); $('som').innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/>${mudo ? '<path d="m22 9-6 6M16 9l6 6"/>' : '<path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>'}</svg>`; };
+  $('som').addEventListener('click', () => { mudo = !mudo; som(); }); som();
   tick(); setInterval(tick, 1000);
   const ini = location.hash.slice(1); ir(ESTADOS.some(([k]) => k === ini) ? ini : 'pagina');
 }
