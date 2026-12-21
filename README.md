@@ -95,3 +95,12 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 ## Ofertas em nome do usuário
 
 A equipe cria e gerencia ofertas na conta do usuário em [ofertas-em-nome-cockpit.html](ofertas-em-nome-cockpit.html).
+
+## Convite para a equipe sem perfil profissional (OF-202)
+
+Uma pessoa sem perfil profissional pode ser convidada como Administrador, Editor ou Apoio. App: abra **Menu** no seletor de telas, nos estados "Equipe: ..." e "Convite: ...". Web: [convite-equipe-web.html](convite-equipe-web.html). Os dois em escuro e claro.
+
+- O aviso abre o convite, com o papel, o que ele permite, **Recusar** e **Aceitar convite**. Aceitar abre o negócio.
+- Sem perfil profissional, **Negócios** aparece fora do grupo "Profissional", com o convite pendente marcado. Sem convite e sem equipe, o item some.
+- Cada papel vê só as próprias áreas. O Apoio não vê Clientes nem Agenda.
+- Treino, dieta, protocolo e dados de saúde só com perfil profissional. Saque só do dono.

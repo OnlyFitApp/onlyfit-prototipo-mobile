@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlyFit • Web: convite para a equipe</title>
+<style>
+@font-face{font-family:Sora;src:url(fonts/Sora.ttf);font-weight:100 800}@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800}
+:root{color-scheme:dark;--page:#0c0d0f;--side:#08090a;--card:#16181b;--ink:#f2f3f4;--mute:#a3a8ae;--line:rgba(255,255,255,.1);--soft:rgba(255,255,255,.07);--on:#4fb5b0;--red:#ff8f82;--btn:#111417}
+:root[data-theme=light]{color-scheme:light;--page:#f7f7f6;--side:#fff;--card:#fff;--ink:#17191b;--mute:#62686e;--line:rgba(20,22,25,.11);--soft:rgba(20,22,25,.06);--on:#087f8c;--red:#b3261e;--btn:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2,h3{font-family:Sora,sans-serif;font-weight:600}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+:is(button,a):focus-visible{outline:2px solid var(--on);outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.proto{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#000;scrollbar-width:none}.proto :is(a,button){flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:99px;color:#a3adb8;font-weight:700;font-size:13px;text-decoration:none}.proto [aria-pressed=true]{background:#2a3038;color:#fff}
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 56px)}
+.side{display:flex;flex-direction:column;gap:2px;padding:22px 14px;background:var(--side);border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;padding:0 12px 18px;font:700 18px Sora}.logo img{width:30px;height:30px;border-radius:9px}
+.side h2{padding:18px 12px 6px;font-size:13px;color:var(--mute)}.nv{display:flex;align-items:center;gap:13px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;font-weight:600;color:var(--mute)}.nv span{flex:1}.nv:hover{background:var(--soft)}.nv.on{color:var(--on);background:color-mix(in srgb,var(--on) 12%,transparent)}
+.n{flex:none!important;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--on);color:var(--page);font-size:12.5px;font-weight:700}
+main{padding:34px 36px 60px}.in{max-width:760px;margin:0 auto}.in>h1{font-size:27px;letter-spacing:-.02em;margin-bottom:20px}
+.bk{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0 6px -6px;padding:0 6px;font-weight:600;color:var(--mute)}
+.sec{margin-top:26px}.sec:first-of-type{margin-top:0}.sec>h2{margin-bottom:10px;font-size:16.5px}
+.card{border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.r{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 18px}.r+.r{border-top:1px solid var(--line)}button.r:hover{background:var(--soft)}.r>span:not(.t,.lg,.av){flex:1}.r b{display:block;font-weight:600}.r small{display:block;font-size:13.5px;color:var(--mute)}.r>svg{color:var(--mute)}.r.red,.r.red>svg{color:var(--red)}
+.lg{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);font:600 15px Sora}.lg.big{width:76px;height:76px;margin:0 auto 12px;border-radius:21px;font-size:23px}
+.av{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);font:600 14px Sora}
+.t{flex:none;padding:4px 11px;border-radius:12px;background:var(--soft);font-size:12.5px;font-weight:600}.t.ok{color:var(--on);background:color-mix(in srgb,var(--on) 13%,transparent)}
+.cv{max-width:520px;margin:0 auto}.hd{text-align:center;margin-bottom:22px}.hd h1{font-size:23px}.hd small{color:var(--mute);font-size:14px}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.b{min-height:52px;padding:0 20px;border-radius:26px;text-align:center;font:600 15.5px Sora;border:1.5px solid var(--line);background:var(--soft)}.b.p{border-color:transparent;background:linear-gradient(90deg,rgba(44,180,152,.18),rgba(76,137,188,.18)) padding-box,linear-gradient(var(--btn),var(--btn)) padding-box,linear-gradient(90deg,#2CB498,#4C89BC) border-box}.b.d{color:var(--red)}
+.tb{display:flex;gap:6px;overflow-x:auto;margin:0 0 24px;border-bottom:1px solid var(--line);scrollbar-width:none}.tb button{flex:none;min-height:46px;padding:0 14px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent}.tb [aria-selected=true]{color:var(--ink);border-color:var(--on)}
+.biz{display:flex;align-items:center;gap:14px;margin-bottom:18px}.biz h1{font-size:23px}.biz div{flex:1}.biz small{color:var(--mute)}
+.sw{flex:none;width:46px;height:27px;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);padding:3px}.sw:before{content:"";display:block;width:21px;height:21px;border-radius:50%;background:var(--mute)}
+.veil{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6)}.dlg{width:min(420px,100%);padding:26px;border-radius:22px;background:var(--card)}.dlg h2{font-size:20px;margin-bottom:8px}.dlg p{color:var(--mute)}
+.toast{position:fixed;z-index:40;left:50%;bottom:28px;translate:-50% 0;padding:13px 20px;border-radius:99px;background:#26292e;color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.mb{display:none}
+@media(max-width:800px){.shell{display:block;padding-bottom:70px}.side{display:none}main{padding:22px 16px 40px}.mb{position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 4px 14px;background:var(--side);border-top:1px solid var(--line)}.mb button{display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--mute)}.mb .on{color:var(--on)}.toast{bottom:86px}}
+</style>
+</head>
+<body>
+<div class="proto" id="proto" role="group" aria-label="Estados do protótipo"><a href="index.html">← App</a><button type="button" id="tema">Claro</button></div>
+<div class="shell"><nav class="side" id="side" aria-label="Menu"></nav><main id="main"></main></div>
+<nav class="mb" id="mb" aria-label="Navegação"></nav>
+<div id="over"></div><div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const IC = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/>', compass: '<circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.3 5.7L8 16l2.3-5.7z"/>', pulse: '<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>', bag: '<rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M3.500 7.500h17M16 11a4 4 0 0 1-8 0"/>', user: '<circle cx="12" cy="8" r="4.5"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    bell: '<path d="M10.300 21a2 2 0 0 0 3.400 0M3.300 15.300A1 1 0 0 0 4 17h16a1 1 0 0 0 .740-1.670C19.400 13.960 18 12.500 18 8A6 6 0 0 0 6 8c0 4.500-1.410 5.960-2.740 7.330"/>', build: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>', users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.300a4 4 0 0 1 0 7.400M18.500 15a7 7 0 0 1 3.500 6"/>', rcpt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM14 8H8M16 12H8M13 16H8"/>',
+    lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>', check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', badge: '<circle cx="12" cy="12" r="9.5"/><path d="m8 12.500 2.700 2.700L16 9.700"/>', left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', cal: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.500 10h17M8 2.500V6M16 2.500V6"/>', out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>', box: '<path d="m12 2.500 8.500 4.700v9.600L12 21.500l-8.500-4.700V7.200z"/><path d="M3.500 7.200 12 12l8.500-4.800M12 12v9.500"/>', ticket: '<path d="M3 9V6.500h18V9a3 3 0 0 0 0 6v2.500H3V15a3 3 0 0 0 0-6zM13 6.500v2M13 11v2M13 15.500v2"/>',
+  };
+  const I = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+  const PAPEL = {
+    adm: ['Administrador', ['Criar e editar ofertas e preços', 'Publicar conteúdo e cuidar do Clube', 'Ver clientes e compras', 'Convidar pessoas para a equipe', 'Ver receita e extrato'], ['Visão geral', 'Clientes', 'Agenda', 'Biblioteca', 'Ofertas', 'Vendas', 'Financeiro', 'Equipe', 'Configurações']],
+    edi: ['Editor', ['Criar e editar as próprias ofertas', 'Publicar conteúdo e moderar a comunidade', 'Ver clientes e compras'], ['Visão geral', 'Clientes', 'Agenda', 'Biblioteca', 'Ofertas', 'Vendas', 'Equipe']],
+    apo: ['Apoio', ['Ver ofertas e conteúdos', 'Enviar pedidos de produtos'], ['Visão geral', 'Biblioteca', 'Ofertas', 'Pedidos', 'Equipe']],
+  };
+  /* Estado: tela, convite (1 pendente, ok aceito, no sem convite) e papel */
+  const ESTADOS = { aviso: ['Aviso do convite', 'avisos', '1', 'adm'], perfil: ['Perfil profissional desligado', 'perfil', '1', 'adm'], negocios: ['Negócios com convite', 'negocios', '1', 'adm'], convite: ['Convite: Administrador', 'convite', '1', 'adm'], editor: ['Convite: Editor', 'convite', '1', 'edi'], apoio: ['Convite: Apoio', 'convite', '1', 'apo'], aceito: ['Negócios depois de aceitar', 'negocios', 'ok', 'adm'], painel: ['Painel do Administrador', 'painel', 'ok', 'adm'], 'painel-editor': ['Painel do Editor', 'painel', 'ok', 'edi'], 'painel-apoio': ['Painel do Apoio', 'painel', 'ok', 'apo'], sair: ['Sair da equipe', 'painel', 'ok', 'adm', 1] };
+  $('proto').insertAdjacentHTML('beforeend', Object.entries(ESTADOS).map(([k, e]) => `<button type="button" data-e="${k}">${e[0]}</button>`).join(''));
+  let s;
+  const item = (i, t, tela, on, n) => `<button class="nv ${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''} ${tela ? `data-tela="${tela}"` : `data-toast="Abre ${t}."`}>${I(i)}<span>${t}</span>${n ? `<span class="n" aria-label="${n} convite">${n}</span>` : ''}</button>`;
+  const linha = (i, t, sub, dir, acao) => `<${acao ? 'button' : 'div'} class="r" ${acao || ''}>${i}<span><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span>${dir || ''}${acao ? I('right') : ''}</${acao ? 'button' : 'div'}>`;
+  const bloco = (t, l) => `<section class="sec">${t ? `<h2>${t}</h2>` : ''}<div class="card">${l.join('')}</div></section>`;
+  const trava = () => linha(I('lock'), 'Prescrição e dados de saúde', 'Só com perfil profissional');
+  const TELAS = {
+    avisos: () => `<div class="in"><h1>Notificações</h1>${bloco('', [linha('<span class="av">DR</span>', 'Davi Rocha convidou você para a equipe da Raia Livre', 'há 10 min', '', 'data-tela="convite"')])}</div>`,
+    perfil: () => `<div class="in"><h1>Perfil profissional</h1>${bloco('', [linha(I('badge'), 'Conta profissional', '', '<button class="sw" role="switch" aria-checked="false" aria-label="Conta profissional" data-toast="Começa a ativação."></button>')])}</div>`,
+    negocios: () => `<div class="in"><h1>Negócios</h1>${s.cv === 'no' ? '<p style="color:var(--mute)">Nenhum negócio por aqui</p>' : bloco(s.cv === '1' ? 'Convites pendentes' : '', [linha('<span class="lg">RL</span>', 'Raia Livre', s.cv === '1' ? 'Davi Rocha convidou você' : 'Davi Rocha', `<span class="t">${PAPEL[s.pp][0]}</span>`, `data-tela="${s.cv === '1' ? 'convite' : 'painel'}"`)])}</div>`,
+    convite: () => `<div class="in"><button class="bk" data-tela="negocios">${I('left')}Negócios</button><div class="cv"><div class="hd"><span class="lg big">RL</span><h1>Raia Livre</h1><small>Corrida</small></div>${bloco('', [linha('<span class="av">DR</span>', 'Davi Rocha convidou você para a equipe', '@davirocha · há 10 min')])}${bloco(PAPEL[s.pp][0], [...PAPEL[s.pp][1].map((x) => linha(I('check'), x)), s.pp === 'apo' ? '' : trava(), s.pp === 'adm' ? linha(I('lock'), 'Saque', 'Só o dono') : ''])}<div class="bt"><button class="b" data-cv="no" data-toast="Convite recusado.">Recusar</button><button class="b p" data-cv="ok" data-toast="Você agora faz parte da equipe da Raia Livre.">Aceitar convite</button></div></div></div>`,
+    painel: () => `<div class="in"><button class="bk" data-tela="negocios">${I('left')}Negócios</button><div class="biz"><span class="lg">RL</span><div><h1>Raia Livre</h1><small>Davi Rocha</small></div><span class="t">${PAPEL[s.pp][0]}</span></div><div class="tb" role="tablist">${PAPEL[s.pp][2].map((x, n) => `<button role="tab" aria-selected="${!n}" ${n ? `data-toast="Abre ${x}."` : ''}>${x}</button>`).join('')}</div>${bloco('Hoje', [...(s.pp === 'apo' ? [] : [linha(I('users'), 'Clientes ativos', '', '48', 'data-toast="Abre Clientes."'), linha(I('cal'), 'Tarefas de hoje', '', '3', 'data-toast="Abre Agenda."')]), linha(I('box'), 'Pedidos para enviar', '', '3', 'data-toast="Abre os pedidos."'), s.pp === 'apo' ? linha(I('ticket'), 'Ofertas publicadas', '', '4', 'data-toast="Abre as ofertas."') : ''])}${s.pp === 'adm' ? bloco('Dezembro', [linha(I('rcpt'), 'Receita', '', 'R$ 4.310,00', 'data-toast="Abre Financeiro, sem saque."')]) : ''}${s.pp === 'apo' ? '' : bloco('Atendimento', [trava()])}<section class="sec"><div class="card"><button class="r red" data-sair="1">${I('out')}<span><b>Sair da equipe</b></span></button></div></section></div>`,
+  };
+  const desenha = () => {
+    const neg = ['negocios', 'convite', 'painel'].includes(s.tela), n = s.cv === '1' ? 1 : 0;
+    $('side').innerHTML = `<div class="logo"><img src="img/icone-app.webp" alt="">OnlyFit</div>${item('home', 'Início')}${item('compass', 'Explorar')}${item('pulse', 'My Fit')}${item('bag', 'Mercado')}${item('user', 'Perfil')}${item('bell', 'Notificações', 'avisos', s.tela === 'avisos')}${s.cv === 'no' ? '' : item('build', 'Negócios', 'negocios', neg, n)}<h2>Profissional</h2>${item('badge', 'Perfil profissional', 'perfil', s.tela === 'perfil')}`;
+    $('mb').innerHTML = [['home', 'Feed'], ['compass', 'Explorar'], ['pulse', 'My Fit'], ['bag', 'Mercado'], ['user', 'Perfil']].map(([i, t]) => `<button class="${t === 'Perfil' ? 'on' : ''}" data-toast="Abre ${t}.">${I(i)}${t}</button>`).join('');
+    $('main').innerHTML = TELAS[s.tela]();
+    $('over').innerHTML = s.sair ? '<div class="veil"><div class="dlg" role="dialog" aria-modal="true" aria-label="Sair da equipe"><h2>Sair da equipe?</h2><p>Você perde o acesso à Raia Livre na hora.</p><div class="bt"><button class="b" data-sair="">Cancelar</button><button class="b d" data-cv="no" data-toast="Você saiu da equipe.">Sair</button></div></div></div>' : '';
+  };
+  const abre = (k) => {
+    const e = ESTADOS[k]; s = { tela: e[1], cv: e[2], pp: e[3], sair: e[4] }; desenha(); scrollTo(0, 0);
+    document.querySelectorAll('[data-e]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.e === k));
+    history.replaceState(null, '', '#' + k);
+  };
+  const avisa = (t) => { const c = $('toast'); c.textContent = t; c.hidden = false; clearTimeout(avisa.t); avisa.t = setTimeout(() => { c.hidden = true; }, 2600); };
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (b.id === 'tema') { const r = document.documentElement, claro = r.dataset.theme === 'dark'; r.dataset.theme = claro ? 'light' : 'dark'; b.textContent = claro ? 'Escuro' : 'Claro'; return; }
+    if (d.e) return abre(d.e);
+    if (d.cv) { s = { ...s, cv: d.cv, tela: d.cv === 'ok' ? 'painel' : 'negocios', sair: 0 }; desenha(); }
+    if (d.tela) { s.tela = d.tela; desenha(); }
+    if ('sair' in d) { s.sair = d.sair; desenha(); }
+    if (d.toast) avisa(d.toast);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.sair) { s.sair = ''; desenha(); } });
+  const ini = location.hash.slice(1); abre(ESTADOS[ini] ? ini : 'convite');
+}
+</script>
+</body>
+</html>
