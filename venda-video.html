@@ -34,6 +34,7 @@ a{color:inherit}
 .buy form,.pay{display:flex;flex-direction:column;gap:12px}
 .f{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .f input{display:block;width:100%;height:52px;margin-top:6px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:600 16px Manrope,sans-serif}
+.f .opc{font-weight:600;color:var(--dim)}
 .f input:focus{outline:2px solid var(--tl);outline-offset:0}.f.bad input{border-color:#ff8f82}
 .er{display:block;margin-top:6px;color:#ffaca2;font-size:13px;font-weight:600}.er button{border:0;background:none;color:var(--tl);font:700 13px Manrope,sans-serif;padding:6px 0;cursor:pointer;text-decoration:underline}
 .ok{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;line-height:1.45;color:var(--muted);padding:4px 0}.ok input{width:22px;height:22px;margin:0;accent-color:#23b39b}.ok a{color:#fff}
@@ -188,7 +189,9 @@ footer em{font-style:normal;color:var(--dim)}
   const preco = () => consult() ? 'R$ 340,00' : mensal() ? 'R$ 39,90' : estado === 'prazo' ? 'R$ 97' : 'R$ 47';
   const produto = () => consult() ? ['Consultoria', 'Consultoria · Marina Duarte'] : mensal() ? ['Treinos da Marina', 'Mensalidade · Marina Duarte'] : ['Agachamento do zero', 'Curso · Marina Duarte'];
   const topo = () => `<button class="x" type="button" data-go="oferta" aria-label="Fechar">×</button><div class="prod"><img src="img/funcional_female.webp" alt=""><div><b>${produto()[0]}</b><small>${produto()[1]}</small></div><strong>${preco()}${mensal() ? '<small>por mês</small>' : ''}</strong></div>`;
-  const campo = (id, l, t, auto) => `<div><label class="f ${erros[id] ? 'bad' : ''}">${l}<input id="${id}" type="${t}" value="${esc(form[id])}" autocomplete="${auto}" ${t === 'email' ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ''} ${erros[id] ? `aria-invalid="true" aria-describedby="e-${id}"` : ''}></label>${erros[id] ? `<span class="er" id="e-${id}" role="alert">${erros[id]}</span>` : ''}</div>`;
+  const campo = (id, l, t, auto) => `<div><label class="f ${erros[id] ? 'bad' : ''}">${l}<input id="${id}" type="${t}" value="${esc(form[id])}" autocomplete="${auto}" ${t === 'email' ? 'inputmode="email" autocapitalize="none" spellcheck="false"' : ''}${t === 'tel' ? 'inputmode="tel"' : ''} ${erros[id] ? `aria-invalid="true" aria-describedby="e-${id}"` : ''}></label>${erros[id] ? `<span class="er" id="e-${id}" role="alert">${erros[id]}</span>` : ''}</div>`;
+  /* WhatsApp é opcional, para o vendedor falar com quem comprou. */
+  const whats = () => campo('whats', 'WhatsApp <span class="opc">(opcional)</span>', 'tel', 'tel');
   const caixa = (t, corpo) => `<div class="veil" data-go="oferta"></div><section class="buy" role="dialog" aria-modal="true" aria-label="${t}">${corpo}</section>`;
   const G = '<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
   const M = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
@@ -207,6 +210,8 @@ footer em{font-style:normal;color:var(--dim)}
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email?.trim() || '')) e.email = 'Digite um e-mail válido.';
       else if (form.email.trim().toLowerCase() !== (form.email2 || '').trim().toLowerCase()) e.email2 = 'Os e-mails não são iguais.';
     }
+    const tel = (form.whats || '').replace(/\D/g, '');
+    if (tel && (tel.length < 10 || tel.length > 13)) e.whats = 'Digite o WhatsApp com DDD.';
     termos().forEach(([id]) => { if (!form[id]) e[id] = 'Marque para continuar.'; });
     return e;
   };
@@ -218,8 +223,8 @@ footer em{font-style:normal;color:var(--dim)}
   /* Pix ou cartão na mesma tela; assinatura só no cartão. */
   const forma = () => `${mensal() ? '' : `<div class="seg" role="group" aria-label="Forma de pagamento"><button type="button" data-metodo="cartao" aria-pressed="${metodo === 'cartao'}">Cartão</button><button type="button" data-metodo="pix" aria-pressed="${metodo === 'pix'}">Pix</button></div>`}${metodo === 'pix' && !mensal() ? '' : `${estado === 'recusado' ? `<div class="alert" role="alert">O banco recusou o cartão. Nada foi cobrado. Tente outro cartão${mensal() ? '' : ' ou pague com Pix'}.</div>` : ''}<div class="stripe"><b>Formulário do Stripe</b>Número, validade e código do cartão</div>`}<button class="cta" type="submit">${metodo === 'pix' && !mensal() ? `Gerar Pix de ${preco()}` : mensal() ? `Assinar por ${preco()} por mês` : `Pagar ${preco()}`}</button>${leg()}`;
   const dados = () => caixa('Compra', `${topo()}<form novalidate>${conta
-    ? `<div class="conta"><span aria-hidden="true">${conta.icone}</span><div><b>${esc(conta.nome || conta.mail)}</b>${conta.nome ? `<small>${esc(conta.mail)}</small>` : `<small>${conta.via}</small>`}<button type="button" data-go="dados">Trocar conta</button></div></div>${conta.nome ? '' : campo('nome', 'Nome', 'text', 'name')}`
-    : `${estado === 'oculto' ? '<div class="alert" role="alert">Não aceitamos e-mail oculto da Apple. Use outra conta ou digite seu e-mail.</div>' : ''}${estado === 'instagram' ? '' : `<button class="via g" type="button" data-go="janela">${G}Continuar com Google</button><button class="via a" type="button" data-go="apple">${M}Continuar com Apple</button><div class="ou">ou</div>`}${campo('nome', 'Nome', 'text', 'name')}${campo('email', 'E-mail', 'email', 'email')}${campo('email2', 'Repita o e-mail', 'email', 'off')}`}${aceite()}${forma()}</form>`);
+    ? `<div class="conta"><span aria-hidden="true">${conta.icone}</span><div><b>${esc(conta.nome || conta.mail)}</b>${conta.nome ? `<small>${esc(conta.mail)}</small>` : `<small>${conta.via}</small>`}<button type="button" data-go="dados">Trocar conta</button></div></div>${conta.nome ? '' : campo('nome', 'Nome', 'text', 'name')}${whats()}`
+    : `${estado === 'oculto' ? '<div class="alert" role="alert">Não aceitamos e-mail oculto da Apple. Use outra conta ou digite seu e-mail.</div>' : ''}${estado === 'instagram' ? '' : `<button class="via g" type="button" data-go="janela">${G}Continuar com Google</button><button class="via a" type="button" data-go="apple">${M}Continuar com Apple</button><div class="ou">ou</div>`}${campo('nome', 'Nome', 'text', 'name')}${campo('email', 'E-mail', 'email', 'email')}${campo('email2', 'Repita o e-mail', 'email', 'off')}${whats()}`}${aceite()}${forma()}</form>`);
   /* Ilustração: a janela verdadeira é do Google e volta para esta mesma página */
   const janela = () => caixa('Janela do Google', `${topo()}<div class="janela"><b>Janela do Google</b><button type="button" data-conta="ana.lima@exemplo.com">Ana Lima<small>ana.lima@exemplo.com</small></button><button type="button" data-conta="ana.trabalho@exemplo.com">Ana Lima<small>ana.trabalho@exemplo.com</small></button></div>`);
   const leg = () => `<p class="leg">Vendido por Marina Duarte. ${mensal() ? 'Renova todo mês até você cancelar. ' : ''}Você tem 7 dias para desistir da compra.</p>`;
@@ -278,7 +283,7 @@ footer em{font-style:normal;color:var(--dim)}
     if (e.target.closest('#copia')) { $('copia').textContent = 'Código copiado'; timer = setTimeout(() => ir('obrigado'), 2600); return; }
     if (e.target.closest('a[href="#"]')) e.preventDefault();
   });
-  const guarda = () => { ['nome', 'email', 'email2'].filter($).forEach((id) => { form[id] = $(id).value; }); termos().forEach(([id]) => { if ($(id)) form[id] = $(id).checked; }); };
+  const guarda = () => { ['nome', 'email', 'email2', 'whats'].filter($).forEach((id) => { form[id] = $(id).value; }); termos().forEach(([id]) => { if ($(id)) form[id] = $(id).checked; }); };
   document.addEventListener('submit', (e) => {
     e.preventDefault();
     guarda();
