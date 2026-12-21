@@ -70,6 +70,18 @@ O componente é um só: `exV` desenha o vídeo e `exR` a linha. Tocam sem som s�
 
 Estados: **Treino** (Biblioteca, ficha, treino feito e musculação), **Criar treino** (com exercícios, blocos, etapa e revisão), **Assistente** (treino proposto) e **Saúde** (evolução por exercício). A montagem do treino dentro de uma oferta usa o mesmo cartão de **Criar treino → Com exercícios**.
 
+## Assistir a um curso
+
+Proposta de 21/12/2026, à espera da aprovação do Daniel. Abra **Mercado → Assistir a um curso** ou [curso.html](curso.html). **Todas as telas** mostra cada estado em escuro e claro. O vídeo é simulado: cada aula dura cerca de 25 segundos.
+
+- **Formato do vídeo:** o profissional marca vertical (9:16) ou horizontal (16:9) em cada aula. A aula nova começa com o formato da anterior.
+- **Aula vertical:** o vídeo ocupa a largura toda e encolhe quando a pessoa rola para ler. A tela cheia fica em pé.
+- **Aula horizontal:** o vídeo fica fixo no topo. A tela cheia gira para o lado.
+- **Abaixo do vídeo:** Sobre, Materiais e Comentários ficam em abas. Materiais só aparece quando a aula tem arquivo. A página do curso reúne os materiais de todas as aulas.
+- **Troca de aula:** o lugar do vídeo não muda de tamanho e mostra a aula que está abrindo. O aviso de outro aparelho só aparece quando há mesmo outro aparelho.
+- **Fim:** a última aula tem **Concluir curso**. Se ficou aula para trás, a folha mostra qual falta e permite concluir mesmo assim. Depois, o curso e a compra mostram **Rever curso**.
+- **Folhas:** fundo opaco nos dois modos, inclusive a lista de aulas com a reprodução automática.
+
 ## Página de venda em vídeo
 
 Abra **Mercado → Página de venda em vídeo** ou [venda-video.html](venda-video.html). A barra de cima leva a cada estado: página, identificação (Google, Apple ou e-mail digitado), Pix, cartão, obrigado e e-mail de compra. O e-mail também abre sozinho em [venda-email.html](venda-email.html). Como o modelo aprovado, a página existe só no escuro. **Página comum** mostra a mesma compra nas outras páginas de venda, no escuro e no claro. **Mensalidade** mostra a compra com cobrança mensal. O aviso da compra no app fica em **My Fit → Compra na página de venda**.
