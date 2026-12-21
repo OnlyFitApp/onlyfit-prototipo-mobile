@@ -72,7 +72,7 @@ Estados: **Treino** (Biblioteca, ficha, treino feito e musculação), **Criar tr
 
 ## Assistir a um curso
 
-Proposta de 21/12/2026, à espera da aprovação do Daniel. Abra **Mercado → Assistir a um curso** ou [curso.html](curso.html). **Todas as telas** mostra cada estado em escuro e claro. O vídeo é simulado: cada aula dura cerca de 25 segundos.
+**Aprovado pelo Daniel em 21/12/2026, app e web.** É a referência exata do app e da web: qualquer diferença é defeito. O desenvolvimento é a OF-204; o andamento fica em `onlyfit-brain/projects/onlyfit/assistir-curso-plano.md`. Abra **Mercado → Assistir a um curso** ou [curso.html](curso.html). **Todas as telas** mostra cada estado em escuro e claro. O vídeo é simulado: cada aula dura cerca de 25 segundos.
 
 - **Formato do vídeo:** o profissional marca vertical (9:16) ou horizontal (16:9) em cada aula. A aula nova começa com o formato da anterior.
 - **Aula vertical:** o vídeo ocupa a largura toda e encolhe quando a pessoa rola para ler. A tela cheia fica em pé.
