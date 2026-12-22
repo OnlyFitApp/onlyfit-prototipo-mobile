@@ -120,4 +120,4 @@ Uma pessoa sem perfil profissional pode ser convidada como Administrador, Editor
 
 ## O que falta no check-in
 
-Abra **Desafio por registros → Check-in: falta o esporte e a foto** (OF-206). "Fazer check-in" não fica apagado: o toque com algo faltando mostra, acima do botão, o que falta, e o aviso some quando a pessoa resolve. Em desafio com mais de um esporte aparece **Esporte**, e a atividade registrada de um deles já vale como a escolha.
+Abra **Desafio por registros → Check-in: falta a foto** (OF-206). "Fazer check-in" não fica apagado: o toque com algo faltando mostra, acima do botão, o que falta, e o aviso some quando a pessoa resolve. O check-in nunca pergunta o esporte, mesmo quando o desafio aceita mais de um.
