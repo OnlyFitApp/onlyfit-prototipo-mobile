@@ -117,3 +117,7 @@ Uma pessoa sem perfil profissional pode ser convidada como Administrador, Editor
 - Sem perfil profissional, **Negócios** aparece fora do grupo "Profissional", com o convite pendente marcado. Sem convite e sem equipe, o item some.
 - Cada papel vê só as próprias áreas. O Apoio não vê Clientes nem Agenda.
 - Treino, dieta, protocolo e dados de saúde só com perfil profissional. Saque só do dono.
+
+## O que falta no check-in
+
+Abra **Desafio por registros → Check-in: falta o esporte e a foto** (OF-206). "Fazer check-in" não fica apagado: o toque com algo faltando mostra, acima do botão, o que falta, e o aviso some quando a pessoa resolve. Em desafio com mais de um esporte aparece **Esporte**, e a atividade registrada de um deles já vale como a escolha.
