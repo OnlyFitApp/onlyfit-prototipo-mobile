@@ -85,13 +85,10 @@ const delivery=ship=>cartPage([steps(2),h2('Entrega'),chips(['Receber','Retirar'
 const summary=[group('',[row('1 × Whey Baunilha 900 g',{v:'R$ 149,90',chevron:false}),row('2 × Kit de elásticos',{v:'R$ 159,80',chevron:false})]),
  group('',[row('Marina Duarte',{s:'Rua das Palmeiras, 120, Campinas, SP, 13000000',chevron:false})]),
  total([['Produtos','R$ 309,70'],['Frete','R$ 18,00'],['Total','R$ 327,70',1]])];
-const review=(extra=[],foot=[btn('Ir para pagamento'),btn('Voltar',{sec:true})])=>cartPage([steps(3),summary,extra],foot);
+const review=(extra=[],foot=btn('Pagar R$ 327,70'))=>cartPage([steps(3),summary,extra],foot);
 const paidTop=`<div style="text-align:center;padding:20px 16px 0"><span style="display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff">${ic('check')}</span><b style="display:block;font:600 21px Sora,sans-serif;margin-top:12px">Pagamento confirmado</b></div>`;
 const paid=()=>cartPage([paidTop,text('Pedido em separação',{center:true}),group('',[row('Nota fiscal vinculada',{icon:'file',chevron:false}),row('BR123456789BR',{icon:'box',chevron:false})]),pad(btn('Atualizar',{sec:true,icon:'undo'})),summary],btn('Meus pedidos'));
 
-const paySheet=(body,buttons)=>sheet(review(),{title:'Pagamento',body,buttons});
-const amount=v=>`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 24px Sora,sans-serif">${v}</b>${ib('Fechar','x')}</div>`;
-const saved=`<div class="zb">${row('VISA •••• 4242',{icon:'card',s:'Vence 08/29',chevron:false,right:ic('check')})}${row('Usar outro cartão',{icon:'plus',chevron:false})}</div>`;
 const cardForm=()=>flds(field('Número do cartão','',{ph:'1234 1234 1234 1234'}),`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${field('Validade','',{ph:'MM/AA'})}${field('CVC','',{ph:'CVC'})}</div>`);
 const orders=body=>page({title:'Meus pedidos',body});
 
@@ -117,14 +114,6 @@ const revList=(extra=[])=>revPage([revSum,chipsLine(['Todas','5','4','3','Com co
 
 /* ================= Checkout ================= */
 const offerBase=page({title:'Detalhes',body:head('running.jpg','Plano de corrida 10 km','Rafael Moura')});
-const stage=n=>`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:12px;font-weight:600">${['Pedido','Pagamento','Confirmação'].map((t,i)=>`<span style="color:${i<=n?'var(--ink)':'var(--mute)'}"><i style="display:block;height:4px;border-radius:2px;margin-bottom:6px;background:${i<=n?'linear-gradient(90deg,var(--g1),var(--g2))':'rgb(var(--w)/.12)'}"></i>${t}</span>`).join('')}</div>`;
-const coHead=v=>`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><span><b style="display:block;font-size:15px">Plano de corrida 10 km</b><b style="font:600 24px Sora,sans-serif">${v}</b></span>${ib('Fechar','x')}</div>`;
-const coSheet=(body,buttons,n=1,v='R$ 89,00')=>sheet(offerBase,{body:[coHead(v),stage(n),body],buttons});
-const methods=sel=>`<div style="display:flex;justify-content:center">${seg(['Pix','Cartão'],sel)}</div>`;
-const errBox=t=>`<div role="alert" style="display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,143,130,.1);font-size:14px;line-height:1.45"><span style="color:var(--red)">${ic('alert')}</span><span style="flex:1">${t}</span></div>`;
-const qr=`<div style="width:180px;height:180px;margin:0 auto;padding:14px;border-radius:16px;background:#fff" role="img" aria-label="QR Code Pix"><div style="height:100%;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/19px 19px"></div></div>`;
-const pixCode=`<div style="padding:12px 14px;border-radius:14px;background:rgb(var(--w)/.07)"><small style="color:var(--mute);font-weight:600">Copia e cola PIX</small><p style="margin-top:4px;font-size:13px;word-break:break-all">00020126580014br.gov.bcb.pix0136exemplo-000000000000520400005303986540589.005802BR</p></div>`;
-const free=`<div style="text-align:center;padding:10px 0"><span style="color:var(--on)">${ic('badge')}</span><b style="display:block;font:600 22px Sora,sans-serif">Grátis</b></div>`;
 const clubBase=x=>page({title:'Detalhes',body:[clube,x]});
 
 /* ================= Cartões e assinatura em atraso ================= */
@@ -297,11 +286,11 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['carrinho-cpf','Cadastre seu CPF','market/physical_cart_screen.dart:706',()=>review('',[btn('Cadastre seu CPF para continuar.'),btn('Voltar',{sec:true})])],
  ['pago','Pagamento confirmado com andamento','market/physical_cart_screen.dart:455',paid],
  ['pago-dialogo','Aviso Pagamento confirmado','market/physical_cart_screen.dart:265',()=>dlg(paid(),{title:'Pagamento confirmado',text:'1 × Whey Baunilha 900 g<br>2 × Kit de elásticos',actions:[['OK']]})],
- ['pagamento-escolha','Folha de pagamento: Pix ou cartão','market/physical_cart_payment_sheet.dart:300',()=>paySheet('',[btn('Pix'),gap(10),btn('Cartão',{sec:true})])],
- ['pagamento-cartao','Folha de pagamento: cartão','market/physical_cart_payment_sheet.dart:280',()=>paySheet([amount('R$ 327,70'),cardForm()],btn('Ir para pagamento'))],
- ['pagamento-salvo','Folha de pagamento: cartão salvo','market/physical_cart_payment_sheet.dart:285',()=>paySheet([amount('R$ 327,70'),saved],btn('Pagar com VISA •••• 4242'))],
- ['pagamento-carregando','Folha de pagamento carregando','market/physical_cart_payment_sheet.dart:276',()=>paySheet(spin(),'')],
- ['pagamento-erro','Folha de pagamento: falhou','market/physical_cart_payment_sheet.dart:270',()=>paySheet([amount('R$ 327,70'),errBox('Pagamento não confirmado.'),cardForm()],btn('Ir para pagamento'))],
+ ['pagamento-escolha','Pagamento: Pix','market/physical_cart_payment_sheet.dart:300',()=>OF.pay(review(),{item:'Carrinho · 3 itens',price:'R$ 327,70',method:'pix'})],
+ ['pagamento-cartao','Pagamento: cartão novo','market/physical_cart_payment_sheet.dart:280',()=>OF.pay(review(),{item:'Carrinho · 3 itens',price:'R$ 327,70',method:'new'})],
+ ['pagamento-salvo','Pagamento: um toque no cartão salvo','market/physical_cart_payment_sheet.dart:285',()=>OF.pay(review(),{item:'Carrinho · 3 itens',price:'R$ 327,70',method:'saved'})],
+ ['pagamento-carregando','Pagamento carregando','market/physical_cart_payment_sheet.dart:276',()=>OF.pay(review(),{item:'Carrinho · 3 itens',price:'R$ 327,70',state:'loading'})],
+ ['pagamento-erro','Pagamento: cartão recusado','market/physical_cart_payment_sheet.dart:270',()=>OF.pay(review(),{item:'Carrinho · 3 itens',price:'R$ 327,70',method:'new',state:'failed'})],
  ['pedidos','Meus pedidos','market/physical_cart_orders_screen.dart:15',()=>orders([group('',[row('Studio Norte',{s:'Pagamento confirmado',v:'R$ 327,70'}),row('Arena Sol',{s:'Pagamento pendente',v:'R$ 89,90'}),row('Studio Norte',{s:'Reserva indisponível',v:'R$ 149,90'})]),more()])],
  ['pedidos-vazio','Meus pedidos: vazio','market/physical_cart_orders_screen.dart:75',()=>orders(empty('Seu carrinho está vazio'))],
  ['pedidos-carregando','Meus pedidos carregando','market/physical_cart_orders_screen.dart:100',()=>orders(skel(4))],
@@ -345,19 +334,19 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['avaliacoes-mais-erro','Avaliações: falha ao carregar mais','market/offering_reviews.dart:510',()=>revList([note('Algo deu errado. Tente novamente.',true),more('Tentar novamente')])],
 ]},
 {g:'Pós-compra e checkout',s:[
- ['confirmado-liberando','Pagamento confirmado: liberando','market/purchase_confirmation_screen.dart:86',()=>page({body:[pad(stage(2)),paidTop,text('Plano de corrida 10 km',{center:true}),spin()],foot:btn('Minhas compras',{sec:true})})],
- ['confirmado-erro','Pagamento confirmado: erro','market/purchase_confirmation_screen.dart:88',()=>page({body:[pad(stage(2)),paidTop,text('Plano de corrida 10 km',{center:true}),text('Algo deu errado. Tente novamente.',{center:true})],foot:btn('Minhas compras',{sec:true})})],
- ['pix-gerado','Pix gerado','payments/checkout_sheet.dart:1041',()=>coSheet([methods(0),qr,pixCode,note('Pague antes do vencimento indicado no QR Code.')],btn('Copiar PIX',{icon:'copy'}))],
- ['pix-copiado','Pix: código copiado','payments/checkout_sheet.dart:1070',()=>coSheet([methods(0),qr,pixCode,note('A confirmação pode levar alguns segundos.')],btn('Copiado',{icon:'check'}))],
- ['pix-gerando','Pix: gerando cobrança','payments/checkout_sheet.dart:1063',()=>coSheet([methods(0),spin('Gerando cobrança…')],'')],
- ['gratis-obter','Checkout gratuito','payments/checkout_sheet.dart:923',()=>coSheet(free,btn('Obter gratuitamente',{icon:'check'}),0,'Grátis')],
- ['gratis-assinar','Assinatura gratuita','payments/checkout_sheet.dart:940',()=>coSheet(free,btn('Assinar gratuitamente',{icon:'check'}),0,'Grátis')],
- ['gratis-confirmando','Checkout gratuito confirmando','payments/checkout_sheet.dart:936',()=>coSheet(free,btn('Confirmando…',{dis:true}),0,'Grátis')],
- ['checkout-carregando','Checkout carregando','payments/checkout_sheet.dart:800',()=>coSheet(spin(),'',0)],
- ['checkout-escolher','Checkout: escolha como pagar','payments/checkout_sheet.dart:815',()=>coSheet([methods(-1),note('Escolha como pagar')],'',0)],
- ['checkout-erro','Checkout: erro','payments/checkout_sheet.dart:835',()=>coSheet(errBox('Algo deu errado. Tente novamente.'),btn('Tentar novamente',{sec:true,icon:'undo'}),0)],
- ['checkout-moeda','Checkout: moeda indisponível','payments/checkout_sheet.dart:735',()=>coSheet(errBox('Venda indisponível nesta moeda no momento.'),btn('Tentar novamente',{sec:true,icon:'undo'}),0)],
- ['checkout-falhou','Checkout: pagamento falhou','payments/checkout_sheet.dart:875',()=>coSheet([methods(1),cardForm(),note('O pagamento falhou. Revise os dados e tente novamente.',true)],btn('Ir para pagamento'))],
+ ['confirmado-liberando','Pagamento confirmado: liberando','market/purchase_confirmation_screen.dart:86',()=>page({body:[paidTop,text('Plano de corrida 10 km',{center:true}),spin()],foot:btn('Minhas compras',{sec:true})})],
+ ['confirmado-erro','Pagamento confirmado: erro','market/purchase_confirmation_screen.dart:88',()=>page({body:[paidTop,text('Plano de corrida 10 km',{center:true}),text('Algo deu errado. Tente novamente.',{center:true})],foot:btn('Minhas compras',{sec:true})})],
+ ['pix-gerado','Pix: QR Code e copia e cola','payments/checkout_sheet.dart:1041',()=>OF.pay(offerBase,{method:'pix'})],
+ ['pix-copiado','Pix: código copiado','payments/checkout_sheet.dart:1070',()=>OF.pay(offerBase,{method:'pix',state:'copied'})],
+ ['pix-gerando','Pix: gerando','payments/checkout_sheet.dart:1063',()=>OF.pay(offerBase,{method:'pix',state:'generating'})],
+ ['gratis-obter','Grátis: obter','payments/checkout_sheet.dart:923',()=>OF.pay(offerBase,{price:'Grátis',method:'free',action:'Obter gratuitamente'})],
+ ['gratis-assinar','Grátis: assinar','payments/checkout_sheet.dart:940',()=>OF.pay(offerBase,{price:'Grátis',method:'free',action:'Assinar gratuitamente'})],
+ ['gratis-confirmando','Grátis: confirmando','payments/checkout_sheet.dart:936',()=>OF.pay(offerBase,{price:'Grátis',method:'free',state:'confirming'})],
+ ['checkout-carregando','Checkout carregando','payments/checkout_sheet.dart:800',()=>OF.pay(offerBase,{state:'loading'})],
+ ['checkout-escolher','Comprar: um toque no cartão salvo','payments/checkout_sheet.dart:815',()=>OF.pay(offerBase,{method:'saved'})],
+ ['checkout-erro','Checkout: erro','payments/checkout_sheet.dart:835',()=>OF.pay(offerBase,{state:'error'})],
+ ['checkout-moeda','Checkout: moeda indisponível','payments/checkout_sheet.dart:735',()=>OF.pay(offerBase,{state:'currency'})],
+ ['checkout-falhou','Comprar: cartão recusado','payments/checkout_sheet.dart:875',()=>OF.pay(offerBase,{method:'new',state:'failed'})],
  ['checkout-sessao','Checkout: sessão expirada','payments/checkout_sheet.dart:758',()=>sheet(offerBase,{body:[`<div style="display:flex;justify-content:flex-end">${ib('Fechar','x')}</div>`,empty('Sua sessão expirou. Entre novamente.')]})],
  ['oferta-extra','Oferta extra depois da compra','payments/post_purchase_offers.dart:142',()=>sheet(offerBase,{body:[media('nutrition-editorial.jpg',{ratio:'16/9'}),`<b style="font:600 17px Sora,sans-serif">Guia de alimentação do corredor</b><span style="color:var(--mute)">O que comer antes e depois do treino.</span><b style="font:600 22px Sora,sans-serif">R$ 29,90</b>`],buttons:[btn('Adicionar'),gap(10),btn('Agora não',{sec:true})]})],
  ['clube-assinado','Botão Assinado','payments/club_access_gate.dart:60',()=>clubBase(pad(btn('Assinado',{icon:'check'})))],
@@ -367,8 +356,8 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['adicionar-cartao','Adicionar cartão','payments/saved_cards_screen.dart:178',()=>sheet(cardsPage,{title:'Adicionar cartão',body:cardForm(),buttons:btn('Salvar cartão',{icon:'lock'})})],
  ['adicionar-cartao-erro','Adicionar cartão: falha','payments/saved_cards_screen.dart:235',()=>sheet(cardsPage,{title:'Adicionar cartão',body:[cardForm(),note('Não foi possível salvar o cartão. Tente de novo.',true)],buttons:btn('Salvar cartão',{icon:'lock'})})],
  ['atraso-faixa','Pagamento não confirmado / Regularizar','payments/overdue_subscription_banner.dart:106',overdue],
- ['atraso-pix','Pague o Pix para regularizar','payments/overdue_subscription_banner.dart:154',()=>sheet(overdue(),{title:'Pague o Pix para regularizar',body:[qr,pixCode],buttons:btn('Copiar código Pix',{icon:'copy'})})],
- ['atraso-pix-copiado','Pix de regularização copiado','payments/overdue_subscription_banner.dart:200',()=>sheet(overdue(),{title:'Pague o Pix para regularizar',body:[qr,pixCode],buttons:btn('Código copiado',{icon:'check'})})],
+ ['atraso-pix','Pague o Pix para regularizar','payments/overdue_subscription_banner.dart:154',()=>OF.pay(overdue(),{item:'Clube Treino em Casa · mensal',price:'R$ 49,90',method:'pix'})],
+ ['atraso-pix-copiado','Pix de regularização copiado','payments/overdue_subscription_banner.dart:200',()=>OF.pay(overdue(),{item:'Clube Treino em Casa · mensal',price:'R$ 49,90',method:'pix',state:'copied'})],
  ['atraso-banco','Confirme o pagamento com seu banco','payments/overdue_subscription_banner.dart:212',()=>sheet(overdue(),{title:'Confirme o pagamento com seu banco',body:`<div style="height:300px;border-radius:16px;display:grid;place-items:center;background:rgb(var(--w)/.05)"><span class="kspin" role="progressbar" aria-label="Carregando"></span></div>`})],
  ['atraso-enviado','Regularização enviada','payments/overdue_subscription_banner.dart:88',()=>toast(overdue(),'Pagamento enviado. A confirmação chega em instantes.')],
  ['atraso-recusado','Regularização recusada','payments/overdue_subscription_banner.dart:92',()=>toast(overdue(),'<span style="display:flex;justify-content:space-between;gap:8px">Cartão recusado. <b style="color:var(--on)">Trocar cartão</b></span>')],

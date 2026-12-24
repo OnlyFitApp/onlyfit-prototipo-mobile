@@ -88,7 +88,30 @@ const chipsLine=(list,sel=0)=>chips(list,sel).replace('class="filw"','class="fil
    off: a seleção ou o mês à vista não é o de hoje. refresh: só nos calendários do My Fit. */
 const calHead=(label,{off=false,open=true,unit='Mês',refresh=false}={})=>`<div class="cmo"><button class="m" aria-expanded="${open}">${label}${I('right')}</button>${off?'<button class="td">Hoje</button>':''}<button aria-label="${unit==='Mês'?'Mês anterior':'Semana anterior'}">${I('left')}</button><button aria-label="${unit==='Mês'?'Próximo mês':'Próxima semana'}">${I('right')}</button>${refresh?`<button class="rf" aria-label="Atualizar">${I('sync')}</button>`:''}</div>`;
 
+/* Padrão de pagamento: uma folha só para tudo (compra, carrinho, clube, tokens e atraso).
+   Nome e preço, Pix ou Cartão, um botão. Cartão salvo paga em um toque. Todo Pix tem QR Code e copia e cola. */
+const PIX='00020126580014br.gov.bcb.pix0136exemplo-000000000000520400005303986540589.005802BR';
+const pay=(base,{item='Plano de corrida 10 km',price='R$ 89,00',method='card',state='',action=''}={})=>{
+  const head=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><span><span style="display:block;color:var(--mute);font-size:14px">${item}</span><b style="font:600 26px Sora,sans-serif">${price}</b></span><button aria-label="Fechar" style="width:44px;height:44px;flex:none;display:grid;place-items:center">${ic('x')}</button></div>`;
+  const tabs=`<div class="filw" role="group" style="justify-content:center">${['Pix','Cartão'].map((t,i)=>`<button class="type" aria-pressed="${i===(method==='pix'?0:1)}"><span>${t}</span></button>`).join('')}</div>`;
+  const err=t=>`<div role="alert" style="display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,143,130,.1);font-size:14px;line-height:1.45"><span style="color:var(--red)">${ic('alert')}</span><span style="flex:1">${t}</span></div>`;
+  const wait=t=>`<div style="display:grid;place-items:center;gap:10px;min-height:220px;color:var(--mute);font-size:14px"><span class="kspin" role="progressbar" aria-label="Carregando"></span>${t}</div>`;
+  const qr=`<div style="width:172px;height:172px;margin:0 auto;padding:13px;border-radius:16px;background:#fff" role="img" aria-label="QR Code Pix"><div style="height:100%;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/18px 18px"></div></div>`;
+  const code=`<button aria-label="Copiar código Pix" style="display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:rgb(var(--w)/.07)"><small style="display:block;color:var(--mute);font-weight:600">Pix copia e cola</small><span style="display:block;margin-top:2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${PIX}</span></button>`;
+  const form=flds(field('Número do cartão','',{ph:'1234 1234 1234 1234'}),`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${field('Validade','',{ph:'MM/AA'})}${field('CVC','',{ph:'CVC'})}</div>`);
+  const saved=`<div class="zb">${row('VISA •••• 4242',{icon:'card',s:'Vence 08/29',chevron:false,right:ic('check')})}${row('Usar outro cartão',{icon:'plus',chevron:false})}</div>`;
+  const go=(label,o)=>btn(label,o);
+  let body,buttons='';
+  if(state==='loading')body=[head,wait('')];
+  else if(state==='error')body=[head,err('Algo deu errado. Tente novamente.')],buttons=go('Tentar novamente',{sec:true,icon:'undo'});
+  else if(state==='currency')body=[head,err('Venda indisponível nesta moeda no momento.')],buttons=go('Tentar novamente',{sec:true,icon:'undo'});
+  else if(method==='pix')body=[head,tabs,state==='generating'?wait('Gerando Pix…'):qr+code],buttons=state==='generating'?'':go(state==='copied'?'Código copiado':'Copiar código Pix',{icon:state==='copied'?'check':'copy'});
+  else if(method==='free')body=[head],buttons=go(state==='confirming'?'Confirmando…':action,{icon:'check',dis:state==='confirming'});
+  else body=[head,tabs,state==='failed'?err('Pagamento não confirmado. Confira o cartão.'):'',method==='saved'||method==='card'&&state==='saved'?saved:form],buttons=go(state==='paying'?'Confirmando…':action||`Pagar ${price}`,{dis:state==='paying'});
+  return sheet(base,{body,buttons});
+};
+
 /* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
 const addArea=a=>areas.push(a);
-return {areas,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
+return {areas,pay,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
 })();

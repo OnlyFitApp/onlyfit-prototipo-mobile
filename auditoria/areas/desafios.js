@@ -275,7 +275,7 @@ OF.area({id:'desafios',title:'Desafios, comunidades e clube',groups:[
  ['clu-erro','Clube: erro ao abrir','club/club_screen.dart:47',()=>page({title:'Clube',body:error()})],
  ['clu-compra','Compra rápida','club/club_quick_buy_sheet.dart:80',()=>compra()],
  ['clu-compra-detalhes','Compra rápida: detalhes','club/club_quick_buy_sheet.dart:424',()=>compra({expanded:true})],
- ['clu-compra-pagamento','Compra rápida: forma de pagamento','club/club_quick_buy_sheet.dart:492',()=>compra({expanded:true,cta:[btn('Pagar com cartão'),btn('Pagar com Google Play · R$ 39,90',{sec:true})].join('')})],
+ ['clu-compra-pagamento','Compra rápida: pagamento','club/club_quick_buy_sheet.dart:492',()=>OF.pay(page({title:'Feed',body:media('bodybuilding.jpg',{ratio:'3/4'})}),{item:'Clube Studio Norte · mensal',price:'R$ 39,90',method:'saved',action:'Assinar por R$ 39,90'})],
  ['clu-compra-erro','Compra rápida: erro','club/club_quick_buy_sheet.dart:437',()=>compra({extra:'<p style="color:var(--red)">Algo deu errado. Tente novamente.</p>'+btn('Tentar novamente',{sec:true}),cta:btn('Assinar Clube',{dis:true})})],
  ['clu-compra-confirmando','Confirmando acesso','club/club_quick_buy_sheet.dart:319',()=>sheet(page({title:'Feed',body:media('bodybuilding.jpg',{ratio:'3/4'})}),{body:loading('Confirmando acesso…')})],
  ['clu-boas-vindas','Boas-vindas ao Clube','club/club_welcome_screen.dart:13',()=>page({title:'',body:cen(bigIc('crown'),h3('Bem-vindo ao Clube Studio Norte')),foot:[btn('Ver o conteúdo',{icon:'grid'}),btn('Abrir a comunidade',{sec:true,icon:'users'}),btn('Abrir a biblioteca',{sec:true,icon:'box'})]})],
@@ -350,7 +350,7 @@ OF.area({id:'desafios',title:'Desafios, comunidades e clube',groups:[
  ['tok-plano-sem','Tokens: plano não aceita','premium/premium_tokens_sheet.dart:127',()=>tok(['<p>Seu plano não aceita tokens adicionais.</p>',btn('Ver os planos')])],
  ['tok-sem-pacote','Tokens: nenhum pacote','premium/premium_tokens_sheet.dart:139',()=>tok(text('Nenhum pacote disponível agora.'))],
  ['tok-erro','Tokens: erro','premium/premium_tokens_sheet.dart:108',()=>tok([text('Não foi possível carregar os planos.'),btn('Tentar novamente',{sec:true})])],
- ['tok-cartao-pix','Tokens: Cartão ou Pix','premium/premium_tokens_sheet.dart:199',()=>tok(['<p>38.400 disponíveis</p>',radios([['50.000 tokens','R$ 14,90'],['150.000 tokens','R$ 34,90']],0),'<p style="font-size:13px;color:var(--mute)">Usados depois da franquia do mês.</p>',btn('Cartão'),btn('Pix',{sec:true})])],
+ ['tok-cartao-pix','Tokens: comprar','premium/premium_tokens_sheet.dart:199',()=>tok(['<p>38.400 disponíveis</p>',radios([['50.000 tokens','R$ 14,90'],['150.000 tokens','R$ 34,90']],0),'<p style="font-size:13px;color:var(--mute)">Usados depois da franquia do mês.</p>',btn('Comprar por R$ 14,90')])],
 ]},
 ]});
 })();
