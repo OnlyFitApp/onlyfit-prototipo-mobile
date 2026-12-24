@@ -90,10 +90,10 @@ const calHead=(label,{off=false,open=true,unit='Mês',refresh=false}={})=>`<div 
 
 /* Padrão de pagamento: uma folha só para tudo (compra, carrinho, clube, tokens e atraso).
    Nome e preço, Pix ou Cartão, um botão. Cartão salvo paga em um toque. Todo Pix tem QR Code e copia e cola. */
+const PIXIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M7.5 7.5 12 12l4.5-4.5M7.5 16.5 12 12l4.5 4.5"/></svg>';
 const PIX='00020126580014br.gov.bcb.pix0136exemplo-000000000000520400005303986540589.005802BR';
 const pay=(base,{item='Plano de corrida 10 km',price='R$ 89,00',method='card',state='',action=''}={})=>{
   const head=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><span><span style="display:block;color:var(--mute);font-size:14px">${item}</span><b style="font:600 26px Sora,sans-serif">${price}</b></span><button aria-label="Fechar" style="width:44px;height:44px;flex:none;display:grid;place-items:center">${ic('x')}</button></div>`;
-  const tabs=`<div class="filw" role="group" style="justify-content:center">${['Pix','Cartão'].map((t,i)=>`<button class="type" aria-pressed="${i===(method==='pix'?0:1)}"><span>${t}</span></button>`).join('')}</div>`;
   const err=t=>`<div role="alert" style="display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,143,130,.1);font-size:14px;line-height:1.45"><span style="color:var(--red)">${ic('alert')}</span><span style="flex:1">${t}</span></div>`;
   const wait=t=>`<div style="display:grid;place-items:center;gap:10px;min-height:220px;color:var(--mute);font-size:14px"><span class="kspin" role="progressbar" aria-label="Carregando"></span>${t}</div>`;
   const qr=`<div style="width:172px;height:172px;margin:0 auto;padding:13px;border-radius:16px;background:#fff" role="img" aria-label="QR Code Pix"><div style="height:100%;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/18px 18px"></div></div>`;
@@ -105,11 +105,27 @@ const pay=(base,{item='Plano de corrida 10 km',price='R$ 89,00',method='card',st
   if(state==='loading')body=[head,wait('')];
   else if(state==='error')body=[head,err('Algo deu errado. Tente novamente.')],buttons=go('Tentar novamente',{sec:true,icon:'undo'});
   else if(state==='currency')body=[head,err('Venda indisponível nesta moeda no momento.')],buttons=go('Tentar novamente',{sec:true,icon:'undo'});
-  else if(method==='pix')body=[head,tabs,state==='generating'?wait('Gerando Pix…'):qr+code],buttons=state==='generating'?'':go(state==='copied'?'Código copiado':'Copiar código Pix',{icon:state==='copied'?'check':'copy'});
   else if(method==='free')body=[head],buttons=go(state==='confirming'?'Confirmando…':action,{icon:'check',dis:state==='confirming'});
-  else body=[head,tabs,state==='failed'?err('Pagamento não confirmado. Confira o cartão.'):'',method==='saved'||method==='card'&&state==='saved'?saved:form],buttons=go(state==='paying'?'Confirmando…':action||`Pagar ${price}`,{dis:state==='paying'});
+  else{
+    const on=method==='pix'?0:1;
+    const both=(a,b)=>`<div data-pane="0"${on?' hidden':''}>${a}</div><div data-pane="1"${on?'':' hidden'}>${b}</div>`;
+    const slider=`<div class="pseg" role="tablist" data-on="${on}"><i></i>${[[PIXIC,'Pix'],[ic('card'),'Cartão']].map(([i,t],n)=>`<button role="tab" aria-selected="${n===on}">${i}<span>${t}</span></button>`).join('')}</div>`;
+    const pixPane=state==='generating'?wait('Gerando Pix…'):qr+code;
+    const cardPane=(state==='failed'?err('Pagamento não confirmado. Confira o cartão.'):'')+(method==='saved'||state==='saved'?saved:form);
+    body=[head,slider,both(pixPane,cardPane)];
+    buttons=both(state==='generating'?'':go(state==='copied'?'Código copiado':'Copiar código Pix',{icon:state==='copied'?'check':'copy'}),go(state==='paying'?'Confirmando…':action||`Pagar ${price}`,{dis:state==='paying'}));
+  }
   return sheet(base,{body,buttons});
 };
+
+/* Seletor Pix/Cartão: tocar ou arrastar leva o destaque de um lado para o outro e troca o conteúdo. */
+if(typeof document!=='undefined'){
+  const pick=(seg,n)=>{const sh=seg.closest('.sheet');seg.dataset.on=n;seg.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i===n));sh.querySelectorAll('[data-pane]').forEach(p=>p.hidden=+p.dataset.pane!==n)};
+  let x=null,from=null;
+  document.addEventListener('pointerdown',e=>{from=e.target.closest('.pseg');x=e.clientX});
+  document.addEventListener('pointerup',e=>{const seg=e.target.closest('.pseg')||from;from=null;if(!seg)return;const d=e.clientX-x,r=seg.getBoundingClientRect();pick(seg,Math.abs(d)>24?+(d>0):+(e.clientX>r.left+r.width/2))});
+  document.addEventListener('keydown',e=>{const seg=e.target.closest&&e.target.closest('.pseg');if(seg&&/^Arrow(Left|Right)$/.test(e.key))pick(seg,+(e.key==='ArrowRight'))});
+}
 
 /* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
 const addArea=a=>areas.push(a);
