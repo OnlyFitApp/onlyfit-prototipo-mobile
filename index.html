@@ -736,6 +736,8 @@ h1,h2,h3,p,ul{margin:0}
 .row{padding:0 12px 0 0;align-items:center}.row .pic{width:104px;height:auto;min-height:104px;align-self:stretch;border-radius:0}.row .tx{padding:10px 0}
 .rr{padding:0 12px 0 0}.rr .pic{width:80px;height:auto;min-height:80px;align-self:stretch;border-radius:0}.rr>span{padding:10px 0}
 .zr:has(>em.zimg){padding-top:0;padding-bottom:0;padding-left:0;min-height:72px}.zr>em.zimg{width:72px;height:auto;min-height:72px;align-self:stretch;border-radius:0;flex:none}.zb{overflow:hidden}
+/* Lista com imagem no início: cada linha é um cartão separado, como em Desafios e Comunidades. */
+.zb:has(>.zr>em.zimg){display:flex;flex-direction:column;gap:10px;background:none;box-shadow:none;border-radius:0;overflow:visible}.zb>.zr:has(>em.zimg),.zb:has(>.zr>em.zimg)>.zr{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.zb:has(>.zr>em.zimg)>.zr:before{display:none}
 </style>
 <link rel="stylesheet" href="auditoria/claro.css">
 <link rel="stylesheet" href="auditoria/escuro.css">

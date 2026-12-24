@@ -736,3 +736,5 @@ h1,h2,h3,p,ul{margin:0}
 .screen .nstat.nbox b{font:700 15px/1.25 Sora,sans-serif;white-space:nowrap}
 .screen .nstat.nbox small{font-size:11px;line-height:1.3;color:var(--mute);white-space:nowrap}
 .screen .cdh:has(>button){align-items:center}
+/* Lista com imagem no início: cada linha é um cartão separado, como em Desafios e Comunidades. */
+.zb:has(>.zr>em.zimg){display:flex;flex-direction:column;gap:10px;background:none;box-shadow:none;border-radius:0;overflow:visible}.zb>.zr:has(>em.zimg),.zb:has(>.zr>em.zimg)>.zr{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.zb:has(>.zr>em.zimg)>.zr:before{display:none}
