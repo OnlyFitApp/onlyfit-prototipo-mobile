@@ -10,7 +10,7 @@ ROTA('@cal',{'Dezembro 2026':'meufit/cal-mes','Marcar Pedal no parque':'meufit/a
 ROTA('@nut',{'Almoço':'meufit/refeicao-calendario','Bolo na casa da família':'meufit/refeicao-livre-editar','Fotografar prato':'meufit/foto-consentimento',
   'Escolher dieta':'meufit/dieta-biblioteca','Biblioteca':'meufit/dieta-biblioteca'});
 ROTA('@pro',{'Alongar ao acordar':'meufit/prot-registrar-confirmacao','Beber água':'meufit/prot-volume','Desligar as telas':'meufit/prot-tela-permissao','Creatina':'meufit/prot-habito-opcoes',
-  'Atualizar':'meufit/prot-insights-cartao','Escolher protocolo':'meufit/prot-biblioteca','Biblioteca':'meufit/prot-biblioteca','Criar protocolo':'meufit/montar-inicio'});
+  'Escolher protocolo':'meufit/prot-biblioteca','Biblioteca':'meufit/prot-biblioteca','Criar protocolo':'meufit/montar-inicio'});
 ROTA('@sau',{'Hemograma completo':'meufit/saude-registro','Avaliação de novembro':'meufit/saude-registro','Ultrassom do ombro':'meufit/saude-registro'});
 ROTA('@ia',{'Trocas para o almoço':'meufit/ia-proposta-dieta','Semana de provas no trabalho':'meufit/ia-proposta-mover','Ver o que a IA lê':'meufit/ia-o-que-le'});
 ROTA('@cfg',{'Meus formulários':'meufit/formularios','Meus relatórios':'meufit/relatorios','Relatórios de evolução':'meufit/relatorios','Apple Saúde':'meufit/saude-protocolos'});
@@ -72,26 +72,25 @@ T('dieta-buscar-falha',{'Tentar novamente':'dieta-buscar'});
 T('dieta-quantidade',{'Adicionar alimento':'dieta-refeicao-editar'});
 
 /* ---------- Protocolos: dia e execução ---------- */
-em('prot-insights prot-semanal',{'Mais':'prot-menu-mais'});
-T('prot-insights-cartao',{'21':'prot-insights','Meditação':'prot-execucao','22':'prot-registrar-composto','23':'prot-destaques','24':'prot-registrar-mesmo-assim','26':'prot-pomodoro'});
+T('prot-destaques',{'21':'prot-insights','22':'prot-registrar-composto','24':'prot-registrar-mesmo-assim','26':'prot-pomodoro','Desempenho':'prot-insights','Biblioteca':'prot-biblioteca','Meditação':'prot-execucao','Água':'prot-volume','Diário de humor':'prot-escala','Editar':'prot-destaques-escolher'});
 T('prot-destaques',{'Editar':'prot-destaques-escolher','Meditação':'prot-ocorrencia','Água':'prot-volume'});
 T('prot-destaques-escolher',{'Meditação':'','Água':'','Diário de humor':'prot-escala','OK':'prot-destaques'});
 T('prot-menu-mais',{'Duplicar':'prot-biblioteca','Excluir':'prot-excluir-definitivo'});
 T('prot-execucao',{'Registrar':'prot-registrar-valor','Cronômetro':'prot-cronometro','Editar':'prot-editar-valor'});
 T('prot-ocorrencia',{'Editar':'prot-editar-valor','Registrar':'prot-registrar-valor'});
-em('prot-registrar-valor prot-editar-valor prot-registrar-duracao prot-registrar-confirmacao prot-registrar-composto prot-registrar-erro prot-escala prot-sono',{'Salvar':'prot-insights-cartao'});
+em('prot-registrar-valor prot-editar-valor prot-registrar-duracao prot-registrar-confirmacao prot-registrar-composto prot-registrar-erro prot-escala prot-sono',{'Salvar':'prot-destaques'});
 T('prot-editar-valor',{'Desfazer':'prot-cancelar-registro'});
-T('prot-cancelar-registro',{'Salvar':'prot-insights-cartao','Confirmar cancelamento':'prot-destaques'});
+T('prot-cancelar-registro',{'Salvar':'prot-destaques','Confirmar cancelamento':'prot-destaques'});
 T('prot-registrar-mesmo-assim',{'Registrar mesmo assim':'prot-registrar-valor'});
 T('prot-sono',{'Início do sono':'prot-registrar-duracao','Fim do sono':'prot-registrar-duracao'});
 T('prot-registrar-duracao',{'Só a duração':'prot-sono'});
 T('prot-tela-permissao',{'Abrir ajustes':'prot-tela-resultado'});
-T('prot-habito-opcoes',{'Adiar 15 min':'prot-insights-cartao','Adiar 30 min':'prot-insights-cartao','Dispensar':'prot-dispensar'});
-T('prot-dispensar',{'Dispensar':'prot-insights-cartao'});
+T('prot-habito-opcoes',{'Adiar 15 min':'prot-destaques','Adiar 30 min':'prot-destaques','Dispensar':'prot-dispensar'});
+T('prot-dispensar',{'Dispensar':'prot-destaques'});
 T('prot-pomodoro',{'Configurar cronômetro':'prot-pomodoro-config','Iniciar':'prot-cronometro-andamento'});
 T('prot-pomodoro-config',{'Salvar':'prot-pomodoro'});
 T('prot-cronometro',{'Iniciar':'prot-cronometro-andamento'});
-T('prot-cronometro-andamento',{'Pausar':'prot-cronometro','Registrar tempo':'prot-insights-cartao','Descartar':'prot-cronometro-descartar'});
+T('prot-cronometro-andamento',{'Pausar':'prot-cronometro','Registrar tempo':'prot-destaques','Descartar':'prot-cronometro-descartar'});
 T('prot-cronometro-descartar',{'Descartar':'prot-destaques'});
 T('prot-volume',{'200 mL':'','300 mL':'','500 mL':''});
 T('prot-insights',{'Resumo semanal':'prot-semanal','Meditação':'prot-sono'});
@@ -106,7 +105,7 @@ T('prot-biblioteca-falha',{'Tentar novamente':'prot-biblioteca'});
 T('prot-modelo-sobre',{'Continuar':'prot-modelo-geral'});
 T('prot-excluir-deslizar',{'Excluir':'prot-biblioteca'});
 T('prot-widget-opcoes',{'Adicionar widget':'prot-widget-android'});
-T('prot-widget-android',{'Abrir hoje':'prot-insights-cartao'});
+T('prot-widget-android',{'Abrir hoje':'prot-destaques'});
 T('prot-suplementacao',{'Adicionar suplementação':'prot-criar-1-suplemento','Creatina':'prot-checkin','Vitamina D':'prot-excluir-supl-definitivo'});
 T('prot-suplementacao-vazia',{'Adicionar suplementação':'prot-criar-1-suplemento'});
 em('prot-detalhe prot-excluir-definitivo prot-excluir-supl-definitivo',{'Mais':'prot-menu-mais','Editar':'montar-habitos','Registrar':'prot-checkin'});
@@ -152,7 +151,7 @@ T('montar-revisao-problemas',{'Editar':'montar-habito-editor','Tentar novamente'
 T('montar-compartilhar',{'Studio Norte':'montar-adesao','Aplicar ao calendário':'montar-aplicar-data'});
 T('montar-aplicar-data',{'OK':'montar-revisao-aplicado'});
 em('montar-revisao-aplicado montar-encerrar-agenda montar-reagendar',{'Reagendar':'montar-reagendar','Encerrar agenda':'montar-encerrar-agenda','Editar':'montar-detalhes',
-  'Duplicar':'montar-inicio','Arquivar protocolo':'montar-arquivar','Ver no calendário':'prot-insights-cartao'});
+  'Duplicar':'montar-inicio','Arquivar protocolo':'montar-arquivar','Ver no calendário':'prot-destaques'});
 T('montar-reagendar',{'Reagendar':'montar-revisao-aplicado'});
 T('montar-encerrar-agenda',{'Encerrar agenda':'montar-inicio'});
 T('montar-arquivar',{'Confirmar arquivamento':'montar-restaurar','Aplicar ao calendário':'montar-aplicar-data','Editar':'montar-detalhes'});
@@ -219,3 +218,5 @@ T('watch-concluido',{'Voltar ao início':'watch-hoje'});
 T('watch-saude-indisponivel',{'Entendi':'watch-metricas'});
 T('watch-acesso',{'Voltar':'watch-hoje'});
 })();
+
+ROTA('@pro',{'desempenho':'meufit/prot-insights','biblioteca':'meufit/prot-biblioteca','editar':'meufit/prot-destaques-escolher','adicionar hábito':'meufit/montar-inicio','explorar modelos':'meufit/prot-biblioteca','criar com ia':'@ia'});
