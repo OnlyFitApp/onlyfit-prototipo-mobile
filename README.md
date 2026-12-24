@@ -109,6 +109,10 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 
 **Aprovado pelo Daniel em 24/12/2026.** São 292 telas em [auditoria/index.html#ofertas/](auditoria/index.html#ofertas/), com o código em `auditoria/areas/ofertas.js`: criar e gerenciar oferta, entrega, treinos e programas do negócio, criação de curso, página de venda e editor, cupons e complementos, compra, Only Play e área de membros. No `index.html`, o botão aparece em **Mercado**, **Oferta** e **Menu do Perfil**. Onde uma tela antiga do `index.html` for diferente, vale a aprovada.
 
+## Desafios, comunidades e clube
+
+**Aprovado pelo Daniel em 24/12/2026.** São 207 telas em [auditoria/index.html#desafios/](auditoria/index.html#desafios/), com o código em `auditoria/areas/desafios.js`: desafios, check-in, recados, pontuação diária, corrida ao vivo, comunidades, Clube (assinante e dono) e planos Premium. No `index.html`, o botão aparece em **Comunidades e Desafios**, **Criar desafio**, **Desafio por registros**, **Link da comunidade** e **Planos**. Onde uma tela antiga do `index.html` for diferente, vale a aprovada.
+
 ## Ofertas em nome do usuário
 
 A equipe cria e gerencia ofertas na conta do usuário em [ofertas-em-nome-cockpit.html](ofertas-em-nome-cockpit.html).
