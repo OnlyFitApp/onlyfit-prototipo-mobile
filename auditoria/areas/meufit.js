@@ -119,7 +119,7 @@ const dstep=(n,body)=>page({title:'Criar dieta',body:[stepper(n),body],foot:[btn
 const stepTitle=t=>group(t,[]).replace('<div class="zb"></div>','');
 const mcard=(n,t,h,s)=>items(item(t,{av:n,sub:`${h} · ${s}`,actions:[['Editar'],['Opções']]}));
 const step2=()=>dstep(1,[stepTitle('Monte suas refeições'),mcard(1,'Café da manhã','07:30','3 alimentos · 420 kcal'),mcard(2,'Almoço','12:30','4 alimentos · 650 kcal'),pad(btn('Adicionar refeição',{sec:true,icon:'plus'}))]);
-const nsum=ref=>hero('Resumo nutricional','1.070 kcal',ref,numbers([['68','P (g)'],['121','C (g)'],['32','G (g)'],['14','F g']]).replace('class="nstat"','class="nstat nbox"'));
+const nsum=ref=>hero('Resumo nutricional','1.070 kcal',ref,numbers([['68 g','Proteínas'],['121 g','Carboidratos'],['32 g','Gorduras'],['14 g','Fibras']]).replace('class="nstat"','class="nstat nbox"'));
 const review=(t,rows)=>sec(t,'<button class="fo">Editar</button>',rows);
 const foods=()=>items([['Arroz integral','','120 g · 148 kcal'],['Iogurte natural','Marca Serra','170 g · 104 kcal']].map(([n,b,q])=>item(n,{sub:b?`${b}<br>${q}`:q,actions:[['Editar'],['Remover']]})));
 const editMeal=(items=true)=>page({title:'Editar refeição',body:[pad(flds(field('Nome da refeição','Almoço'))),pad(`<div class="zb">${row('Nomes sugeridos',{icon:'apple',right:I('down')})}${row('Horário: 12:30',{icon:'timer'})}${row('Remover horário',{icon:'x',chevron:false})}</div>`),`<div>${h2('Alimentos')}</div>`,items?[foods(),pad(btn('Adicionar alimento',{sec:true,icon:'plus'}))]:[empty('Nenhum alimento adicionado',''),pad(btn('Adicionar alimento',{sec:true,icon:'plus'}))]],foot:btn('Salvar refeição')});
