@@ -133,9 +133,9 @@ const share=(status,exp='')=>`<div class="cbx" style="margin-top:14px;display:fl
 const calc=open=>group('',[row('Cálculo da sua parte',{s:'Simulação sobre o líquido informado',icon:'card',right:ic(open?'up':'down')}),open?[row('@rafaelmoura',{v:'60% ✓',chevron:false}),row('@marinaduarte',{v:'40%',chevron:false})].join(''):'',row('Vigência',{s:'Após todos os aceites · Sem data final',icon:'cal',chevron:false}),row('Condições do acordo',{icon:'file',right:ic(open?'up':'down')}),open?`<p style="padding:10px 14px;font-size:14px;color:var(--mute);line-height:1.45">Regras · Divisão após taxas e afiliados, sem frete. Reembolsos e contestações ajustam o saldo. Renovações mantêm a divisão da compra original.</p>`:'']);
 const invite=(status,open,foot,title='Convite de coprodução',exp='Convite válido até 05/01/2027',extra='')=>copro([cover,share(status,exp),calc(open),extra],title,foot);
 const manage=foot=>copro(group('',[row('Método Base Forte',{s:'Rafael Moura · Em vigor'})]),'Coprodução',foot);
-const editor=period=>copro([text('Sua parte · 60%',{mute:false}),
+const editor=(period,q='')=>copro([text('Sua parte · 60%',{mute:false}),
  group('',[`<div class="zr"><span style="flex:1"><b>@marinaduarte</b></span><input value="40" aria-label="Percentual de @marinaduarte" style="flex:none;width:64px;height:40px;text-align:right;border:0;border-radius:12px;background:rgb(var(--w)/.07);padding:0 8px"><span style="flex:none">%</span>${ib('Remover','x')}</div>`]),
- flds(`<label>Usuário profissional<div class="search"><span>@</span><input aria-label="Usuário profissional" style="flex:1;min-width:0;margin:0;padding:0;background:none">${ib('Buscar','search')}</div></label>`),
+ pad(OF.people({label:'Usuário profissional',value:q})),
  group('',[row('Vigência',{right:ic(period?'up':'down')}),period?[row('Início opcional',{v:'02/01/2027',right:ic('x')}),row('Fim opcional',{right:ic('cal')})].join(''):'']),note('A divisão atual continua até todos aceitarem.')],'Coprodução',btn('Enviar proposta'));
 const calendar=`${OF.calHead('Janeiro 2027',{off:true})}<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px">${['D','S','T','Q','Q','S','S'].map(d=>`<small style="color:var(--mute)">${d}</small>`).join('')}${'<span></span>'.repeat(5)}${Array.from({length:31},(_,i)=>`<button aria-pressed="${i===1}" style="display:grid;place-items:center;justify-self:center;width:36px;height:36px;border-radius:50%;${i===1?'background:#3b74a3;color:#fff':''}">${i+1}</button>`).join('')}</div>`;
 
@@ -215,7 +215,7 @@ const convMd=conv('MD','Marina Duarte','Ajustei o treino de quinta.','14:05',{un
 const convs=group('',[convMd,conv('BL','Bruno Lima','Foto','ontem'),conv('SN','Studio Norte','Sua vaga está confirmada.','seg')]);
 const ibx=()=>inbox(convs);
 const mark=t=>`<span style="color:var(--on);font-weight:700">${t}</span>`;
-const recip=(sel,body)=>sheet(ibx(),{title:'Nova conversa',body:[seg(['Seguindo','Pessoas'],sel),`<div class="search">${ic('search')}<input placeholder="Buscar seguidos"></div>`,body]});
+const recip=(sel,body)=>sheet(ibx(),{title:'Nova conversa',body:[seg(['Seguindo','Pessoas'],sel),OF.people(),body]});
 
 const chatHead=`<div class="kbar">${ib('Voltar','left')}${av('MD',36)}<b style="margin-left:8px">Marina Duarte<small style="display:block;font:500 12px Manrope,sans-serif;color:var(--on)">Profissional verificado</small></b></div>`;
 const composer=(mid='',{val='',state='mic'}={})=>`<div style="flex:none;border-top:1px solid var(--line);padding:8px 10px 26px">${mid}<div style="display:flex;align-items:flex-end;gap:8px">${ib('Anexar mídia','dimg','height:48px')}<div style="flex:1;min-height:48px;display:flex;align-items:center;padding:0 14px;border-radius:24px;background:rgb(var(--w)/.07);font-size:15px;color:${val?'var(--ink)':'var(--mute)'}">${val||'Mensagem…'}</div><button aria-label="${state==='mic'?'Gravar áudio':'Enviar'}" ${state==='busy'?'disabled':''} style="width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:${state==='send'?'linear-gradient(90deg,var(--g1),var(--g2))':'rgb(var(--w)/.07)'};color:${state==='send'?'#fff':'var(--ink)'}">${state==='busy'?'<span class="kspin" style="width:20px;height:20px"></span>':ic(state==='mic'?'dmic':'send')}</button></div></div>`;
@@ -372,6 +372,7 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['copro-carregando','Coproduções carregando','payments/coproduction.dart:540',()=>copro(skel(4))],
  ['copro-gestao','Coprodução da oferta','payments/coproduction.dart:550',()=>manage([btn('Adicionar coprodutor'),btn('Propor encerramento',{sec:true})])],
  ['copro-criar','Criar proposta','payments/coproduction.dart:240',()=>editor(false)],
+ ['copro-buscar','Criar proposta: buscando a pessoa','payments/coproduction.dart:240',()=>editor(false,'mar')],
  ['copro-vigencia','Proposta: vigência','payments/coproduction.dart:300',()=>editor(true)],
  ['copro-data','Proposta: escolher data','payments/coproduction.dart:260',()=>sheet(editor(true),{title:'Início opcional',body:calendar,buttons:[btn('Confirmar'),gap(10),btn('Cancelar',{sec:true})]})],
  ['copro-convite','Convite de coprodução','payments/coproduction.dart:360',()=>invite('Aguardando aceites',false,[btn('Revisar acordo'),btn('Recusar convite',{sec:true})])],

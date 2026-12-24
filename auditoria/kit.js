@@ -127,7 +127,19 @@ if(typeof document!=='undefined'){
   document.addEventListener('keydown',e=>{const seg=e.target.closest&&e.target.closest('.pseg');if(seg&&/^Arrow(Left|Right)$/.test(e.key))pick(seg,+(e.key==='ArrowRight'))});
 }
 
+/* Padrão de busca de usuário: procura por nome, nome de usuário ou e-mail e filtra enquanto se digita;
+   a lista abre logo abaixo e um toque escolhe. A lista mostra nome e @usuário, nunca o e-mail. */
+const PEOPLE=[['Marina Duarte','marinaduarte','marina.duarte@exemplo.com'],['Mariana Alves','mari.alves','mariana@exemplo.com'],['Rafael Moura','rafaelmoura','rafael@exemplo.com'],['Bianca Torres','biancatorres','bianca.torres@exemplo.com'],['Bruno Lima','brunolima','bruno@exemplo.com'],['Diego Ramos','diegoramos','diego.ramos@exemplo.com'],['Paula Seixas','paulaseixas','paula@exemplo.com'],['Carla Reis','carlareis','carla@exemplo.com']];
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const found=q=>{const k=norm(q.trim().replace(/^@/,''));return k?PEOPLE.filter(p=>p.some(v=>norm(v).includes(k))).slice(0,5):[]};
+const options=q=>!q.trim()?'':found(q).map(([n,u])=>`<button type="button" role="option" data-name="${n}"><span class="av">${n.split(' ').map(w=>w[0]).join('')}</span><span><b>${n}</b><small>@${u}</small></span></button>`).join('')||'<p>Ninguém encontrado</p>';
+const people=({value='',label=''}={})=>`<div class="upick">${label?`<span class="ulabel">${label}</span>`:''}<div class="search">${ic('search')}<input data-people aria-label="${label||'Buscar pessoa'}" autocomplete="off" placeholder="Nome, usuário ou e-mail" value="${value}"></div><div class="plist" role="listbox">${options(value)}</div></div>`;
+if(typeof document!=='undefined'){
+  document.addEventListener('input',e=>{if(e.target.matches('input[data-people]'))e.target.closest('.upick').querySelector('.plist').innerHTML=options(e.target.value)});
+  document.addEventListener('click',e=>{const o=e.target.closest('.plist [data-name]');if(!o)return;const u=o.closest('.upick');u.querySelector('input').value=o.dataset.name;u.querySelector('.plist').innerHTML=''});
+}
+
 /* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
 const addArea=a=>areas.push(a);
-return {areas,pay,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
+return {areas,pay,people,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
 })();

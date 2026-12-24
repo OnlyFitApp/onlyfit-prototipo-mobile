@@ -59,7 +59,7 @@ const editBiz=(o={})=>o.loading?page({title:'Editar negócio',body:loading()}):p
 const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button style="display:flex;gap:6px;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--mute)">${icon('list')}Categorias</button><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
 /* ---------- Equipe ---------- */
 const team=()=>page({title:'Equipe',body:group('',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário')});
-const invite=()=>sheet(team(),{title:'Convidar para a equipe',body:[text('Studio Norte'),flds(field('Usuário convidado','',{ph:'Nome ou usuário'})),radios([['Administrador'],['Editor'],['Apoio']],2),group('Perfil de @marinaduarte',[toggle('Publicar',false),toggle('Comentários',false),toggle('Direct',false)])],buttons:[btn('Enviar convite'),btn('Cancelar',{sec:true})]});
+const invite=()=>sheet(team(),{title:'Convidar para a equipe',body:[text('Studio Norte'),pad(OF.people({label:'Usuário convidado'})),radios([['Administrador'],['Editor'],['Apoio']],2),group('Perfil de @marinaduarte',[toggle('Publicar',false),toggle('Comentários',false),toggle('Direct',false)])],buttons:[btn('Enviar convite'),btn('Cancelar',{sec:true})]});
 const member=(o={})=>sheet(team(),{title:'Rafael Moura',body:[
  radios([['Administrador'],['Editor'],['Apoio']],1),
  group('Perfil de @marinaduarte',[toggle('Publicar',true),toggle('Comentários',true),toggle('Direct',false)]),
@@ -94,7 +94,7 @@ const clients=(o={})=>panel(1,[
  o.leads?group('',[row('Contatos',{icon:'badge'})]):'',
  group('',[row('Todas as ofertas',{icon:'store',right:icon('down')})]),
  o.leads?'':`<div class="cbx" style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center">${[['4','Retornos'],['2','Entregas'],['3','Contatos']].map(([v,l])=>`<button><b style="display:block;font:600 20px Sora,sans-serif">${v}</b><small style="color:var(--mute);font-size:12.5px">${l}</small></button>`).join('')}</div>`,
- OF.gap(12),search('Buscar cliente'),
+ OF.gap(12),search('Nome, usuário ou e-mail'),
  group('',o.leads?[who2('Bianca Torres','BT','@biancatorres'),who2('Diego Ramos','DR','@diegoramos')]:[who2('Caio Prado','CP','Consultoria de força'),who2('Ana Beltrão','AB','Consultoria de corrida')])
 ]);
 const ficha=()=>panel(1,[
@@ -109,7 +109,7 @@ const taskForm=(o={})=>sheet(tasks(),{title:'Adicionar tarefa',body:[flds(field(
 
 /* ---------- Contatos ---------- */
 const contactsBar=iconBtn('arch','Arquivados')+iconBtn('up','Importar planilha')+addBtn('Novo contato');
-const contacts=(body,title='Contatos',right=contactsBar)=>page({title,right,body:[search('Buscar contato'),body]});
+const contacts=(body,title='Contatos',right=contactsBar)=>page({title,right,body:[search('Nome, usuário ou e-mail'),body]});
 const contactRows=()=>group('',[row('Bianca Torres',{s:'bianca.torres@exemplo.com',av:'BT'}),row('Diego Ramos',{s:'diego.ramos@exemplo.com',av:'DR'})]);
 const contactList=()=>contacts(contactRows());
 const newContact=f=>sheet(contactList(),{title:'Novo contato',body:flds(field('Nome',f?'Bianca Torres':''),field('E-mail',f?'bianca.torres@exemplo.com':'',{type:'email'}),field('Origem',f?'Instagram':'')),buttons:btn('Salvar',{dis:!f})});
@@ -255,7 +255,7 @@ const activate=(title,t)=>confirm(student(),{title,text:t,ok:'Confirmar',del:fal
 const offerMgmt=body=>page({title:'Consultoria de força',body});
 const deliveryTeam=()=>offerMgmt(group('Time de entrega',[row('Rafael Moura',{av:'RM',s:'Treino: Editar · Saúde: Ver'}),row('Paula Seixas',{av:'PS',s:'Dieta: Editar',tag:'Convidado'}),row('Convidar para atender',{icon:'userp'})]));
 const seg=(label,sel,opts=['Sem acesso','Ver','Editar'])=>h2(label)+chips(opts,sel);
-const grid=(edit,o={})=>sheet(deliveryTeam(),{title:edit?'Rafael Moura':'Convidar para atender',body:[edit?'':flds(field('Usuário convidado','',{ph:'@usuario'})),seg('Treino',2),seg('Dieta',0),seg('Protocolo',1),seg('Saúde',1,['Sem acesso','Ver']),o.err?warn('Saúde só pode ser vista.'):''],buttons:edit?[btn('Salvar'),btn('Remover do time',{del:true})]:btn('Convidar para atender')});
+const grid=(edit,o={})=>sheet(deliveryTeam(),{title:edit?'Rafael Moura':'Convidar para atender',body:[edit?'':OF.people({label:'Usuário convidado'}),seg('Treino',2),seg('Dieta',0),seg('Protocolo',1),seg('Saúde',1,['Sem acesso','Ver']),o.err?warn('Saúde só pode ser vista.'):''],buttons:edit?[btn('Salvar'),btn('Remover do time',{del:true})]:btn('Convidar para atender')});
 
 /* ---------- Vendas e pedidos ---------- */
 const situacoes=['Todas','Pendente','Confirmado','Falhou','Cancelado','Estornado'];

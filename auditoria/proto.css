@@ -750,3 +750,15 @@ h1,h2,h3,p,ul{margin:0}
 [data-pane]{display:flex;flex-direction:column;gap:inherit}[data-pane][hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.pseg>i{transition:none}}
 [data-pane] .fld{margin:0!important;padding:0!important}
+/* Busca de usuário com lista */
+.upick{display:flex;flex-direction:column;gap:8px}
+.ulabel{font:600 14px Manrope,sans-serif}
+.upick .search input{flex:1;min-width:0;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;outline:0}
+.plist:empty{display:none}
+.plist{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.plist>button{display:flex;width:100%;align-items:center;gap:12px;padding:10px 14px;text-align:left;background:none;color:var(--ink)}
+.plist>button+button{border-top:1px solid var(--line)}
+.plist .av{width:38px;height:38px;font-size:13px;flex:none}
+.plist b{display:block;font-size:14.5px}.plist small{color:var(--mute)}
+.plist p{padding:14px;font-size:14px;color:var(--mute)}
+.upick{flex:none}.upick .search{min-height:50px;padding-left:14px;padding-right:14px;gap:10px;border-radius:14px;display:flex;align-items:center}

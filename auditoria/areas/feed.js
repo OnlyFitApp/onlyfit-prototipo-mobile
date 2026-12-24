@@ -63,7 +63,7 @@ const trim=(o={})=>page({title:'Cortar vídeo',body:[thumb('running.jpg',330),`<
 const size='Tamanho recomendado: 1080 × 1920 px (9:16)';
 const coverPick=(gallery)=>page({title:'Escolher capa',body:[thumb(gallery?'hyrox.jpg':'running.jpg',300),`<div style="margin-top:12px;text-align:center;font-weight:600;font-size:14px">Escolha a primeira mídia</div>`,gap(8),strip(['running.jpg','hyrox.jpg','triathlon.jpg']),text(size,{center:true}),centerChips(['Do vídeo','Da galeria'],gallery?1:0),gallery?text('Esta foto será usada como capa.',{center:true}):[text('Arraste para escolher o melhor momento',{center:true}),frames(),range(35)]],foot:btn('Avançar',{icon:'arrow'})});
 const crop=(o={})=>page({title:'Ajustar capa',body:[`<div style="margin:12px 16px 0;aspect-ratio:3/4;border-radius:18px;background:url(../img/hyrox.jpg) center/cover;box-shadow:inset 0 0 0 2px rgb(var(--w)/.35)"></div>`,text(`${icon('move')} Mova e aproxime a imagem para definir o enquadramento.`,{center:true})],foot:btn(o.label||'Salvar')});
-const tagSheet=(body,q='')=>sheet(editor(),{title:'Marcar pessoas',body:[`<div class="search">${icon('search')}<input placeholder="Nome ou usuário" value="${q}"></div>`,body]});
+const tagSheet=(body,q='')=>sheet(editor(),{title:'Marcar pessoas',body:[OF.people({value:q}),body]});
 const zb=(...r)=>`<div class="zb">${r.join('')}</div>`;
 const dest=(body,o={})=>sheet(editor(),{title:o.title||'Escolher oferta',body:[`<div class="search">${icon('search')}<input placeholder="Buscar pelo nome" value="${o.q||''}"></div>`,body]});
 
@@ -119,7 +119,7 @@ const optsMine=['Ocultar interface|eye','Alterar texto|pen','Alterar capa|dimg',
 const act2=l=>l.map(s=>{const [t,i,r]=s.split('|');return[t,i,!!r]});
 const likeRow=(n,s,av)=>row(n,{s,av});
 const shareRow=(n,u,av,on)=>row(n,{s:'@'+u,av,right:`<i style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid ${on?'var(--g1)':'var(--star)'};${on?'background:var(--g1);color:#fff':''}">${on?icon('check'):''}</i>`});
-const share=(body,o={})=>sheet(base(),{title:'Compartilhar',body:[`<div style="display:flex;gap:8px"><div class="search">${icon('search')}<input placeholder="Buscar seguidos" value="${o.q||''}"></div>${`<button aria-label="Compartilhar fora do OnlyFit" style="width:48px;height:48px;flex:none;border-radius:12px;background:rgb(var(--w)/.07);display:grid;place-items:center">${icon('ext')}</button>`}</div>`,body],buttons:btn(o.n?`Enviar (${o.n})`:'Enviar',{dis:!o.n})});
+const share=(body,o={})=>sheet(base(),{title:'Compartilhar',body:[`<div style="display:flex;gap:8px"><div style="flex:1;min-width:0">${OF.people({value:o.q||''})}</div>${`<button aria-label="Compartilhar fora do OnlyFit" style="width:48px;height:48px;flex:none;border-radius:12px;background:rgb(var(--w)/.07);display:grid;place-items:center">${icon('ext')}</button>`}</div>`,body],buttons:btn(o.n?`Enviar (${o.n})`:'Enviar',{dis:!o.n})});
 const likes=(body)=>sheet(base(),{title:'128 curtidas',body});
 const videoCover=(o={})=>page({title:'Alterar capa',body:[thumb(o.gallery?'hyrox.jpg':'running.jpg',300),centerChips(['Vídeo 1','Vídeo 2'],0),centerChips(['Do vídeo','Da galeria'],o.gallery?1:0),text(size,{center:true}),o.gallery?'':[`<div style="padding:0 16px;margin-top:14px;display:flex;justify-content:space-between;font-weight:600"><span>Escolha o momento</span><span>3.2 s</span></div>`,range(30)],o.err?text(`<span style="color:var(--red)">${o.err}</span>`,{center:true}):''],foot:btn(o.saving?'Salvando…':'Salvar capa',{icon:'check',dis:o.saving})});
 
