@@ -157,13 +157,14 @@ const portrait=(s,f)=>`<span style="width:${s}px;height:${s}px;border-radius:14p
 const placeRow=(n,meta,addr,f)=>`<button class="zr" style="text-align:left">${f?`<em class="zimg" style="background:url(../img/${f}) center/cover"></em>`:`<em class="zimg" style="display:grid;place-items:center;background:rgba(62,200,170,.14);color:var(--on)">${ic('pin')}</em>`}<span style="flex:1;min-width:0"><b>${n}</b><small>${meta}</small><small>${addr}</small></span>${ic('right')}</button>`;
 const list=group('',[placeRow('Studio Norte','★ 4,7 · 350 m · Academia','Rua das Palmeiras, 120','training.webp'),placeRow('Arena Sol','★ 4,5 · 1,2 km · Arena','Av. Central, 800'),placeRow('Parque das Águas','2,4 km · Parque','Alameda do Lago, s/n')]);
 const lugares=()=>places([mapBox(),resHead('Perto de você'),list]);
-const placeHead=full=>`<div style="display:flex;gap:14px;align-items:center;padding:12px 16px 0">${portrait(full?114:94,'training.webp')}<div style="flex:1;min-width:0"><b style="display:block;font:600 19px Sora,sans-serif">Studio Norte</b><small style="color:var(--mute)">Academia</small><small style="display:block;color:var(--on);font-weight:600;padding:10px 0">@studionorte ›</small></div>${full?ib('Denunciar lugar','flag','align-self:flex-start'):''}</div>`;
+const placeHead=()=>OF.media('training.webp')+`<div style="padding:14px 16px 0"><b style="display:block;font:600 21px Sora,sans-serif">Studio Norte</b><small style="color:var(--mute)">Academia</small><small style="display:block;color:var(--on);font-weight:600;padding:8px 0 0">@studionorte ›</small></div>`;
+const placePg=body=>page({title:'Local',right:ib('Denunciar lugar','flag'),body});
 const placeInfo=(hours=true)=>group('',[row('Rua das Palmeiras, 120 · 350 m',{icon:'pin',chevron:false}),hours?row('Seg a sex, 6h às 22h',{icon:'clock',chevron:false}):'']);
 const CHECKIN=[['Fazer check-in','mpin',1],['Como chegar','route']];
 const placeBtns=acts(CHECKIN);
 const preview=()=>sheet(lugares(),{body:[placeHead(false),placeInfo(),acts(CHECKIN,0),`<div class="zb">${row('Ver página do local')}</div>`]});
 const pubTabs=sel=>tabs(['Oficial','Social'],sel);
-const placePage=(extra,sel=0)=>page({title:'Local',body:[placeHead(true),`<div style="padding:8px 16px 0">${link('★ 4,7 (38) · Ver avaliações')}</div>`,text('Funcional, pilates e musculação com turmas pequenas.',{mute:false}),placeInfo(),group('',[row('Estrutura',{icon:'grid',right:ic('down')})]),placeBtns,pubTabs(sel),extra]});
+const placePage=(extra,sel=0)=>placePg([placeHead(),`<div style="padding:8px 16px 0">${link('★ 4,7 (38) · Ver avaliações')}</div>`,text('Funcional, pilates e musculação com turmas pequenas.',{mute:false}),placeInfo(),group('',[row('Estrutura',{icon:'grid',right:ic('down')})]),placeBtns,pubTabs(sel),extra]);
 const official=[`<div style="display:flex;gap:10px;align-items:center;padding:14px 16px 0">${portrait(40,'training.webp')}<span><b style="display:block;font-size:14.5px">Studio Norte</b><small style="color:var(--mute)">Equipe</small></span></div>`,text('Sala de força renovada.',{mute:false}),`<div style="display:flex;gap:8px;padding:10px 16px 0;overflow:hidden">${['training.webp','crossfit_female.webp'].map(f=>`<span style="width:220px;height:280px;flex:none;border-radius:16px;${img(f)}"></span>`).join('')}</div>`];
 const postCard=rev=>`<div style="margin:14px 16px 0;border-radius:16px;overflow:hidden"><div style="height:340px;${img('crossfit_male.webp')}display:flex;align-items:flex-end;color:#fff;padding:12px"><b style="text-shadow:0 1px 4px #000">@brunolima · Treino das 7h</b></div></div>${rev?`<div style="display:flex;justify-content:flex-end;padding:0 10px">${ib('Solicitar retirada de marcação','more')}</div>`:''}`;
 const social=rev=>page({title:'Local',body:[pubTabs(1),postCard(rev)]});
@@ -193,7 +194,7 @@ const editForm=(extra='')=>[group('',[row('★ 4,7 (38) · Ver avaliações'),ro
  `<div style="display:flex;gap:8px;padding:0 16px">${['training.webp','crossfit_female.webp'].map(f=>`<span style="width:110px;height:130px;border-radius:12px;${img(f)}"></span>`).join('')}</div>`,
  flds(field('Legenda sem links','Sala de força renovada.')),`<div style="display:flex;justify-content:flex-end;padding:0 10px">${ib('Remover','trash','color:var(--red)')}</div>`,
  pad(btn('Adicionar fotos',{sec:true,icon:'plus'})),extra,pad(btn('Salvar'))];
-const claimBase=x=>page({title:'Local',body:[placeHead(true),placeInfo(false),pad(btn('Como chegar',{sec:true,icon:'route'})),x]});
+const claimBase=x=>placePg([placeHead(),placeInfo(false),pad(btn('Como chegar',{sec:true,icon:'route'})),x]);
 const PROOF='Como você comprova que representa este lugar?';
 const profileBase=page({title:'@studionorte',body:`<div style="text-align:center;padding-top:12px"><span class="av" style="margin:0 auto">SN</span><b style="display:block;margin:10px 0;font:600 19px Sora,sans-serif">Studio Norte</b>${small('Unidades')}</div>`});
 
@@ -415,7 +416,7 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['lugar-folha-carregando','Folha do lugar carregando','places/explore_places.dart:180',()=>sheet(lugares(),{body:spin()})],
  ['lugar-folha-erro','Folha do lugar: erro','places/explore_places.dart:186',()=>sheet(lugares(),{body:fail('Não foi possível abrir este lugar.')})],
  ['local','Tela Local','places/explore_places.dart:713',()=>placePage(official)],
- ['local-estrutura','Local: estrutura aberta','places/explore_places.dart:1060',()=>page({title:'Local',body:[placeHead(true),placeInfo(),group('',[row('Estrutura',{icon:'grid',right:ic('up')}),`<p style="padding:10px 14px;font-size:14px;color:var(--mute)">Sala de força, vestiário e estacionamento.</p>`]),placeBtns]})],
+ ['local-estrutura','Local: estrutura aberta','places/explore_places.dart:1060',()=>placePg([placeHead(),placeInfo(),group('',[row('Estrutura',{icon:'grid',right:ic('up')}),`<p style="padding:10px 14px;font-size:14px;color:var(--mute)">Sala de força, vestiário e estacionamento.</p>`]),placeBtns])],
  ['local-carregando','Local carregando','places/explore_places.dart:720',()=>page({title:'Local',body:[skel(1,114),skel(3,56)]})],
  ['local-erro','Local: erro','places/explore_places.dart:735',()=>page({title:'Local',body:fail('Algo deu errado. Tente novamente.')})],
  ['local-indisponivel','Local indisponível','places/explore_places.dart:728',()=>page({title:'Local',body:empty('Indisponível')})],
