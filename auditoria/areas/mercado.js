@@ -42,8 +42,17 @@ const CATS=['Tudo','Treinos','Nutrição','Consultoria','Clubes','Desafios','Pro
 const sold=(n,q)=>`<span class="by">★ ${n} · ${q} vendidos</span>`;
 const ALL=[['running.jpg','Plano de corrida 10 km','Rafael Moura','R$ 89,00',sold('4,8','320')],['nutrition-editorial.jpg','Whey Baunilha 900 g','Studio Norte','R$ 149,90',sold('4,7','1,2 mil')],['bodybuilding.jpg','Hipertrofia em 8 semanas','Marina Duarte','R$ 149,90',sold('4,9','540')],['training.webp','Kit de elásticos','Studio Norte','R$ 79,90',sold('4,6','210')],['protocol-editorial.jpg','Protocolo de sono','Marina Duarte','R$ 59,00',sold('4,5','98')],['triathlon.jpg','Primeiro triathlon','Rafael Moura','R$ 119,00',sold('4,8','76')]];
 const TREINOS=[ALL[0],ALL[2],ALL[5],['training.webp','Força em casa','Studio Norte','R$ 79,90',sold('4,7','410')]];
-const topo=(q='')=>`<div class="kbar" style="gap:0;padding-left:0"><div style="flex:1;min-width:0">${search('Buscar no Mercado',{value:q,filter:true})}</div>${cartIc}</div>`;
-const mk=(body,{cat=0,q=''}={})=>page({head:topo(q),nav:'merc',body:[OF.chipsLine(CATS,cat),body]});
+/* Compras: atalho com quantidade ao lado do carrinho, sobre o banner e na barra que fica no topo ao rolar. */
+const buysBtn=`<button aria-label="Minhas compras, 5 ativas" style="width:auto;height:36px;white-space:nowrap;margin-left:8px;flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;font:600 13px Sora,sans-serif;background:rgb(127 127 127/.24)">${ic('bag')}Compras <b style="min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-size:11px;background:#3fd0b2;color:#04201b">5</b></button>`;
+/* Na barra com a busca, o mesmo atalho fica só com o ícone e a quantidade, para a busca ter espaço. */
+const buysIc=`<button aria-label="Minhas compras, 5 ativas" style="position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center">${ic('bag')}<b style="position:absolute;top:3px;right:2px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;font:700 10px Sora,sans-serif;background:#3fd0b2;color:#04201b">5</b></button>`;
+const topo=(q='')=>`<div class="kbar" style="gap:0;padding-left:0"><div style="flex:1;min-width:0">${search('Buscar no Mercado',{value:q,filter:true}).replace('padding:4px 16px 8px','padding:4px 0 8px 16px')}</div>${buysIc}${cartIc}</div>`;
+const tabsM=cat=>`<div class="mcat">${CATS.map((t,n)=>`<button aria-pressed="${n===cat}">${t}</button>`).join('')}</div>`;
+const mk=(body,{cat=0,q=''}={})=>page({head:topo(q),nav:'merc',body:[tabsM(cat),gap(12),body]});
+/* Banner de anúncio ligado: mesmo banner do app, de ponta a ponta, sem mudança. */
+const adHero=right=>`<section class="hro" aria-label="Campanhas"><div class="bans"><div class="pic" role="img" aria-label="Pace It, gel energético sabor tropical" style="background-image:url(../img/campanha-tropical.webp)"></div></div><header><b>Mercado</b><span style="display:flex;align-items:center;gap:2px">${right}</span></header><div class="dots"><button class="on" aria-label="Campanha 1 de 2"><i></i></button><button aria-label="Campanha 2 de 2"><i></i></button></div></section>`;
+const comprasCard=`<button class="mcc"><span class="mct">${['bodybuilding.jpg','training.webp','running.jpg'].map(i=>`<i class="pic" style="background-image:url(../img/${i})"></i>`).join('')}</span><span class="mcn"><b>Minhas compras</b><small>5 ativas</small></span>${I('right')}</button>`;
+const mkBanner=(right,extra='')=>page({head:'',nav:'merc',body:[adHero(right),search('Buscar no Mercado',{filter:true}),extra,tabsM(0),gap(12),grid(ALL)]}).replace('class="app kv zz"','class="app kv zz mh"');
 const moreDots=`<div role="status" aria-label="Carregando mais" style="display:flex;justify-content:center;gap:6px;padding:2px 0 24px">${'<i style="width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.35"></i>'.repeat(3)}</div>`;
 const fGroup=(t,list,sel=0)=>`<div><b style="display:block;margin:14px 0 8px;font-size:14px">${t}</b>${OF.chips(list,sel).replace('style="padding:0 16px"','style="padding:0;flex-wrap:wrap"')}</div>`;
 const sortSheet=()=>sheet(mk(grid(ALL)),{title:'Filtros',body:[fGroup('Ordenar por',['Relevância','Mais vendidos','Mais recentes','Menor preço','Maior preço']),fGroup('Preço',['Todos','Até R$ 50','R$ 50 a 100','Acima de R$ 100']),fGroup('Avaliação',['Todas','4 ou mais','4,5 ou mais'])],buttons:[btn('Ver resultados'),gap(10),btn('Limpar',{sec:true,dis:true})]});
@@ -235,6 +244,8 @@ const home=page({title:'Feed',back:false,nav:'home',body:media('crossfit_female.
 
 OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
 {g:'Mercado: vitrine',s:[
+ ['mercado-banner','Mercado com banner: Compras no topo','market/market_screen.dart:530',()=>mkBanner(buysBtn+cartIc)],
+ ['mercado-banner-cartao','Mercado com banner: cartão Minhas compras (alternativa)','market/market_screen.dart:530',()=>mkBanner(cartIc,comprasCard)],
  ['mercado-carregando','Mercado carregando','market/market_screen.dart:530',()=>mk(skelGrid())],
  ['mercado-erro','Mercado: erro','market/market_screen.dart:540',()=>mk(fail('Algo deu errado. Tente novamente.'))],
  ['mercado-ver-mais','Mercado: rolagem contínua','market/market_screen.dart:560',()=>mk([grid(ALL),moreDots])],
