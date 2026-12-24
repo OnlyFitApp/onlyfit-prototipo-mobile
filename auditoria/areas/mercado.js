@@ -142,7 +142,7 @@ const calendar=`${OF.calHead('Janeiro 2027',{off:true})}<div style="display:grid
 /* ================= Explorar ================= */
 const tabs5=sel=>tabs(['Conteúdo','Desafios','Comunidades','Pessoas','Lugares'],sel);
 /* Como no app: busca no topo e as abas logo abaixo, sem título. A aba Lugares rola para aparecer. */
-const expPage=(sel,body)=>page({head:`<div style="flex:none;padding-top:44px">${search('Buscar no OnlyFit',{filter:true})}${sel===4?tabs(['Comunidades','Pessoas','Lugares'],2):tabs5(sel)}</div>`,nav:'exp',body});
+const expPage=(sel,body)=>page({head:`<div style="flex:none">${search('Buscar no OnlyFit',{filter:true})}${sel===4?tabs(['Comunidades','Pessoas','Lugares'],2):tabs5(sel)}</div>`,nav:'exp',body});
 const exp=body=>expPage(0,body);
 const dark=body=>`<div class="app kv zz" style="background:#000;color:#fff">${body}</div>${OF.CHROME().replace('class="status"','class="status" style="color:#fff"')}`;
 const dbtn=t=>`<button style="min-height:48px;padding:0 24px;border-radius:24px;background:rgba(255,255,255,.14);color:#fff;font:600 15px Sora,sans-serif;margin-top:16px">${t}</button>`;
