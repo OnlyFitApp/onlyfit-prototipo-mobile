@@ -138,6 +138,19 @@ if(typeof document!=='undefined'){
   document.addEventListener('click',e=>{const o=e.target.closest('.plist [data-name]');if(!o)return;const u=o.closest('.upick');u.querySelector('input').value=o.dataset.name;u.querySelector('.plist').innerHTML=''});
 }
 
+/* Foto de pessoa é quadrada, nunca em círculo. Em lista, preenche o canto do cartão. */
+const FOTOS={MD:'corrida_female',RM:'corrida_male',BL:'forca_male',CR:'yoga_neutral',BP:'funcional_female',BT:'forca_female',CP:'funcional_male',DR:'crossfit_male',DS:'natacao_neutral',PS:'pilates_neutral',LP:'mobilidade_neutral',MA:'caminhada_neutral',VC:'geral_neutral',SN:'training'};
+const fotos=()=>document.querySelectorAll('.av').forEach(a=>{
+  const f=FOTOS[a.textContent.trim()];if(!f||a.children.length)return;
+  const list=a.parentElement.matches('.zr,.plist>button')&&a===a.parentElement.firstElementChild;
+  const card=a.parentElement.matches('.ntop')&&a===a.parentElement.firstElementChild&&a.closest('.nitem');
+  const el=document.createElement(list?'em':'span');el.className=list?'zimg uimg':a.className+' uimg';
+  if(!list&&a.getAttribute('style'))el.setAttribute('style',a.getAttribute('style'));
+  el.style.backgroundImage=`url(../img/${f}.webp)`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';
+  el.setAttribute('role','img');el.setAttribute('aria-label','Foto');if(card)card.classList.add('hasph');a.replaceWith(el);
+});
+if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined')new MutationObserver(fotos).observe(document.documentElement,{childList:true,subtree:true});
+
 /* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
 const addArea=a=>areas.push(a);
 return {areas,pay,people,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};

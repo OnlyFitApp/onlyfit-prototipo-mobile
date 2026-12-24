@@ -765,3 +765,9 @@ h1,h2,h3,p,ul{margin:0}
 button.onimg{min-width:42px;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0}
 .hright>button{width:42px!important;height:42px!important;border-radius:50%;margin:0!important;display:grid!important;place-items:center;padding:0}
 .hright>button svg,button.onimg svg{width:21px;height:21px}
+/* Fotos de pessoas: quadradas; em lista, encostadas no canto do cartão. */
+.screen .av,.app .av,.plist .av{border-radius:28%!important}
+.nitem.hasph{position:relative;overflow:hidden;padding-left:86px!important;min-height:84px}
+.nitem.hasph .ntop>.uimg{position:absolute;left:0;top:0;bottom:0;width:72px!important;height:auto!important;border-radius:0!important}
+.plist>button:has(>em.uimg){padding-top:0;padding-bottom:0;padding-left:0;min-height:62px}
+.plist>button>em.uimg{width:62px;align-self:stretch;flex:none}
