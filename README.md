@@ -121,3 +121,7 @@ Uma pessoa sem perfil profissional pode ser convidada como Administrador, Editor
 ## O que falta no check-in
 
 Abra **Desafio por registros → Check-in: falta a foto** (OF-206). "Fazer check-in" não fica apagado: o toque com algo faltando mostra, acima do botão, o que falta, e o aviso some quando a pessoa resolve. O check-in nunca pergunta o esporte, mesmo quando o desafio aceita mais de um.
+
+## Miniaturas de vídeo sem ícone de play
+
+Regra do Daniel em 23/12/2026: miniatura de vídeo não leva ícone de play (Explorar, perfil, exercícios, posts, My Fit). O ícone fica só em botão de ação e no vídeo grande pausado.
