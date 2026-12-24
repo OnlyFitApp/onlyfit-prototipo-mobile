@@ -36,13 +36,18 @@ const opts=(list,sel=-1)=>`<div class="qops" role="radiogroup">${list.map((t,i)=
 
 /* ================= Mercado: vitrine ================= */
 const cartIc=iconBtn('cart','Ver carrinho');
-const mk=body=>page({title:'Mercado',back:false,nav:'merc',right:cartIc,body:[search('Buscar no Mercado',{filter:true}),body]});
-const best=(body,t='Mais vendidos')=>page({title:t,body});
-/* Categoria do Mercado: mesmo topo da vitrine (busca com filtro) e a categoria escolhida na linha de tipos.
-   A ordem fica dentro da folha do filtro. */
-const TREINOS=[['running.jpg','Plano de corrida 10 km','Rafael Moura','R$ 89,00'],['training.webp','Força em casa','Studio Norte','R$ 79,90'],['bodybuilding.jpg','Hipertrofia em 8 semanas','Marina Duarte','R$ 149,90'],['triathlon.jpg','Primeiro triathlon','Rafael Moura','R$ 119,00']];
-const catPage=body=>page({head:`<div class="kbar" style="gap:0;padding-right:0"><button aria-label="Voltar">${I('left')}</button><div style="flex:1;min-width:0">${search('Buscar no Mercado',{filter:true})}</div></div>`,body:[OF.chipsLine(['Tudo','Treinos','Nutrição','Produtos'],1),body]});
-const sortSheet=()=>sheet(catPage(grid(TREINOS)),{title:'Ordenar por',body:opts(['Relevância','Mais recentes','Mais vendidos','Menor preço','Maior preço'],0),buttons:[btn('Aplicar filtros'),gap(10),btn('Limpar',{sec:true,dis:true})]});
+/* Mercado numa tela só, como a loja do TikTok: busca e carrinho no topo, categorias em linha,
+   grade com rolagem contínua (sem "Ver mais" e sem seta de voltar). Ordem, preço e avaliação ficam no filtro. */
+const CATS=['Tudo','Treinos','Nutrição','Consultoria','Clubes','Desafios','Produtos'];
+const sold=(n,q)=>`<span class="by">★ ${n} · ${q} vendidos</span>`;
+const ALL=[['running.jpg','Plano de corrida 10 km','Rafael Moura','R$ 89,00',sold('4,8','320')],['nutrition-editorial.jpg','Whey Baunilha 900 g','Studio Norte','R$ 149,90',sold('4,7','1,2 mil')],['bodybuilding.jpg','Hipertrofia em 8 semanas','Marina Duarte','R$ 149,90',sold('4,9','540')],['training.webp','Kit de elásticos','Studio Norte','R$ 79,90',sold('4,6','210')],['protocol-editorial.jpg','Protocolo de sono','Marina Duarte','R$ 59,00',sold('4,5','98')],['triathlon.jpg','Primeiro triathlon','Rafael Moura','R$ 119,00',sold('4,8','76')]];
+const TREINOS=[ALL[0],ALL[2],ALL[5],['training.webp','Força em casa','Studio Norte','R$ 79,90',sold('4,7','410')]];
+const topo=(q='')=>`<div class="kbar" style="gap:0;padding-left:0"><div style="flex:1;min-width:0">${search('Buscar no Mercado',{value:q,filter:true})}</div>${cartIc}</div>`;
+const mk=(body,{cat=0,q=''}={})=>page({head:topo(q),nav:'merc',body:[OF.chipsLine(CATS,cat),body]});
+const moreDots=`<div role="status" aria-label="Carregando mais" style="display:flex;justify-content:center;gap:6px;padding:2px 0 24px">${'<i style="width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.35"></i>'.repeat(3)}</div>`;
+const fGroup=(t,list,sel=0)=>`<div><b style="display:block;margin:14px 0 8px;font-size:14px">${t}</b>${OF.chips(list,sel).replace('style="padding:0 16px"','style="padding:0;flex-wrap:wrap"')}</div>`;
+const sortSheet=()=>sheet(mk(grid(ALL)),{title:'Filtros',body:[fGroup('Ordenar por',['Relevância','Mais vendidos','Mais recentes','Menor preço','Maior preço']),fGroup('Preço',['Todos','Até R$ 50','R$ 50 a 100','Acima de R$ 100']),fGroup('Avaliação',['Todas','4 ou mais','4,5 ou mais'])],buttons:[btn('Ver resultados'),gap(10),btn('Limpar',{sec:true,dis:true})]});
+const filtrado=(n,t)=>`<div class="count"><span>${t} · ${n} ofertas</span><button>Limpar</button></div>`;
 const biz=body=>page({title:'Negócio',body});
 const bizId=`<div style="display:flex;align-items:center;gap:13px;padding:8px 16px 0"><span class="av" style="border-radius:16px;width:64px;height:64px">SN</span><b style="flex:1;font:600 21px Sora,sans-serif">Studio Norte</b><span style="color:var(--on)" title="Negócio verificado" aria-label="Negócio verificado">${ic('badge')}</span></div>${text('Treino funcional, pilates e produtos para quem treina cedo.')}`;
 const physCat=body=>page({title:'Produtos',right:cartIc,body});
@@ -232,17 +237,17 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
 {g:'Mercado: vitrine',s:[
  ['mercado-carregando','Mercado carregando','market/market_screen.dart:530',()=>mk(skelGrid())],
  ['mercado-erro','Mercado: erro','market/market_screen.dart:540',()=>mk(fail('Algo deu errado. Tente novamente.'))],
- ['mercado-ver-mais','Mercado: Ver mais','market/market_screen.dart:560',()=>mk([grid(PRODS),more()])],
- ['mais-vendidos','Mais vendidos','market/market_category_listing_screen.dart:18',()=>best([grid(PRODS),more()])],
- ['categoria','Categoria: busca e filtro','market/market_category_listing_screen.dart:18',()=>catPage([grid(TREINOS),more()])],
- ['categoria-carregando','Categoria carregando','market/market_category_listing_screen.dart:43',()=>catPage(skelGrid())],
- ['categoria-erro','Categoria: erro','market/market_category_listing_screen.dart:46',()=>catPage(fail('Algo deu errado. Tente novamente.'))],
- ['categoria-vazia','Categoria sem produto','market/market_category_listing_screen.dart:70',()=>catPage(empty('Nenhum produto encontrado'))],
- ['ordenar','Folha Ordenar por','market/market_sort_sheet.dart:78',sortSheet],
- ['destaques','Produtos em destaque','market/promoted_products_screen.dart:12',()=>page({title:'Produtos em destaque',body:grid(PRODS.map(p=>[...p,'<span class="mbd"><em>Patrocinado</em></span>']))})],
- ['destaques-carregando','Destaques carregando','market/promoted_products_screen.dart:25',()=>page({title:'Produtos em destaque',body:skelGrid()})],
- ['destaques-erro','Destaques: erro','market/promoted_products_screen.dart:27',()=>page({title:'Produtos em destaque',body:fail('Algo deu errado. Tente novamente.')})],
- ['destaques-vazio','Destaques: nenhum','market/promoted_products_screen.dart:40',()=>page({title:'Produtos em destaque',body:empty('Nenhum destaque ativo')})],
+ ['mercado-ver-mais','Mercado: rolagem contínua','market/market_screen.dart:560',()=>mk([grid(ALL),moreDots])],
+ ['mais-vendidos','Mercado: resultado com filtro','market/market_category_listing_screen.dart:18',()=>mk([filtrado(6,'Mais vendidos'),grid(ALL)])],
+ ['categoria','Mercado: categoria escolhida','market/market_category_listing_screen.dart:18',()=>mk([grid(TREINOS),moreDots],{cat:1})],
+ ['categoria-carregando','Categoria carregando','market/market_category_listing_screen.dart:43',()=>mk(skelGrid(),{cat:1})],
+ ['categoria-erro','Categoria: erro','market/market_category_listing_screen.dart:46',()=>mk(fail('Algo deu errado. Tente novamente.'),{cat:1})],
+ ['categoria-vazia','Categoria sem produto','market/market_category_listing_screen.dart:70',()=>mk(empty('Nenhum produto encontrado'),{cat:1})],
+ ['ordenar','Mercado: filtros','market/market_sort_sheet.dart:78',sortSheet],
+ ['destaques','Produtos em destaque','market/promoted_products_screen.dart:12',()=>mk([filtrado(4,'Em destaque'),grid(ALL.slice(0,4).map(p=>[...p,'<span class="mbd"><em>Patrocinado</em></span>']))])],
+ ['destaques-carregando','Destaques carregando','market/promoted_products_screen.dart:25',()=>mk(skelGrid())],
+ ['destaques-erro','Destaques: erro','market/promoted_products_screen.dart:27',()=>mk(fail('Algo deu errado. Tente novamente.'))],
+ ['destaques-vazio','Destaques: nenhum','market/promoted_products_screen.dart:40',()=>mk(empty('Nenhum destaque ativo'))],
  ['negocio','Página pública do Negócio','market/public_business_catalog_screen.dart:20',()=>biz([bizId,h2('Suplementos'),grid(PRODS.slice(0,2)),h2('Outras ofertas'),grid(PRODS.slice(2)),more()])],
  ['negocio-carregando','Negócio carregando','market/public_business_catalog_screen.dart:42',()=>biz(skel(4,90))],
  ['negocio-indisponivel','Negócio indisponível','market/public_business_catalog_screen.dart:50',()=>biz(empty('Este negócio não está disponível.'))],
