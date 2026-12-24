@@ -44,13 +44,17 @@ const newBiz=(o={})=>page({title:'Novo negócio',body:[
  o.err?warn(o.err):'',
  o.doc?pad(btn('Cadastrar',{sec:true})):''
 ],foot:btn(o.saving?'Criando…':'Criar negócio',{dis:o.saving||o.legalFail||o.unchecked})});
-const editBiz=(o={})=>page({title:'Editar negócio',body:o.loading?loading():[
- `<div style="display:grid;justify-items:center;gap:10px;margin-top:16px"><span class="av" style="width:84px;height:84px;font-size:26px">SN</span>${small('Alterar imagem do negócio')}</div>`,
+/* Editar negócio: a imagem do Negócio no topo, quadrada e de borda a borda, como na página pública. */
+const bizImg=(img)=>`<section style="position:relative;aspect-ratio:1;flex:none;color:#fff;${img?`background:#0b0c0e url(../img/${img}) center/cover`:'background:radial-gradient(120% 90% at 20% 0%,#35c9aa,#2c6d8f 55%,#101820)'}"><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.75))"></span><button aria-label="Voltar" style="position:absolute;left:14px;top:52px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#12151a">${icon('left')}</button><div style="position:absolute;left:18px;right:14px;bottom:14px;"><b style="display:block;white-space:nowrap;font:700 24px/1.2 Sora,sans-serif;letter-spacing:-.03em">Editar negócio</b></div><button style="position:absolute;right:14px;top:52px;width:auto;display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#12151a;font:600 13.5px Sora,sans-serif">${icon('cam')}${img?'Trocar imagem':'Adicionar imagem'}</button></section>`;
+const editBiz=(o={})=>o.loading?page({title:'Editar negócio',body:loading()}):page({head:'',body:[
+ bizImg(o.noImg?'':'bodybuilding.jpg'),
+ text('<small>Tamanho recomendado: 1080 × 1080 px (1:1)</small>'),
+ group('',[row('WhatsApp do negócio',{icon:'chat'})]),'<div style="height:12px"></div>',
  flds(field('Nome *','Studio Norte'),textarea('Descrição','Treino de força e acompanhamento nutricional.'),field('Site','https://studionorte.exemplo',{ph:'https://'}),'<span class="lb">País do negócio</span>'),
  chips(['🇧🇷  Brasil','🇵🇹  Portugal','🇺🇸  Estados Unidos'],0),text('Você vende em BRL'),
  h2('Empresa'),flds(select('Nicho de mercado','Treinamento',{icon:'down'})),
  o.err?warn(o.err):''
-],foot:o.loading?'':btn(o.saving?'Salvando…':'Salvar',{dis:o.saving})});
+],foot:btn(o.saving?'Salvando…':'Salvar',{dis:o.saving})}).replace('class="app kv zz"','class="app kv zz mh"');
 /* Cabeçalho da seção Ofertas: título e as duas ações na mesma linha, acima da lista. */
 const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button style="display:flex;gap:6px;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--mute)">${icon('list')}Categorias</button><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
 /* ---------- Equipe ---------- */
@@ -540,6 +544,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Negócios e espa�
  S('novo-negocio-nicho','Nicho de mercado (escolha)',bs+':2723',()=>pick(newBiz(),'Nicho de mercado',['Treinamento','Nutrição','Saúde','Moda fitness','Suplementos'])),
  S('pais-negocio','País do negócio travado na empresa',B+'business_country_field.dart:23',()=>page({title:'Novo negócio',body:[flds(select('País do negócio','🇵🇹  Portugal',{icon:'lock'})),text('Você vende em EUR')],foot:btn('Criar negócio')})),
  S('editar-negocio','Editar negócio',bs+':682',()=>editBiz()),
+ S('editar-negocio-sem-imagem','Editar negócio: sem imagem',bs+':682',()=>editBiz({noImg:true})),
  S('editar-negocio-carregando','Editar negócio: carregando',bs+':789',()=>editBiz({loading:true})),
  S('editar-negocio-salvando','Editar negócio: salvando',bs+':915',()=>editBiz({saving:true})),
  S('editar-negocio-erro','Editar negócio: erro ao salvar',bs+':910',()=>editBiz({err:'Este site já tem cadastro no OnlyFit.'})),
