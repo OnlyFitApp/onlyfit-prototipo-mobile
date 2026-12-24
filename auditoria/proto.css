@@ -735,3 +735,6 @@ h1,h2,h3,p,ul{margin:0}
 .screen .nstat.nbox>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:7px 2px;margin:0;border:1px solid rgb(var(--w)/.07);border-radius:10px;background:rgb(var(--w)/.035);text-align:center}
 .screen .nstat.nbox b{font:700 15px/1.25 Sora,sans-serif;white-space:nowrap}
 .screen .nstat.nbox small{font-size:11px;line-height:1.3;color:var(--mute);white-space:nowrap}
+
+/* Amostra: botão de ação no escuro com o mesmo estilo do botão + (só onde tiver .vivo) */
+.screen .fo.vivo:not(.lt *){color:#04201b;border-color:transparent;background:linear-gradient(135deg,#35c9aa,#5f9fd4) border-box;box-shadow:0 8px 22px rgba(0,0,0,.34)}
