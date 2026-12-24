@@ -738,8 +738,6 @@ h1,h2,h3,p,ul{margin:0}
 .screen .cdh:has(>button){align-items:center}
 /* Lista com imagem no início: cada linha é um cartão separado, como em Desafios e Comunidades. */
 .zb:has(>.zr>em.zimg){display:flex;flex-direction:column;gap:10px;background:none;box-shadow:none;border-radius:0;overflow:visible}.zb>.zr:has(>em.zimg),.zb:has(>.zr>em.zimg)>.zr{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.zb:has(>.zr>em.zimg)>.zr:before{display:none}
-/* Ações sobre a imagem do topo: cada botão com área de toque inteira. */
-.hright>button{width:42px!important;height:42px!important;margin:0!important;display:grid!important;place-items:center;padding:0}.hright>button svg{width:21px;height:21px}
 /* Seletor deslizante de pagamento */
 .pseg{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:none;padding:4px;border-radius:999px;background:rgb(var(--w)/.08);touch-action:none;user-select:none;cursor:pointer}
 .pseg>i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .28s cubic-bezier(.3,.8,.3,1)}
@@ -762,3 +760,8 @@ h1,h2,h3,p,ul{margin:0}
 .plist b{display:block;font-size:14.5px}.plist small{color:var(--mute)}
 .plist p{padding:14px;font-size:14px;color:var(--mute)}
 .upick{flex:none}.upick .search{min-height:50px;padding-left:14px;padding-right:14px;gap:10px;border-radius:14px;display:flex;align-items:center}
+/* Botões sobre imagem: vidro escuro, igual nos dois temas. */
+.onimg,.hright>button{background:rgba(12,14,18,.34)!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+button.onimg{min-width:42px;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0}
+.hright>button{width:42px!important;height:42px!important;border-radius:50%;margin:0!important;display:grid!important;place-items:center;padding:0}
+.hright>button svg,button.onimg svg{width:21px;height:21px}
