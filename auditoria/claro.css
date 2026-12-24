@@ -1,7 +1,7 @@
 /* Modo claro: contraste (24/12/2026). Só vale no tema claro; o escuro não muda. */
 .lt .screen{--on:#06707c}
-.lt .screen .go:not(.sec2):not(.del),.lt .screen .fo,.lt .screen .fld .go:not(.sec2):not(.del),.lt .screen .empty .go:not(.sec2):not(.del),.lt .screen .nacts .ok{background:linear-gradient(90deg,#14705f,#2f6fa8);color:#fff;border-color:transparent}
-.lt .screen .go:not(.sec2):not(.del) svg,.lt .screen .nacts .ok svg{color:#fff}
+.lt .screen .go:not(.sec2):not(.del):not(.ndlk),.lt .screen .fo:not([aria-pressed=true]),.lt .screen .fld .go:not(.sec2):not(.del),.lt .screen .empty .go:not(.sec2):not(.del),.lt .screen .nacts .ok{background:linear-gradient(90deg,#14705f,#2f6fa8);color:#fff;border-color:transparent}
+.lt .screen .go:not(.sec2):not(.del):not(.ndlk) svg,.lt .screen .nacts .ok svg{color:#fff}
 .lt .screen .go .kspin{border-color:rgba(255,255,255,.4);border-top-color:#fff}
 .lt .screen .go.sec2{background:#fff;border-color:#8a9096}
 .lt .screen .go:disabled:not(.sec2):not(.del),.lt .screen .egf .go:disabled{opacity:1;background:#e6e7e7;color:#62686e;border-color:transparent}
@@ -20,3 +20,4 @@
 .lt .screen .ntop .av{background-color:rgb(var(--w)/.08)}
 .lt .screen .kspin{border-top-color:var(--on)}
 .lt .toast .zw{color:#4fb5b0}
+.lt .screen .fnone .fo{background:rgba(255,255,255,.12);color:#fff}
