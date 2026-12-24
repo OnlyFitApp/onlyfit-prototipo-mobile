@@ -94,16 +94,10 @@ body.solo{display:block;overflow:hidden}
     <div class="col p lt"><p>Claro</p><div class="phone"><div class="screen" id="lt"></div></div></div>
   </div>
 </main>
-<script src="icones.js"></script>
-<script src="kit.js"></script>
-<script src="areas/meufit.js"></script>
-<script src="areas/treino.js"></script>
-<script src="areas/feed.js"></script>
-<script src="areas/desafios.js"></script>
-<script src="areas/mercado.js"></script>
-<script src="areas/ofertas.js"></script>
-<script src="areas/negocios.js"></script>
-<script src="areas/conta.js"></script>
+<script>
+/* O navegador guardava arquivo antigo e a tela aparecia desatualizada: cada abertura busca os arquivos de novo. */
+{const v='?v='+Date.now();document.querySelectorAll('link[rel=stylesheet][href$=".css"]').forEach(l=>l.href+=v);for(const f of ['icones.js', 'kit.js', 'areas/meufit.js', 'areas/treino.js', 'areas/feed.js', 'areas/desafios.js', 'areas/mercado.js', 'areas/ofertas.js', 'areas/negocios.js', 'areas/conta.js'])document.write('<script src="'+f+v+'"><\/script>')}
+</script>
 <script>
 const all=OF.areas.flatMap(a=>a.groups.flatMap(g=>g.s.map(([id,t,app,f])=>({key:`${a.id}/${id}`,a,g:g.g,t,app,f}))));
 const $=id=>document.getElementById(id);
