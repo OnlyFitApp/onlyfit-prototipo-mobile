@@ -724,3 +724,8 @@ h1,h2,h3,p,ul{margin:0}
 .egico{width:34px;height:34px;margin-bottom:14px;color:var(--g1)}
 .vtools{display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:48px;gap:12px}.vtools>span{font-size:13px;color:var(--mute)}.vtools .fbt{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--ink2)}.vtools .fbt svg{width:22px;height:22px;stroke-width:1.8}.vtools .fbt.on{color:var(--on)}.vit .vkind{font-size:11px;line-height:1.4;color:var(--mute);margin-bottom:4px}.vit .name{overflow-wrap:anywhere}.vit .grid2{align-items:stretch}.vit .grid2>button .name{font-size:15px;line-height:1.45}.vit{padding-top:8px}.vit .h2:first-child{padding-top:0}
 .vmedia{position:relative;background-size:cover;background-position:center}.vback{position:absolute;top:54px;left:8px;width:44px;height:44px;display:grid;place-items:center;color:white;background:none;border:0;border-radius:0}.vback svg{width:25px;height:25px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.vmedia-caption{margin-top:auto;padding:72px 20px 40px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:white}.vmedia-caption p{margin:8px 0 0}
+
+/* Lista com imagem no início: a imagem encosta nas bordas do canto onde está (Daniel, 24/12/2026) */
+.row{padding:0 12px 0 0;align-items:center}.row .pic{width:104px;height:auto;min-height:104px;align-self:stretch;border-radius:0}.row .tx{padding:10px 0}
+.rr{padding:0 12px 0 0}.rr .pic{width:80px;height:auto;min-height:80px;align-self:stretch;border-radius:0}.rr>span{padding:10px 0}
+.zr:has(>em.zimg){padding-top:0;padding-bottom:0;padding-left:0;min-height:72px}.zr>em.zimg{width:72px;height:auto;min-height:72px;align-self:stretch;border-radius:0;flex:none}.zb{overflow:hidden}

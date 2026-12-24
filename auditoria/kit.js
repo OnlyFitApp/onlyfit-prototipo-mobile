@@ -33,7 +33,7 @@ const search=(ph='Buscar',{value='',filter=false}={})=>`<div style="padding:4px 
 
 /* ---------- Listas e cartões ---------- */
 /* Linha. o: {s: subtítulo, v: valor à direita, icon, av: iniciais, img, red, chevron:false, tag} */
-const row=(t,o={})=>`<button class="zr ${o.red?'red':''}" style="text-align:left">${o.img?`<em style="width:48px;height:48px;border-radius:12px;background:url(../img/${o.img}) center/cover;flex:none"></em>`:o.av?`<span class="av">${o.av}</span>`:o.icon?`<em>${ic(o.icon)}</em>`:''}<span style="flex:1;min-width:0"><b>${t}</b>${o.s?`<small>${o.s}</small>`:''}</span>${o.v?`<u>${o.v}</u>`:''}${o.tag?`<span class="zt">${o.tag}</span>`:''}${o.right!==undefined?o.right:o.chevron===false?'':I('right')}</button>`;
+const row=(t,o={})=>`<button class="zr ${o.red?'red':''}" style="text-align:left">${o.img?`<em class="zimg" style="background:url(../img/${o.img}) center/cover"></em>`:o.av?`<span class="av">${o.av}</span>`:o.icon?`<em>${ic(o.icon)}</em>`:''}<span style="flex:1;min-width:0"><b>${t}</b>${o.s?`<small>${o.s}</small>`:''}</span>${o.v?`<u>${o.v}</u>`:''}${o.tag?`<span class="zt">${o.tag}</span>`:''}${o.right!==undefined?o.right:o.chevron===false?'':I('right')}</button>`;
 const group=(title,rows,note='')=>`<section class="zg">${title?`<h2>${title}</h2>`:''}${note?`<p>${note}</p>`:''}<div class="zb">${arr(rows)}</div></section>`;
 const toggle=(t,on,s='')=>`<button class="zr" role="switch" aria-checked="${!!on}" style="text-align:left"><span style="flex:1"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><i class="ksw"></i></button>`;
 const check=(t,on)=>`<button class="tgl" role="checkbox" aria-checked="${!!on}"><i>${I('check')}</i><span>${t}</span></button>`;
