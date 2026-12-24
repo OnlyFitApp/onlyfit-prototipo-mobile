@@ -74,6 +74,13 @@ header b{color:#f2f3f4}
 .screen .ncapa div{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;color:#fff}
 .screen .ncapa b{display:block;font:600 24px Sora,sans-serif;line-height:1.25}
 .screen .ncapa span{font-size:13.5px;color:rgba(255,255,255,.85)}
+/* Uma tela só, no tamanho do aparelho: ?tema=escuro ou ?tema=claro */
+body.solo{display:block;overflow:hidden}
+.solo aside,.solo header,.solo .col>p,.solo .col{display:none}
+.solo main{padding:0}
+.solo.escuro .col:not(.lt),.solo.claro .col.lt{display:block}
+.solo .phone{width:100vw;height:100dvh;padding:0;border-radius:0;box-shadow:none}
+.solo .screen{border-radius:0}
 </style>
 <link rel="stylesheet" href="claro.css">
 </head>
@@ -115,6 +122,7 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 $('q').oninput=e=>nav(e.target.value.trim().toLowerCase());
 addEventListener('hashchange',show);
+const tema=new URLSearchParams(location.search).get('tema');if(tema)document.body.classList.add('solo',tema);
 nav('');show();
 </script>
 </body>
