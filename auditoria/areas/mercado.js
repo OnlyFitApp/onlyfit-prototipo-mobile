@@ -22,7 +22,6 @@ const img=(f,s='')=>`background:url(../img/${f}) center/cover;${s}`;
 const offer=([pic,name,by,price,extra=''])=>`<button><div class="pic" style="background-image:url(../img/${pic});background-size:cover"></div><span class="name">${name}</span><span class="by">${by}</span>${extra}<span class="price">${price}</span></button>`;
 const grid=list=>`<div class="mkt" style="margin-top:12px"><div class="grid2">${list.map(offer).join('')}</div></div>`;
 const PRODS=[['nutrition-editorial.jpg','Whey Baunilha 900 g','Studio Norte','R$ 149,90'],['training.webp','Kit de elásticos','Studio Norte','R$ 79,90'],['running.jpg','Plano de corrida 10 km','Rafael Moura','R$ 89,00'],['protocol-editorial.jpg','Protocolo de sono','Marina Duarte','R$ 59,00']];
-const sortLine=t=>`<div style="padding:4px 16px 0;text-align:right">${small(`Ordenar por · ${t}`)}</div>`;
 const more=(t='Ver mais')=>pad(btn(t,{sec:true}));
 const spin=t=>`<div class="empty"><span class="kspin" role="progressbar" aria-label="Carregando"></span>${t?`<div style="margin-top:14px">${t}</div>`:''}</div>`;
 const fail=(t,a='Tentar novamente')=>`<div class="empty"><b>${t}</b><button class="go sec2">${a}</button></div>`;
@@ -39,7 +38,11 @@ const opts=(list,sel=-1)=>`<div class="qops" role="radiogroup">${list.map((t,i)=
 const cartIc=iconBtn('cart','Ver carrinho');
 const mk=body=>page({title:'Mercado',back:false,nav:'merc',right:cartIc,body:[search('Buscar no Mercado',{filter:true}),body]});
 const best=(body,t='Mais vendidos')=>page({title:t,body});
-const sortSheet=()=>sheet(best([sortLine('Relevância'),grid(PRODS)],'Treinos'),{title:'Ordenar por',body:opts(['Relevância','Mais recentes','Mais vendidos','Menor preço','Maior preço'],0),buttons:[btn('Aplicar filtros'),gap(10),btn('Limpar',{sec:true,dis:true})]});
+/* Categoria do Mercado: mesmo topo da vitrine (busca com filtro) e a categoria escolhida na linha de tipos.
+   A ordem fica dentro da folha do filtro. */
+const TREINOS=[['running.jpg','Plano de corrida 10 km','Rafael Moura','R$ 89,00'],['training.webp','Força em casa','Studio Norte','R$ 79,90'],['bodybuilding.jpg','Hipertrofia em 8 semanas','Marina Duarte','R$ 149,90'],['triathlon.jpg','Primeiro triathlon','Rafael Moura','R$ 119,00']];
+const catPage=body=>page({head:`<div class="kbar" style="gap:0;padding-right:0"><button aria-label="Voltar">${I('left')}</button><div style="flex:1;min-width:0">${search('Buscar no Mercado',{filter:true})}</div></div>`,body:[OF.chipsLine(['Tudo','Treinos','Nutrição','Produtos'],1),body]});
+const sortSheet=()=>sheet(catPage(grid(TREINOS)),{title:'Ordenar por',body:opts(['Relevância','Mais recentes','Mais vendidos','Menor preço','Maior preço'],0),buttons:[btn('Aplicar filtros'),gap(10),btn('Limpar',{sec:true,dis:true})]});
 const biz=body=>page({title:'Negócio',body});
 const bizId=`<div style="display:flex;align-items:center;gap:13px;padding:8px 16px 0"><span class="av" style="border-radius:16px;width:64px;height:64px">SN</span><b style="flex:1;font:600 21px Sora,sans-serif">Studio Norte</b><span style="color:var(--on)" title="Negócio verificado" aria-label="Negócio verificado">${ic('badge')}</span></div>${text('Treino funcional, pilates e produtos para quem treina cedo.')}`;
 const physCat=body=>page({title:'Produtos',right:cartIc,body});
@@ -231,10 +234,10 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['mercado-erro','Mercado: erro','market/market_screen.dart:540',()=>mk(fail('Algo deu errado. Tente novamente.'))],
  ['mercado-ver-mais','Mercado: Ver mais','market/market_screen.dart:560',()=>mk([grid(PRODS),more()])],
  ['mais-vendidos','Mais vendidos','market/market_category_listing_screen.dart:18',()=>best([grid(PRODS),more()])],
- ['categoria','Categoria com ordenação','market/market_category_listing_screen.dart:18',()=>best([sortLine('Relevância'),grid(PRODS),more()],'Treinos')],
- ['categoria-carregando','Categoria carregando','market/market_category_listing_screen.dart:43',()=>best(skelGrid(),'Treinos')],
- ['categoria-erro','Categoria: erro','market/market_category_listing_screen.dart:46',()=>best(fail('Algo deu errado. Tente novamente.'),'Treinos')],
- ['categoria-vazia','Categoria sem produto','market/market_category_listing_screen.dart:70',()=>best([sortLine('Relevância'),empty('Nenhum produto encontrado')],'Treinos')],
+ ['categoria','Categoria: busca e filtro','market/market_category_listing_screen.dart:18',()=>catPage([grid(TREINOS),more()])],
+ ['categoria-carregando','Categoria carregando','market/market_category_listing_screen.dart:43',()=>catPage(skelGrid())],
+ ['categoria-erro','Categoria: erro','market/market_category_listing_screen.dart:46',()=>catPage(fail('Algo deu errado. Tente novamente.'))],
+ ['categoria-vazia','Categoria sem produto','market/market_category_listing_screen.dart:70',()=>catPage(empty('Nenhum produto encontrado'))],
  ['ordenar','Folha Ordenar por','market/market_sort_sheet.dart:78',sortSheet],
  ['destaques','Produtos em destaque','market/promoted_products_screen.dart:12',()=>page({title:'Produtos em destaque',body:grid(PRODS.map(p=>[...p,'<span class="mbd"><em>Patrocinado</em></span>']))})],
  ['destaques-carregando','Destaques carregando','market/promoted_products_screen.dart:25',()=>page({title:'Produtos em destaque',body:skelGrid()})],
