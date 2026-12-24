@@ -53,8 +53,8 @@ const editBiz=(o={})=>page({title:'Editar negócio',body:o.loading?loading():[
 ],foot:o.loading?'':btn(o.saving?'Salvando…':'Salvar',{dis:o.saving})});
 /* Cabeçalho da seção Ofertas: título e as duas ações na mesma linha, acima da lista. */
 const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button style="display:flex;gap:6px;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--mute)">${icon('list')}Categorias</button><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
-const space=({top='',team=''}={})=>page({title:'Studio Norte',right:iconBtn('pen','Editar negócio')+iconBtn('more','Opções do negócio'),body:[
- `<div class="nwho"><span class="av">SN</span><b>Studio Norte</b><span class="nmute">Profissional independente</span></div>`,
+const space=({top='',team=''}={})=>page({title:'',right:iconBtn('pen','Editar negócio')+iconBtn('more','Opções do negócio'),body:[
+ `<div class="ncapa"><div><b>Studio Norte</b><span>Profissional independente</span></div></div>`,
  top,
  group('Seu Clube',[pad(text('Conteúdo exclusivo e comunidade para quem assina todo mês.'),btn('Criar Clube',{icon:'crown'})),OF.gap(14)]),
  group('Gestão',[['Clientes','users'],['Agenda','cal'],['Formulário de acompanhamento','file'],['Financeiro','card'],['Cupons da oferta','ticket'],['Integrações','plug'],['Ferramentas do Business','gem'],['Biblioteca de treinos','dumb'],['Biblioteca de protocolos','list']].map(([t,i])=>row(t,{icon:i}))),
