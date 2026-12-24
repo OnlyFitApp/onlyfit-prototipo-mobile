@@ -68,14 +68,15 @@ const history=body=>page({title:'Histórico da equipe',body});
 const banner=()=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;background:var(--g1);color:var(--on);font-weight:700;font-size:14px"><span style="flex:1">@marinaduarte · você é Rafael Moura</span><button style="min-height:36px;padding:0 12px;font-weight:700">Sair</button></div>`;
 
 /* ---------- Área profissional ---------- */
-const chart=()=>`<div style="padding:0 6px"><b style="font:600 28px Sora,sans-serif">R$ 8.420,00</b><div style="color:var(--mute);font-size:13px">+12,4% · +3 · Período anterior</div><svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Gráfico de receita"><polyline points="0,90 45,80 90,84 135,58 180,64 225,38 300,22" fill="none" stroke="var(--g1)" stroke-width="3"/><polyline points="0,96 45,90 90,74 135,78 180,66 225,60 300,48" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4"/></svg><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:12px"><span>24/11</span><span>23/12 · R$ 8.420,00</span></div></div>`;
+/* Cartão com o número principal da tela. */
+const hero=(label,value,sub,extra='')=>`<div class="nhero"><div class="cbx"><span class="nmute">${label}</span><b class="nbig">${value}</b><span class="nmute">${sub}</span>${extra}</div></div>`;
+const chart=()=>`<svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Gráfico de receita"><polyline points="0,90 45,80 90,84 135,58 180,64 225,38 300,22" fill="none" stroke="var(--g1)" stroke-width="3"/><polyline points="0,96 45,90 90,74 135,78 180,66 225,60 300,48" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4"/></svg><div class="nmute" style="display:flex;justify-content:space-between;font-size:12px"><span>24/11</span><span>23/12</span></div>`;
 const overview=(o={})=>page({title:'Studio Norte',right:iconBtn('user','Perfil'),body:[
  h2('Visão geral'),
  chips(['Últimos 7 dias','Últimos 30 dias'],1),
  o.loading?loading():o.err?retry():[
-  text('24/11 – 23/12'),
+  o.noFin?[warn('Receita indisponível para este período.'),retry(),OF.gap(14)]:hero('Receita bruta','R$ 8.420,00','+12,4% · +3 · Período anterior',chart()),
   stat([['42','Clientes ativos'],['7','Leads'],['31','Assinaturas ativas']]),
-  o.noFin?[warn('Receita indisponível para este período.'),retry()]:[h2('Receita bruta'),card(chart())],
   group('Alertas',[row('Ana Beltrão',{s:'Formulário aguardando resposta',av:'AB'}),row('Primeiros contatos pendentes',{v:'3',icon:'alert'})]),
   group('Agenda de hoje',[row('Revisar treino de Caio Prado',{s:'09:00',icon:'clock'}),row('Agenda',{icon:'cal'})])
  ]]});
@@ -96,14 +97,14 @@ const importPrev=(o={})=>page({title:'Conferência',body:[
  o.done?text('Importados 2 · Duplicados 1',{mute:false}):text('Prontos 2'),
  group('',[row('Bianca Torres',{s:'bianca.torres@exemplo.com',v:o.done?'Importados':'Prontos',av:'BT',chevron:false}),row('Diego Ramos',{s:'diego.ramos@exemplo.com',v:o.done?'Importados':'Prontos',av:'DR',chevron:false}),row('Elisa Nunes',{s:'elisa@exemplo.com<br>Já existe um contato com este e-mail.',av:'EN',chevron:false}),o.done?'':row('Fábio',{s:'Corrigir contato',av:'F'})])
 ],foot:btn(o.done?'Confirmar':'Importar planilha',{dis:o.loading||o.fail})});
-const detail=(o={})=>page({title:'Bianca Torres',right:iconBtn('arch','Arquivar'),body:[
- text('bianca.torres@exemplo.com<br>Instagram'),
- o.loading?loading():o.err?retry():[
-  group('Próximo contato',[row('28/12/2026 · 10:00',{s:'Proposta enviada · Prioridade alta',icon:'cal',chevron:false})]),
+const detail=(o={})=>page({title:o.loading||o.err?'Bianca Torres':'',right:iconBtn('arch','Arquivar'),body:[
+ o.loading||o.err?[text('bianca.torres@exemplo.com<br>Instagram'),o.loading?loading():retry()]:[
+  `<div class="nwho"><span class="av">BT</span><b>Bianca Torres</b><span class="nmute">Proposta enviada · Prioridade alta</span></div>`,
+  group('Próximo contato',[row('28/12/2026 · 10:00',{icon:'cal',chevron:false})]),
   pad(btn('Atualizar contato')),
   o.converted?group('',[row('Contato vinculado ao cliente',{icon:'check',chevron:false}),row('Nova negociação',{icon:'plus'})]):o.buy?group('',[row('Confirmar conversão',{s:'Compra confirmada',icon:'check'})]):'',
-  group('',[row('Compartilhar oferta',{icon:'share'})]),
-  group('',[row('Histórico comercial',{icon:'hist',right:icon(o.open?'up':'down')}),o.open?row('Proposta enviada',{s:'20/12/2026 · 14:30',chevron:false})+row('Contato feito',{s:'18/12/2026 · 09:10',chevron:false})+row('Novo contato',{s:'15/12/2026 · 11:00',chevron:false}):''])
+  group('',[row('bianca.torres@exemplo.com',{s:'E-mail',chevron:false}),row('Instagram',{s:'Origem',chevron:false})]),
+  group('',[row('Compartilhar oferta',{icon:'share'}),row('Histórico comercial',{icon:'hist',right:icon(o.open?'up':'down')}),o.open?row('Proposta enviada',{s:'20/12/2026 · 14:30',chevron:false})+row('Contato feito',{s:'18/12/2026 · 09:10',chevron:false})+row('Novo contato',{s:'15/12/2026 · 11:00',chevron:false}):''])
  ]]});
 const followForm=(o={})=>sheet(detail(),{title:'Atualizar contato',body:[
  flds(select('Etapa',o.proposal?'Proposta enviada':'Contato feito',{icon:'down'})),
@@ -219,8 +220,14 @@ const seg=(label,sel,opts=['Sem acesso','Ver','Editar'])=>h2(label)+chips(opts,s
 const grid=(edit,o={})=>sheet(deliveryTeam(),{title:edit?'Rafael Moura':'Convidar para atender',body:[edit?'':flds(field('Usuário convidado','',{ph:'@usuario'})),seg('Treino',2),seg('Dieta',0),seg('Protocolo',1),seg('Saúde',1,['Sem acesso','Ver']),o.err?warn('Saúde só pode ser vista.'):''],buttons:edit?[btn('Salvar'),btn('Remover do time',{del:true})]:btn('Convidar para atender')});
 
 /* ---------- Vendas e pedidos ---------- */
-const filters=o=>[search('Buscar pedido, comprador ou produto',{value:o.q||''}),flds(select('Oferta','Todas as ofertas',{icon:'down'}),`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${select('Tipo de oferta','Todas',{icon:'down'})}${select('Situação','Todas',{icon:'down'})}</div>`),o.period?group('',[row('01/12/2026 – 23/12/2026',{icon:'cal',right:icon('x')})]):group('',[row('Período',{icon:'cal'})])];
-const sales=(o={})=>page({title:'Vendas',body:[filters(o),o.loading?loading():o.err?[text('Não foi possível carregar os dados.',{center:true}),retry()]:o.none?empty('Nenhum pedido encontrado.'):[group('',[row('Líquido · BRL',{s:'Créditos R$ 3.210,00 · Débitos R$ 189,00',v:'R$ 3.021,00',chevron:false})]),group('Pedidos',[row('Consultoria de força',{s:'Caio Prado · Confirmado · R$ 189,00'}),row('Kit elásticos',{s:'Ana Beltrão · Pendente · R$ 79,90'}),row('Plano de 8 semanas',{s:'Diego Ramos · Estornado · R$ 120,00'})]),o.more?retry('Carregar mais'):'']]});
+const situacoes=['Todas','Pendente','Confirmado','Falhou','Cancelado','Estornado'];
+const periodRow=on=>on?group('',[row('01/12/2026 – 23/12/2026',{icon:'cal',right:icon('x')})]):group('',[row('Período',{icon:'cal'})]);
+/* Busca e situação em um toque. Oferta, tipo e período ficam no botão de filtro da barra. */
+const filterBtn=on=>`<button class="fbt" aria-label="Filtrar" style="position:relative">${icon('filter')}${on?'<u>1</u>':''}</button>`;
+const filters=o=>[search('Buscar pedido, comprador ou produto',{value:o.q||''}),chips(situacoes,o.status||0).replace('class="filw"','class="filw one"'),o.period?periodRow(true):''];
+const orderList=[['Consultoria de força','Caio Prado','Confirmado','R$ 189,00'],['Kit elásticos','Ana Beltrão','Pendente','R$ 79,90'],['Plano de 8 semanas','Diego Ramos','Estornado','R$ 120,00']];
+const sales=(o={})=>page({title:'Vendas',right:filterBtn(o.period),body:[filters(o),o.loading?loading():o.err?[text('Não foi possível carregar os dados.',{center:true}),retry()]:o.none?empty('Nenhum pedido encontrado.'):[hero('Líquido · BRL','R$ 3.021,00','Créditos R$ 3.210,00 · Débitos R$ 189,00'),group('Pedidos',orderList.filter(p=>!o.status||p[2]===situacoes[o.status]).map(([t,c,st,v])=>row(t,{s:`${c} · ${st}`,v}))),o.more?retry('Carregar mais'):'']]});
+const salesFilters=(o={})=>sheet(sales(),{title:'Filtros',body:[flds(select('Oferta','Todas as ofertas',{icon:'down'}),select('Tipo de oferta','Todas',{icon:'down'})),periodRow(o.period)]});
 const delivery=(o={})=>sheet(sales(),{title:'Detalhes do pedido',body:o.loading?loading():o.err?text('Não foi possível carregar os dados.'):[
  h2(o.phys?'Kit elásticos':'Consultoria de força'),
  group('',[row('Pagamento',{v:'Confirmado',s:o.test?'Compra de teste':'',chevron:false}),row('Acesso',{v:o.inactive?'Inativo':'Ativo',chevron:false})]),
@@ -719,10 +726,11 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
 ]},
 {g:'Vendas e pedidos',s:[
  S('vendas','Vendas',sl+':51',()=>sales({more:true})),
+ S('vendas-filtros','Vendas: filtros',sl+':132',()=>salesFilters()),
  S('vendas-periodo','Vendas: período aplicado',sl+':183',()=>sales({period:true,q:'Caio'})),
- S('vendas-escolher-periodo','Vendas: escolher período',sl+':89',()=>sheet(sales(),{title:'Período',body:flds(select('Data de início','01/12/2026',{icon:'cal'}),select('Fim','23/12/2026',{icon:'cal'})),buttons:btn('Salvar')})),
- S('vendas-filtro-oferta','Vendas: filtro de oferta',sl+':132',()=>pick(sales(),'Oferta',['Todas as ofertas','Consultoria de força','Kit elásticos','Plano de 8 semanas'])),
- S('vendas-filtro-situacao','Vendas: filtro de situação',sl+':168',()=>pick(sales(),'Situação',['Todas','Pendente','Confirmado','Falhou','Cancelado','Estornado'])),
+ S('vendas-escolher-periodo','Vendas: escolher período',sl+':89',()=>sheet(salesFilters(),{title:'Período',body:flds(select('Data de início','01/12/2026',{icon:'cal'}),select('Fim','23/12/2026',{icon:'cal'})),buttons:btn('Salvar')})),
+ S('vendas-filtro-oferta','Vendas: filtro de oferta',sl+':132',()=>pick(salesFilters(),'Oferta',['Todas as ofertas','Consultoria de força','Kit elásticos','Plano de 8 semanas'])),
+ S('vendas-filtro-situacao','Vendas: situação escolhida',sl+':168',()=>sales({status:1})),
  S('vendas-vazio','Vendas: nenhum pedido',sl+':346',()=>sales({none:true})),
  S('vendas-carregando','Vendas: carregando',sl+':329',()=>sales({loading:true})),
  S('vendas-erro','Vendas: erro',sl+':333',()=>sales({err:true})),
