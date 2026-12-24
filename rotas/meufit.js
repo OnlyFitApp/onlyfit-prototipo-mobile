@@ -72,7 +72,7 @@ T('dieta-buscar-falha',{'Tentar novamente':'dieta-buscar'});
 T('dieta-quantidade',{'Adicionar alimento':'dieta-refeicao-editar'});
 
 /* ---------- Protocolos: dia e execução ---------- */
-T('prot-destaques',{'21':'prot-insights','22':'prot-registrar-composto','24':'prot-registrar-mesmo-assim','26':'prot-pomodoro','Desempenho':'prot-insights','Biblioteca':'prot-biblioteca','Meditação':'prot-execucao','Água':'prot-volume','Diário de humor':'prot-escala','Editar':'prot-destaques-escolher'});
+T('prot-destaques',{'21':'prot-insights','22':'prot-registrar-composto','24':'prot-registrar-mesmo-assim','26':'prot-pomodoro','Desempenho':'prot-insights','Meditação':'prot-execucao','Água':'prot-volume','Diário de humor':'prot-escala','Editar':'prot-destaques-escolher'});
 T('prot-destaques',{'Editar':'prot-destaques-escolher','Meditação':'prot-ocorrencia','Água':'prot-volume'});
 T('prot-destaques-escolher',{'Meditação':'','Água':'','Diário de humor':'prot-escala','OK':'prot-destaques'});
 T('prot-menu-mais',{'Duplicar':'prot-biblioteca','Excluir':'prot-excluir-definitivo'});
@@ -93,7 +93,7 @@ T('prot-cronometro',{'Iniciar':'prot-cronometro-andamento'});
 T('prot-cronometro-andamento',{'Pausar':'prot-cronometro','Registrar tempo':'prot-destaques','Descartar':'prot-cronometro-descartar'});
 T('prot-cronometro-descartar',{'Descartar':'prot-destaques'});
 T('prot-volume',{'200 mL':'','300 mL':'','500 mL':''});
-T('prot-insights',{'Resumo semanal':'prot-semanal','Meditação':'prot-sono'});
+T('prot-insights',{'Hoje':'prot-destaques','Resumo semanal':'prot-semanal','Meditação':'prot-sono'});
 T('prot-semanal',{'Prévia de compartilhamento':'prot-semanal-previa'});
 T('prot-semanal-previa',{'Copiar resumo':'<'});
 
@@ -219,4 +219,4 @@ T('watch-saude-indisponivel',{'Entendi':'watch-metricas'});
 T('watch-acesso',{'Voltar':'watch-hoje'});
 })();
 
-ROTA('@pro',{'desempenho':'meufit/prot-insights','biblioteca':'meufit/prot-biblioteca','editar':'meufit/prot-destaques-escolher','adicionar hábito':'meufit/montar-inicio','explorar modelos':'meufit/prot-biblioteca','criar com ia':'@ia'});
+ROTA('@pro',{'desempenho':'meufit/prot-insights','editar':'meufit/prot-destaques-escolher','adicionar hábito':'meufit/montar-inicio','explorar modelos':'meufit/prot-biblioteca','criar com ia':'@ia'});

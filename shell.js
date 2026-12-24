@@ -1,6 +1,6 @@
 /* App único: o app.html (telas principais) e as telas aprovadas (auditoria/) ligados pelos toques. */
 const $=id=>document.getElementById(id),fa=$('fa'),ft=$('ft');
-const PENDENTE={};                                  // áreas que o Daniel ainda não aprovou (ex.: {feed:1})
+const PENDENTE={protocolos:1};                                  // áreas que o Daniel ainda não aprovou (ex.: {feed:1})
 const PEND_APP={};                                  // áreas do app.html ligadas a elas
 const TELAS=new Map();
 for(const a of OF.areas)for(const g of a.groups)for(const [id,t] of g.s)TELAS.set(`${a.id}/${id}`,{a,g,t});

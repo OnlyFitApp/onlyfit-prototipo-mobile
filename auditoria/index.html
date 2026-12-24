@@ -96,12 +96,12 @@ body.solo{display:block;overflow:hidden}
 </main>
 <script>
 /* O navegador guardava arquivo antigo e a tela aparecia desatualizada: cada abertura busca os arquivos de novo. */
-{const v='?v='+Date.now();document.querySelectorAll('link[rel=stylesheet][href$=".css"]').forEach(l=>l.href+=v);for(const f of ['icones.js', 'kit.js', 'areas/meufit.js', 'areas/treino.js', 'areas/feed.js', 'areas/desafios.js', 'areas/mercado.js', 'areas/ofertas.js', 'areas/negocios.js', 'areas/conta.js'])document.write('<script src="'+f+v+'"><\/script>')}
+{const v='?v='+Date.now();document.querySelectorAll('link[rel=stylesheet][href$=".css"]').forEach(l=>l.href+=v);for(const f of ['icones.js', 'kit.js', 'areas/meufit.js', 'areas/protocolos.js', 'areas/treino.js', 'areas/feed.js', 'areas/desafios.js', 'areas/mercado.js', 'areas/ofertas.js', 'areas/negocios.js', 'areas/conta.js'])document.write('<script src="'+f+v+'"><\/script>')}
 </script>
 <script>
 /* O visor lista só o que ainda espera aprovação; tela aprovada abre no app único. A tela solta (?tema=) serve ao app. */
 if(!new URLSearchParams(location.search).has('tema')){
-  const pend=[],de=decodeURIComponent(location.hash.slice(1));
+  const pend=['protocolos'],de=decodeURIComponent(location.hash.slice(1));
   if(de.includes('/')&&!pend.includes(de.split('/')[0]))location.replace('../#'+de);
   OF.areas.splice(0,OF.areas.length,...OF.areas.filter(a=>pend.includes(a.id)));
   if(!pend.length&&!de.includes('/'))location.replace('../'); // nada esperando aprovação
