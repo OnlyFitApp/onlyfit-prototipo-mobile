@@ -35,27 +35,27 @@ const seg=(list,sel)=>`<div class="filw" role="group" style="flex-wrap:wrap">${l
 const opts=(list,sel=-1)=>`<div class="qops" role="radiogroup">${list.map((t,i)=>`<button role="radio" aria-checked="${i===sel}" style="text-align:left"><span><b>${t}</b></span><i></i></button>`).join('')}</div>`;
 
 /* ================= Mercado: vitrine ================= */
-const cartIc=iconBtn('cart','Ver carrinho');
+/* Carrinho em forma de cesta, simétrico: o desenho antigo parecia torto. */
+const basket='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h17l-1.4 9.2a2 2 0 0 1-2 1.8H6.9a2 2 0 0 1-2-1.8z"/><path d="M8 9.5 10 4M16 9.5 14 4M9.5 13.5v3M14.5 13.5v3"/></svg>';
+const cartIc=`<button aria-label="Ver carrinho" style="width:44px;height:44px;flex:none;display:grid;place-items:center">${basket}</button>`;
+/* Sobre o banner: círculo claro, legível em qualquer campanha. */
+const cartHero=`<button aria-label="Ver carrinho" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.92);color:#12151a;box-shadow:0 4px 14px rgba(0,0,0,.18);text-shadow:none">${basket.replace('<svg ','<svg style="filter:none" ')}</button>`;
 /* Mercado numa tela só, como a loja do TikTok: busca e carrinho no topo, categorias em linha,
    grade com rolagem contínua (sem "Ver mais" e sem seta de voltar). Ordem, preço e avaliação ficam no filtro. */
-const CATS=['Tudo','Treinos','Nutrição','Consultoria','Clubes','Desafios','Produtos'];
+const CATS=['Tudo','Treinos','Nutrição','Produtos'];
 const sold=(n,q)=>`<span class="by">★ ${n} · ${q} vendidos</span>`;
 const ALL=[['running.jpg','Plano de corrida 10 km','Rafael Moura','R$ 89,00',sold('4,8','320')],['nutrition-editorial.jpg','Whey Baunilha 900 g','Studio Norte','R$ 149,90',sold('4,7','1,2 mil')],['bodybuilding.jpg','Hipertrofia em 8 semanas','Marina Duarte','R$ 149,90',sold('4,9','540')],['training.webp','Kit de elásticos','Studio Norte','R$ 79,90',sold('4,6','210')],['protocol-editorial.jpg','Protocolo de sono','Marina Duarte','R$ 59,00',sold('4,5','98')],['triathlon.jpg','Primeiro triathlon','Rafael Moura','R$ 119,00',sold('4,8','76')]];
 const TREINOS=[ALL[0],ALL[2],ALL[5],['training.webp','Força em casa','Studio Norte','R$ 79,90',sold('4,7','410')]];
-/* Compras: atalho com quantidade ao lado do carrinho, sobre o banner e na barra que fica no topo ao rolar. */
-const buysBtn=`<button aria-label="Minhas compras, 5 ativas" style="width:auto;height:36px;white-space:nowrap;margin-left:8px;flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;font:600 13px Sora,sans-serif;background:rgb(127 127 127/.24)">${ic('bag')}Compras <b style="min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-size:11px;background:#3fd0b2;color:#04201b">5</b></button>`;
-/* Na barra com a busca, o mesmo atalho fica só com o ícone e a quantidade, para a busca ter espaço. */
-const buysIc=`<button aria-label="Minhas compras, 5 ativas" style="position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center">${ic('bag')}<b style="position:absolute;top:3px;right:2px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;font:700 10px Sora,sans-serif;background:#3fd0b2;color:#04201b">5</b></button>`;
-const topo=(q='')=>`<div class="kbar" style="gap:0;padding-left:0"><div style="flex:1;min-width:0">${search('Buscar no Mercado',{value:q,filter:true}).replace('padding:4px 16px 8px','padding:4px 0 8px 16px')}</div>${buysIc}${cartIc}</div>`;
+const topo=(q='')=>`<div class="kbar" style="gap:0;padding-left:0"><div style="flex:1;min-width:0">${search('Buscar no Mercado',{value:q,filter:true}).replace('padding:4px 16px 8px','padding:4px 0 8px 16px')}</div>${cartIc}</div>`;
 const tabsM=cat=>`<div class="mcat">${CATS.map((t,n)=>`<button aria-pressed="${n===cat}">${t}</button>`).join('')}</div>`;
-const mk=(body,{cat=0,q=''}={})=>page({head:topo(q),nav:'merc',body:[tabsM(cat),gap(12),body]});
+const comprasCard=`<button class="mcc"><span class="mct">${['bodybuilding.jpg','training.webp','running.jpg'].map(i=>`<i class="pic" style="background-image:url(../img/${i})"></i>`).join('')}</span><span class="mcn"><b>Minhas compras</b><small>5 ativas</small></span>${I('right')}</button>`;
+const mk=(body,{cat=0,q='',card=true}={})=>page({head:topo(q),nav:'merc',body:[card?comprasCard:'',tabsM(cat),gap(12),body]});
 /* Banner de anúncio ligado: mesmo banner do app, de ponta a ponta, sem mudança. */
 const adHero=right=>`<section class="hro" aria-label="Campanhas"><div class="bans"><div class="pic" role="img" aria-label="Pace It, gel energético sabor tropical" style="background-image:url(../img/campanha-tropical.webp)"></div></div><header><b>Mercado</b><span style="display:flex;align-items:center;gap:2px">${right}</span></header><div class="dots"><button class="on" aria-label="Campanha 1 de 2"><i></i></button><button aria-label="Campanha 2 de 2"><i></i></button></div></section>`;
-const comprasCard=`<button class="mcc"><span class="mct">${['bodybuilding.jpg','training.webp','running.jpg'].map(i=>`<i class="pic" style="background-image:url(../img/${i})"></i>`).join('')}</span><span class="mcn"><b>Minhas compras</b><small>5 ativas</small></span>${I('right')}</button>`;
-const mkBanner=(right,extra='')=>page({head:'',nav:'merc',body:[adHero(right),search('Buscar no Mercado',{filter:true}),extra,tabsM(0),gap(12),grid(ALL)]}).replace('class="app kv zz"','class="app kv zz mh"');
+const mkBanner=()=>page({head:'',nav:'merc',body:[adHero(cartHero),`<div style="padding-top:14px">${search('Buscar no Mercado',{filter:true})}</div>`,comprasCard,gap(6),tabsM(0),gap(14),grid(ALL)]}).replace('class="app kv zz"','class="app kv zz mh"');
 const moreDots=`<div role="status" aria-label="Carregando mais" style="display:flex;justify-content:center;gap:6px;padding:2px 0 24px">${'<i style="width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.35"></i>'.repeat(3)}</div>`;
 const fGroup=(t,list,sel=0)=>`<div><b style="display:block;margin:14px 0 8px;font-size:14px">${t}</b>${OF.chips(list,sel).replace('style="padding:0 16px"','style="padding:0;flex-wrap:wrap"')}</div>`;
-const sortSheet=()=>sheet(mk(grid(ALL)),{title:'Filtros',body:[fGroup('Ordenar por',['Relevância','Mais vendidos','Mais recentes','Menor preço','Maior preço']),fGroup('Preço',['Todos','Até R$ 50','R$ 50 a 100','Acima de R$ 100']),fGroup('Avaliação',['Todas','4 ou mais','4,5 ou mais'])],buttons:[btn('Ver resultados'),gap(10),btn('Limpar',{sec:true,dis:true})]});
+const sortSheet=()=>sheet(mk(grid(ALL)),{title:'Filtros',body:[fGroup('Tipo',['Todos','Consultoria','Clube','Desafio']),fGroup('Ordenar por',['Relevância','Mais vendidos','Mais recentes','Menor preço','Maior preço']),fGroup('Preço',['Todos','Até R$ 50','R$ 50 a 100','Acima de R$ 100']),fGroup('Avaliação',['Todas','4 ou mais','4,5 ou mais'])],buttons:[btn('Ver resultados'),gap(10),btn('Limpar',{sec:true,dis:true})]});
 const filtrado=(n,t)=>`<div class="count"><span>${t} · ${n} ofertas</span><button>Limpar</button></div>`;
 const biz=body=>page({title:'Negócio',body});
 const bizId=`<div style="display:flex;align-items:center;gap:13px;padding:8px 16px 0"><span class="av" style="border-radius:16px;width:64px;height:64px">SN</span><b style="flex:1;font:600 21px Sora,sans-serif">Studio Norte</b><span style="color:var(--on)" title="Negócio verificado" aria-label="Negócio verificado">${ic('badge')}</span></div>${text('Treino funcional, pilates e produtos para quem treina cedo.')}`;
@@ -244,12 +244,11 @@ const home=page({title:'Feed',back:false,nav:'home',body:media('crossfit_female.
 
 OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
 {g:'Mercado: vitrine',s:[
- ['mercado-banner','Mercado com banner: Compras no topo','market/market_screen.dart:530',()=>mkBanner(buysBtn+cartIc)],
- ['mercado-banner-cartao','Mercado com banner: cartão Minhas compras (alternativa)','market/market_screen.dart:530',()=>mkBanner(cartIc,comprasCard)],
+ ['mercado-banner','Mercado com banner','market/market_screen.dart:530',()=>mkBanner()],
  ['mercado-carregando','Mercado carregando','market/market_screen.dart:530',()=>mk(skelGrid())],
  ['mercado-erro','Mercado: erro','market/market_screen.dart:540',()=>mk(fail('Algo deu errado. Tente novamente.'))],
- ['mercado-ver-mais','Mercado: rolagem contínua','market/market_screen.dart:560',()=>mk([grid(ALL),moreDots])],
- ['mais-vendidos','Mercado: resultado com filtro','market/market_category_listing_screen.dart:18',()=>mk([filtrado(6,'Mais vendidos'),grid(ALL)])],
+ ['mercado-ver-mais','Mercado: rolagem contínua','market/market_screen.dart:560',()=>mk([grid(ALL),moreDots],{card:false})],
+ ['mais-vendidos','Mercado: resultado com filtro','market/market_category_listing_screen.dart:18',()=>mk([filtrado(6,'Mais vendidos'),grid(ALL)],{card:false})],
  ['categoria','Mercado: categoria escolhida','market/market_category_listing_screen.dart:18',()=>mk([grid(TREINOS),moreDots],{cat:1})],
  ['categoria-carregando','Categoria carregando','market/market_category_listing_screen.dart:43',()=>mk(skelGrid(),{cat:1})],
  ['categoria-erro','Categoria: erro','market/market_category_listing_screen.dart:46',()=>mk(fail('Algo deu errado. Tente novamente.'),{cat:1})],
