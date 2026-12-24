@@ -101,9 +101,10 @@ body.solo{display:block;overflow:hidden}
 <script>
 /* O visor lista só o que ainda espera aprovação; tela aprovada abre no app único. A tela solta (?tema=) serve ao app. */
 if(!new URLSearchParams(location.search).has('tema')){
-  const pend=['treino','feed','conta'],de=decodeURIComponent(location.hash.slice(1));
+  const pend=[],de=decodeURIComponent(location.hash.slice(1));
   if(de.includes('/')&&!pend.includes(de.split('/')[0]))location.replace('../#'+de);
   OF.areas.splice(0,OF.areas.length,...OF.areas.filter(a=>pend.includes(a.id)));
+  if(!pend.length&&!de.includes('/'))location.replace('../'); // nada esperando aprovação
 }
 const all=OF.areas.flatMap(a=>a.groups.flatMap(g=>g.s.map(([id,t,app,f])=>({key:`${a.id}/${id}`,a,g:g.g,t,app,f}))));
 const $=id=>document.getElementById(id);

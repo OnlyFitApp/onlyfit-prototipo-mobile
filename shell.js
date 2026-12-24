@@ -1,7 +1,7 @@
 /* App único: o app.html (telas principais) e as telas aprovadas (auditoria/) ligados pelos toques. */
 const $=id=>document.getElementById(id),fa=$('fa'),ft=$('ft');
-const PENDENTE={treino:1,feed:1,conta:1};           // áreas que o Daniel ainda não aprovou
-const PEND_APP={tre:1,cfg:1,perf:1,emp:1};          // áreas do app.html ligadas a elas
+const PENDENTE={};                                  // áreas que o Daniel ainda não aprovou (ex.: {feed:1})
+const PEND_APP={};                                  // áreas do app.html ligadas a elas
 const TELAS=new Map();
 for(const a of OF.areas)for(const g of a.groups)for(const [id,t] of g.s)TELAS.set(`${a.id}/${id}`,{a,g,t});
 const norm=t=>(t||'').replace(/\s+/g,' ').trim().toLowerCase();
@@ -66,7 +66,7 @@ const linha=(d,t,na)=>`<a href="#${d}" data-d="${d}">${t}${na?'<span class="na">
 function indice(q=''){
   q=norm(q);
   const bloco=(titulo,na,grupos)=>{let n=0;const h=grupos.map(([g,l])=>{const v=l.filter(([,t])=>!q||norm(`${titulo} ${g} ${t}`).includes(q));n+=v.length;return v.length?`${g?`<h2>${g}</h2>`:''}${v.map(([d,t,p])=>linha(d,t,p)).join('')}`:''}).join('');return n?`<details${q?' open':''}><summary>${titulo} (${n})${na?'<span class="na">não aprovado</span>':''}</summary>${h}</details>`:''};
-  const app=Object.entries(APP().JS).map(([k,l])=>[APP().names[k],l.map((j,n)=>[`@${k}:${j[0]}`,j[0],PEND_APP[k]||(k==='my'&&j[1].view==='feed')])]);
+  const app=Object.entries(APP().JS).map(([k,l])=>[APP().names[k],l.map((j,n)=>[`@${k}:${j[0]}`,j[0],PEND_APP[k]])]);
   $('list').innerHTML=bloco('Telas principais do app',0,app)+OF.areas.map(a=>bloco(a.title,PENDENTE[a.id],a.groups.map(g=>[g.g,g.s.map(([id,t])=>[`${a.id}/${id}`,t])]))).join('');
   const av=AVULSAS.filter(([,t])=>!q||norm('páginas web '+t).includes(q));
   if(av.length)$('list').innerHTML+=`<details${q?' open':''}><summary>Web e páginas avulsas (${av.length})</summary>${av.map(([h,t])=>`<a href="${h}" target="_blank">${t}</a>`).join('')}</details>`;
