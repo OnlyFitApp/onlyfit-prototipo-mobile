@@ -77,7 +77,11 @@ const numbers=list=>`<div class="nstat">${list.map(([v,l])=>`<div><b>${v}</b><sm
 /* Filtro de situação em uma linha, com rolagem lateral. */
 const chipsLine=(list,sel=0)=>chips(list,sel).replace('class="filw"','class="filw one"');
 
+/* Topo padrão de TODO calendário: mês e ano (toque abre o mês), "Hoje" fora do dia atual, anterior e próximo.
+   off: a seleção ou o mês à vista não é o de hoje. refresh: só nos calendários do My Fit. */
+const calHead=(label,{off=false,open=true,unit='Mês',refresh=false}={})=>`<div class="cmo"><button class="m" aria-expanded="${open}">${label}${I('right')}</button>${off?'<button class="td">Hoje</button>':''}<button aria-label="${unit==='Mês'?'Mês anterior':'Semana anterior'}">${I('left')}</button><button aria-label="${unit==='Mês'?'Próximo mês':'Próxima semana'}">${I('right')}</button>${refresh?`<button class="rf" aria-label="Atualizar">${I('sync')}</button>`:''}</div>`;
+
 /* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
 const addArea=a=>areas.push(a);
-return {areas,area:addArea,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
+return {areas,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
 })();
