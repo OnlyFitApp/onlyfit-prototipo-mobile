@@ -59,6 +59,10 @@ const sortSheet=()=>sheet(mk(grid(ALL)),{title:'Filtros',body:[fGroup('Tipo',['T
 const filtrado=(n,t)=>`<div class="count"><span>${t} · ${n} ofertas</span><button>Limpar</button></div>`;
 const biz=body=>page({title:'Negócio',body});
 const bizId=`<div style="display:flex;align-items:center;gap:13px;padding:8px 16px 0"><span class="av" style="border-radius:16px;width:64px;height:64px">SN</span><b style="flex:1;font:600 21px Sora,sans-serif">Studio Norte</b><span style="color:var(--on)" title="Negócio verificado" aria-label="Negócio verificado">${ic('badge')}</span></div>${text('Treino funcional, pilates e produtos para quem treina cedo.')}`;
+/* Página pública do Negócio: a imagem do Negócio ocupa o topo, de borda a borda, com o nome sobre ela. */
+const bizHero=(img)=>`<section style="position:relative;height:340px;flex:none;color:#fff;${img?`background:#0b0c0e url(../img/${img}) center/cover`:'background:radial-gradient(120% 90% at 20% 0%,#35c9aa,#2c6d8f 55%,#101820)'}">${img?'':'<span style="position:absolute;inset:0;display:grid;place-items:center;font:700 92px Sora,sans-serif;letter-spacing:-.04em;opacity:.9">SN</span>'}<span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82))"></span><button aria-label="Voltar" style="position:absolute;left:14px;top:52px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#12151a">${ic('left')}</button><div style="position:absolute;left:18px;right:18px;bottom:18px"><b style="display:flex;align-items:center;gap:8px;font:700 30px/1.15 Sora,sans-serif;letter-spacing:-.03em">Studio Norte <span title="Negócio verificado" aria-label="Negócio verificado" style="display:inline-flex;color:#4ee0c2">${ic('badge')}</span></b><span style="display:block;margin-top:6px;font-size:14px;line-height:1.45;opacity:.92">Treino funcional, pilates e produtos para quem treina cedo.</span></div></section>`;
+const bizPage=(body,img='bodybuilding.jpg')=>page({head:'',body:[bizHero(img),body]}).replace('class="app kv zz"','class="app kv zz mh"');
+const bizBody=[h2('Suplementos'),grid(PRODS.slice(0,2)),h2('Outras ofertas'),grid(PRODS.slice(2)),more()];
 const physCat=body=>page({title:'Produtos',right:cartIc,body});
 
 /* ================= Produto e carrinho ================= */
@@ -261,10 +265,11 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['destaques-carregando','Destaques carregando','market/promoted_products_screen.dart:25',()=>mk(skelGrid())],
  ['destaques-erro','Destaques: erro','market/promoted_products_screen.dart:27',()=>mk(fail('Algo deu errado. Tente novamente.'))],
  ['destaques-vazio','Destaques: nenhum','market/promoted_products_screen.dart:40',()=>mk(empty('Nenhum destaque ativo'))],
- ['negocio','Página pública do Negócio','market/public_business_catalog_screen.dart:20',()=>biz([bizId,h2('Suplementos'),grid(PRODS.slice(0,2)),h2('Outras ofertas'),grid(PRODS.slice(2)),more()])],
+ ['negocio','Página pública do Negócio','market/public_business_catalog_screen.dart:20',()=>bizPage(bizBody)],
+ ['negocio-sem-imagem','Página do Negócio sem imagem','market/public_business_catalog_screen.dart:20',()=>bizPage(bizBody,'')],
  ['negocio-carregando','Negócio carregando','market/public_business_catalog_screen.dart:42',()=>biz(skel(4,90))],
  ['negocio-indisponivel','Negócio indisponível','market/public_business_catalog_screen.dart:50',()=>biz(empty('Este negócio não está disponível.'))],
- ['negocio-vazio','Negócio sem ofertas','market/public_business_catalog_screen.dart:85',()=>biz([bizId,empty('Nenhuma oferta')])],
+ ['negocio-vazio','Negócio sem ofertas','market/public_business_catalog_screen.dart:85',()=>bizPage(empty('Nenhuma oferta'))],
  ['negocio-erro','Negócio: erro','market/public_business_catalog_screen.dart:240',()=>biz(fail('Algo deu errado. Tente novamente.'))],
  ['catalogo-fisico','Produtos da oferta','market/physical_offer_catalog_screen.dart:13',()=>physCat([grid(PRODS.slice(0,2)),more()])],
  ['catalogo-fisico-carregando','Produtos da oferta carregando','market/physical_offer_catalog_screen.dart:37',()=>physCat(skelGrid())],
