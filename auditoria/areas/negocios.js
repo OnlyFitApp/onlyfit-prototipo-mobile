@@ -53,25 +53,8 @@ const editBiz=(o={})=>page({title:'Editar negócio',body:o.loading?loading():[
 ],foot:o.loading?'':btn(o.saving?'Salvando…':'Salvar',{dis:o.saving})});
 /* Cabeçalho da seção Ofertas: título e as duas ações na mesma linha, acima da lista. */
 const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button style="display:flex;gap:6px;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--mute)">${icon('list')}Categorias</button><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
-const space=({top='',team=''}={})=>page({title:'',right:iconBtn('pen','Editar negócio')+iconBtn('more','Opções do negócio'),body:[
- `<div class="ncapa"><div><b>Studio Norte</b><span>Profissional independente</span></div></div>`,
- top,
- group('Seu Clube',[pad(text('Conteúdo exclusivo e comunidade para quem assina todo mês.'),btn('Criar Clube',{icon:'crown'})),OF.gap(14)]),
- group('Gestão',[['Clientes','users'],['Agenda','cal'],['Formulário de acompanhamento','file'],['Financeiro','card'],['Cupons da oferta','ticket'],['Integrações','plug'],['Ferramentas do Business','gem'],['Biblioteca de treinos','dumb'],['Biblioteca de protocolos','list']].map(([t,i])=>row(t,{icon:i}))),
- team,
- offersHead(),
- group('',[row('Consultoria de força',{s:'Consultoria · Recorrente · mensal',icon:'dumb',tag:'Ativa',chevron:false})])
-]});
-const lifeQ=(title,t,ok,del=false)=>confirm(space(),{title,text:t,ok,del,cancel:'Cancelar'});
-const actCard=({title,i='store',details=true,action,note,err,edit=true})=>space({top:[
- group('',[row(title,{icon:i,chevron:false})]),
- details?group('',[row('Site',{s:'studionorte.exemplo',chevron:false}),row('Nicho de mercado',{s:'Treinamento',chevron:false}),row('Descrição',{s:'Treino de força e acompanhamento nutricional.',chevron:false})]):'',
- note?text(note):'',err?warn(err):'',
- action?pad(btn(action)):'',
- edit?pad(btn('Editar negócio',{sec:true,icon:'pen'})):''].join('')});
-
 /* ---------- Equipe ---------- */
-const team=()=>space({team:group('Equipe',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário')});
+const team=()=>page({title:'Equipe',body:group('',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário')});
 const invite=()=>sheet(team(),{title:'Convidar para a equipe',body:[text('Studio Norte'),flds(field('Usuário convidado','',{ph:'Nome ou usuário'})),radios([['Administrador'],['Editor'],['Apoio']],2),group('Perfil de @marinaduarte',[toggle('Publicar',false),toggle('Comentários',false),toggle('Direct',false)])],buttons:[btn('Enviar convite'),btn('Cancelar',{sec:true})]});
 const member=(o={})=>sheet(team(),{title:'Rafael Moura',body:[
  radios([['Administrador'],['Editor'],['Apoio']],1),
@@ -89,7 +72,7 @@ const svg=d=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColo
 const briefcase=svg('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>');
 const sunMoon=`<span class="nsun">${svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>')}</span><span class="nmoon">${svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')}</span>`;
 /* Cabeçalho e barra de abas do painel. */
-const panel=(sel,body)=>page({head:`<div class="kbar"><button aria-label="Voltar">${icon('left')}</button><b style="display:flex;align-items:center;gap:4px">Studio Norte ${svg('<path d="m6 9 6 6 6-6"/>')}</b><button aria-label="Área profissional">${briefcase}</button><button aria-label="Trocar tema">${sunMoon}</button><button aria-label="Perfil"><span class="av" style="width:32px;height:32px;font-size:12px">SN</span></button></div>`,body,foot:`<div class="ntabs">${[['home','Início'],['users','Clientes'],['cal','Agenda'],['list','Biblioteca'],['more','Mais']].map(([i,t],n)=>`<span class="${n===sel?'on':''}">${icon(i)}${t}</span>`).join('')}</div>`});
+const panel=(sel,body)=>page({head:`<div class="kbar"><button aria-label="Voltar">${icon('left')}</button><b style="display:flex;align-items:center;gap:4px">Studio Norte ${svg('<path d="m6 9 6 6 6-6"/>')}</b><button aria-label="Área profissional">${briefcase}</button><button aria-label="Trocar tema">${sunMoon}</button><button aria-label="Perfil"><span class="av" style="width:32px;height:32px;font-size:12px">SN</span></button></div>`,body,foot:`<div class="ntabs">${[['home','Início'],['users','Clientes'],['cal','Agenda'],['store','Ofertas'],['more','Mais']].map(([i,t],n)=>`<span class="${n===sel?'on':''}">${icon(i)}${t}</span>`).join('')}</div>`});
 const periods=(sel=0)=>chips(['Dezembro','Últimos 7 dias','Últimos 30 dias'],sel);
 const overview=(o={})=>panel(0,[
  h2('Visão geral'),
@@ -117,8 +100,6 @@ const ficha=()=>panel(1,[
  group('Cliente',[row('Consultoria de força',{icon:'bag',chevron:false})])
 ]);
 const agendaRows=()=>[group('',[row('Revisões',{icon:'cal'})]),group('',[row('Ligar para Caio Prado',{av:'CP',s:'Caio Prado<br>quinta-feira, 24 de dezembro de 2026'})])];
-const more=()=>panel(4,group('Mais',[row('Ofertas',{icon:'store'}),row('Vendas',{icon:'rcpt'}),row('Financeiro',{icon:'card'}),row('Configurações',{icon:'sett'}),row('Prazos e lembretes',{icon:'clock'})]));
-const library=()=>panel(3,group('Biblioteca',[row('Biblioteca de treinos',{icon:'dumb'}),row('Formulário de acompanhamento',{icon:'file'})]));
 const tasks=()=>page({title:'Agenda',right:addBtn('Adicionar tarefa'),body:agendaRows()});
 const taskForm=(o={})=>sheet(tasks(),{title:'Adicionar tarefa',body:[flds(field('Título',o.empty?'':'Ligar para Caio Prado'),textarea('Detalhes',o.empty?'':'Combinar o próximo ciclo.')),group('',[row('Prazo',{s:o.empty?'':'24/12/2026 09:00',icon:'cal',right:icon(o.empty?'right':'x')})]),o.err?warn('Tentar novamente'):''],buttons:btn('Salvar',{dis:o.empty})});
 
@@ -465,23 +446,27 @@ const offers=(o={})=>sheet(ads(campaign('Consultoria de força')),{title:'Escolh
 const rest=()=>page({title:'Descanso',body:[`<div style="text-align:center;padding:30px 0"><b style="font:700 64px Sora,sans-serif">01:12</b></div>`,card(`<button style="display:flex;gap:12px;align-items:center;width:100%;text-align:left"><em style="width:64px;height:64px;border-radius:12px;flex:none;background:url(../img/protocol-editorial.jpg) center/cover"></em><span style="flex:1;min-width:0"><small style="display:block;font-weight:700;font-size:11px;letter-spacing:.06em;color:var(--mute)">PATROCINADO</small><b style="display:block">Consultoria de força</b><small style="color:var(--mute)">Studio Norte · R$ 189,00</small></span>${icon('right')}</button>`)]});
 
 /* ---------- Registro ---------- */
-/* ---------- Proposta (24/12/2026): Ofertas direto no menu de baixo. Aguarda aprovação do Daniel. ---------- */
-const navP=(on,support)=>`<div class="ntabs" style="${support?'grid-template-columns:repeat(3,1fr)':''}">${[['home','Início'],...(support?[]:[['users','Clientes'],['cal','Agenda']]),['store','Ofertas'],['more','Mais']].map(([i,t])=>`<span class="${t===on?'on':''}">${icon(i)}${t}</span>`).join('')}</div>`;
-const panelP=(on,body,support)=>{const h=panel(0,body),cut=h.lastIndexOf('<div class="ntabs">'),end=h.indexOf('</div>',h.lastIndexOf('</span>'))+6;return h.slice(0,cut)+navP(on,support)+h.slice(end)};
+/* ---------- Ofertas no menu de baixo (aprovado em 24/12/2026) ---------- */
+/* O papel Apoio não atende clientes: fica sem Clientes e Agenda. */
+const support=body=>{const h=panel(3,body);return h.replace(/<div class="ntabs">.*?<\/div>/s,`<div class="ntabs" style="grid-template-columns:repeat(3,1fr)"><span>${icon('home')}Início</span><span class="on">${icon('store')}Ofertas</span><span>${icon('more')}Mais</span></div>`)};
 const offerRows=()=>group('',[row('Consultoria de força',{s:'Consultoria · Recorrente · mensal',icon:'dumb',tag:'Ativa',chevron:false}),row('Programa de 12 semanas',{s:'Programa · Pagamento único',icon:'list',tag:'Ativa',chevron:false}),row('Plano de corrida',{s:'Programa · Pagamento único',icon:'file',tag:'Pausada',chevron:false})]);
 const clube=()=>group('Seu Clube',[text('Conteúdo exclusivo e comunidade para quem assina todo mês.'),pad(btn('Criar Clube',{icon:'crown',sec:true})),OF.gap(14)]);
-/* No menu, o título fica numa linha e as ações na outra: "Nova oferta" não quebra. */
-const offersHeadP=()=>offersHead().replace('class="cdh"','class="cdh" style="flex-wrap:wrap;gap:8px"').replace('gap:8px;align-items:center"','gap:8px;align-items:center;white-space:nowrap;margin-left:auto"');
-const propOffers=(o={})=>panelP('Ofertas',o.support?[h2('Ofertas'),offerRows()]:[offersHeadP(),o.none?empty('Nenhuma oferta'):offerRows(),clube()],o.support);
+const offersTab=(o={})=>o.support?support([h2('Ofertas'),offerRows()]):panel(3,[offersHead(),o.none?empty('Nenhuma oferta'):offerRows(),clube()]);
 const rows=list=>list.map(([t,i])=>row(t,{icon:i}));
-const propMore=()=>panelP('Mais',[
+const more=()=>panel(4,[
  group('Vendas',rows([['Vendas','rcpt'],['Financeiro','card'],['Cupons da oferta','ticket']])),
  group('Biblioteca',rows([['Biblioteca de treinos','dumb'],['Biblioteca de protocolos','list'],['Formulário de acompanhamento','file']])),
  group('Configurações do negócio',rows([['Dados do negócio','store'],['Equipe','users'],['Integrações','plug'],['Ferramentas do Business','gem'],['Prazos e lembretes','clock']]))
 ]);
-const propData=()=>{const h=editBiz();return h.replace('</b></div>',`</b>${iconBtn('more','Opções do negócio')}</div>`)};
-const propTeam=()=>page({title:'Equipe',body:group('',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário')});
-const propDraft=()=>panelP('Início',[h2('Visão geral'),group('',[row('Negócio em rascunho',{icon:'store',chevron:false})]),pad(btn('Publicar negócio')),OF.gap(14),periods(0),hero('Receita bruta','R$ 0,00','Período anterior')]);
+const data=()=>editBiz().replace('</b></div>',`</b>${iconBtn('more','Opções do negócio')}</div>`);
+const lifeQ=(title,t,ok,del=false)=>confirm(data(),{title,text:t,ok,del,cancel:'Cancelar'});
+/* Negócio ainda não publicado: a publicação abre o Início. */
+const actCard=({title,i='store',action,note,err})=>panel(0,[
+ group('',[row(title,{icon:i,chevron:false})]),
+ note?text(note):'',err?warn(err):'',
+ action?pad(btn(action)):'',
+ OF.gap(14),h2('Visão geral'),periods(0),hero('Receita bruta','R$ 0,00','Período anterior')
+]);
 
 const S=(id,t,s,f)=>[id,t,s,f];
 const bs=B+'business_screens.dart';
@@ -540,17 +525,7 @@ const ip=BP+'inspiring_posts_screen.dart';
 const nd=BP+'nutrition_declaration_screen.dart';
 const ra=BP+'rest_ad_campaigns_screen.dart';
 
-OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Proposta: Ofertas no menu (aguarda aprovação)',s:[
- S('prop-ofertas','Proposta 1: Ofertas no menu de baixo',B+'professional_workspace_screen.dart:91',()=>propOffers()),
- S('prop-mais','Proposta 2: Mais com configurações do negócio',B+'professional_workspace_screen.dart:207',propMore),
- S('prop-dados','Proposta 3: Dados do negócio',B+'business_screens.dart:682',propData),
- S('prop-equipe','Proposta 4: Equipe',B+'business_screens.dart:1016',propTeam),
- S('prop-rascunho','Proposta 5: negócio ainda não publicado',B+'business_activation_card.dart:69',propDraft),
- S('prop-ofertas-vazio','Proposta: sem ofertas',B+'business_screens.dart:1307',()=>propOffers({none:true})),
- S('prop-apoio','Proposta: papel Apoio',B+'professional_workspace_screen.dart:91',()=>propOffers({support:true})),
-]},
-
-{g:'Negócios e espaço do negócio',s:[
+OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Negócios e espaço do negócio',s:[
  S('neg-carregando','Meus negócios: carregando',bs+':210',()=>mine(loading())),
  S('neg-erro','Meus negócios: erro ao carregar',bs+':212',()=>mine(error('Não foi possível carregar seus negócios.',''))),
  S('neg-vazio','Meus negócios: nenhum negócio',bs+':220',()=>mine([empty('Nenhum negócio ainda'),pad(btn('Novo negócio',{icon:'plus'}))])),
@@ -568,22 +543,22 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Proposta: Ofertas
  S('editar-negocio-carregando','Editar negócio: carregando',bs+':789',()=>editBiz({loading:true})),
  S('editar-negocio-salvando','Editar negócio: salvando',bs+':915',()=>editBiz({saving:true})),
  S('editar-negocio-erro','Editar negócio: erro ao salvar',bs+':910',()=>editBiz({err:'Este site já tem cadastro no OnlyFit.'})),
- S('opcoes-negocio','Opções do negócio',lm+':51',()=>menu(space(),'Opções do negócio',[['Pausar negócio','pause'],['Arquivar negócio','arch'],['Excluir negócio','trash',true]])),
- S('opcoes-negocio-arquivado','Opções do negócio arquivado',lm+':31',()=>menu(space(),'Opções do negócio',[['Restaurar negócio','undo'],['Excluir negócio','trash',true]])),
+ S('opcoes-negocio','Opções do negócio',lm+':51',()=>menu(data(),'Opções do negócio',[['Pausar negócio','pause'],['Arquivar negócio','arch'],['Excluir negócio','trash',true]])),
+ S('opcoes-negocio-arquivado','Opções do negócio arquivado',lm+':31',()=>menu(data(),'Opções do negócio',[['Restaurar negócio','undo'],['Excluir negócio','trash',true]])),
  S('pausar-negocio','Pausar negócio',lm+':71',()=>lifeQ('Pausar negócio','Pausar este negócio e retirar suas ofertas de venda?','Pausar negócio')),
  S('arquivar-negocio','Arquivar negócio',lm+':72',()=>lifeQ('Arquivar negócio','Arquivar este negócio? Você poderá restaurá-lo depois.','Arquivar negócio')),
  S('restaurar-negocio','Restaurar negócio',lm+':73',()=>lifeQ('Restaurar negócio','Restaurar este negócio como pausado? Você poderá publicá-lo depois.','Restaurar negócio')),
  S('excluir-negocio','Excluir negócio',lm+':74',()=>lifeQ('Excluir negócio?','Você deseja excluir este negócio? Esta ação não poderá ser desfeita.','Excluir negócio',true)),
- S('negocio-atualizado','Negócio atualizado (aviso)',lm+':87',()=>toast(space(),'Negócio atualizado.')),
+ S('negocio-atualizado','Negócio atualizado (aviso)',lm+':87',()=>toast(data(),'Negócio atualizado.')),
  S('espaco-carregando','Espaço do negócio: carregando',bs+':2620',()=>page({title:'Negócio',body:loading()})),
  S('espaco-erro','Espaço do negócio: erro ao abrir',bs+':2652',()=>page({title:'Negócio',body:[empty('Não foi possível abrir o negócio.'),pad(btn('Voltar aos negócios',{sec:true}))]})),
  S('publicacao-rascunho','Publicação: rascunho',ac+':70',()=>actCard({title:'Negócio em rascunho',action:'Publicar negócio'})),
  S('publicacao-verificado','Publicação: verificado, pronto',ac+':69',()=>actCard({title:'Verificado · pronto para publicar',action:'Publicar negócio'})),
  S('publicacao-pausado','Publicação: pausado',ac+':72',()=>actCard({title:'Pausada',action:'Reativar negócio',i:'pause'})),
  S('publicacao-publicado','Publicação: ativa',ac+':71',()=>actCard({title:'Ativa',i:'check'})),
- S('publicacao-arquivado','Publicação: arquivado',ac+':73',()=>actCard({title:'Negócio arquivado',i:'arch',edit:false})),
- S('publicacao-suspenso','Publicação: suspenso',ac+':74',()=>actCard({title:'Suspenso',i:'alert',edit:false})),
- S('publicacao-nao-dono','Publicação: só o proprietário',ac+':97',()=>actCard({title:'Negócio em rascunho',note:'Publicação disponível para o proprietário',edit:false,details:false})),
+ S('publicacao-arquivado','Publicação: arquivado',ac+':73',()=>actCard({title:'Negócio arquivado',i:'arch'})),
+ S('publicacao-suspenso','Publicação: suspenso',ac+':74',()=>actCard({title:'Suspenso',i:'alert'})),
+ S('publicacao-nao-dono','Publicação: só o proprietário',ac+':97',()=>actCard({title:'Negócio em rascunho',note:'Publicação disponível para o proprietário'})),
  S('publicacao-erro','Publicação: erro ao publicar',ac+':145',()=>actCard({title:'Negócio em rascunho',action:'Publicar negócio',err:'Não foi possível concluir. Verifique os dados e tente novamente.'})),
  S('perfil-negocio-carregando','Perfil do negócio: carregando',rd+':75',()=>page({title:'Perfil',body:loading()})),
  S('perfil-negocio-erro','Perfil do negócio: erro',rd+':77',()=>page({title:'Perfil',body:retry()})),
@@ -613,8 +588,11 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Proposta: Ofertas
  S('painel-ofertas','Painel: filtro de ofertas',B+'professional_clients_screen.dart:121',()=>pick(clients(),'Ofertas',['Todas as ofertas','Consultoria de força','Consultoria de corrida'])),
  S('painel-ficha','Painel: ficha do cliente',B+'professional_clients_screen.dart:438',ficha),
  S('painel-agenda','Painel: agenda',tk+':230',()=>panel(2,agendaRows())),
- S('painel-biblioteca','Painel: biblioteca',ws+':200',library),
+ S('painel-ofertas-aba','Painel: ofertas',ws+':200',()=>offersTab()),
+ S('painel-ofertas-vazio','Painel: sem ofertas',ws+':200',()=>offersTab({none:true})),
+ S('painel-ofertas-apoio','Painel: ofertas do papel Apoio',ws+':200',()=>offersTab({support:true})),
  S('painel-mais','Painel: mais',ws+':215',more),
+ S('equipe','Equipe',bs+':1016',team),
  S('tarefa-nova','Adicionar tarefa',tk+':366',()=>taskForm({empty:true})),
  S('tarefa-preenchida','Adicionar tarefa: preenchida',tk+':488',()=>taskForm()),
  S('tarefa-data','Adicionar tarefa: data',tk+':408',()=>cal(taskForm())),
@@ -1066,8 +1044,8 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Proposta: Ofertas
  S('anuncios','Anúncios no descanso',ra+':23',()=>ads([campaign('Consultoria de força'),campaign('Plano de 8 semanas',{state:'Pausada por você'}),h2('Encerradas'),campaign('Protocolo de sono',{ended:true})])),
  S('anuncios-pausados','Anúncios: pausas e processando',ra+':194',()=>ads([campaign('Consultoria de força',{state:'Pausada: oferta indisponível',red:true}),campaign('Plano de 8 semanas',{busy:true}),warn('Esta oferta já tem campanha.')],{busy:true})),
  S('anuncios-vazio','Anúncios: nenhuma campanha',ra+':123',()=>ads(empty('Nenhuma campanha.'))),
- S('anuncios-oferta','Escolha a oferta',ra+':295',()=>offers()),
- S('anuncios-oferta-vazio','Escolha a oferta: nenhuma disponível',ra+':327',()=>offers({none:true})),
+ S('anuncios-oferta','Escolha a oferta',ra+':295',()=>offersTab()),
+ S('anuncios-oferta-vazio','Escolha a oferta: nenhuma disponível',ra+':327',()=>offersTab({none:true})),
  S('anuncios-oferta-carregando','Escolha a oferta: carregando',ra+':317',()=>offers({loading:true})),
  S('patrocinado','Patrocinado no descanso do treino',BP+'rest_ad_card.dart:22',rest),
 ]},
