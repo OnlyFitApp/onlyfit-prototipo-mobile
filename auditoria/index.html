@@ -61,6 +61,13 @@ header b{color:#f2f3f4}
 .screen .ksb:empty{display:none}
 .screen .ksb>.fld,.screen .ksb>.zg,.screen .ksb>.qops{padding:0;margin:0}
 .screen .sheet .zb{background:rgb(var(--w)/.05)}
+.screen .nacts.wrap{flex-wrap:wrap}
+.screen .nacts.wrap button{flex:none;padding:0 16px}
+.lt .screen .nsun,.col:not(.lt) .screen .nmoon{display:none}
+.screen .ntabs{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:11px;color:var(--mute)}
+.screen .ntabs span{display:grid;justify-items:center;gap:3px}
+.screen .ntabs svg{width:20px;height:20px}
+.screen .ntabs .on{color:var(--g1)}
 @media (max-width:900px){body{display:block;overflow:auto}aside{max-height:40vh}.pair{flex-wrap:wrap}}
 </style>
 </head>

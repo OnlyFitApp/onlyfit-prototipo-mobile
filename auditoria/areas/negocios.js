@@ -24,8 +24,8 @@ const spin='<span class="kspin" role="progressbar" aria-label="Carregando"></spa
 /* Escolha em folha (no lugar de lista suspensa). */
 const pick=(base,title,list,sel=0)=>sheet(base,{title,body:zb(list.map((t,n)=>row(t,{chevron:false,right:n===sel?icon('check'):''})).join(''))});
 /* Calendário e relógio em folha. */
-const cal=(base,title,sel=24)=>sheet(base,{title,body:`<div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px"><button aria-label="Mês anterior">${icon('left')}</button><b>Dezembro 2026</b><button aria-label="Próximo mês">${icon('right')}</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px">${'DSTQQSS'.split('').map(d=>`<small style="color:var(--mute);font-weight:700">${d}</small>`).join('')}<span></span><span></span>${Array.from({length:31},(_,i)=>`<button aria-pressed="${i+1===sel}" style="height:40px;border-radius:20px;text-align:center;${i+1===sel?'background:var(--g1);color:#04201b;font-weight:700':''}">${i+1}</button>`).join('')}</div>`,buttons:btn('Confirmar')});
-const clock=(base,title='Horário')=>sheet(base,{title,body:`<div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font:600 34px Sora,sans-serif;gap:8px"><div style="display:grid;gap:6px"><small style="color:var(--mute);font-size:18px">08</small><span style="border-radius:14px;background:rgb(var(--w)/.07);padding:8px">09</span><small style="color:var(--mute);font-size:18px">10</small></div><span>:</span><div style="display:grid;gap:6px"><small style="color:var(--mute);font-size:18px">55</small><span style="border-radius:14px;background:rgb(var(--w)/.07);padding:8px">00</span><small style="color:var(--mute);font-size:18px">05</small></div></div>`,buttons:btn('Confirmar')});
+const cal=(base,sel=24,title='Selecione a data')=>sheet(base,{title,body:`<div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px"><button aria-label="Mês anterior">${icon('left')}</button><b>Dezembro 2026</b><button aria-label="Próximo mês">${icon('right')}</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px">${'DSTQQSS'.split('').map(d=>`<small style="color:var(--mute);font-weight:700">${d}</small>`).join('')}<span></span><span></span>${Array.from({length:31},(_,i)=>`<button aria-pressed="${i+1===sel}" style="height:40px;border-radius:20px;text-align:center;${i+1===sel?'background:var(--g1);color:#04201b;font-weight:700':''}">${i+1}</button>`).join('')}</div>`,buttons:btn('Confirmar')});
+const clock=base=>sheet(base,{title:'Definir horário',body:flds(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${field('Hora','09')}${field('Minuto','00')}</div>`),buttons:`<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px">${link('Cancelar')}<button class="go" style="width:auto;margin:0;padding:0 22px">Confirmar</button></div>`});
 const retry=(t='Tentar novamente')=>pad(btn(t,{sec:true}));
 const warn=t=>text(`<span style="color:var(--red)">${t}</span>`,{mute:false});
 const photo=(h=120)=>`<div style="height:${h}px;border-radius:14px;background:rgb(var(--w)/.07);display:grid;place-items:center;color:var(--mute)">${icon('photo')}</div>`;
@@ -51,48 +51,85 @@ const editBiz=(o={})=>page({title:'Editar negócio',body:o.loading?loading():[
  h2('Empresa'),flds(select('Nicho de mercado','Treinamento',{icon:'down'})),
  o.err?warn(o.err):''
 ],foot:o.loading?'':btn(o.saving?'Salvando…':'Salvar',{dis:o.saving})});
-const space=(extra='')=>page({title:'Studio Norte',right:iconBtn('more','Opções do negócio'),body:[extra,group('Gestão',[row('Clientes',{icon:'users'}),row('Agenda',{icon:'cal'}),row('Formulário de acompanhamento',{icon:'file'}),row('Pedidos',{icon:'box'})]),group('Ofertas',[row('Consultoria de força',{s:'Publicado · R$ 189,00 mensal'})])]});
+/* Cabeçalho da seção Ofertas: título e as duas ações na mesma linha, acima da lista. */
+const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button style="display:flex;gap:6px;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--mute)">${icon('list')}Categorias</button><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
+const space=({top='',team=''}={})=>page({title:'Studio Norte',right:iconBtn('pen','Editar negócio')+iconBtn('more','Opções do negócio'),body:[
+ `<div class="nwho"><span class="av">SN</span><b>Studio Norte</b><span class="nmute">Profissional independente</span></div>`,
+ top,
+ group('Seu Clube',[pad(text('Conteúdo exclusivo e comunidade para quem assina todo mês.'),btn('Criar Clube',{icon:'crown'})),OF.gap(14)]),
+ group('Gestão',[['Clientes','users'],['Agenda','cal'],['Formulário de acompanhamento','file'],['Financeiro','card'],['Cupons da oferta','ticket'],['Integrações','plug'],['Ferramentas do Business','gem'],['Biblioteca de treinos','dumb'],['Biblioteca de protocolos','list']].map(([t,i])=>row(t,{icon:i}))),
+ team,
+ offersHead(),
+ group('',[row('Consultoria de força',{s:'Consultoria · Recorrente · mensal',icon:'dumb',tag:'Ativa',chevron:false})])
+]});
 const lifeQ=(title,t,ok,del=false)=>confirm(space(),{title,text:t,ok,del,cancel:'Cancelar'});
-const actCard=({title,i='store',details=true,action,note,err,edit=true})=>space([
+const actCard=({title,i='store',details=true,action,note,err,edit=true})=>space({top:[
  group('',[row(title,{icon:i,chevron:false})]),
  details?group('',[row('Site',{s:'studionorte.exemplo',chevron:false}),row('Nicho de mercado',{s:'Treinamento',chevron:false}),row('Descrição',{s:'Treino de força e acompanhamento nutricional.',chevron:false})]):'',
  note?text(note):'',err?warn(err):'',
  action?pad(btn(action)):'',
- edit?pad(btn('Editar negócio',{sec:true,icon:'pen'})):''].join(''));
+ edit?pad(btn('Editar negócio',{sec:true,icon:'pen'})):''].join('')});
 
 /* ---------- Equipe ---------- */
-const team=()=>space(group('Equipe',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário'));
+const team=()=>space({team:group('Equipe',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário')});
+const invite=()=>sheet(team(),{title:'Convidar para a equipe',body:[text('Studio Norte'),flds(field('Usuário convidado','',{ph:'Nome ou usuário'})),radios([['Administrador'],['Editor'],['Apoio']],2),group('Perfil de @marinaduarte',[toggle('Publicar',false),toggle('Comentários',false),toggle('Direct',false)])],buttons:[btn('Enviar convite'),btn('Cancelar',{sec:true})]});
 const member=(o={})=>sheet(team(),{title:'Rafael Moura',body:[
  radios([['Administrador'],['Editor'],['Apoio']],1),
  group('Perfil de @marinaduarte',[toggle('Publicar',true),toggle('Comentários',true),toggle('Direct',false)]),
  o.err?warn('Não foi possível entrar agora.'):''],buttons:[btn('Salvar',{dis:o.saving}),btn('Remover da equipe',{del:true})]});
 const history=body=>page({title:'Histórico da equipe',body});
-const banner=()=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;background:var(--g1);color:#04201b;font-weight:700;font-size:14px"><span style="flex:1">@marinaduarte · você é Rafael Moura</span><button style="min-height:36px;padding:0 12px;font-weight:700">Sair</button></div>`;
+const banner=()=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--g1);color:#04201b;font-weight:700;font-size:14px">${icon('sync')}<span style="flex:1">@marinaduarte · você é Rafael Moura</span><button style="min-height:36px;padding:0 12px;font-weight:700">Sair</button></div>`;
 
 /* ---------- Área profissional ---------- */
 /* Cartão com o número principal da tela. */
 const hero=(label,value,sub,extra='')=>`<div class="nhero"><div class="cbx"><span class="nmute">${label}</span><b class="nbig">${value}</b><span class="nmute">${sub}</span>${extra}</div></div>`;
-const chart=()=>`<svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Gráfico de receita"><polyline points="0,90 45,80 90,84 135,58 180,64 225,38 300,22" fill="none" stroke="var(--g1)" stroke-width="3"/><polyline points="0,96 45,90 90,74 135,78 180,66 225,60 300,48" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4"/></svg><div class="nmute" style="display:flex;justify-content:space-between;font-size:12px"><span>24/11</span><span>23/12</span></div>`;
-const overview=(o={})=>page({title:'Studio Norte',right:iconBtn('user','Perfil'),body:[
+const chart=()=>`<svg viewBox="0 0 300 112" width="100%" role="img" aria-label="Receita bruta">${[1,37,74,111].map(y=>`<path d="M0 ${y}H300" stroke="rgb(var(--w)/.12)"/>`).join('')}<polyline points="0,96 45,90 90,74 135,78 180,66 225,60 300,48" fill="none" stroke="var(--mute)" stroke-width="2"/><polyline points="0,90 45,80 90,84 135,58 180,64 225,38 300,22" fill="none" stroke="var(--g1)" stroke-width="3"/></svg><div class="nmute" style="display:flex;justify-content:space-between;font-size:12px"><span>01/12</span><span>09/12</span><span>16/12</span><span>24/12</span></div>`;
+/* Ícones de tema: sol no escuro, lua no claro (o app mostra o tema para o qual troca). */
+const svg=d=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const briefcase=svg('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>');
+const sunMoon=`<span class="nsun">${svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>')}</span><span class="nmoon">${svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')}</span>`;
+/* Cabeçalho e barra de abas do painel. */
+const panel=(sel,body)=>page({head:`<div class="kbar"><button aria-label="Voltar">${icon('left')}</button><b style="display:flex;align-items:center;gap:4px">Studio Norte ${svg('<path d="m6 9 6 6 6-6"/>')}</b><button aria-label="Área profissional">${briefcase}</button><button aria-label="Trocar tema">${sunMoon}</button><button aria-label="Perfil"><span class="av" style="width:32px;height:32px;font-size:12px">SN</span></button></div>`,body,foot:`<div class="ntabs">${[['home','Início'],['users','Clientes'],['cal','Agenda'],['list','Biblioteca'],['more','Mais']].map(([i,t],n)=>`<span class="${n===sel?'on':''}">${icon(i)}${t}</span>`).join('')}</div>`});
+const periods=(sel=0)=>chips(['Dezembro','Últimos 7 dias','Últimos 30 dias'],sel);
+const overview=(o={})=>panel(0,[
  h2('Visão geral'),
- chips(['Últimos 7 dias','Últimos 30 dias'],1),
- o.loading?loading():o.err?retry():[
-  o.noFin?[warn('Receita indisponível para este período.'),retry(),OF.gap(14)]:hero('Receita bruta','R$ 8.420,00','+12,4% · +3 · Período anterior',chart()),
-  stat([['42','Clientes ativos'],['7','Leads'],['31','Assinaturas ativas']]),
-  group('Alertas',[row('Ana Beltrão',{s:'Formulário aguardando resposta',av:'AB'}),row('Primeiros contatos pendentes',{v:'3',icon:'alert'})]),
-  group('Agenda de hoje',[row('Revisar treino de Caio Prado',{s:'09:00',icon:'clock'}),row('Agenda',{icon:'cal'})])
- ]]});
-const tasks=()=>page({title:'Agenda',right:addBtn('Adicionar tarefa'),body:group('',[row('Ligar para Caio Prado',{s:'Hoje, 09:00',av:'CP'})])});
+ periods(o.range||0),
+ o.loading?loading():o.err?[error('Não foi possível carregar',''),OF.gap(8)]:[
+  o.noFin?[warn('Receita indisponível para este período.'),retry(),OF.gap(14)]:hero('Receita bruta','R$ 8.420,00','+12,4% · Período anterior',chart()),
+  stat(o.noFin?[['42','Clientes ativos'],['7','Leads'],['31','Assinaturas ativas']]:[['42','Clientes ativos'],['38<small style="display:block;font:500 12.5px Manrope,sans-serif;color:var(--mute)">+3</small>','Vendas']])
+ ],
+ group('Alertas',[row('Enviar ajuste de treino',{s:'Ana Beltrão · 22 de dez.',icon:'clock'}),row('Primeiros contatos pendentes',{v:'3',icon:'alert'})]),
+ group('Agenda de hoje',[row('Revisar treino',{s:'Caio Prado · 24 de dez.',icon:'cal'}),row('Agenda',{icon:'cal'})])
+]);
+const who2=(n,av,s)=>row(n,{av,s});
+const clients=(o={})=>panel(1,[
+ tabs(['Clientes','Leads'],o.leads?1:0),
+ o.leads?group('',[row('Contatos',{icon:'badge'})]):'',
+ group('',[row('Todas as ofertas',{icon:'store',right:icon('down')})]),
+ o.leads?'':`<div class="cbx" style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center">${[['4','Retornos'],['2','Entregas'],['3','Contatos']].map(([v,l])=>`<button><b style="display:block;font:600 20px Sora,sans-serif">${v}</b><small style="color:var(--mute);font-size:12.5px">${l}</small></button>`).join('')}</div>`,
+ OF.gap(12),search('Buscar cliente'),
+ group('',o.leads?[who2('Bianca Torres','BT','@biancatorres'),who2('Diego Ramos','DR','@diegoramos')]:[who2('Caio Prado','CP','Consultoria de força'),who2('Ana Beltrão','AB','Consultoria de corrida')])
+]);
+const ficha=()=>panel(1,[
+ `<div style="display:flex;align-items:center;gap:12px;padding:8px 16px 0"><button aria-label="Voltar">${icon('left')}</button><span class="av">CP</span><span style="flex:1"><b style="display:block;font:600 20px Sora,sans-serif">Caio Prado</b><small class="nmute">Consultoria de força</small></span></div>`,
+ card('<small style="display:block;font-weight:700;color:var(--g1)">Próxima ação</small><b style="display:block;margin:6px 0 4px">Revisar treino</b>',`<button class="go">Acompanhamento ${icon('arrow')}</button>`),
+ group('',[row('Formulários',{icon:'file'}),row('Respostas aos formulários',{icon:'check'}),row('Fotos de progresso',{icon:'photo'}),row('Relatórios de evolução',{icon:'file'}),row('Agenda',{icon:'cal'}),row('Planos de ação',{icon:'pin'}),row('Revisões',{s:'Consultoria de força',icon:'list'}),row('Contrato e prazos',{icon:'cal'}),row('Notas internas',{s:'Visíveis à equipe autorizada',icon:'pen'})]),
+ group('Cliente',[row('Consultoria de força',{icon:'bag',chevron:false})])
+]);
+const agendaRows=()=>[group('',[row('Revisões',{icon:'cal'})]),group('',[row('Ligar para Caio Prado',{av:'CP',s:'Caio Prado<br>quinta-feira, 24 de dezembro de 2026'})])];
+const more=()=>panel(4,group('Mais',[row('Ofertas',{icon:'store'}),row('Vendas',{icon:'rcpt'}),row('Financeiro',{icon:'card'}),row('Configurações',{icon:'sett'}),row('Prazos e lembretes',{icon:'clock'})]));
+const library=()=>panel(3,group('Biblioteca',[row('Biblioteca de treinos',{icon:'dumb'}),row('Formulário de acompanhamento',{icon:'file'})]));
+const tasks=()=>page({title:'Agenda',right:addBtn('Adicionar tarefa'),body:agendaRows()});
 const taskForm=(o={})=>sheet(tasks(),{title:'Adicionar tarefa',body:[flds(field('Título',o.empty?'':'Ligar para Caio Prado'),textarea('Detalhes',o.empty?'':'Combinar o próximo ciclo.')),group('',[row('Prazo',{s:o.empty?'':'24/12/2026 09:00',icon:'cal',right:icon(o.empty?'right':'x')})]),o.err?warn('Tentar novamente'):''],buttons:btn('Salvar',{dis:o.empty})});
 
 /* ---------- Contatos ---------- */
 const contactsBar=iconBtn('arch','Arquivados')+iconBtn('up','Importar planilha')+addBtn('Novo contato');
 const contacts=(body,title='Contatos',right=contactsBar)=>page({title,right,body:[search('Buscar contato'),body]});
-const contactRows=()=>group('',[row('Bianca Torres',{s:'bianca.torres@exemplo.com<br>Novo contato',av:'BT'}),row('Diego Ramos',{s:'diego.ramos@exemplo.com<br>Proposta enviada',av:'DR'})]);
+const contactRows=()=>group('',[row('Bianca Torres',{s:'bianca.torres@exemplo.com',av:'BT'}),row('Diego Ramos',{s:'diego.ramos@exemplo.com',av:'DR'})]);
 const contactList=()=>contacts(contactRows());
 const newContact=f=>sheet(contactList(),{title:'Novo contato',body:flds(field('Nome',f?'Bianca Torres':''),field('E-mail',f?'bianca.torres@exemplo.com':'',{type:'email'}),field('Origem',f?'Instagram':'')),buttons:btn('Salvar',{dis:!f})});
 const importPrev=(o={})=>page({title:'Conferência',body:[
- group('',[row('Oferta vinculada',{s:o.offer?'Consultoria de força':'Importar apenas contatos',icon:'bag'})]),
+ group('',[row('Oferta vinculada',{s:o.offer?'Consultoria de força':'Importar apenas contatos',icon:'ext'})]),
  o.offer?text('A proposta aguarda a contratação do cliente para liberar o acesso.'):'',
  o.loading?progress(45):'',
  o.fail?group('',[row('Tentar novamente',{icon:'undo'})]):'',
@@ -116,27 +153,29 @@ const followForm=(o={})=>sheet(detail(),{title:'Atualizar contato',body:[
  o.conflict?warn('O contato foi alterado. Atualize antes de salvar novamente.'):''],
  buttons:btn(o.conflict?'Atualizar informações':'Salvar',{dis:o.proposal})});
 const archive=(restore,open)=>sheet(restore?contacts(contactRows(),'Arquivados',iconBtn('users','Ativos')):detail(),{title:restore?'Restaurar':'Arquivar',body:[
- group('',[row('Histórico comercial',{icon:'hist',right:icon(open?'up':'down')}),open?row('Arquivado',{s:'10/12/2026 · 16:00 · Sem resposta',chevron:false})+row('Restaurado',{s:'12/12/2026 · 09:00',chevron:false}):'']),
+ text('<b style="color:var(--ink)">Bianca Torres</b><br>bianca.torres@exemplo.com'),
+ restore?group('',[row('Histórico comercial',{icon:'hist',right:icon(open?'up':'down')}),open?row('Arquivado',{s:'10/12/2026 · 16:00 · Sem resposta',chevron:false})+row('Restaurado',{s:'12/12/2026 · 09:00',chevron:false}):'']):'',
  flds(field('Motivo','',{hint:'Opcional'}))],buttons:btn(restore?'Restaurar':'Arquivar')});
 
 /* ---------- Formulários ---------- */
 const forms=(body,right=addBtn('Criar'))=>page({title:'Formulários',right,body});
-const formRows=()=>group('',[row('Anamnese inicial',{s:'Anamnese · Publicado',icon:'file'}),row('Check-in semanal',{s:'Acompanhamento · Rascunho',icon:'file'})]);
+const formRows=()=>group('',[row('Anamnese inicial',{icon:'file'}),row('Check-in semanal',{icon:'file'})]);
 const sendList=()=>forms([group('',[row('Envios recorrentes',{icon:'undo'})]),formRows()],'');
 const formSend=(o={})=>sheet(sendList(),{title:'Anamnese inicial',body:[flds(field('Prazo para responder (horas)','48',{type:'number',hint:'Padrão do negócio'})),o.fail?retry():''],buttons:[btn('Enviar'),btn('Programar envio recorrente',{sec:true})]});
 const formEditor=(o={})=>page({title:'Formulários',right:o.saved?link('Publicar'):'',body:[
  flds(field('Título',o.empty?'':'Check-in semanal'),textarea('Instruções',o.empty?'':'Responda até domingo.')),
  o.empty?flds(select('Finalidade','Anamnese',{icon:'down'})):group('Acompanhamento',[row('Como foi sua semana?',{s:'Texto livre',right:icon('trash')}),row('Seguiu a dieta?',{s:'Sim ou não',right:icon('trash')})]),
  pad(btn('Nova pergunta',{sec:true,icon:'plus'})),
- o.check?[flds(field('Intervalo (dias)','7',{type:'number'})),group('',[toggle('Fotos solicitadas',true),toggle('Permitir anexos',true,'Até 5 arquivos PDF ou imagens · 15 MB cada')]),flds(field('Quantidade mínima','2',{type:'number'}),textarea('Instruções','Fotos de frente e de lado, com a mesma luz.'))]:group('',[toggle('Permitir anexos',false)])
+ o.check?[flds(field('Intervalo (dias)','7',{type:'number'})),group('',[toggle('Fotos solicitadas',true)]),flds(field('Quantidade mínima','2',{type:'number'}),textarea('Instruções','Fotos de frente e de lado, com a mesma luz.'))]:'',
+ group('',[toggle('Permitir anexos',!!o.check,o.check?'Até 5 arquivos PDF ou imagens · 15 MB cada':'')])
 ],foot:btn('Salvar rascunho',{dis:o.empty})});
 const qTypes=['Texto','Texto livre','Sim ou não','Escolha única','Múltipla escolha','Escala','Escolher data','Número','Avaliação por item'];
 const question=(type,o={})=>sheet(formEditor({check:true}),{body:[flds(select('Tipo',type,{icon:'down'}),field('Pergunta',o.empty?'':'Como foi sua semana?'),o.options?textarea('Opções','Ótima\nBoa\nDifícil'):'',o.scale?field('Mínimo','1',{type:'number'})+field('Máximo','10',{type:'number'}):''),group('',[toggle('Resposta obrigatória',true)])],buttons:btn('Concluir',{dis:o.empty})});
 const responses=body=>page({title:'Respostas aos formulários',body});
 const answered=()=>row('Como foi sua semana?',{s:'Ótima, treinei quatro vezes.',chevron:false})+row('Seguiu a dieta?',{s:'Sim',chevron:false})+row('Peso de hoje',{s:'68,4',chevron:false})+row('Observações',{s:'Sem resposta',chevron:false});
 const respDetail=(o={})=>page({title:'Check-in semanal',body:o.loading?loading():o.err?retry():[
- group('',[o.rev?row('Abrir revisão',{icon:'undo'}):'',row('Acompanhamento',{chevron:false,s:'Check-in semanal'})]),
- group('Respostas',[answered()]),
+ o.rev?group('',[row('Abrir revisão',{icon:'list'})]):'',
+ group('',[answered()]),
  o.photos?group('Fotos de progresso',[row('Frente',{icon:'cam',right:icon('up')}),pad(photo(260)),row('Lado esquerdo',{icon:'cam',right:icon('down')})]):'',
  o.att?group('Anexos',[row('exame-dezembro.pdf',{icon:'clip'}),row('refeicao.jpg',{icon:'clip'})]):'',
  o.feedback?group('Devolutiva',[pad(text('Boa semana. Aumente a carga no agachamento.',{mute:false})),row('Devolutiva lida',{s:'22/12/2026',icon:'check',chevron:false})]):'',
@@ -153,15 +192,15 @@ const compare=(o={})=>page({title:'Check-in semanal',body:[
 const schedules=body=>page({title:'Envios recorrentes',body});
 const schedRows=()=>group('',[row('Check-in semanal',{s:'Intervalo (dias) · 7',icon:'undo',right:icon('trash')})]);
 const schedEdit=(o={})=>page({title:'Programar envio recorrente',body:[h2('Check-in semanal'),group('',[row('Primeiro envio',{s:'28/12/2026 · 08:00',icon:'cal'})]),flds(field('Intervalo (dias)','7',{type:'number'}),field('Prazo para responder (horas)','48',{type:'number',hint:o.fail?'':'Padrão do negócio'})),o.fail?error('Não foi possível consultar ou salvar o prazo.',''):''],foot:btn('Salvar alterações',{dis:o.fail})});
-const deadline=(o={})=>page({title:'Prazo de resposta',body:o.lock?empty('Não foi possível consultar ou salvar o prazo.'):o.loading?loading():o.err?error('Não foi possível consultar ou salvar o prazo.',''):[
+const deadline=(o={})=>page({title:'Prazo de resposta',body:[h2('Consultoria de força'),o.lock?empty('Não foi possível consultar ou salvar o prazo.'):o.loading?loading():o.err?error('Não foi possível consultar ou salvar o prazo.',''):[
  flds(field('Prazo para responder (horas)','48',{type:'number',hint:'Definido no contrato'})),
  pad(btn('Restaurar prazo herdado',{sec:true})),
  o.conflict?[warn('O prazo mudou. Atualize antes de salvar.'),retry()]:''
-],foot:o.lock||o.loading||o.err?'':btn('Salvar',{dis:o.conflict})});
+]],foot:o.lock||o.loading||o.err?'':btn('Salvar',{dis:o.conflict})});
 
 /* ---------- Planos de ação e revisões ---------- */
 const plans=(body,foot=btn('Novo plano de ação'))=>page({title:'Planos de ação',body,foot});
-const planRows=()=>group('',[row('Voltar a correr 5 km',{s:'Prazo 28/02/2027 · Compartilhado',icon:'file'}),row('Dormir 7 horas',{s:'Rascunho',icon:'file'})]);
+const planRows=()=>group('',[row('Voltar a correr 5 km',{s:'Correr 5 km sem parar, três vezes por semana.',icon:'file'}),row('Dormir 7 horas',{s:'Deitar até 23h em cinco noites.',icon:'file'})]);
 const planDetail=(o={})=>page({title:'Voltar a correr 5 km',body:[
  group('Meta',[pad(text('Correr 5 km sem parar, três vezes por semana.',{mute:false})),row('5 km',{chevron:false,icon:'pulse'})]),
  group('Diagnóstico',[pad(text('Retorno após pausa de seis meses.',{mute:false}))]),
@@ -171,15 +210,17 @@ const planDetail=(o={})=>page({title:'Voltar a correr 5 km',body:[
 const planForm=(o={})=>page({title:'Novo plano de ação',body:[flds(field('Título',o.empty?'':'Voltar a correr 5 km'),textarea('Diagnóstico',o.empty?'':'Retorno após pausa de seis meses.'),textarea('Meta',o.empty?'':'Correr 5 km sem parar.'),field('Valor da meta',o.empty?'':'5',{type:'number'}),field('Unidade',o.empty?'':'km')),group('',[row('Prazo',{s:o.empty?'':'28/02/2027',icon:'cal',right:icon(o.empty?'right':'x')})]),o.err?warn('Informe a unidade e um valor com até quatro casas decimais.'):''],foot:btn('Salvar alterações',{dis:o.empty})});
 const planRev=(body,foot=btn('Registrar revisão'))=>page({title:'Revisões do plano',body,foot});
 const planRevForm=(o={})=>page({title:'Registrar revisão',body:[flds(field('Progresso observado',o.err?'abc':'3',{hint:'Opcional'}),textarea('Evidência do progresso','Correu 3 km contínuos no dia 20/12.'),textarea('Próxima ação','Adicionar um treino de ritmo.')),o.err?warn('Valor inválido'):''],foot:btn('Salvar')});
-const revs=(body,sel=0)=>page({title:'Revisões',body:[chips(['Em aberto','Concluídas'],sel),body],foot:btn('Abrir revisão')});
-const revRows=done=>group('',done?[row('Caio Prado',{s:'Treino · 18/12/2026',av:'CP',tag:'Concluídas'})]:[row('Caio Prado',{s:'Treino · 20/12/2026',av:'CP',tag:'<span class="nlate">Atrasada</span>'}),row('Ana Beltrão',{s:'Dieta · 27/12/2026',av:'AB',tag:'Em andamento'}),row('Bianca Torres',{s:'Protocolo · 30/12/2026',av:'BT',tag:'Em aberto'})]);
+const revs=(body,sel=0)=>page({title:'Revisões',body:[h2('Consultoria de força'),chips(['Em aberto','Concluídas'],sel),body],foot:btn('Abrir revisão')});
+const late='<span class="nlate">Atrasada</span>';
+const revRows=done=>group('',done?[row('Treino',{s:'18/12/2026',icon:'dumb',tag:'Concluídas'})]:[row('Treino',{s:'20/12/2026',icon:'dumb',tag:late}),row('Dieta',{s:'27/12/2026',icon:'apple',tag:'Em andamento'}),row('Protocolo',{s:'30/12/2026',icon:'list',tag:'Em aberto'})]);
+const revDayRows=()=>group('',[row('Caio Prado',{s:'Treino · Consultoria de força · 24/12/2026',av:'C',tag:late}),row('Ana Beltrão',{s:'Dieta · Consultoria de força · 24/12/2026',av:'A',tag:'Em andamento'}),row('Bianca Torres',{s:'Protocolo · Plano de 8 semanas · 24/12/2026',av:'B',tag:'Em aberto'})]);
 const revDetail=(o={})=>page({title:'Treino',body:o.lock?empty('Não foi possível carregar ou salvar a revisão.'):[
  group('',[row('Caio Prado',{s:o.done?'Concluídas · 18/12/2026':'Em andamento · 27/12/2026',av:'CP',chevron:false}),row('Formulário de acompanhamento',{icon:'file'}),o.done?'':row('Responsável',{s:'Eu',icon:'user'})]),
  h2('Histórico'),
  o.loading?loading():o.err?error('Não foi possível carregar ou salvar a revisão.',''):group('',[o.done?row('Concluídas',{s:'18/12/2026',chevron:false}):'',row('Responsável atribuído',{s:'15/12/2026',chevron:false}),row('Abrir revisão',{s:'14/12/2026',chevron:false})])
 ],foot:o.lock?'':btn(o.done?'Reabrir pedido':'Entregar revisão')});
 const revOpen=(o={})=>page({title:'Abrir revisão',body:[group('',[row('Check-in semanal',{icon:'file',chevron:false}),row('Treino',{icon:'dumb',right:icon('check')}),row('Dieta',{icon:'apple',chevron:false}),row('Protocolo',{icon:'list',chevron:false}),row('Prazo',{s:'27/12/2026 · 18:00',icon:'cal'})]),o.fail?warn('Não foi possível carregar ou salvar a revisão.'):''],foot:btn('Abrir revisão')});
-const revAgenda=body=>page({title:'Revisões',body:[group('',[row('24/12/2026',{icon:'cal'})]),body]});
+const revAgenda=body=>page({title:'Revisões',body:[group('',[row('quinta-feira, 24 de dezembro de 2026',{icon:'cal'})]),body]});
 const reopen=(o={})=>page({title:'Reabrir pedido',body:[flds(textarea('Motivo da reabertura',o.empty?'':'Aluno pediu troca de dois exercícios.')),o.fail?warn('Não foi possível carregar ou salvar a revisão.'):''],foot:btn('Reabrir pedido',{dis:o.empty})});
 
 /* ---------- Contrato ---------- */
@@ -214,7 +255,17 @@ const workflow=(o={})=>page({title:'Prazos e lembretes',body:o.loading?loading()
 ],foot:o.loading||o.err||o.deny||o.read?'':btn('Salvar alterações',{dis:o.stale})});
 
 /* ---------- Atendimento do time ---------- */
-const student=()=>page({title:'Caio Prado',body:group('Atendimento',[row('Treino',{icon:'dumb'}),row('Dieta',{icon:'apple'}),row('Protocolo',{icon:'list'}),row('Saúde',{icon:'heart'})])});
+const tagChip=t=>`<span class="zt" style="display:inline-flex;align-items:center;gap:6px">${t}<button aria-label="Remover ${t}">${icon('x')}</button></span>`;
+const student=()=>page({title:'Caio',body:[
+ text('Consultoria de força · Studio Norte'),
+ h2('Etiquetas'),
+ pad(`<div style="display:flex;gap:8px;flex-wrap:wrap">${tagChip('Iniciante')}${tagChip('Ombro')}</div>`),
+ flds(field('Etiqueta','')),
+ group('Treino',[row('24 de dez. · Força A',{chevron:false}),row('Adicionar treino',{icon:'plus'}),row('Programa',{icon:'cal'})]),
+ group('Dieta',[row('Dieta de manutenção',{chevron:false}),row('Editar',{icon:'plus'})]),
+ group('Protocolo',[row('Prescrever protocolo',{icon:'list'}),row('Editar',{icon:'plus'})]),
+ group('Saúde',[row('Anamnese inicial',{icon:'heart'})])
+]});
 const activate=(title,t)=>confirm(student(),{title,text:t,ok:'Confirmar',del:false,cancel:'Cancelar'});
 const offerMgmt=body=>page({title:'Consultoria de força',body});
 const deliveryTeam=()=>offerMgmt(group('Time de entrega',[row('Rafael Moura',{av:'RM',s:'Treino: Editar · Saúde: Ver'}),row('Paula Seixas',{av:'PS',s:'Dieta: Editar',tag:'Convidado'}),row('Convidar para atender',{icon:'userp'})]));
@@ -229,11 +280,11 @@ const filterBtn=on=>`<button class="fbt" aria-label="Filtrar" style="position:re
 const filters=o=>[search('Buscar pedido, comprador ou produto',{value:o.q||''}),chips(situacoes,o.status||0).replace('class="filw"','class="filw one"'),o.period?periodRow(true):''];
 const orderList=[['Consultoria de força','Caio Prado','Confirmado','R$ 189,00'],['Kit elásticos','Ana Beltrão','Pendente','R$ 79,90'],['Plano de 8 semanas','Diego Ramos','Estornado','R$ 120,00']];
 const sales=(o={})=>page({title:'Vendas',right:filterBtn(o.period),body:[filters(o),o.loading?loading():o.err?[text('Não foi possível carregar os dados.',{center:true}),retry()]:o.none?empty('Nenhum pedido encontrado.'):[hero('Líquido · BRL','R$ 3.021,00','Créditos R$ 3.210,00 · Débitos R$ 189,00'),group('Pedidos',orderList.filter(p=>!o.status||p[2]===situacoes[o.status]).map(([t,c,st,v])=>row(t,{s:`${c} · ${st}`,v}))),o.more?retry('Carregar mais'):'']]});
-const salesFilters=(o={})=>sheet(sales(),{title:'Filtros',body:[flds(select('Oferta','Todas as ofertas',{icon:'down'}),select('Tipo de oferta','Todas',{icon:'down'})),periodRow(o.period)]});
+const salesFilters=(o={})=>sheet(sales(),{title:'Filtrar',body:[flds(select('Oferta','Todas as ofertas',{icon:'down'}),select('Tipo de oferta','Todas',{icon:'down'})),periodRow(o.period)]});
 const delivery=(o={})=>sheet(sales(),{title:'Detalhes do pedido',body:o.loading?loading():o.err?text('Não foi possível carregar os dados.'):[
  h2(o.phys?'Kit elásticos':'Consultoria de força'),
- group('',[row('Pagamento',{v:'Confirmado',s:o.test?'Compra de teste':'',chevron:false}),row('Acesso',{v:o.inactive?'Inativo':'Ativo',chevron:false})]),
- group('Entrega',o.phys?[row('Expedição',{v:'Confirmado',chevron:false}),row('Expedição',{icon:'box'})]:o.none?[pad(text('Este pedido não inclui conteúdo complementar.'))]:[row('Arquivo',{v:'Disponível no Only Play',chevron:false}),row('Treino',{v:'Entregue',chevron:false}),row('Dieta',{v:'Pendente de entrega',chevron:false}),row(o.sending?'Carregando':'Reprocessar',{icon:'undo',chevron:false})]),
+ group('',[row('Pagamento',{v:o.phys?'R$ 79,90':'R$ 189,00',s:o.test?'Compra de teste':'Confirmado',chevron:false}),row('Acesso',{v:o.inactive?'Inativo':'Ativo',chevron:false})]),
+ group('Entrega',o.phys?[row('Expedição',{s:'BR123456789XX',v:'Enviado',chevron:false}),row('Expedição',{icon:'box'})]:o.none?[pad(text('Este pedido não inclui conteúdo complementar.'))]:[row('Arquivo',{s:'apostila-forca.pdf',v:'Disponível no Only Play',chevron:false}),row('Treino',{s:'Força A',v:'Entregue',chevron:false}),row('Dieta',{s:'Dieta de manutenção',v:'Pendente de entrega',chevron:false}),row(o.sending?'Carregando':'Reprocessar',{icon:'undo',chevron:false})]),
  o.recovered?text('Conteúdo recuperado.',{mute:false}):'',o.failed?warn('Não foi possível recuperar o conteúdo.'):''
 ],buttons:o.err?btn('Tentar novamente'):''});
 const orders=body=>page({title:'Pedidos',body});
@@ -255,7 +306,7 @@ const person=(n,av,s,sel)=>row(n,{av,s,chevron:false,right:sel?icon('check'):''}
 
 /* ---------- Produtos e importação ---------- */
 const offer=body=>page({title:'Loja Studio Norte',body});
-const prodRows=()=>group('Produtos',[row('Kit elásticos',{s:'À venda',v:'R$ 79,90',img:'diet.webp'}),row('Garrafa térmica',{s:'Rascunho',v:'R$ 59,00',img:'communities.webp'})]);
+const prodRows=()=>group('',[row('Kit elásticos',{v:'R$ 79,90',img:'diet.webp'}),row('Garrafa térmica',{v:'R$ 59,00',img:'communities.webp'})]);
 const editor=(s,o={})=>page({title:'Editar produto',right:iconBtn('more','Mais ações'),body:o.loading?loading():o.fail?[empty('Não foi possível carregar o produto.'),retry()]:[chips(['Produto','Galeria','Entrega'],s),
  s===0?flds(field('Nome',o.invalid?'K':'Kit elásticos'),field('Resumo','Três intensidades'),textarea('Descrição','Elásticos para treino em casa.'),field('Preço (R$)',o.invalid?'':'79,90'),select('Categoria','Acessórios',{icon:'down'})):'',
  s===1?[o.empty?'':[0,1].map(i=>card(photo(160),`<div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px">${small('Capa',{on:i===0})}${iconBtn(i?'up':'down',i?'Mover para cima':'Mover para baixo')}${iconBtn('trash','Remover')}</div>`)).join(''),pad(btn('Adicionar foto',{sec:true,icon:'cam'}))]:'',
@@ -264,7 +315,7 @@ const editor=(s,o={})=>page({title:'Editar produto',right:iconBtn('more','Mais a
 ],foot:o.loading||o.fail?'':o.verify?btn('Verificar alteração'):s<2?btn('Continuar'):[btn(o.verifyPub?'Verificar publicação':'Colocar à venda',{dis:o.busy}),btn('Salvar rascunho',{sec:true})]});
 const rateDlg=(o={})=>sheet(editor(2),{title:'Frete por estado',body:flds(select('Estado',o.err?'Selecione':'SC',{icon:'down'}),field('Frete (R$)',o.err?'':'15,00',{err:o.err?'Preencha este campo':''})),buttons:[btn('Salvar produto'),btn('Cancelar',{sec:true})]});
 const life=(title,ok,del=true)=>confirm(editor(0),{title,text:'',ok,del,cancel:'Cancelar'});
-const importCard=(o={})=>[h2('Importar conteúdo de um arquivo'),text('Transforme um PDF ou Excel em um conteúdo para usar no My Fit.'),pad(btn('Converter com IA',{sec:true,icon:'zap',dis:o.busy})),o.jobs?[group('',[row('dieta-caio.xlsx',{s:'Na fila',icon:'file',chevron:false}),row('treino-12-semanas.pdf',{s:'Preparando rascunho',icon:'file',chevron:false}),row('protocolo.pdf',{s:'Falha na conversão',icon:'alert',red:true,chevron:false}),row('forca-iniciante.pdf',{s:'Pronto para revisar',icon:'file',chevron:false})]),pad(btn('Revisar conteúdo')),pad(btn('Descartar rascunho',{sec:true}))]:'',o.busy?progress(50):'',o.fail?warn('Não foi possível concluir. Confira os dados e tente novamente.'):'',o.saved?text('Conteúdo salvo na biblioteca.',{mute:false}):''];
+const importCard=(o={})=>[text('<b style="color:var(--g1)">OnlyFit Business</b>',{mute:false}),h2('Importar conteúdo de um arquivo'),text('Transforme um PDF ou Excel em um conteúdo para usar no My Fit.'),pad(btn('Converter com IA',{sec:true,icon:'right',dis:o.busy||o.jobs})),o.jobs?[['dieta-caio.xlsx','Na fila','file'],['treino-12-semanas.pdf','Preparando rascunho','file'],['protocolo.pdf','Falha na conversão','alert'],['forca-iniciante.pdf','Pronto para revisar','file']].map(([t,st,i])=>group('',[row(t,{s:st,icon:i,red:i==='alert',chevron:false}),pad(st==='Pronto para revisar'?btn('Revisar conteúdo'):'',btn('Descartar rascunho',{sec:true})),OF.gap(14)])):'',o.busy?progress(50):'',o.fail?warn('Não foi possível concluir. Confira os dados e tente novamente.'):'',o.saved?text('Conteúdo salvo na biblioteca.',{mute:false}):''];
 const lib=o=>page({title:'Biblioteca de treinos',body:importCard(o)});
 const source=(o={})=>sheet(lib(),{title:'Converter com IA',text:'Vamos processar o arquivo para preparar um rascunho. Use um material que você pode compartilhar e confira os dados antes de salvar.',body:[flds(o.offer?select('Arquivo de origem','apostila-forca.pdf',{icon:'down'}):`<span class="lb">Arquivo de origem${btn(o.file?'forca-iniciante.pdf':'Arquivo de origem',{sec:true,icon:'clip'})}</span>`,select('Tipo de conteúdo','Programa de treino',{icon:'down'})),o.err?warn('Escolha um PDF ou XLSX de até 8 MB.'):''],buttons:[btn('Converter com IA',{dis:!o.file&&!o.offer}),btn('Cancelar',{sec:true})]});
 const src=t=>text(t);
@@ -320,7 +371,7 @@ const cedit=(o={})=>sheet(coupons(couponRows()),{title:'VERAO20',body:[
 const offerPage=()=>offerMgmt(group('',[row('Cupons da oferta',{icon:'ticket'}),row('Complementos',{icon:'plus'}),row('Afiliados',{icon:'users'})]));
 const extraRule=(n,s,o={})=>card(row(n,{s:`${s}${o.ch?'<br>Cartão: Você recebe R$ 41,20<br>Pix: Você recebe R$ 43,00':''}`,chevron:false,right:`<span role="switch" aria-checked="${!o.off}" aria-label="Ativo"><i class="ksw"></i></span>`}),o.order?`<div style="display:flex;justify-content:flex-end;gap:4px">${iconBtn('up','Subir')}${iconBtn('down','Descer')}</div>`:'');
 const extras=(o={})=>page({title:'Complementos',body:o.loading?loading():o.fail?[empty('Não foi possível carregar.'),retry('Tentar de novo')]:[
- text('Ativos no máximo: 3 order bumps e 1 upsell.'),text('No app, o extra é oferecido depois da primeira compra.'),o.err?warn('Não foi possível concluir. Tente novamente.'):'',
+ text('Ativos no máximo: 2 order bumps e 1 upsell.'),text('No app, o extra é oferecido depois da primeira compra.'),o.err?warn('Não foi possível concluir. Tente novamente.'):'',
  h2('Order bumps',iconBtn('plus','Adicionar')),
  o.none?text('Nenhum ainda'):[extraRule('Plano de 8 semanas','20% de desconto',{order:true,ch:true}),extraRule('Kit elásticos','Sem desconto',{order:true})],
  h2('Upsell',iconBtn('plus','Adicionar')),
@@ -349,7 +400,7 @@ const program=(o={})=>page({title:'Afiliados',body:o.loading?loading():[
 ],foot:o.loading?'':btn('Salvar')});
 const goalsSec=()=>h2('Metas e bônus',iconBtn('plus','Nova meta'))+group('',[row('Meta de verão',{s:'10 vendas: bônus de 5%'}),row('Meta antiga',{s:'5 vendas: bônus de R$ 50,00',tag:'Suspenso'})]);
 const affChips=sel=>chips(['Todos','Pedidos','Ativos','Suspensos','Encerrados'],sel);
-const affRow=(n,h,st,s,o={})=>{const blocked=st.startsWith('Bloqueado');return `<div class="nitem"><div class="ntop"><span class="av">${n.split(' ').map(x=>x[0]).join('')}</span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="nsub" style="margin:0">@${h} · ${s}${o.custom?'<br>Comissão própria':''}${blocked?`<br><span class="nlate">${st}</span>`:''}</span></span>${blocked?'':`<span class="zt">${st}</span>`}</div>${o.req?'<div class="nacts"><button class="ok">Aprovar</button><button>Recusar</button></div>':''}</div>`};
+const affRow=(n,h,st,s,o={})=>{const blocked=st.startsWith('Bloqueado');return `<div class="nitem"><div class="ntop"><span class="av">${n.split(' ').map(x=>x[0]).join('')}</span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="nsub" style="margin:0">@${h} · ${s}${o.custom?'<br>40% por venda':''}${blocked?`<br><span class="nlate">${st}</span>`:''}</span></span>${blocked?'':`<span class="zt">${st}</span>`}</div>${o.req?'<div class="nacts"><button class="ok">Aprovar</button><button>Recusar</button></div>':''}</div>`};
 const members=(o={})=>page({title:'Afiliados',body:[affChips(o.sel||0),o.req?pad(btn('Aprovar todos',{icon:'check'})):'',o.loading?loading():o.fail?error('Não foi possível carregar.',''):o.none?empty('Nenhum afiliado'):o.req?group('',[affRow('Paula Seixas','paulaseixas','Pedido','Nenhuma venda',{req:true}),affRow('Igor Lins','igorlins','Pedido','Nenhuma venda',{req:true})]):[group('',[affRow('Lia Fontes','liafontes','Ativo','8 vendas',{custom:true}),affRow('Paula Seixas','paulaseixas','Pedido','Nenhuma venda',{req:true}),affRow('Otto Vidal','ottovidal','Suspenso','1 venda'),affRow('Nina Paz','ninapaz','Bloqueado pela OnlyFit','2 vendas')]),o.more?retry('Ver mais'):'']]});
 const actions=(title,list)=>sheet(members(),{title,body:zb(list.map(([t,i,red])=>row(t,{icon:i,red,chevron:false})).join(''))});
 const excep=(o={})=>sheet(members(),{title:'Comissão própria',body:[chips(['% da sua parte','Valor fixo'],o.fixed?1:0),flds(field('Valor da comissão',o.fixed?'250,00':'40',{err:o.issue?'Até R$ 189,00':'',hint:o.fixed?'R$':'%'}))],buttons:[btn('Salvar'),o.custom?btn('Voltar ao padrão',{sec:true}):'']});
@@ -377,7 +428,7 @@ const proposal=st=>st==='cancel'?text('Proposta cancelada.'):[h2('Caio Prado'),c
  st==='pending'?card(change(true,'Substituir item da dieta','Almoço','Arroz branco · 150 g','Arroz integral · 150 g'))+pad(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${btn('Cancelar',{sec:true})}${btn('Confirmar (2)')}</div>`):''].join('');
 const ai=(body,o={})=>tool('IA profissional',body,{right:ring(o.p||38),foot:o.locked?'':composer()});
 const nsw=on=>`<span role="switch" aria-checked="${on}" aria-label="Ativa"><i class="ksw" style="display:block"></i></span>`;
-const autoCard=(n,ch,o={})=>`<div class="zb" style="margin:12px 16px 0"><div class="nitem"><div class="ntop"><b>${n}</b>${o.busy?spin:nsw(!o.state)}</div><span class="nsub">${ch}${o.state?` · <span style="${o.red?'color:var(--red)':''}">${o.state}</span>`:''}<br>24 enviadas · 1 falhas · 3 agendadas</span><div class="nacts"><button>${icon('pen')}Editar</button><button>${icon('hist')}Histórico</button><button>Desativar</button></div></div></div>`;
+const autoCard=(n,ch,o={})=>`<div class="zb" style="margin:12px 16px 0"><div class="nitem"><div class="ntop"><b>${n}</b>${o.busy?spin:nsw(!o.state)}</div><span class="nsub">${ch}${o.state?` · <span style="${o.red?'color:var(--red)':''}">${o.state}</span>`:''}<br>24 enviadas · 1 falhas · 3 agendadas</span><div class="nacts wrap"><button>${icon('pen')}Editar</button><button>${icon('hist')}Histórico</button><button>Desativar</button></div></div></div>`;
 const models=()=>group('Modelos',[row('Aluno sem treinar',{s:'Chama o aluno depois de alguns dias sem treino.',icon:'dumb'}),row('Formulário não respondido',{s:'Lembra o aluno de enviar o formulário.',icon:'file'})]);
 const autos=body=>tool('Automações',body,{right:iconBtn('hist','Histórico')});
 const autosBase=()=>autos([h2('Suas automações'),autoCard('Aluno sem treinar','WhatsApp'),models()]);
@@ -390,7 +441,7 @@ const qr=()=>`<svg viewBox="0 0 21 21" width="210" style="display:block;margin:8
 const pairing=o=>card(o.qr?qr():'<p style="text-align:center;font:700 30px Sora,sans-serif;letter-spacing:.14em;padding:14px">ABCD-1234</p>',`<div style="display:flex;justify-content:center;align-items:center;gap:10px;padding:8px">${spin}<span>Conectando</span>${iconBtn('undo','Tentar novamente')}</div>`);
 const reports=body=>tool('Relatórios de evolução',body);
 const studentsRows=()=>group('',[row('Caio Prado',{s:'9 treinos · 11 dias ativos em 30 dias',av:'CP'}),row('Ana Beltrão',{s:'14 treinos · 18 dias ativos em 30 dias',av:'AB'})]);
-const repSheet=(o={})=>sheet(reports(studentsRows()),{title:'Caio Prado',text:'Relatórios de evolução',body:[chips(['30 dias','60 dias','90 dias'],0),pad(btn('Gerar PDF',{dis:o.gen,icon:'file'})),o.gen?loading():'',o.err?warn('Período inválido.'):'',o.loading?loading():o.none?'':group('',[row('23/11/2026 a 22/12/2026',{chevron:false,right:iconBtn('eye','Ver')+(o.busy?spin:iconBtn('send','Compartilhar com o aluno'))}),row('24/10/2026 a 22/11/2026',{s:'Compartilhado em 24/11/2026',chevron:false,right:iconBtn('eye','Ver')+iconBtn('send','Compartilhar com o aluno')})])]});
+const repSheet=(o={})=>sheet(reports(studentsRows()),{title:'Caio Prado',text:'Relatórios de evolução',body:[chips(['30 dias','90 dias','180 dias'],0),pad(btn('Gerar PDF',{dis:o.gen,icon:'file'})),o.gen?loading():'',o.err?warn('Período inválido.'):'',o.loading?loading():o.none?'':group('',[row('23/11/2026 a 22/12/2026',{chevron:false,right:iconBtn('eye','Ver')+(o.busy?spin:iconBtn('send','Compartilhar com o aluno'))}),row('24/10/2026 a 22/11/2026',{s:'Compartilhado em 24/11/2026',chevron:false,right:iconBtn('eye','Ver')+iconBtn('send','Compartilhar com o aluno')})])]});
 const tile=(img,sel)=>`<button aria-pressed="${!!sel}" aria-label="Post" style="aspect-ratio:1;border-radius:10px;background:url(../img/${img}) center/cover;border:3px solid ${sel?'var(--g1)':'transparent'}"></button>`;
 const inspire=(o={})=>tool('Conteúdos que inspiram',[
  h2('Vagas do mês'),card(lim('Vagas do mês',o.unl?'4':o.full?'5 de 5':'2 de 5',o.unl?null:o.full?100:40,''),money('Franquia renova em','01/01/2027')),
@@ -398,8 +449,8 @@ const inspire=(o={})=>tool('Conteúdos que inspiram',[
  o.none?'':group('Incluídos',[row('Treino de ombro sem dor',{img:'communities.webp',chevron:false,right:iconBtn('trash','Remover')}),row('Post',{s:'Já exibido',img:'challenges.webp',chevron:false})]),
  h2('Seus posts'),
  o.noposts?text('Nenhum post publicado.'):pad(`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${tile('diet.webp',o.sel)}${tile('bodybuilding.jpg')}${tile('hyrox.jpg')}${tile('nutrition-editorial.jpg')}${tile('protocol-editorial.jpg')}</div>`)
-],{foot:btn('Incluir nos conteúdos que inspiram',{dis:!o.sel})});
-const myBiz=(o={})=>tool('Meu Business',[group('',[row('OnlyFit Business',{s:'Plano ativo',icon:'crown',chevron:false})]),
+],{foot:o.sel?btn('Incluir nos conteúdos que inspiram',{dis:o.full}):''});
+const myBiz=(o={})=>tool('Meu plano',[group('',[row('OnlyFit Business',{s:'Plano ativo',icon:'crown',chevron:false})]),
  o.off?[text('Modo profissional desligado: as ferramentas do Business estão pausadas.'),pad(btn('Ativar conta profissional'))]:'',
  h2('Ferramentas este mês'),card(lim('Automações ativas','2 de 5',40),lim('Mensagens automáticas','120 de 500',24),lim('Conteúdos que inspiram','2 de 5',40),lim('Campanhas ativas','1 de 3',33),lim('Exibições de anúncios','1.840 de 5000',37)),
  group('',[row('Meus negócios',{icon:'store'}),row('Conteúdos que inspiram',{icon:'zap'}),row('Declaração nutricional',{icon:'apple'})])]);
@@ -512,6 +563,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('perfil-negocio-indisponivel','Perfil do negócio: não disponível',rd+':93',()=>page({title:'Perfil',body:[empty('Este perfil não está disponível.'),pad(btn('Voltar ao início'))]})),
 ]},
 {g:'Equipe do negócio',s:[
+ S('convidar-equipe','Convidar para a equipe',bs+':2027',invite),
  S('membro','Membro da equipe',tm+':194',()=>member()),
  S('membro-salvando','Membro da equipe: salvando',tm+':247',()=>member({saving:true})),
  S('membro-erro','Membro da equipe: erro',tm+':294',()=>member({err:true})),
@@ -525,14 +577,21 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
 {g:'Área profissional',s:[
  S('trocar-area','Trocar área pessoal/profissional',ws+':335',()=>sheet(overview(),{body:zb(row('Área pessoal',{icon:'user',chevron:false})+row('Área profissional',{icon:'store',chevron:false,right:icon('check')}))})),
  S('visao-geral','Início do dono: visão geral',ws+':634',()=>overview()),
- S('visao-geral-periodo','Visão geral: escolher período',ws+':563',()=>pick(overview(),'Período',['Últimos 7 dias','Últimos 30 dias'],1)),
+ S('visao-geral-periodo','Visão geral: últimos 7 dias',ws+':527',()=>overview({range:1})),
  S('visao-geral-carregando','Visão geral: carregando',ws+':706',()=>overview({loading:true})),
  S('visao-geral-erro','Visão geral: erro',ws+':707',()=>overview({err:true})),
  S('visao-geral-sem-receita','Visão geral: receita indisponível',ws+':752',()=>overview({noFin:true})),
+ S('painel-clientes','Painel: clientes',B+'professional_clients_screen.dart:97',()=>clients()),
+ S('painel-leads','Painel: leads',B+'professional_clients_screen.dart:216',()=>clients({leads:true})),
+ S('painel-ofertas','Painel: filtro de ofertas',B+'professional_clients_screen.dart:121',()=>pick(clients(),'Ofertas',['Todas as ofertas','Consultoria de força','Consultoria de corrida'])),
+ S('painel-ficha','Painel: ficha do cliente',B+'professional_clients_screen.dart:438',ficha),
+ S('painel-agenda','Painel: agenda',tk+':230',()=>panel(2,agendaRows())),
+ S('painel-biblioteca','Painel: biblioteca',ws+':200',library),
+ S('painel-mais','Painel: mais',ws+':215',more),
  S('tarefa-nova','Adicionar tarefa',tk+':366',()=>taskForm({empty:true})),
  S('tarefa-preenchida','Adicionar tarefa: preenchida',tk+':488',()=>taskForm()),
- S('tarefa-data','Adicionar tarefa: data',tk+':408',()=>cal(taskForm(),'Prazo')),
- S('tarefa-hora','Adicionar tarefa: hora',tk+':415',()=>clock(taskForm(),'Prazo')),
+ S('tarefa-data','Adicionar tarefa: data',tk+':408',()=>cal(taskForm())),
+ S('tarefa-hora','Adicionar tarefa: hora',tk+':415',()=>clock(taskForm())),
  S('tarefa-erro','Adicionar tarefa: erro',tk+':508',()=>taskForm({err:true})),
 ]},
 {g:'Contatos',s:[
@@ -560,8 +619,8 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('contato-detalhe-erro','Contato: erro',fu+':277',()=>detail({err:true})),
  S('contato-atualizar','Atualizar contato',fu+':358',()=>followForm()),
  S('contato-etapa','Atualizar contato: etapa',fu+':491',()=>pick(followForm(),'Etapa',['Novo contato','Contato feito','Proposta enviada','Encerrado'],1)),
- S('contato-data','Atualizar contato: data',fu+':398',()=>cal(followForm(),'Próximo contato',28)),
- S('contato-hora','Atualizar contato: hora',fu+':405',()=>clock(followForm(),'Próximo contato')),
+ S('contato-data','Atualizar contato: data',fu+':398',()=>cal(followForm(),28)),
+ S('contato-hora','Atualizar contato: hora',fu+':405',()=>clock(followForm())),
  S('contato-proposta-sem-oferta','Atualizar contato: proposta sem oferta',fu+':550',()=>followForm({proposal:true})),
  S('contato-conflito','Atualizar contato: alterado em outro lugar',fu+':440',()=>followForm({conflict:true})),
  S('contato-arquivar','Arquivar contato',fu+':94',()=>archive(false,false)),
@@ -612,8 +671,8 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('recorrentes-erro','Envios recorrentes: erro',fs_+':65',()=>schedules(retry())),
  S('recorrencia-cancelar','Cancelar recorrência',fs_+':36',()=>confirm(schedules(schedRows()),{title:'Cancelar recorrência',text:'',ok:'Cancelar recorrência'})),
  S('recorrencia-programar','Programar envio recorrente',fs_+':94',()=>schedEdit()),
- S('recorrencia-data','Envio recorrente: data',fs_+':134',()=>cal(schedEdit(),'Primeiro envio',28)),
- S('recorrencia-hora','Envio recorrente: hora',fs_+':139',()=>clock(schedEdit(),'Primeiro envio')),
+ S('recorrencia-data','Envio recorrente: data',fs_+':134',()=>cal(schedEdit(),28)),
+ S('recorrencia-hora','Envio recorrente: hora',fs_+':139',()=>clock(schedEdit())),
  S('recorrencia-erro','Envio recorrente: erro no prazo',fs_+':242',()=>schedEdit({fail:true})),
  S('prazo-resposta','Prazo de resposta',qd+':58',()=>deadline()),
  S('prazo-resposta-carregando','Prazo de resposta: carregando',qd+':174',()=>deadline({loading:true})),
@@ -632,7 +691,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('plano-erro','Plano: erro ao compartilhar',ap+':222',()=>planDetail({err:true})),
  S('plano-novo','Novo plano de ação',ap+':228',()=>planForm({empty:true})),
  S('plano-novo-preenchido','Novo plano: preenchido',ap+':369',()=>planForm()),
- S('plano-data','Novo plano: prazo',ap+':262',()=>cal(planForm(),'Prazo',28)),
+ S('plano-data','Novo plano: prazo',ap+':262',()=>cal(planForm(),28)),
  S('plano-novo-erro','Novo plano: valor inválido',ap+':282',()=>planForm({err:true})),
  S('plano-revisoes','Revisões do plano',ar+':14',()=>planRev(group('',[row('20/12/2026',{s:'Correu 3 km contínuos.<br>Progresso 3 km',chevron:false}),row('06/12/2026',{s:'Correu 2 km contínuos.<br>Progresso 2 km',chevron:false})]))),
  S('plano-revisoes-vazio','Revisões do plano: vazio',ar+':44',()=>planRev(empty('Nenhum conteúdo encontrado'))),
@@ -655,14 +714,14 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('revisao-responsavel','Revisão: responsável',rv+':310',()=>pick(revDetail(),'Responsável',['Eu','Rafael Moura','Paula Seixas'])),
  S('revisao-entregar','Entregar revisão: escolher conteúdo',rv+':245',()=>pick(revDetail(),'Treino',['Força A/B · 8 semanas','Pernas e glúteos','Retorno progressivo'],-1)),
  S('revisao-entregar-vazio','Entregar revisão: nada na biblioteca',rv+':248',()=>sheet(revDetail(),{body:text('Nenhum conteúdo encontrado',{center:true})})),
- S('revisao-entregar-data','Entregar revisão: data',rv+':264',()=>cal(revDetail(),'Escolher data',28)),
+ S('revisao-entregar-data','Entregar revisão: data',rv+':264',()=>cal(revDetail(),28,'Escolher data')),
  S('revisao-falha','Revisão: falha ao salvar',rv+':368',()=>toast(revDetail(),'Não foi possível carregar ou salvar a revisão.')),
  S('revisao-abrir','Abrir revisão',rv+':469',()=>revOpen()),
- S('revisao-abrir-data','Abrir revisão: prazo',rv+':569',()=>cal(revOpen(),'Prazo',27)),
- S('revisao-abrir-hora','Abrir revisão: hora',rv+':574',()=>clock(revOpen(),'Prazo')),
+ S('revisao-abrir-data','Abrir revisão: prazo',rv+':569',()=>cal(revOpen(),27)),
+ S('revisao-abrir-hora','Abrir revisão: hora',rv+':574',()=>clock(revOpen())),
  S('revisao-abrir-erro','Abrir revisão: erro',rv+':581',()=>revOpen({fail:true})),
- S('revisoes-agenda','Agenda de revisões por dia',rv+':606',()=>revAgenda([revRows(),retry('Carregar mais')])),
- S('revisoes-agenda-dia','Agenda de revisões: escolher dia',rv+':648',()=>cal(revAgenda(revRows()),'Escolher data')),
+ S('revisoes-agenda','Agenda de revisões por dia',rv+':606',()=>revAgenda([revDayRows(),retry('Carregar mais')])),
+ S('revisoes-agenda-dia','Agenda de revisões: escolher dia',rv+':648',()=>cal(revAgenda(revDayRows()))),
  S('revisoes-agenda-vazio','Agenda de revisões: vazio',rv+':675',()=>revAgenda(empty('Nenhuma revisão neste estado'))),
  S('revisoes-agenda-carregando','Agenda de revisões: carregando',rv+':667',()=>revAgenda(loading())),
  S('revisoes-agenda-erro','Agenda de revisões: erro',rv+':668',()=>revAgenda(error('Não foi possível carregar ou salvar a revisão.',''))),
@@ -678,7 +737,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('contrato-erro','Contrato: erro',co+':77',()=>contract({err:true})),
  S('pausa-secao','Contrato: acompanhamento pausado',co+':144',()=>contract({paused:true,hist:true})),
  S('pausar','Pausar acompanhamento',co+':215',()=>pause(false,{empty:true})),
- S('pausar-data','Pausar acompanhamento: data',co+':248',()=>cal(pause(false),'Pausar até',10)),
+ S('pausar-data','Pausar acompanhamento: data',co+':248',()=>cal(pause(false),10)),
  S('pausar-erro','Pausar acompanhamento: erro',co+':332',()=>pause(false,{err:true})),
  S('retomar','Retomar acompanhamento',co+':290',()=>pause(true)),
  S('parcelas','Parcelas externas',ei+':19',()=>inst(instRows())),
@@ -690,7 +749,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('parcela-revertida','Parcela revertida',ei+':97',()=>instDetail('r')),
  S('parcela-detalhe-erro','Parcela: erro',ei+':127',()=>instDetail('p',{err:true})),
  S('parcela-nova','Registrar parcela',ei+':165',()=>instForm('n')),
- S('parcela-data','Registrar parcela: vencimento',ei+':218',()=>cal(instForm('n'),'Vencimento',5)),
+ S('parcela-data','Registrar parcela: vencimento',ei+':218',()=>cal(instForm('n'),5)),
  S('parcela-receber','Registrar recebimento',ei+':274',()=>instForm('s')),
  S('parcela-reverter','Reverter registro',ei+':275',()=>instForm('r')),
  S('parcela-form-erro','Registrar parcela: erro',ei+':336',()=>instForm('n',{err:true})),
@@ -721,8 +780,8 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('lembretes-mudou','Prazos e lembretes: desatualizado',wf+':198',()=>workflow({stale:true,invalid:true})),
 ]},
 {g:'Atendimentos do time',s:[
- S('ativar-dieta','Ativar dieta para o cliente',dv+':1172',()=>activate('Ativar dieta','Ativar esta dieta para o cliente? Ela substituirá a dieta atual.')),
- S('ativar-protocolo','Ativar protocolo para o cliente',dv+':1179',()=>activate('Ativar protocolo','Ativar este protocolo para o cliente? As etapas ficarão disponíveis para ele.')),
+ S('ativar-dieta','Ativar dieta para o cliente',dv+':1172',()=>activate('Dieta de manutenção','Ativar esta dieta para o cliente? Ela substituirá a dieta atual.')),
+ S('ativar-protocolo','Ativar protocolo para o cliente',dv+':1179',()=>activate('Protocolo de sono','Ativar este protocolo para o cliente? As etapas ficarão disponíveis para ele.')),
  S('time-entrega','Time de entrega na oferta',dv+':112',deliveryTeam),
  S('atender-convidar','Convidar para atender',dv+':168',()=>grid(false)),
  S('atender-acesso','Acesso por área do membro',dv+':215',()=>grid(true)),
@@ -732,7 +791,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('vendas','Vendas',sl+':51',()=>sales({more:true})),
  S('vendas-filtros','Vendas: filtros',sl+':132',()=>salesFilters()),
  S('vendas-periodo','Vendas: período aplicado',sl+':183',()=>sales({period:true,q:'Caio'})),
- S('vendas-escolher-periodo','Vendas: escolher período',sl+':89',()=>sheet(salesFilters(),{title:'Período',body:flds(select('Data de início','01/12/2026',{icon:'cal'}),select('Fim','23/12/2026',{icon:'cal'})),buttons:btn('Salvar')})),
+ S('vendas-escolher-periodo','Vendas: escolher período',sl+':89',()=>sheet(salesFilters(),{title:'Período',body:group('',[row('Data de início',{v:'01/12/2026',icon:'cal'}),row('Data de término',{v:'23/12/2026',icon:'cal'})]),buttons:btn('Salvar')})),
  S('vendas-filtro-oferta','Vendas: filtro de oferta',sl+':132',()=>pick(salesFilters(),'Oferta',['Todas as ofertas','Consultoria de força','Kit elásticos','Plano de 8 semanas'])),
  S('vendas-filtro-situacao','Vendas: situação escolhida',sl+':168',()=>sales({status:1})),
  S('vendas-vazio','Vendas: nenhum pedido',sl+':346',()=>sales({none:true})),
@@ -872,8 +931,8 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('cupom-recorrente','Novo cupom: recorrência por meses',ch+':415',()=>cform({recur:true})),
  S('cupom-erros','Novo cupom: campos inválidos',ch+':132',()=>cform({issues:true})),
  S('cupom-erro','Novo cupom: erro ao salvar',ch+':459',()=>cform({err:true})),
- S('cupom-data','Cupom: escolher data',cw+':17',()=>cal(cform(),'Início')),
- S('cupom-hora','Cupom: escolher hora',cw+':19',()=>clock(cform(),'Início')),
+ S('cupom-data','Cupom: escolher data',cw+':17',()=>cal(cform())),
+ S('cupom-hora','Cupom: escolher hora',cw+':19',()=>clock(cform())),
  S('cupom-editar','Editar cupom: uso e simulação',ch+':480',()=>cedit()),
  S('cupom-simulando','Editar cupom: simulando',ch+':614',()=>cedit({loading:true})),
  S('cupom-simulacao-erro','Editar cupom: falha na simulação',ch+':625',()=>cedit({fail:true,ufail:true})),
@@ -945,7 +1004,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('automacao-editar','Editar automação',au+':628',()=>autoEdit({edit:true,win:true})),
  S('automacao-formulario','Editar automação: horas sem resposta',au+':566',()=>autoEdit({title:'Formulário não respondido',hours:true,edit:true})),
  S('automacao-erro','Editar automação: erro',au+':631',()=>autoEdit({empty:true,err:true})),
- S('automacao-horario','Automação: horário de envio',au+':445',()=>clock(autoEdit(),'Horário de envio')),
+ S('automacao-horario','Automação: horário de envio',au+':445',()=>clock(autoEdit())),
  S('automacao-historico','Histórico de envios',au+':703',()=>hist()),
  S('automacao-historico-vazio','Histórico de envios: vazio',au+':737',()=>hist({none:true})),
  S('automacao-historico-carregando','Histórico de envios: carregando',au+':731',()=>hist({loading:true})),
@@ -969,8 +1028,8 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[
  S('inspiram-vazio','Conteúdos que inspiram: sem posts',ip+':204',()=>inspire({none:true,noposts:true})),
  S('inspiram-limite','Conteúdos que inspiram: sem vaga',ip+':147',()=>inspire({full:true,err2:true,sel:true})),
  S('inspiram-ilimitado','Conteúdos que inspiram: sem limite',ip+':123',()=>inspire({unl:true})),
- S('meu-business','Meu Business: ferramentas do mês',BP+'my_business_plan_screen.dart:27',()=>myBiz()),
- S('meu-business-desligado','Meu Business: modo profissional desligado',BP+'my_business_plan_screen.dart:47',()=>myBiz({off:true})),
+ S('meu-business','Meu plano: ferramentas do mês',BP+'my_business_plan_screen.dart:27',()=>myBiz()),
+ S('meu-business-desligado','Meu plano: modo profissional desligado',BP+'my_business_plan_screen.dart:47',()=>myBiz({off:true})),
  S('nutricional','Declaração nutricional',nd+':24',()=>nutri({form:true,empty:true})),
  S('nutricional-preenchida','Declaração nutricional: preenchida',nd+':183',()=>nutri({form:true})),
  S('nutricional-vigente','Declaração: registro vigente',nd+':137',()=>nutri({declared:true})),
