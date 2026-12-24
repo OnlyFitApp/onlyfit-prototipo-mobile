@@ -10,7 +10,17 @@ Na pasta do repositório, execute:
 python3 -m http.server 5196 --bind 127.0.0.1
 ```
 
-Depois, abra `http://localhost:5196`. A barra de cima escolhe a área. Os botões logo abaixo levam a cada estado. Os dois telefones mostram a mesma tela em escuro e claro.
+Depois, abra `http://localhost:5196`. O protótipo é um app só: navegue tocando, como o usuário. **Telas** abre o índice com busca, com toda tela e estado; **Estados** alterna a tela atual; o botão ao lado troca escuro e claro. O endereço `#area/id` abre uma tela direto.
+
+**Regra:** o protótipo guarda só a última versão aprovada de cada tela. Tela nova ou redesenhada entra no índice e ligada pelos toques; a versão substituída sai (o histórico fica no git).
+
+| Arquivo | O que é |
+|---|---|
+| `index.html`, `shell.js` | app único e índice |
+| `app.html` | telas principais, interativas |
+| `auditoria/areas/*.js` | demais telas, por área |
+| `rotas/*.js` | o que cada toque abre (`node rotas/checa.mjs` confere) |
+| `auditoria/index.html` | visor só do que espera aprovação |
 
 ## Ordem de trabalho
 
@@ -28,7 +38,7 @@ Depois, abra `http://localhost:5196`. A barra de cima escolhe a área. Os botõe
 
 ## Arquivos
 
-- `index.html`: estilos, dados fictícios e telas. Não há etapa de build nem dependências.
+- `app.html`: estilos, dados fictícios e telas principais. Não há etapa de build nem dependências.
 - `img/` e `fonts/`: fotos do próprio app e as fontes Sora e Manrope.
 
 Cada área é uma função que recebe o estado e devolve a tela. As ações ficam no objeto `A`, dentro de `mount`, e são chamadas por `data-a`. Um estado novo entra na lista da área (`JC` para Comunidades e Desafios, por exemplo).

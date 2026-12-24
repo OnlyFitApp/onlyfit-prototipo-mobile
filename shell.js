@@ -33,7 +33,7 @@ function where(){
 }
 
 /* ---------- toques ---------- */
-const TOQUE='button,a,label,[role=button],[role=tab],[role=radio],[role=switch],[role=checkbox],[data-a],.zr,.nitem,.nav span,.scrim';
+const TOQUE='button,a,label,[role=button],[role=tab],[role=radio],[role=switch],[role=checkbox],[data-a],.zr,.nitem,.nav span,.ntabs span,.scrim';
 const rotulo=el=>norm(el.getAttribute('aria-label')||el.querySelector('b')?.textContent||el.textContent);
 const acha=(m,l)=>{if(!m||!l)return;if(l in m)return m[l];for(const k in m)if(k.endsWith('*')&&l.startsWith(k.slice(0,-1)))return m[k]};
 const ABAS={feed:'@my:Feed',explorar:'@exp','my fit':'@my:My Fit',mercado:'@merc',perfil:'@perf'};
@@ -51,7 +51,8 @@ function destino(el){
 function ligar(frame){
   const doc=frame.contentDocument;if(!doc||doc.__ligado)return;doc.__ligado=1;
   doc.addEventListener('click',e=>{
-    const el=e.target.closest(TOQUE);if(!el)return;
+    /* linha que é só <div> (ex.: relógio) também vale quando o mapa tem o texto dela */
+    const el=e.target.closest(TOQUE)||e.target.closest('div:not(.screen,.app,.scroll)');if(!el)return;
     const d=destino(el);
     if(d===undefined){setTimeout(where);return}
     e.preventDefault();e.stopPropagation();go(d);
@@ -59,15 +60,19 @@ function ligar(frame){
 }
 
 /* ---------- índice ---------- */
+/* páginas próprias (web, página de venda e players), fora do telefone */
+const AVULSAS=[['curso.html','Assistir a um curso (app)'],['curso-web.html','Assistir a um curso (web)'],['venda-video.html','Página de venda em vídeo'],['venda-modelos.html','Modelos da página de venda'],['venda-email.html','E-mail de compra'],['links.html','Estúdio: adicionar link'],['fotos-do-app.html','Fotos do app sem degradê'],['convite-equipe-web.html','Convite para a equipe (web)'],['ofertas-em-nome-cockpit.html','Cockpit: ofertas em nome do usuário']];
 const linha=(d,t,na)=>`<a href="#${d}" data-d="${d}">${t}${na?'<span class="na">não aprovado</span>':''}</a>`;
 function indice(q=''){
   q=norm(q);
   const bloco=(titulo,na,grupos)=>{let n=0;const h=grupos.map(([g,l])=>{const v=l.filter(([,t])=>!q||norm(`${titulo} ${g} ${t}`).includes(q));n+=v.length;return v.length?`${g?`<h2>${g}</h2>`:''}${v.map(([d,t,p])=>linha(d,t,p)).join('')}`:''}).join('');return n?`<details${q?' open':''}><summary>${titulo} (${n})${na?'<span class="na">não aprovado</span>':''}</summary>${h}</details>`:''};
   const app=Object.entries(APP().JS).map(([k,l])=>[APP().names[k],l.map((j,n)=>[`@${k}:${j[0]}`,j[0],PEND_APP[k]||(k==='my'&&j[1].view==='feed')])]);
   $('list').innerHTML=bloco('Telas principais do app',0,app)+OF.areas.map(a=>bloco(a.title,PENDENTE[a.id],a.groups.map(g=>[g.g,g.s.map(([id,t])=>[`${a.id}/${id}`,t])]))).join('');
+  const av=AVULSAS.filter(([,t])=>!q||norm('páginas web '+t).includes(q));
+  if(av.length)$('list').innerHTML+=`<details${q?' open':''}><summary>Web e páginas avulsas (${av.length})</summary>${av.map(([h,t])=>`<a href="${h}" target="_blank">${t}</a>`).join('')}</details>`;
   where();
 }
-$('list').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.body.classList.remove('idx');hist.push(cur);show(a.dataset.d)};
+$('list').onclick=e=>{const a=e.target.closest('a');if(!a||!a.dataset.d)return;e.preventDefault();document.body.classList.remove('idx');hist.push(cur);show(a.dataset.d)};
 $('q').oninput=e=>indice(e.target.value);
 $('open').onclick=()=>{document.body.classList.toggle('idx');$('q').focus()};
 $('x').onclick=()=>document.body.classList.remove('idx');
