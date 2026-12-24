@@ -4,7 +4,7 @@ const F=id=>'feed/'+id, em=(ids,m)=>ids.split(' ').forEach(id=>ROTA(F(id),m));
 
 /* ---------- entradas pelo app.html ---------- */
 ROTA('@my',{'Criar':F('criar-menu'),'Criar story':F('criar-menu'),'Comentários':F('comentarios'),'Compartilhar':F('compartilhar'),'Mais opções':F('post-opcoes-outro'),'Perfil de *':'@perf:Perfil de outra pessoa'});
-ROTA('@exp',{'Post de*':F('perfil-feed')});
+ROTA('@exp',{'Post de*':F('explorar-feed')});
 ROTA('@perf',{'Post de*':F('perfil-feed')});
 ROTA('@cfg',{'Adicionar aula':F('aula-nova'),'Adicionar capa':F('curso-capa-oferta'),'Adicionar material':F('aula-material-tipo')});
 
@@ -14,9 +14,10 @@ ROTA('feed',{'Filtrar por grupo de afinidade':F('filtro-carregando'),'Aplicar (T
 ROTA(F('filtro-erro'),{'Tentar carregar novamente':F('filtro-carregando')});
 ROTA(F('feed-vazio'),{'Explorar':'@exp'});
 ROTA(F('feed-erro'),{'Tentar novamente':'@my:Feed'});
-em('publicacao-aberta perfil-feed',{'more':F('post-opcoes')});
+em('publicacao-aberta perfil-feed explorar-feed',{'more':F('post-opcoes')});
 ROTA(F('publicacao-aberta'),{'Voltar às notificações':'<'});
 ROTA(F('perfil-feed'),{'Voltar ao perfil':'<'});
+ROTA(F('explorar-feed'),{'Voltar ao Explorar':'<'});
 ROTA(F('perfil-feed-erro'),{'Tentar novamente':F('perfil-feed')});
 ROTA(F('clube-post-entrar'),{'Entrar para o Clube ›':'@merc:Assinatura'});
 ROTA(F('clube-post-ver'),{'Ver o Clube':'@merc:Assinatura'});
