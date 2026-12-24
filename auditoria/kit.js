@@ -10,8 +10,15 @@ const bar=(title,{back=true,right=''}={})=>`<div class="kbar">${back?`<button ar
 const iconBtn=(icon,label)=>`<button aria-label="${label||icon}">${ic(icon)}</button>`;
 const link=(t,red)=>`<button class="zw ${red?'red':''}" style="margin:0 10px 0 0">${t}</button>`;
 /* Tela cheia: barra, corpo rolável, rodapé fixo e barra de abas opcional ('home','exp','my','merc','perf'). */
-const page=({title='',back=true,right='',top='',body,foot,nav,head}={})=>
-  `<div class="app kv zz">${head!==undefined?head:bar(title,{back,right})}${arr(top)}<div class="scroll">${arr(body)}<div style="height:28px"></div></div>${foot?`<div class="qft" ${nav?'style="padding-bottom:10px"':''}>${arr(foot)}</div>`:''}${nav?navBar(nav):''}</div>${CHROME}`;
+/* Padrão: tela que abre com a imagem que identifica algo leva essa imagem até o topo, de borda a borda,
+   com voltar e ações sobre ela. Não vale para vídeo, corte, capa, arte e editores. */
+const HERO=/^\s*<div style="margin:12px 16px 0;aspect-ratio:(\d+\/\d+);border-radius:\d+px;background:url\(([^)]*)\) center\/cover;display:grid;place-items:center;color:#fff"><\/div>/;
+const hbtn='width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#12151a';
+const topHero=(ratio,url,right)=>`<section style="position:relative;aspect-ratio:${ratio==='3/4'||ratio==='1/1'?'1/1':'6/5'};flex:none;background:#0b0c0e url(${url}) center/cover"><span style="position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0))"></span><button aria-label="Voltar" style="position:absolute;left:14px;top:52px;${hbtn}">${I('left')}</button>${right?`<span class="hright" style="position:absolute;right:14px;top:52px;display:flex;gap:8px;border-radius:21px;background:rgba(255,255,255,.92);color:#12151a">${right}</span>`:''}</section>`;
+const page=({title='',back=true,right='',top='',body,foot,nav,head}={})=>{
+  let rest=arr(body),cls='';const m=head===undefined&&back&&!arr(top)&&!/Editor|Capa|capa|Cortar|Arte|Ajust|Configurar|Prévia|Enquadrar|Imagem|Estúdio|enquete|caixinha|Interação/.test(title)&&String(rest).match(HERO);
+  if(m){head='';cls=' mh';rest=topHero(m[1],m[2],right)+String(rest).slice(m[0].length)}
+  return `<div class="app kv zz${cls}">${head!==undefined?head:bar(title,{back,right})}${arr(top)}<div class="scroll">${rest}<div style="height:28px"></div></div>${foot?`<div class="qft" ${nav?'style="padding-bottom:10px"':''}>${arr(foot)}</div>`:''}${nav?navBar(nav):''}</div>${CHROME}`;};
 const navBar=on=>`<div class="nav">${[['home','Feed','home'],['compass','Explorar','exp'],['pulse','My Fit','my'],['bag','Mercado','merc'],['user','Perfil','perf']].map(([i,l,k])=>`<span class="${k===on?'on':''}">${I(i)}${l}</span>`).join('')}</div>`;
 /* Margem lateral padrão para conteúdo solto. */
 const pad=(...x)=>`<div style="padding:0 16px;margin-top:14px">${arr(x)}</div>`;

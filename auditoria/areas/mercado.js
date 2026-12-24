@@ -312,7 +312,7 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['compras-erro','Minhas compras: erro','market/my_purchases.dart:352',()=>buys(fail('Algo deu errado. Tente novamente.'))],
  ['compras-parcial','Minhas compras: lista incompleta','market/my_purchases.dart:390',()=>buys([buyRows,more('Tentar novamente')])],
  ['cancelar-agora','Cancelar agora?','market/purchase_detail_screen.dart:1169',()=>confirm(subDetail(),{title:'Cancelar agora?',text:'O acesso será encerrado imediatamente e não haverá novas cobranças. O cancelamento não gera estorno automático do valor já pago.',ok:'Cancelar agora',cancel:'Manter assinatura'})],
- ['cancelada-aviso','Assinatura cancelada','market/purchase_detail_screen.dart:1205',()=>toast(subDetail(),'Assinatura cancelada e acesso encerrado.')],
+ ['cancelada-aviso','Assinatura cancelada','market/purchase_detail_screen.dart:1205',()=>toast(detail([clube,hero('Assinatura','R$ 49,90/mês','Cancelada · acesso encerrado')]),'Assinatura cancelada e acesso encerrado.')],
  ['apple-pedido','Pedido enviado à Apple','market/purchase_detail_screen.dart:1198',()=>toast(subDetail(),'Pedido enviado à Apple. O acesso segue até 12/01/2027.')],
  ['consultoria-atraso','Consultoria: pagamento em atraso','market/purchase_consultancy_view.dart:204',()=>cons(notice('card','Pagamento não confirmado. Você tem até 30/12 para regularizar.'))],
  ['consultoria-indisponivel','Consultoria indisponível','market/purchase_consultancy_view.dart:215',()=>cons(notice('lock','O acesso a esta consultoria está temporariamente indisponível.'))],
