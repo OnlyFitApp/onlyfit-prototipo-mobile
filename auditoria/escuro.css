@@ -1,0 +1,7 @@
+/* Tema escuro: botão de ação com o mesmo preenchimento do botão + (aprovado por Daniel em 24/12/2026).
+   Fora: secundário, excluir, desativado, alternância e botão sobre foto. */
+.screen .go:not(.sec2):not(.del):not(.ndlk):not(:disabled):not(.lt *),.screen .fo:not([aria-pressed]):not(:disabled):not(.lt *),.screen .nacts .ok:not(.lt *){color:#04201b;border-color:transparent;background:linear-gradient(135deg,#35c9aa,#5f9fd4) border-box}
+.screen .go:not(.sec2):not(.del):not(.ndlk):not(:disabled):not(.lt *) svg,.screen .fo:not([aria-pressed]):not(:disabled):not(.lt *) svg,.screen .nacts .ok:not(.lt *) svg{color:#04201b}
+.screen .go:not(.sec2):not(.del):not(.lt *) .kspin,.screen .go:not(.sec2):not(.del):not(.lt *) .spin{border-color:rgba(4,32,27,.3);border-top-color:#04201b}
+.screen .fnone .fo:not(.lt *){color:#fff;background:rgba(255,255,255,.12)}
+.screen .fnone .fo:not(.lt *) svg{color:#fff}
