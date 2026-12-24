@@ -88,9 +88,12 @@ const all=OF.areas.flatMap(a=>a.groups.flatMap(g=>g.s.map(([id,t,app,f])=>({key:
 const $=id=>document.getElementById(id);
 $('tot').textContent=`(${all.length})`;
 const nav=q=>{$('nav').innerHTML=OF.areas.map(a=>{const gs=a.groups.map(g=>{const l=g.s.filter(x=>!q||(x[1]+g.g).toLowerCase().includes(q));return l.length?`<h2>${g.g}</h2>${l.map(x=>`<a href="#${a.id}/${x[0]}">${x[1]}</a>`).join('')}`:''}).join('');return gs?`<details ${q||location.hash.startsWith(`#${a.id}/`)?'open':''}><summary>${a.title} (${a.groups.reduce((n,g)=>n+g.s.length,0)})</summary>${gs}</details>`:''}).join('');mark()};
-const mark=()=>document.querySelectorAll('aside a').forEach(x=>x.classList.toggle('on',x.hash===location.hash));
+const mark=()=>document.querySelectorAll('aside a').forEach(x=>{const on=x.hash===location.hash;x.classList.toggle('on',on);if(on)x.closest('details').open=true});
 let cur=0;
-const show=()=>{const i=all.findIndex(x=>'#'+x.key===decodeURIComponent(location.hash));cur=i<0?0:i;const s=all[cur];if(!s)return;
+const show=()=>{const at=decodeURIComponent(location.hash);let i=all.findIndex(x=>'#'+x.key===at);
+  /* link só da área (#ofertas/) abre a primeira tela dela */
+  if(i<0&&at.endsWith('/')){i=all.findIndex(x=>('#'+x.key).startsWith(at));if(i>=0)history.replaceState(null,'','#'+all[i].key)}
+  cur=i<0?0:i;const s=all[cur];if(!s)return;
   let h;try{h=s.f()}catch(e){h=`<p style="padding:80px 20px">Erro nesta tela: ${e.message}</p>`}
   $('dk').innerHTML=$('lt').innerHTML=h;
   $('info').innerHTML=`${cur+1} de ${all.length} · ${s.a.title} · ${s.g} · <b>${s.t}</b>`;mark()};
