@@ -50,7 +50,9 @@ const comprasCard=`<button class="mcc"><span class="mct">${['bodybuilding.jpg','
 const mk=(body,{cat=0,q='',card=true}={})=>page({head:topo(q),nav:'merc',body:[card?comprasCard:'',tabsM(cat),gap(12),body]});
 /* Banner de anúncio ligado: mesmo banner do app, de ponta a ponta, sem mudança. */
 const adHero=`<section class="hro" aria-label="Campanhas"><div class="bans"><div class="pic" role="img" aria-label="Pace It, gel energético sabor tropical" style="background-image:url(../img/campanha-tropical.webp)"></div></div><div class="dots"><button class="on" aria-label="Campanha 1 de 2"><i></i></button><button aria-label="Campanha 2 de 2"><i></i></button></div></section>`;
-const mkBanner=()=>page({head:'',nav:'merc',body:[adHero,topo('','14px 16px 8px'),comprasCard,gap(6),tabsM(0),gap(14),grid(ALL)]}).replace('class="app kv zz"','class="app kv zz mh"');
+/* Segundo carrossel do Mercado, como no app: "Em destaque" (patrocinadas primeiro, depois as mais vendidas). Some quando vazio. */
+const featured=`<div class="mkt"><div class="h2" style="padding-top:4px"><h2>Em destaque</h2><button>Ver tudo</button></div><div class="rail">${[ALL[0],ALL[2],ALL[1],ALL[5]].map((p,n)=>offer(n?p:[...p,'<span class="mbd"><em>Patrocinado</em></span>']).replace('<button>','<button class="best">')).join('')}</div>${gap(22)}</div>`;
+const mkBanner=(dest=true)=>page({head:'',nav:'merc',body:[adHero,topo('','14px 16px 8px'),comprasCard,gap(6),tabsM(0),gap(10),dest?featured:'',grid(ALL)]}).replace('class="app kv zz"','class="app kv zz mh"');
 const moreDots=`<div role="status" aria-label="Carregando mais" style="display:flex;justify-content:center;gap:6px;padding:2px 0 24px">${'<i style="width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.35"></i>'.repeat(3)}</div>`;
 const fGroup=(t,list,sel=0)=>`<div><b style="display:block;margin:14px 0 8px;font-size:14px">${t}</b>${OF.chips(list,sel).replace('style="padding:0 16px"','style="padding:0;flex-wrap:wrap"')}</div>`;
 const sortSheet=()=>sheet(mk(grid(ALL)),{title:'Filtros',body:[fGroup('Tipo',['Todos','Consultoria','Clube','Desafio']),fGroup('Ordenar por',['Relevância','Mais vendidos','Mais recentes','Menor preço','Maior preço']),fGroup('Preço',['Todos','Até R$ 50','R$ 50 a 100','Acima de R$ 100']),fGroup('Avaliação',['Todas','4 ou mais','4,5 ou mais'])],buttons:[btn('Ver resultados'),gap(10),btn('Limpar',{sec:true,dis:true})]});
@@ -242,8 +244,10 @@ const home=page({title:'Feed',back:false,nav:'home',body:media('crossfit_female.
 
 OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
 {g:'Mercado: vitrine',s:[
- ['mercado-banner','Mercado com banner','market/market_screen.dart:530',()=>mkBanner()],
- ['mercado-sem-banner','Mercado sem banner','market/market_screen.dart:530',()=>mk(grid(ALL))],
+ ['mercado-banner','Com banner e destaques','market/market_screen.dart:530',()=>mkBanner()],
+ ['mercado-banner-sem-destaque','Com banner, sem destaques','market/market_screen.dart:530',()=>mkBanner(false)],
+ ['mercado-sem-banner','Sem banner, com destaques','market/market_screen.dart:530',()=>mk([featured,grid(ALL)])],
+ ['mercado-sem-carrossel','Sem banner e sem destaques','market/market_screen.dart:530',()=>mk(grid(ALL))],
  ['mercado-carregando','Mercado carregando','market/market_screen.dart:530',()=>mk(skelGrid())],
  ['mercado-erro','Mercado: erro','market/market_screen.dart:540',()=>mk(fail('Algo deu errado. Tente novamente.'))],
  ['mercado-ver-mais','Mercado: rolagem contínua','market/market_screen.dart:560',()=>mk([grid(ALL),moreDots],{card:false})],
