@@ -1,5 +1,5 @@
 (()=>{
-const {bar,iconBtn,link,gap,btn,small,field,textarea,select,search,row,toggle,check,card,h2,text,media,tabs,chips,empty,menu,confirm,dlg,toast}=OF;
+const {bar,iconBtn,link,gap,btn,small,field,textarea,select,search,toggle,check,card,h2,text,media,tabs,chips,empty,menu,confirm,dlg,toast}=OF;
 /* O kit junta só um nível de lista; aqui as listas aninhadas são achatadas. */
 const flat=x=>Array.isArray(x)?x.flat(9).filter(Boolean):x;
 /* .zz zera a margem do .fld: campos soltos no corpo precisam da margem lateral. */
@@ -10,6 +10,11 @@ const group=(t,rows,n)=>OF.group(t,flat(rows),n);
 const flds=(...x)=>OF.flds(...flat(x));
 const pad=(...x)=>OF.pad(...flat(x));
 const ic=OF.icon;
+const {hero,chipsLine}=OF;
+/* Linha com botão à direita vira <div>: botão dentro de botão quebra a linha em duas. */
+const row=(t,o={})=>{const h=OF.row(t,o);return String(o.right||'').includes('<button')?h.replace(/^<button class="zr/,'<div class="zr').replace(/<\/button>$/,'</div>'):h};
+/* Ações lado a lado. list: [[rótulo, ícone, principal]] */
+const acts=(list,side=16)=>`<div class="nacts" style="padding:0 ${side}px;margin-top:14px">${list.map(([l,i,ok])=>`<button class="${ok?'ok':''}" style="min-height:48px;border-radius:24px">${i?ic(i):''}${l}</button>`).join('')}</div>`;
 
 /* ---------- apoio ---------- */
 const note=(t,red)=>`<p style="padding:0 16px;margin-top:10px;font-size:14px;line-height:1.45;color:${red?'var(--red)':'var(--mute)'}">${t}</p>`;
@@ -32,7 +37,7 @@ const opts=(list,sel=-1)=>`<div class="qops" role="radiogroup">${list.map((t,i)=
 
 /* ================= Mercado: vitrine ================= */
 const cartIc=iconBtn('cart','Ver carrinho');
-const mk=body=>page({title:'Mercado',back:false,nav:'merc',right:cartIc,body:[search('Buscar',{filter:true}),body]});
+const mk=body=>page({title:'Mercado',back:false,nav:'merc',right:cartIc,body:[search('Buscar no Mercado',{filter:true}),body]});
 const best=(body,t='Mais vendidos')=>page({title:t,body});
 const sortSheet=()=>sheet(best([sortLine('Relevância'),grid(PRODS)],'Treinos'),{title:'Ordenar por',body:opts(['Relevância','Mais recentes','Mais vendidos','Menor preço','Maior preço'],0),buttons:[btn('Aplicar filtros'),gap(10),btn('Limpar',{sec:true,dis:true})]});
 const biz=body=>page({title:'Negócio',body});
@@ -41,18 +46,18 @@ const physCat=body=>page({title:'Produtos',right:cartIc,body});
 
 /* ================= Produto e carrinho ================= */
 const thumbSel=(f,n,on)=>`<button aria-label="Ver mídia ${n}" aria-pressed="${on}" style="width:56px;height:56px;border-radius:12px;${img(f)}border:2px solid ${on?'var(--g1)':'transparent'}"></button>`;
-const prodBody=[media('nutrition-editorial.jpg',{ratio:'1'}),
+const prodBody=[media('nutrition-editorial.jpg',{ratio:'4/3'}),
  `<div style="display:flex;gap:8px;padding:10px 16px 0">${thumbSel('nutrition-editorial.jpg',1,true)}${thumbSel('diet.webp',2,false)}${thumbSel('training.webp',3,false)}</div>`,
- `<div style="padding:14px 16px 0"><small style="color:var(--mute);font-weight:600">Suplementos</small><h2 style="font:600 22px/1.25 Sora,sans-serif;margin:4px 0">Whey Baunilha 900 g</h2><small style="color:var(--mute)">Studio Norte</small></div>`,
+ `<div style="padding:14px 16px 0"><small style="color:var(--mute);font-weight:600">Suplementos</small><h2 style="font:600 22px/1.25 Sora,sans-serif;margin:4px 0">Whey Baunilha 900 g</h2><small style="color:var(--mute)">Studio Norte</small><small style="display:block;color:var(--mute);margin-top:14px">Preço da oferta</small><b style="display:block;font:600 30px Sora,sans-serif">R$ 149,90</b></div>`,
  text('Proteína do soro do leite, 30 porções.',{mute:false}),text('Sabor baunilha, sem adição de açúcar. Misture uma medida em 200 ml de água ou leite.'),
- group('Preço da oferta',[row('R$ 149,90',{chevron:false})]),
  group('Avaliações',[row('4,8 · 26 avaliações')])];
-const prodFoot=[flds(field('Quantidade','1',{type:'number'})),btn('Adicionar ao carrinho',{icon:'cart'})];
+const qty=`<label style="display:flex;align-items:center;justify-content:space-between;font:600 15px Manrope,sans-serif">Quantidade<input type="number" value="1" style="width:88px;height:44px;text-align:center;border:0;border-radius:14px;background:rgb(var(--w)/.07);color:var(--ink);font:600 16px Manrope,sans-serif"></label>`;
+const prodFoot=[qty,btn('Adicionar ao carrinho',{icon:'cart'})];
 const prod=()=>page({title:'Produto',right:cartIc,body:prodBody,foot:prodFoot});
 
 const cartPage=(body,foot)=>page({title:'Carrinho',right:iconBtn('rcpt','Meus pedidos'),body,foot});
-const line=(t,pic,q,price)=>`<div class="cbx" style="margin-top:12px"><div style="display:flex;gap:12px;align-items:center"><span style="width:64px;height:64px;border-radius:12px;flex:none;${img(pic)}"></span><b style="flex:1;font-size:15px">${t}<small style="display:block;color:var(--mute);font-weight:500">${price}</small></b></div><div style="display:flex;align-items:center;gap:4px;margin-top:8px">${ib('Remover produto','trash','color:var(--red)')}<span style="flex:1"></span>${ib('Diminuir quantidade','minus')}<b>${q}</b>${ib('Aumentar quantidade','plus')}</div></div>`;
-const cartItems=()=>cartPage([steps(1),line('Whey Baunilha 900 g','nutrition-editorial.jpg',1,'R$ 149,90'),line('Kit de elásticos','training.webp',2,'R$ 79,90')],btn('Continuar'));
+const line=(t,pic,q,price)=>`<div class="nitem"><div style="display:flex;gap:12px;align-items:center"><span style="width:72px;height:72px;border-radius:12px;flex:none;${img(pic)}"></span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px;line-height:1.35">${t}</b><b style="display:block;font:600 17px Sora,sans-serif;margin-top:4px">${price}</b></span></div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">${ib('Remover produto','trash','color:var(--red);margin-left:-12px')}<span style="display:flex;align-items:center;border-radius:22px;background:rgb(var(--w)/.07)">${ib('Diminuir quantidade','minus')}<b style="min-width:24px;text-align:center">${q}</b>${ib('Aumentar quantidade','plus')}</span></div></div>`;
+const cartItems=()=>cartPage([steps(1),OF.items(line('Whey Baunilha 900 g','nutrition-editorial.jpg',1,'R$ 149,90'),line('Kit de elásticos','training.webp',2,'R$ 79,90'))],btn('Continuar'));
 const delivery=ship=>cartPage([steps(2),h2('Entrega'),chips(['Receber','Retirar'],ship?0:1),
  flds(field('Nome de quem receberá','Marina Duarte'),field('Telefone','(11) 90000-0000',{type:'tel'}),ship?[field('Endereço completo','Rua das Palmeiras, 120'),field('Cidade','Campinas'),field('UF','SP'),field('CEP','13000000')].join(''):'')],
  [btn('Revisar pedido'),btn('Voltar',{sec:true})]);
@@ -60,8 +65,8 @@ const summary=[group('',[row('1 × Whey Baunilha 900 g',{v:'R$ 149,90',chevron:f
  group('',[row('Marina Duarte',{s:'Rua das Palmeiras, 120, Campinas, SP, 13000000',chevron:false})]),
  total([['Produtos','R$ 309,70'],['Frete','R$ 18,00'],['Total','R$ 327,70',1]])];
 const review=(extra=[],foot=[btn('Ir para pagamento'),btn('Voltar',{sec:true})])=>cartPage([steps(3),summary,extra],foot);
-const paidTop=`<div style="text-align:center;padding:20px 16px 0;color:var(--on)">${ic('check')}<b style="display:block;font:600 19px Sora,sans-serif;color:var(--ink);margin-top:8px">Pagamento confirmado</b></div>`;
-const paid=()=>cartPage([paidTop,group('',[row('Pedido em separação',{chevron:false}),row('Atualizar',{icon:'undo',chevron:false}),row('Nota fiscal vinculada',{icon:'file',chevron:false}),row('BR123456789BR',{icon:'box',chevron:false})]),summary],btn('Meus pedidos'));
+const paidTop=`<div style="text-align:center;padding:20px 16px 0"><span style="display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff">${ic('check')}</span><b style="display:block;font:600 21px Sora,sans-serif;margin-top:12px">Pagamento confirmado</b></div>`;
+const paid=()=>cartPage([paidTop,text('Pedido em separação',{center:true}),group('',[row('Nota fiscal vinculada',{icon:'file',chevron:false}),row('BR123456789BR',{icon:'box',chevron:false})]),pad(btn('Atualizar',{sec:true,icon:'undo'})),summary],btn('Meus pedidos'));
 
 const paySheet=(body,buttons)=>sheet(review(),{title:'Pagamento',body,buttons});
 const amount=v=>`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 24px Sora,sans-serif">${v}</b>${ib('Fechar','x')}</div>`;
@@ -76,10 +81,10 @@ const detail=(body,foot)=>page({title:'Detalhe da compra',body,foot});
 const head=(pic,t,by)=>`${media(pic,{ratio:'16/9'})}<div style="padding:12px 16px 0"><h2 style="font:600 21px Sora,sans-serif">${t}</h2><small style="color:var(--mute)">${by}</small></div>`;
 const clube=head('protocol-editorial.jpg','Clube Treino em Casa','Rafael Moura');
 const consHead=head('training.webp','Consultoria mensal','Marina Duarte');
-const subDetail=()=>detail([clube,group('Assinatura',[row('Valor',{v:'R$ 49,90/mês',chevron:false}),row('Renova em',{v:'12/01/2027',chevron:false}),row('Cancelar renovação',{red:true,icon:'x',chevron:false})])]);
+const subDetail=()=>detail([clube,hero('Assinatura','R$ 49,90/mês','Renova em 12/01/2027'),pad(btn('Cancelar renovação',{del:true}))]);
 const cons=extra=>detail([consHead,extra,group('Acompanhamento',[row('Formulários',{icon:'clip'}),row('Relatórios',{icon:'file'}),row('Encerrar consultoria',{icon:'x',red:true,chevron:false})])],btn('Falar com Marina Duarte'));
 const notice=(icon,t,action='')=>`<div class="cbx" style="margin-top:14px;border:1px solid var(--line)"><div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">${ic(icon)}</span><span style="flex:1;font-size:14.5px;line-height:1.45">${t}</span></div>${action?`<div style="margin-top:10px">${btn(action,{sec:true})}</div>`:''}</div>`;
-const proposal=()=>detail([consHead,group('Assinatura',[row('Proposta de renovação',{v:'Aguardando resposta',chevron:false}),`<p style="padding:10px 14px;font-size:14px;color:var(--mute)">Mantive o mesmo valor para os próximos três meses.</p>`,row('Proposta válida até',{v:'05/01/2027',chevron:false}),row('Aceitar proposta',{icon:'check',chevron:false}),row('Recusar proposta',{icon:'x',chevron:false})])]);
+const proposal=()=>detail([consHead,hero('Proposta de renovação','<span style="font-size:22px">Aguardando resposta</span>','Proposta válida até 05/01/2027','<p style="margin-top:10px;font-size:14.5px;line-height:1.45">Mantive o mesmo valor para os próximos três meses.</p>')],[btn('Aceitar proposta'),btn('Recusar proposta',{sec:true})]);
 const proto=open=>detail([head('protocol-editorial.jpg','Protocolo de sono','Marina Duarte'),group('Protocolos',[row('Rotina da noite',{icon:'list'}),row('Hábitos',{s:'4 Semanas',right:ic(open?'up':'down')}),open?[`<p style="padding:10px 14px;font-size:14px;color:var(--mute)">Reduza telas depois das 21h.</p>`,row('Apagar as luzes',{s:'22:00 · Quarto escuro e silencioso',chevron:false}),row('Leitura',{s:'21:30',chevron:false})].join(''):''])]);
 const onlyPlay=body=>page({title:'Only Play',body});
 
@@ -87,7 +92,7 @@ const onlyPlay=body=>page({title:'Only Play',body});
 const revItem=(who,n,t,reply)=>`<div style="padding:14px 16px;border-bottom:1px solid var(--line)"><div style="display:flex;gap:10px;align-items:center"><span class="av" style="width:38px;height:38px;font-size:13px">${who.split(' ').map(w=>w[0]).join('')}</span><span style="flex:1"><b style="display:block;font-size:14.5px">${who}</b>${stars(n)}</span>${ib('Ações da avaliação','more')}</div><p style="margin-top:8px;font-size:15px;line-height:1.45">${t}</p>${reply?`<div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:rgb(var(--w)/.06);font-size:14px"><b style="display:block;font-size:13px">Resposta do vendedor</b>${reply}</div>`:''}</div>`;
 const revSum=`<div class="cbx" style="margin-top:8px;display:flex;align-items:center;gap:16px"><b style="font:600 34px Sora,sans-serif">4,8</b><span>${stars(5)}<small style="display:block;color:var(--mute)">26 avaliações</small></span></div>`;
 const revPage=body=>page({head:bar('Avaliações<small style="display:block;font:500 12px Manrope,sans-serif;color:var(--mute)">Plano de corrida 10 km</small>'),body});
-const revList=(extra=[])=>revPage([revSum,chips(['Todas','5','4','3','Com comentário']),revItem('Bruno Lima',5,'Terminei as oito semanas e baixei meu tempo.','Que notícia boa, Bruno!'),revItem('Carla Reis',4,'Treinos claros. Queria mais alongamento.'),extra]);
+const revList=(extra=[])=>revPage([revSum,chipsLine(['Todas','5','4','3','Com comentário']),revItem('Bruno Lima',5,'Terminei as oito semanas e baixei meu tempo.','Que notícia boa, Bruno!'),revItem('Carla Reis',4,'Treinos claros. Queria mais alongamento.'),extra]);
 
 /* ================= Checkout ================= */
 const offerBase=page({title:'Detalhes',body:head('running.jpg','Plano de corrida 10 km','Rafael Moura')});
@@ -109,8 +114,9 @@ const overdue=()=>detail([clube,notice('card','Pagamento não confirmado. Você 
 const fin=body=>page({title:'Financeiro',body});
 const copro=(body,title='Coproduções',foot)=>page({title,body,foot});
 const agreements=group('',[row('Método Base Forte',{s:'Rafael Moura · Em vigor'}),row('Desafio 30 dias',{s:'Marina Duarte · Aguardando aceites'})]);
-const wallet=open=>[group('Carteira',[row('Disponível',{v:'R$ 640,00',chevron:false}),row('Em reserva',{v:'R$ 120,00',chevron:false}),row('Solicitar saque',{right:ic(open?'up':'down')})]),open?[flds(field('Pix para o CPF cadastrado','',{ph:'0,00'})),pad(btn('Confirmar'))]:'',
- group('Histórico',[row('Solicitado · R$ 200,00',{s:'20/12/2026 Em reserva',right:link('Cancelar',true)}),row('Venda · R$ 44,50',{s:'18/12/2026',chevron:false}),row('Reembolso · R$ 44,50',{s:'11/12/2026',chevron:false})])];
+const wallet=open=>[hero('Disponível','R$ 640,00','Em reserva · R$ 120,00'),
+ open?[flds(field('Pix para o CPF cadastrado','',{ph:'0,00'})),pad(btn('Confirmar'))]:pad(btn('Solicitar saque',{sec:true})),
+ group('Histórico',[OF.item('Solicitado · R$ 200,00',{sub:'20/12/2026 Em reserva',actions:[['Cancelar']]}).replace('<button class="">','<button style="color:var(--red)">'),row('Venda · R$ 44,50',{s:'18/12/2026',chevron:false}),row('Reembolso · R$ 44,50',{s:'11/12/2026',chevron:false})])];
 const cover=`${media('training.webp',{ratio:'16/9'})}<div style="padding:12px 16px 0"><small style="color:var(--mute);font-weight:600">Rafael Moura<br>Produtor</small><h2 style="font:600 22px Sora,sans-serif;margin-top:6px">Método Base Forte</h2></div>`;
 const ring=p=>`<div style="width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--g1) ${p/2}%,var(--g2) ${p}%,rgb(var(--w)/.12) 0);display:grid;place-items:center;flex:none"><div style="width:68px;height:68px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:600 16px Sora,sans-serif">${p}%</div></div>`;
 const share=(status,exp='')=>`<div class="cbx" style="margin-top:14px;display:flex;align-items:center;gap:14px"><div style="flex:1"><small style="color:var(--mute)">Sua parte</small><b style="display:block;font:600 28px Sora,sans-serif">R$ 35,60</b><small style="display:block;color:var(--mute)">Líquido por venda · R$ 89,00</small><span class="zt" style="margin-top:8px">${status}</span></div>${ring(40)}</div>${exp?note(exp):''}`;
@@ -119,21 +125,22 @@ const invite=(status,open,foot,title='Convite de coprodução',exp='Convite vál
 const manage=foot=>copro(group('',[row('Método Base Forte',{s:'Rafael Moura · Em vigor'})]),'Coprodução',foot);
 const editor=period=>copro([text('Sua parte · 60%',{mute:false}),
  group('',[`<div class="zr"><span style="flex:1"><b>@marinaduarte</b></span><input value="40" aria-label="Percentual de @marinaduarte" style="width:64px;height:40px;text-align:right;border:0;border-radius:12px;background:rgb(var(--w)/.07);padding:0 8px"><span>%</span>${ib('Remover','x')}</div>`]),
- flds(`<label>Usuário profissional<div class="search"><span>@</span><input aria-label="Usuário profissional">${ib('Buscar','search')}</div></label>`),
+ flds(`<label>Usuário profissional<div class="search"><span>@</span><input aria-label="Usuário profissional" style="flex:1;min-width:0;margin:0;padding:0;background:none">${ib('Buscar','search')}</div></label>`),
  group('',[row('Vigência',{right:ic(period?'up':'down')}),period?[row('Início opcional',{v:'02/01/2027',right:ic('x')}),row('Fim opcional',{right:ic('cal')})].join(''):'']),note('A divisão atual continua até todos aceitarem.')],'Coprodução',btn('Enviar proposta'));
 const calendar=`<div style="display:flex;justify-content:space-between;align-items:center">${ib('Mês anterior','left')}<b>janeiro de 2027</b>${ib('Próximo mês','right')}</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px">${['D','S','T','Q','Q','S','S'].map(d=>`<small style="color:var(--mute)">${d}</small>`).join('')}${'<span></span>'.repeat(5)}${Array.from({length:31},(_,i)=>`<button aria-pressed="${i===1}" style="height:36px;border-radius:50%;${i===1?'background:var(--g2);color:#fff':''}">${i+1}</button>`).join('')}</div>`;
 
 /* ================= Explorar ================= */
-const tabs5=sel=>`<div class="tabs" role="tablist" style="grid-template-columns:repeat(5,auto);justify-content:space-between;padding:0 8px">${['Conteúdo','Desafios','Comunidades','Pessoas','Lugares'].map((t,n)=>`<button role="tab" aria-selected="${n===sel}"><span style="font-size:13px">${t}</span></button>`).join('')}</div>`;
-const exp=body=>page({title:'Explorar',back:false,nav:'exp',body:[tabs5(0),body]});
-const dark=body=>`<div class="app kv zz" style="background:#000;color:#fff">${body}</div>${OF.CHROME()}`;
+const tabs5=sel=>tabs(['Conteúdo','Desafios','Comunidades','Pessoas','Lugares'],sel);
+/* Como no app: busca no topo e as abas logo abaixo, sem título. A aba Lugares rola para aparecer. */
+const expPage=(sel,body)=>page({head:`<div style="flex:none;padding-top:44px">${search('Buscar no OnlyFit',{filter:true})}${sel===4?tabs(['Comunidades','Pessoas','Lugares'],2):tabs5(sel)}</div>`,nav:'exp',body});
+const exp=body=>expPage(0,body);
+const dark=body=>`<div class="app kv zz" style="background:#000;color:#fff">${body}</div>${OF.CHROME().replace('class="status"','class="status" style="color:#fff"')}`;
 const dbtn=t=>`<button style="min-height:48px;padding:0 24px;border-radius:24px;background:rgba(255,255,255,.14);color:#fff;font:600 15px Sora,sans-serif;margin-top:16px">${t}</button>`;
 const backW=ib('Voltar','left','position:absolute;left:8px;top:52px;color:#fff;z-index:2');
 const center=x=>`<div style="flex:1;display:grid;place-content:center;justify-items:center;text-align:center;padding:32px;gap:8px">${x}</div>`;
 
 /* ================= Lugares ================= */
-const tabsL=tabs5(4);
-const places=body=>page({title:'Explorar',back:false,nav:'exp',body:[tabsL,search('Buscar',{filter:true}),body]});
+const places=body=>expPage(4,body);
 const mapBox=(h=270)=>`<div style="position:relative;margin:8px 16px 0;height:${h}px;flex:none;border-radius:16px;overflow:hidden;background-color:var(--card);background-image:linear-gradient(38deg,transparent 46%,rgb(var(--w)/.12) 46% 49%,transparent 49%),linear-gradient(-52deg,transparent 60%,rgb(var(--w)/.1) 60% 63%,transparent 63%),repeating-linear-gradient(0deg,rgb(var(--w)/.05) 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,rgb(var(--w)/.05) 0 2px,transparent 2px 62px)">${[[24,30],[58,52],[72,22]].map(([x,y])=>`<span style="position:absolute;left:${x}%;top:${y}%;color:var(--g1)">${ic('pin')}</span>`).join('')}${ib('Minha localização','loc','position:absolute;right:10px;top:10px;border-radius:50%;background:var(--sheet)')}<small style="position:absolute;left:10px;bottom:6px;color:var(--mute)">Google</small></div>`;
 const resHead=(t,loc)=>`<div style="display:flex;align-items:center;padding:14px 6px 0 16px"><b style="flex:1;font:600 17px Sora,sans-serif">${t}</b>${loc?ib('Minha localização','loc'):''}${ib('Minhas sugestões','hist')}${ib('Sugerir lugar','plus')}</div>`;
 const portrait=(s,f)=>`<span style="width:${s}px;height:${s}px;border-radius:14px;flex:none;display:grid;place-items:center;color:var(--on);${f?img(f):'background:linear-gradient(135deg,rgba(44,180,152,.16),rgba(76,137,188,.16))'}">${f?'':ic('pin')}</span>`;
@@ -142,8 +149,9 @@ const list=group('',[placeRow('Studio Norte','★ 4,7 · 350 m · Academia','Rua
 const lugares=()=>places([mapBox(),resHead('Perto de você'),list]);
 const placeHead=full=>`<div style="display:flex;gap:14px;align-items:center;padding:12px 16px 0">${portrait(full?114:94,'training.webp')}<div style="flex:1;min-width:0"><b style="display:block;font:600 19px Sora,sans-serif">Studio Norte</b><small style="color:var(--mute)">Academia</small><small style="display:block;color:var(--on);font-weight:600;padding:10px 0">@studionorte ›</small></div>${full?ib('Denunciar lugar','flag','align-self:flex-start'):''}</div>`;
 const placeInfo=(hours=true)=>group('',[row('Rua das Palmeiras, 120 · 350 m',{icon:'pin',chevron:false}),hours?row('Seg a sex, 6h às 22h',{icon:'clock',chevron:false}):'']);
-const placeBtns=pad(btn('Fazer check-in',{icon:'mpin'}),gap(10),btn('Como chegar',{sec:true,icon:'route'}));
-const preview=()=>sheet(lugares(),{body:[placeHead(false),placeInfo(),btn('Fazer check-in',{icon:'mpin'}),btn('Como chegar',{sec:true,icon:'route'}),`<div class="zb">${row('Ver página do local')}</div>`]});
+const CHECKIN=[['Fazer check-in','mpin',1],['Como chegar','route']];
+const placeBtns=acts(CHECKIN);
+const preview=()=>sheet(lugares(),{body:[placeHead(false),placeInfo(),acts(CHECKIN,0),`<div class="zb">${row('Ver página do local')}</div>`]});
 const pubTabs=sel=>tabs(['Oficial','Social'],sel);
 const placePage=(extra,sel=0)=>page({title:'Local',body:[placeHead(true),`<div style="padding:8px 16px 0">${link('★ 4,7 (38) · Ver avaliações')}</div>`,text('Funcional, pilates e musculação com turmas pequenas.',{mute:false}),placeInfo(),group('',[row('Estrutura',{icon:'grid',right:ic('down')})]),placeBtns,pubTabs(sel),extra]});
 const official=[`<div style="display:flex;gap:10px;align-items:center;padding:14px 16px 0">${portrait(40,'training.webp')}<span><b style="display:block;font-size:14.5px">Studio Norte</b><small style="color:var(--mute)">Equipe</small></span></div>`,text('Sala de força renovada.',{mute:false}),`<div style="display:flex;gap:8px;padding:10px 16px 0;overflow:hidden">${['training.webp','crossfit_female.webp'].map(f=>`<span style="width:220px;height:280px;flex:none;border-radius:16px;${img(f)}"></span>`).join('')}</div>`];
@@ -157,7 +165,7 @@ const filled={name:'Studio Leste',cat:'Academia',addr:'Rua das Palmeiras, 120'};
 const hist=(sel,body)=>sheet(lugares(),{title:'Minhas sugestões',body:[seg(['Sugestões','Denúncias'],sel),body]});
 
 const rvRow=(who,n,c,reply,dots=true)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1"><b style="display:block;font-size:14.5px">@${who}</b><small style="color:var(--mute)">12 de dez. de 2026</small></span>${dots?ib('Mais ações','more'):''}</div>${stars(n)}<p style="font-size:14.5px;margin-top:4px">${c}</p>${reply?`<div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:rgb(var(--w)/.06);font-size:14px"><b style="display:block;font-size:13px">Resposta da empresa</b>${reply}</div>`:''}</div>`;
-const rate=(n,open)=>`<div style="padding:14px;border-radius:16px;background:rgb(var(--w)/.06);text-align:center"><b style="font:600 16px Sora,sans-serif">Avalie o local</b><div class="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=n?'on':''}" aria-label="Estrelas ${i}" aria-pressed="${i===n}" style="font-size:30px">${i<=n?'★':'☆'}</button>`).join('')}</div><button class="zr" style="text-align:left"><span style="flex:1">Adicionar comentário</span>${ic(open?'up':'down')}</button>${open?flds(textarea('Adicionar comentário','')):''}${btn('Enviar',{dis:!n})}</div>`;
+const rate=(n,open)=>`<div style="padding:14px;border-radius:16px;background:rgb(var(--w)/.06);text-align:center"><b style="font:600 16px Sora,sans-serif">Avalie o local</b><div class="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=n?'on':''}" aria-label="Estrelas ${i}" aria-pressed="${i===n}" style="font-size:30px">${i<=n?'★':'☆'}</button>`).join('')}</div><button class="zr" style="text-align:left"><span style="flex:1">Adicionar comentário</span>${ic(open?'up':'down')}</button>${open?flds(textarea('','')):''}${btn('Enviar',{dis:!n})}</div>`;
 const rows2=[rvRow('carlareis',5,'Sala ampla e professores atentos.','Obrigado, Carla!'),rvRow('brunolima',4,'Lota no fim da tarde.')].join('');
 const rvSheet=({top=rate(0,false),body=rows2}={})=>sheet(placePage(official),{body:[`<div style="display:flex;align-items:center"><b style="flex:1;font:600 21px Sora,sans-serif">Avaliações</b>${ib('Fechar','x')}</div>`,top,select('Ordenar por','Mais recentes',{icon:'down'}),body]});
 const rvOne=rvRow('brunolima',4,'Lota no fim da tarde.','',false);
@@ -190,7 +198,7 @@ const notifs=body=>upd(1,body,tune);
 
 /* ================= Mensagens ================= */
 const av=(t,s=48)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s/3)}px">${t}</span>`;
-const inboxTop=(filter=0,q='')=>[search('Pesquisar por nome ou mensagem',{value:q}),`<div class="filw" role="group" style="padding:0 16px;overflow-x:auto">${['Todas','Meus profissionais','Meus leads','Minhas conexões'].map((t,i)=>`<button class="type" aria-pressed="${i===filter}"><span>${t}</span></button>`).join('')}</div>`];
+const inboxTop=(filter=0,q='')=>[search('Pesquisar por nome ou mensagem',{value:q}),chipsLine(['Todas','Meus profissionais','Meus leads','Minhas conexões'],filter)];
 const inbox=(body,{filter=0,q='',hint=''}={})=>page({title:'Mensagens',right:iconBtn('pen','Nova conversa'),body:[inboxTop(filter,q),hint?note(hint):'',body]});
 const conv=(i,n,p,when,{unread,pro}={})=>`<button class="zr" style="text-align:left">${av(i)}<span style="flex:1;min-width:0"><b>${n} ${pro?`<span style="color:var(--on)" aria-label="Contratado">${ic('badge')}</span>`:''}</b><small style="${unread?'color:var(--ink);font-weight:600':''}">${unread?'<i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--on);margin-right:6px;vertical-align:2px"></i>':''}${p}</small></span><u>${when}</u></button>`;
 const convMd=conv('MD','Marina Duarte','Ajustei o treino de quinta.','14:05',{unread:1,pro:1});
@@ -245,7 +253,7 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
 {g:'Produto e carrinho',s:[
  ['produto','Produto','market/physical_product_detail_screen.dart:25',prod],
  ['produto-adicionado','Produto: adicionado ao carrinho','market/physical_product_detail_screen.dart:58',()=>toast(prod(),'<span style="display:flex;justify-content:space-between">Adicionado ao carrinho <b style="color:var(--on)">Ver carrinho</b></span>')],
- ['produto-esgotado','Produto esgotado','market/physical_product_detail_screen.dart:260',()=>page({title:'Produto',right:cartIc,body:prodBody,foot:[flds(field('Quantidade','1',{type:'number'})),btn('Esgotado',{dis:true,icon:'cart'})]})],
+ ['produto-esgotado','Produto esgotado','market/physical_product_detail_screen.dart:260',()=>page({title:'Produto',right:cartIc,body:prodBody,foot:[qty,btn('Esgotado',{dis:true,icon:'cart'})]})],
  ['produto-carregando','Produto carregando','market/physical_product_detail_screen.dart:95',()=>page({title:'Produto',body:[skel(1,360),skel(3,54)]})],
  ['produto-indisponivel','Produto indisponível','market/physical_product_detail_screen.dart:103',()=>page({title:'Produto',body:fail('Produto indisponível.')})],
  ['produto-erro','Produto: erro','market/physical_product_detail_screen.dart:99',()=>page({title:'Produto',body:fail('Algo deu errado. Tente novamente.')})],
@@ -298,8 +306,8 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
 {g:'Avaliações',s:[
  ['avaliacao-menu','Ações da avaliação','market/offering_reviews.dart:1269',()=>menu(revList(),'Ações da avaliação',[['Denunciar spam','flag'],['Denunciar abuso','flag'],['Denunciar fraude','flag'],['Denunciar privacidade','flag'],['Denunciar outro motivo','flag']])],
  ['avaliacao-menu-vendedor','Ações da avaliação (vendedor)','market/offering_reviews.dart:1340',()=>menu(revList(),'Ações da avaliação',[['Responder','chat'],['Excluir resposta','trash',true]])],
- ['avaliacao-responder','Responder avaliação','market/offering_reviews.dart:1635',()=>sheet(revList(),{title:'Responder',body:flds(textarea('Responder','')),buttons:btn('Enviar resposta',{dis:true})})],
- ['avaliacao-responder-erro','Responder: falha no envio','market/offering_reviews.dart:1690',()=>sheet(revList(),{title:'Responder',body:[flds(textarea('Responder','Obrigado pelo retorno!')),note('Não foi possível enviar (commerce.review_reply_failed).',true)],buttons:btn('Enviar resposta')})],
+ ['avaliacao-responder','Responder avaliação','market/offering_reviews.dart:1635',()=>sheet(revList(),{title:'Responder',body:flds(textarea('','')),buttons:btn('Enviar resposta',{dis:true})})],
+ ['avaliacao-responder-erro','Responder: falha no envio','market/offering_reviews.dart:1690',()=>sheet(revList(),{title:'Responder',body:[flds(textarea('','Obrigado pelo retorno!')),note('Não foi possível enviar (commerce.review_reply_failed).',true)],buttons:btn('Enviar resposta')})],
  ['avaliacao-excluir-resposta','Excluir resposta','market/offering_reviews.dart:1284',()=>confirm(revList(),{title:'Excluir resposta',ok:'Excluir resposta',cancel:'Cancelar'})],
  ['avaliacao-denuncia-ok','Denúncia enviada','market/offering_reviews.dart:1310',()=>toast(revList(),'Denúncia enviada.')],
  ['avaliacao-denuncia-erro','Denúncia não enviada','market/offering_reviews.dart:1320',()=>toast(revList(),'Não foi possível enviar (social.report_failed).')],
@@ -342,7 +350,7 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
 {g:'Financeiro e coprodução',s:[
  ['periodo','Período personalizado do extrato','payments/finance_screen.dart:105',()=>sheet(fin(chips(['7 dias','30 dias','Personalizado'],2)),{title:'Período do extrato',body:[select('Data inicial','01/12/2026',{icon:'cal'}),select('Data final','23/12/2026',{icon:'cal'})],buttons:btn('Aplicar')})],
  ['receber-nao-configurado','Recebimento não configurado','payments/finance_screen.dart:481',()=>fin([empty('Recebimento não configurado','O recebimento exige um negócio cadastrado e aprovado. A classificação na rede não substitui esse cadastro.','Novo negócio'),`<div style="text-align:center">${link('Ajuda e suporte')}</div>`])],
- ['perfil-inativo','Perfil profissional inativo','payments/finance_screen.dart:236',()=>fin([group('',[row('Seu perfil profissional está inativo. Você pode consultar e sacar o que tem a receber.',{icon:'alert',chevron:false})]),flds(select('Negócio','Studio Norte',{icon:'down'}),select('Moeda','BRL',{icon:'down'})),card('<small style="color:var(--mute)">Saldo disponível</small><b style="display:block;font:600 26px Sora,sans-serif">R$ 640,00</b>')])],
+ ['perfil-inativo','Perfil profissional inativo','payments/finance_screen.dart:236',()=>fin([group('',[row('Seu perfil profissional está inativo. Você pode consultar e sacar o que tem a receber.',{icon:'alert',chevron:false})]),flds(select('Negócio','Studio Norte',{icon:'down'}),select('Moeda','BRL',{icon:'down'})),hero('Saldo disponível','R$ 640,00')])],
  ['sem-saldo','Carteira sem saldo','payments/finance_screen.dart:270',()=>fin([flds(select('Negócio','Studio Norte',{icon:'down'})),text('Nenhum saldo registrado nesta carteira.',{center:true})])],
  ['copro-lista','Coproduções','payments/coproduction.dart:545',()=>copro([agreements,wallet(false)])],
  ['copro-vazio','Coproduções: vazio','payments/coproduction.dart:560',()=>copro([text('Nenhum convite por enquanto',{center:true}),wallet(false)])],
@@ -375,16 +383,16 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['lugares','Aba Lugares: mapa e lista','places/explore_places.dart:311',lugares],
  ['lugares-lista','Lugares: lista sem mapa','places/explore_places.dart:560',()=>places([resHead('Resultados',true),list,more()])],
  ['lugares-cartao','Lugares: lugar selecionado no mapa','places/explore_places.dart:590',()=>places([mapBox(155),`<div style="position:relative;margin:10px 16px 0;padding-bottom:12px;border-radius:16px;background:var(--card)">${ib('Fechar','x','position:absolute;right:4px;top:4px;z-index:2')}${placeHead(false)}${placeInfo()}${placeBtns}<div style="padding:10px 16px 0">${link('Ver página do local ›')}</div></div>`,resHead('Perto de você'),list])],
- ['lugares-filtros','Filtro de Lugares','places/place_reviews.dart:60',()=>sheet(lugares(),{title:'Filtrar',body:[['Categoria',['Todos','Academia','Arena','Parque']],['Distância até mim',['Todos','2 km','5 km','10 km']],['Avaliação mínima',['Todos','4 +','4,5 +']],['Funcionamento',['Todos','Aberto agora']],['Ordenar por',['Todos','Mais próximos','Mais bem avaliados','Mais populares']]].map(([t,o])=>`<div><b style="font-size:14px">${t}</b>${seg(o,0)}</div>`),buttons:[btn('Aplicar filtros'),gap(10),btn('Limpar',{sec:true})]})],
+ ['lugares-filtros','Filtro de Lugares','places/place_reviews.dart:60',()=>sheet(lugares(),{title:'Filtrar',body:[['Categoria',['Todos','Academia','Arena','Parque']],['Distância até mim',['Todos','2 km','5 km','10 km']],['Avaliação mínima',['Todos','4 +','4,5 +']],['Funcionamento',['Todos','Aberto agora']],['Ordenar por',['Todos','Mais próximos','Mais bem avaliados','Mais populares']]].map(([t,o])=>`<div><b style="font-size:14px">${t}</b>${chipsLine(o,0).replace('padding:0 16px','padding:0')}</div>`),buttons:[btn('Aplicar filtros'),gap(10),btn('Limpar',{sec:true})]})],
  ['lugares-ponto-filtro','Lugares: ponto selecionado com filtro','places/explore_places.dart:580',()=>places([mapBox(),note('O ponto selecionado aparece mesmo com filtros ativos.'),resHead('Resultados'),list])],
  ['lugares-carregando','Lugares carregando','places/explore_places.dart:680',()=>places([mapBox(),resHead('Perto de você'),skel(3,72)])],
  ['lugares-vazio','Lugares: nenhum','places/explore_places.dart:690',()=>places([mapBox(),resHead('Resultados'),empty('Nenhum lugar encontrado.')])],
  ['lugares-erro','Lugares: erro','places/explore_places.dart:685',()=>places([resHead('Resultados',true),fail('Algo deu errado. Tente novamente.')])],
  ['lugares-localizacao','Lugares: erro de localização','places/explore_places.dart:640',()=>places([resHead('Resultados',true),note('Confira sua localização e tente novamente.',true),list])],
  ['mapa-indisponivel','Mapa indisponível','places/explore_places.dart:550',()=>places([group('',[row('Mapa indisponível',{icon:'map',right:`<i style="flex:none" aria-label="Tentar novamente">${ic('undo')}</i>`})]),resHead('Resultados',true),list])],
- ['lugares-desativado','Lugares indisponível','places/explore_places.dart:266',()=>page({title:'Explorar',back:false,nav:'exp',body:[tabsL,empty('Lugares está indisponível neste momento.')]})],
- ['lugares-config-erro','Lugares: falha ao abrir a aba','places/explore_places.dart:300',()=>page({title:'Explorar',back:false,nav:'exp',body:[tabsL,fail('Algo deu errado. Tente novamente.')]})],
- ['mapa-erro','Mapa: falha ao carregar lugares','places/place_map.dart:229',()=>places([note('Não foi possível carregar os lugares no mapa.',true),pad(btn('Tentar novamente',{sec:true}),gap(8),btn('Ver lista',{sec:true})),mapBox(),resHead('Perto de você'),list])],
+ ['lugares-desativado','Lugares indisponível','places/explore_places.dart:266',()=>places(empty('Lugares está indisponível neste momento.'))],
+ ['lugares-config-erro','Lugares: falha ao abrir a aba','places/explore_places.dart:300',()=>places(fail('Algo deu errado. Tente novamente.'))],
+ ['mapa-erro','Mapa: falha ao carregar lugares','places/place_map.dart:229',()=>places([note('Não foi possível carregar os lugares no mapa.',true),acts([['Tentar novamente','undo'],['Ver lista','list']]),mapBox(),resHead('Perto de você'),list])],
  ['mapa-sem-permissao','Mapa: permitir localização','places/place_map.dart:250',()=>places([`<div style="text-align:center;padding-top:4px">${link('Permitir localização nos ajustes')}</div>`,mapBox(),resHead('Resultados'),list])],
  ['mapa-varios','Lugares neste ponto','places/place_map.dart:150',()=>sheet(lugares(),{title:'Lugares neste ponto',body:`<div class="zb">${row('Studio Norte',{s:'Rua das Palmeiras, 120'})}${row('Arena Sol',{s:'Rua das Palmeiras, 120'})}</div>`})],
  ['lugar-folha','Folha do lugar','places/explore_places.dart:145',preview],
@@ -461,7 +469,7 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['rede-carregando','Rede carregando','ambassadors/ambassador_network_screen.dart:212',()=>net(skel(4))],
  ['rede-erro','Rede: erro','ambassadors/ambassador_network_screen.dart:215',()=>net(fail('Não foi possível carregar esta seleção agora.'))],
  ['rede-nao-profissional','Rede: só para profissionais','ambassadors/ambassador_network_screen.dart:220',()=>net(empty('Este fluxo está disponível somente para perfis profissionais.'))],
- ['rede-pros-vazio','Profissionais da rede: vazio','ambassadors/network_professionals_screen.dart:160',()=>pros([group('',[row('0 profissionais na rede',{s:'0 diretos<br>0 via associados',chevron:false})]),empty('Nenhum profissional vinculado a esta rede.')])],
+ ['rede-pros-vazio','Profissionais da rede: vazio','ambassadors/network_professionals_screen.dart:160',()=>pros([hero('Profissionais na rede','0','0 diretos · 0 via associados'),empty('Nenhum profissional vinculado a esta rede.')])],
  ['rede-pros-carregando','Profissionais da rede carregando','ambassadors/network_professionals_screen.dart:166',()=>pros(skel(5))],
  ['rede-pros-erro','Profissionais da rede: erro','ambassadors/network_professionals_screen.dart:170',()=>pros(fail('Não foi possível carregar os profissionais da rede.'))],
 ]},
