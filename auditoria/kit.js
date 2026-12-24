@@ -67,7 +67,17 @@ const confirm=(base,{title,text:t,ok,del=true,cancel='Voltar'})=>sheet(base,{tit
 const dlg=(base,{title,text:t,actions=[['Entendi']]})=>`${base}<div class="scrim"></div><div class="dlg" role="alertdialog"><h3>${title}</h3><p>${t}</p><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px">${actions.map(([l,red])=>`<button class="${red?'red':''}">${l}</button>`).join('')}</div></div>`;
 const toast=(base,t)=>`${base}<div class="toast on" role="status">${t}</div>`;
 
+/* Padrões aprovados pelo Daniel em 23/12/2026 (Gestão do negócio). */
+const hero=(label,value,sub,extra='')=>`<div class="nhero"><div class="cbx"><span class="nmute">${label}</span><b class="nbig">${value}</b><span class="nmute">${sub||''}</span>${extra}</div></div>`;
+const who=(av,name,sub)=>`<div class="nwho"><span class="av">${av}</span><b>${name}</b><span class="nmute">${sub||''}</span></div>`;
+/* Item de lista em cartão. o: {av, tag, sub, actions:[[rótulo, 'ok'?]]} */
+const item=(t,o={})=>`<div class="nitem"><div class="ntop">${o.av?`<span class="av">${o.av}</span>`:''}<b>${t}</b>${o.tag?`<span class="zt">${o.tag}</span>`:''}${o.actions?'':I('right')}</div>${o.sub?`<span class="nsub">${o.sub}</span>`:''}${o.actions?`<div class="nacts">${o.actions.map(([l,k])=>`<button class="${k||''}">${l}</button>`).join('')}</div>`:''}</div>`;
+const items=(...x)=>`<div class="zb" style="margin:12px 16px 0">${arr(x)}</div>`;
+const numbers=list=>`<div class="nstat">${list.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;
+/* Filtro de situação em uma linha, com rolagem lateral. */
+const chipsLine=(list,sel=0)=>chips(list,sel).replace('class="filw"','class="filw one"');
+
 /* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
 const addArea=a=>areas.push(a);
-return {areas,area:addArea,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
+return {areas,area:addArea,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
 })();
