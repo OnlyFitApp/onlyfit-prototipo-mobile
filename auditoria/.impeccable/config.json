@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "auditoria/index.html"
+        ],
+        "createdAt": "2026-12-24T01:51:18.151Z",
+        "reason": "agent: finding comes from proto.css, a generated copy of the approved prototype CSS in ../index.html, kept identical on purpose"
+      }
+    ]
+  }
+}

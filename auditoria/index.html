@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnlyFit · Telas da auditoria visual</title>
+<link rel="stylesheet" href="proto.css">
+<style>
+html,body{margin:0;height:100%}
+body{display:grid;grid-template-columns:330px 1fr;overflow:hidden;background:#08090a;color:#f2f3f4;font-family:Manrope,sans-serif}
+aside{overflow-y:auto;border-right:1px solid rgba(255,255,255,.1);padding:14px 10px 40px}
+aside h1{font:600 17px Sora,sans-serif;padding:0 6px 10px}
+aside input{width:100%;box-sizing:border-box;padding:10px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.07);color:inherit;font:inherit;margin-bottom:10px}
+aside summary{cursor:pointer;font:600 14.5px Sora,sans-serif;padding:8px 6px}
+aside h2{font-size:12px;color:#a3a8ae;padding:8px 6px 4px;margin:0}
+aside a{display:block;padding:6px 8px;border-radius:8px;color:#d0d3d7;text-decoration:none;font-size:13.5px}
+aside a.on{background:rgba(44,180,152,.18);color:#fff}
+main{overflow:auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:#a3a8ae}
+header button{padding:8px 16px;border:0;border-radius:18px;background:#16181b;color:#f2f3f4;font:600 13.5px Manrope,sans-serif;cursor:pointer}
+header b{color:#f2f3f4}
+.pair{display:flex;gap:28px;justify-content:center;align-items:flex-start}
+.col>p{text-align:center;margin:0 0 8px;color:#a3a8ae;font-size:13px}
+/* só o que o protótipo não tinha como classe */
+.screen .zz .scroll>.fld{padding:0 16px;margin-top:14px}
+.screen .ksw{position:relative;flex:none;width:44px;height:24px;border-radius:12px;background:rgb(var(--w)/.18)}
+.screen .ksw:before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:translate .2s}
+.screen [aria-checked=true] .ksw{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.screen [aria-checked=true] .ksw:before{translate:20px 0}
+.screen .kspin{display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid rgb(var(--w)/.14);border-top-color:var(--g1);animation:kspin 1s linear infinite}
+@keyframes kspin{to{rotate:1turn}}
+.screen .ksb{display:grid;gap:10px;margin-top:12px}
+.screen .ksb:empty{display:none}
+.screen .ksb>.fld,.screen .ksb>.zg,.screen .ksb>.qops{padding:0;margin:0}
+.screen .sheet .zb{background:rgb(var(--w)/.05)}
+@media (max-width:900px){body{display:block;overflow:auto}aside{max-height:40vh}.pair{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<aside><h1>Auditoria visual <span id="tot"></span></h1><input id="q" placeholder="Buscar tela" aria-label="Buscar tela"><nav id="nav"></nav></aside>
+<main>
+  <header><button id="prev">Anterior</button><span id="info"></span><button id="next">Próxima</button></header>
+  <div class="pair">
+    <div class="col p"><p>Escuro</p><div class="phone"><div class="screen" id="dk"></div></div></div>
+    <div class="col p lt"><p>Claro</p><div class="phone"><div class="screen" id="lt"></div></div></div>
+  </div>
+</main>
+<script src="icones.js"></script>
+<script src="kit.js"></script>
+<script src="areas/meufit.js"></script>
+<script src="areas/treino.js"></script>
+<script src="areas/feed.js"></script>
+<script src="areas/desafios.js"></script>
+<script src="areas/mercado.js"></script>
+<script src="areas/ofertas.js"></script>
+<script src="areas/negocios.js"></script>
+<script src="areas/conta.js"></script>
+<script>
+const all=OF.areas.flatMap(a=>a.groups.flatMap(g=>g.s.map(([id,t,app,f])=>({key:`${a.id}/${id}`,a,g:g.g,t,app,f}))));
+const $=id=>document.getElementById(id);
+$('tot').textContent=`(${all.length})`;
+const nav=q=>{$('nav').innerHTML=OF.areas.map(a=>{const gs=a.groups.map(g=>{const l=g.s.filter(x=>!q||(x[1]+g.g).toLowerCase().includes(q));return l.length?`<h2>${g.g}</h2>${l.map(x=>`<a href="#${a.id}/${x[0]}">${x[1]}</a>`).join('')}`:''}).join('');return gs?`<details ${q||location.hash.startsWith(`#${a.id}/`)?'open':''}><summary>${a.title} (${a.groups.reduce((n,g)=>n+g.s.length,0)})</summary>${gs}</details>`:''}).join('');mark()};
+const mark=()=>document.querySelectorAll('aside a').forEach(x=>x.classList.toggle('on',x.hash===location.hash));
+let cur=0;
+const show=()=>{const i=all.findIndex(x=>'#'+x.key===decodeURIComponent(location.hash));cur=i<0?0:i;const s=all[cur];if(!s)return;
+  let h;try{h=s.f()}catch(e){h=`<p style="padding:80px 20px">Erro nesta tela: ${e.message}</p>`}
+  $('dk').innerHTML=$('lt').innerHTML=h;
+  $('info').innerHTML=`${cur+1} de ${all.length} · ${s.a.title} · ${s.g} · <b>${s.t}</b>`;mark()};
+const go=d=>{location.hash=all[(cur+d+all.length)%all.length].key};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+$('q').oninput=e=>nav(e.target.value.trim().toLowerCase());
+addEventListener('hashchange',show);
+nav('');show();
+</script>
+</body>
+</html>

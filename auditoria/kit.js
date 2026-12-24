@@ -1,0 +1,73 @@
+/* Componentes das telas da auditoria visual. Mesmas classes e mesmo CSS do protótipo (proto.css). */
+const OF=(()=>{
+const areas=[];
+const arr=x=>(Array.isArray(x)?x.flat(Infinity):[x]).filter(Boolean).join('');
+const ic=(n,c)=>P[n]?I(n,c):'';
+
+/* ---------- Estrutura ---------- */
+/* Barra de topo. back=false tira o voltar. right: HTML (use iconBtn ou link). */
+const bar=(title,{back=true,right=''}={})=>`<div class="kbar">${back?`<button aria-label="Voltar">${I('left')}</button>`:'<span style="width:12px"></span>'}<b>${title}</b>${right}</div>`;
+const iconBtn=(icon,label)=>`<button aria-label="${label||icon}">${ic(icon)}</button>`;
+const link=(t,red)=>`<button class="zw ${red?'red':''}" style="margin:0 10px 0 0">${t}</button>`;
+/* Tela cheia: barra, corpo rolável, rodapé fixo e barra de abas opcional ('home','exp','my','merc','perf'). */
+const page=({title='',back=true,right='',top='',body,foot,nav,head}={})=>
+  `<div class="app kv zz">${head!==undefined?head:bar(title,{back,right})}${arr(top)}<div class="scroll">${arr(body)}<div style="height:28px"></div></div>${foot?`<div class="qft" ${nav?'style="padding-bottom:10px"':''}>${arr(foot)}</div>`:''}${nav?navBar(nav):''}</div>${CHROME}`;
+const navBar=on=>`<div class="nav">${[['home','Feed','home'],['compass','Explorar','exp'],['pulse','My Fit','my'],['bag','Mercado','merc'],['user','Perfil','perf']].map(([i,l,k])=>`<span class="${k===on?'on':''}">${I(i)}${l}</span>`).join('')}</div>`;
+/* Margem lateral padrão para conteúdo solto. */
+const pad=(...x)=>`<div style="padding:0 16px;margin-top:14px">${arr(x)}</div>`;
+const gap=(h=14)=>`<div style="height:${h}px"></div>`;
+
+/* ---------- Ações ---------- */
+/* Botão principal. o: {sec, del, dis, icon} */
+const btn=(t,o={})=>`<button class="go ${o.sec?'sec2':''} ${o.del?'del':''}" ${o.dis?'disabled':''}>${o.icon?ic(o.icon):''}${t}</button>`;
+const small=(t,o={})=>`<button class="fo" ${o.on!==undefined?`aria-pressed="${!!o.on}"`:''}>${t}</button>`;
+const fab=(label='Criar')=>`<button class="fab" aria-label="${label}">${I('plus')}</button>`;
+
+/* ---------- Campos ---------- */
+const flds=(...x)=>`<div class="fld">${arr(x)}</div>`;
+const field=(label,value='',{ph='',type='text',hint='',err=''}={})=>`<label>${label}<input type="${type}" value="${value}" placeholder="${ph}">${hint?`<small style="font-weight:500;color:var(--mute)">${hint}</small>`:''}${err?`<small style="font-weight:600;color:var(--red)">${err}</small>`:''}</label>`;
+const area=(label,value='',{ph=''}={})=>`<label>${label}<textarea rows="4" placeholder="${ph}">${value}</textarea></label>`;
+/* Escolha que abre folha (no lugar de lista suspensa ou calendário do sistema). */
+const select=(label,value,{icon='right'}={})=>`<span class="lb">${label}<button class="zr" style="border-radius:14px;background:rgb(var(--w)/.07);min-height:50px;text-align:left"><span>${value}</span>${I(icon)}</button></span>`;
+const search=(ph='Buscar',{value='',filter=false}={})=>`<div style="padding:4px 16px 8px"><div class="search">${I('search')}<input placeholder="${ph}" value="${value}">${value?`<button aria-label="Limpar">${I('x')}</button>`:''}${filter?`<button class="fbt" aria-label="Filtrar">${I('filter')}</button>`:''}</div></div>`;
+
+/* ---------- Listas e cartões ---------- */
+/* Linha. o: {s: subtítulo, v: valor à direita, icon, av: iniciais, img, red, chevron:false, tag} */
+const row=(t,o={})=>`<button class="zr ${o.red?'red':''}" style="text-align:left">${o.img?`<em style="width:48px;height:48px;border-radius:12px;background:url(../img/${o.img}) center/cover;flex:none"></em>`:o.av?`<span class="av">${o.av}</span>`:o.icon?`<em>${ic(o.icon)}</em>`:''}<span style="flex:1;min-width:0"><b>${t}</b>${o.s?`<small>${o.s}</small>`:''}</span>${o.v?`<u>${o.v}</u>`:''}${o.tag?`<span class="zt">${o.tag}</span>`:''}${o.right!==undefined?o.right:o.chevron===false?'':I('right')}</button>`;
+const group=(title,rows,note='')=>`<section class="zg">${title?`<h2>${title}</h2>`:''}${note?`<p>${note}</p>`:''}<div class="zb">${arr(rows)}</div></section>`;
+const toggle=(t,on,s='')=>`<button class="zr" role="switch" aria-checked="${!!on}" style="text-align:left"><span style="flex:1"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><i class="ksw"></i></button>`;
+const check=(t,on)=>`<button class="tgl" role="checkbox" aria-checked="${!!on}"><i>${I('check')}</i><span>${t}</span></button>`;
+const checks=(...x)=>`<div style="padding:0 16px;margin-top:14px;display:grid;gap:4px">${arr(x)}</div>`;
+/* Escolha única. list: [[título, detalhe]] */
+const radios=(list,sel=0)=>`<div class="qops" role="radiogroup" style="padding:0 16px">${list.map(([t,s],n)=>`<button role="radio" aria-checked="${n===sel}" style="text-align:left"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span><i></i></button>`).join('')}</div>`;
+const card=(...x)=>`<div class="cbx">${arr(x)}</div>`;
+const h2=(t,right='')=>`<div class="cdh"><h2>${t}</h2>${right}</div>`;
+const text=(t,{mute=true,center=false}={})=>`<p style="padding:0 16px;margin-top:12px;font-size:15px;line-height:1.5;${mute?'color:var(--mute);':''}${center?'text-align:center':''}">${t}</p>`;
+const stat=(list)=>`<div class="cbx" style="display:grid;grid-template-columns:repeat(${list.length},1fr);text-align:center">${list.map(([v,l])=>`<div><b style="display:block;font:600 20px Sora,sans-serif">${v}</b><small style="color:var(--mute);font-size:12.5px">${l}</small></div>`).join('')}</div>`;
+const progress=(pct,label='')=>`<div class="prog" style="padding:0 16px"><span class="bar"><i style="width:${pct}%"></i></span>${label}</div>`;
+const media=(img,{ratio='16/9',radius=16,play=false}={})=>`<div style="margin:12px 16px 0;aspect-ratio:${ratio};border-radius:${radius}px;background:url(../img/${img}) center/cover;display:grid;place-items:center;color:#fff">${play?I('play'):''}</div>`;
+
+/* ---------- Abas e filtros ---------- */
+const tabs=(list,sel=0)=>`<div class="tabs" role="tablist" style="display:flex;overflow-x:auto;scrollbar-width:none;gap:24px;padding:0 16px;justify-content:${list.length>3?'flex-start':'space-around'}">${list.map((t,n)=>`<button role="tab" aria-selected="${n===sel}" style="white-space:nowrap;flex:none"><span>${t}</span></button>`).join('')}</div>`;
+const chips=(list,sel=0)=>`<div class="filw" role="group" style="padding:0 16px">${list.map((t,n)=>`<button class="type" aria-pressed="${Array.isArray(sel)?sel.includes(n):n===sel}"><span>${t}</span></button>`).join('')}</div>`;
+
+/* ---------- Estados ---------- */
+const empty=(title,t='',action='')=>`<div class="empty"><b>${title}</b>${t}${action?`<button class="go sec2">${action}</button>`:''}</div>`;
+const loading=(t='')=>`<div class="empty"><span class="kspin" role="progressbar" aria-label="Carregando"></span>${t?`<div style="margin-top:14px">${t}</div>`:''}</div>`;
+const error=(title='Não foi possível carregar',t='Confira a internet e tente de novo.')=>empty(title,t,'Tentar novamente');
+
+/* ---------- Sobreposições. Recebem a tela de fundo (base) ---------- */
+/* Folha de baixo. */
+const sheet=(base,{title='',text:t='',body='',buttons=''}={})=>`${base}<div class="scrim"></div><div class="sheet csh" role="dialog" style="max-height:calc(100% - 70px);overflow-y:auto"><div class="grab"></div>${title?`<h3>${title}</h3>`:''}${t?`<p>${t}</p>`:''}<div class="ksb">${arr(body)}</div>${buttons?`<div style="margin-top:16px">${arr(buttons)}</div>`:''}</div>`;
+/* Menu de ações em folha. items: [[rótulo, ícone, perigoso]] */
+const menu=(base,title,items)=>sheet(base,{title,body:`<div class="zb">${items.map(([t,i,red])=>row(t,{icon:i,red,chevron:false})).join('')}</div>`});
+/* Confirmação. Ação destrutiva: folha com botão vermelho e Voltar, como no protótipo. */
+const confirm=(base,{title,text:t,ok,del=true,cancel='Voltar'})=>sheet(base,{title,text:t,buttons:[btn(ok,{del}),btn(cancel,{sec:true})]});
+/* Diálogo central, só para aviso curto. actions: [[rótulo, vermelho]] */
+const dlg=(base,{title,text:t,actions=[['Entendi']]})=>`${base}<div class="scrim"></div><div class="dlg" role="alertdialog"><h3>${title}</h3><p>${t}</p><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px">${actions.map(([l,red])=>`<button class="${red?'red':''}">${l}</button>`).join('')}</div></div>`;
+const toast=(base,t)=>`${base}<div class="toast on" role="status">${t}</div>`;
+
+/* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
+const addArea=a=>areas.push(a);
+return {areas,area:addArea,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
+})();
