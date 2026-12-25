@@ -158,17 +158,27 @@ T('montar-arquivar',{'Confirmar arquivamento':'montar-restaurar','Aplicar ao cal
 T('montar-restaurar',{'Restaurar protocolo':'montar-inicio','Duplicar':'montar-inicio'});
 
 /* ---------- Saúde ---------- */
-em('saude-resumo saude-conectar saude-acesso-negado saude-sem-medicoes saude-falha saude-indicador',{'Novo registro de saúde':'@sau:Novo registro','Histórico':'@sau','Fontes':'saude-fontes','Resumo':''});
-em('saude-resumo saude-indicador',{'Supino reto':'@sau:Evolução por exercício','Agachamento':'@sau:Evolução por exercício','Ver tudo':'@sau','Consulta de rotina':'saude-registro',
+/* as três abas trocam no lugar (shell.js não empilha a troca) */
+const HABAS='saude-resumo saude-conectar saude-acesso-negado saude-sem-medicoes saude-falha saude-indicador saude-fontes saude-historico saude-historico-exame saude-historico-sem-registro saude-historico-vazio';
+em(HABAS,{'Novo registro de saúde':'saude-novo'});
+em(HABAS.replace('saude-fontes','').split(' ').filter(x=>x&&!x.startsWith('saude-historico')).join(' '),{'Resumo':'','Histórico':'saude-historico','Fontes':'saude-fontes'});
+em('saude-historico saude-historico-exame saude-historico-sem-registro saude-historico-vazio',{'Resumo':'saude-resumo','Histórico':'','Fontes':'saude-fontes'});
+em('saude-resumo saude-indicador',{'Supino reto':'saude-exercicio','Agachamento':'saude-exercicio','Ver tudo':'saude-historico','Consulta de rotina':'saude-registro',
   'Peso: 64,2 kg':'saude-registro','FC em repouso':'saude-indicador','Passos':'saude-indicador','Peso':'saude-indicador'});
+em('saude-historico saude-historico-exame',{'Responder anamnese':'@sau:Anamnese','Hemograma completo':'saude-registro','Ultrassom do ombro':'saude-registro','Todos':'saude-historico','Exame':'saude-historico-exame','Lesão':'saude-historico-sem-registro'});
+T('saude-historico',{'Avaliação de novembro':'saude-registro','Cansaço no fim da tarde':'saude-registro','Alergia a amendoim':'saude-registro','Fisioterapia do ombro':'saude-registro'});
+em('saude-historico-sem-registro',{'Responder anamnese':'@sau:Anamnese','Todos':'saude-historico','Exame':'saude-historico-exame','Adicionar registro':'saude-novo'});
+T('saude-historico-vazio',{'Adicionar primeiro registro':'saude-novo'});
+for(const t of ['Alergia','Avaliação física','Medidas do corpo','Cirurgias','Exame','Lesão','Outro','Sensação','Tratamentos'])T('saude-novo',{[t]:'@sau:Detalhes do registro'});
+ROTA('@sau',{'Voltar à ficha de saúde':'<'});
 T('saude-conectar',{'Conectar Apple Saúde':'saude-resumo'});
 T('saude-acesso-negado',{'Revisar acesso':'saude-fontes'});
 T('saude-sem-medicoes',{'Gerenciar fontes':'saude-fontes'});
 T('saude-falha',{'Tentar novamente':'saude-resumo'});
-T('saude-fontes',{'Resumo':'saude-resumo','Histórico':'@sau','Fontes':'','Novo registro de saúde':'@sau:Novo registro','Apple Saúde':'saude-protocolos',
+T('saude-fontes',{'Resumo':'saude-resumo','Histórico':'saude-historico','Fontes':'','Apple Saúde':'saude-protocolos',
   'Health Connect':'saude-conectar','Apple Watch':'watch-hoje','Integrações':'saude-protocolos'});
 T('saude-registro',{'Histórico de versões':'saude-versoes','Excluir registro':'saude-excluir-registro','Corrigir informação':'@sau:Detalhes do registro'});
-T('saude-excluir-registro',{'Excluir':'@sau'});
+T('saude-excluir-registro',{'Excluir':'saude-historico'});
 
 /* ---------- Relatórios e formulários ---------- */
 T('relatorios',{'Relatório mensal':'relatorio','Avaliação trimestral':'relatorio'});

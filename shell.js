@@ -22,7 +22,8 @@ function show(d){
   }
   cur=d;$('st').hidden=true;where();history.replaceState(null,'','#'+d);
 }
-function go(d){if(d===''||d===cur)return;if(d==='<')return back();hist.push(cur.startsWith('@')?'@'+APP().area():cur);show(d)}
+/* troca de aba entre telas aprovadas não empilha: o voltar sai da tela inteira */
+function go(d,aba){if(d===''||d===cur)return;if(d==='<')return back();if(!(aba&&!d.startsWith('@')&&!cur.startsWith('@')))hist.push(cur.startsWith('@')?'@'+APP().area():cur);show(d)}
 /* voltar da tela aprovada para o app.html não recarrega o estado dele */
 function back(){const d=hist.pop();if(d===undefined)return show(cur.startsWith('@')?'@my':'@');show(d.startsWith('@')?'@':d)}
 function where(){
@@ -55,7 +56,7 @@ function ligar(frame){
     const el=e.target.closest(TOQUE)||e.target.closest('div:not(.screen,.app,.scroll)');if(!el)return;
     const d=destino(el);
     if(d===undefined){setTimeout(where);return}
-    e.preventDefault();e.stopPropagation();go(d);
+    e.preventDefault();e.stopPropagation();go(d,el.matches('[role=tab]'));
   },true);
 }
 

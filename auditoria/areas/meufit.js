@@ -291,7 +291,16 @@ G.push({g:'Protocolos: montar protocolo',s:[
 
 /* ---------- Saúde ---------- */
 const htabs=n=>tabs(['Resumo','Histórico','Fontes'],n);
-const health=(n,body)=>page({title:'Saúde',right:iconBtn('plus','Novo registro de saúde'),body:[htabs(n),body],nav:'my'});
+const health=(n,body)=>page({title:'Saúde',body:[htabs(n),body,fab('Novo registro de saúde'),'<div class="cend"></div>'],nav:'my'});
+/* Histórico é aba de Saúde: troca no lugar, e o voltar sai para o My Fit */
+const HTIPOS=[['Alergia','alert'],['Avaliação física','plus'],['Medidas do corpo','ruler'],['Cirurgias','steth'],['Exame','file'],['Lesão','band'],['Outro','clip'],['Sensação','pulse'],['Tratamentos','pill']];
+const HREG=[['Hemograma completo','Exame','28/11/2026'],['Avaliação de novembro','Avaliação física','16/11/2026'],['Cansaço no fim da tarde','Sensação','09/11/2026'],['Alergia a amendoim','Alergia','02/10/2026'],['Fisioterapia do ombro','Tratamentos','21/09/2026'],['Ultrassom do ombro','Exame','14/09/2026']];
+const hist=(f='')=>{const l=HREG.filter(x=>!f||x[1]===f);return health(1,[`<button class="anl" style="margin-top:8px">${I('clip')}<span>Responder anamnese</span><small>Opcional</small>${I('right')}</button>`,
+  `<div style="padding-top:4px">${chipsLine(['Todos',...HTIPOS.map(x=>x[0])],f?HTIPOS.findIndex(x=>x[0]===f)+1:0)}</div>`,
+  l.length?`<div class="cbx hrs">${l.map(x=>`<button><em>${I(HTIPOS.find(t=>t[0]===x[1])[1])}</em><span><b>${x[0]}</b><small>${x[1]} · ${x[2]}</small></span>${I('right')}</button>`).join('')}</div>`:empty(`Nenhum registro em ${f}`,'','Adicionar registro')])};
+const hvazio=()=>health(1,[empty('Seu histórico começa aqui','Guarde exames, alergias, lesões e tratamentos em um só lugar.','Adicionar primeiro registro')]);
+const hnovo=()=>sheet(hist(),{title:'O que você quer registrar?',body:[`<div class="zb">${HTIPOS.map(x=>row(x[0],{icon:x[1]})).join('')}</div>`]});
+const hex=()=>sheet(summary(),{title:'Supino reto',body:[['5 de dez. de 2026',['10× · 60 kg','10× · 60 kg','8× · 62 kg']],['30 de nov. de 2026',['10× · 55 kg','10× · 55 kg','8× · 60 kg']]].map(([d,l])=>`<small style="color:var(--mute)">${d}</small><div class="zb" style="margin:6px 0 14px">${l.map((v,i)=>row(`Série ${i+1}`,{v,chevron:false})).join('')}</div>`)});
 const cover=()=>`<div style="margin:12px 16px 0;min-height:150px;border-radius:20px;background:linear-gradient(180deg,light-dark(rgba(0,0,0,.18),rgba(0,0,0,.1)),light-dark(rgba(0,0,0,.46),rgba(0,0,0,.75))),linear-gradient(120deg,var(--g1),var(--g2));color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:flex-end"><small style="opacity:.85">quarta, 23 de dezembro</small><b style="font:700 24px Sora,sans-serif">Últimos 7 dias</b><small style="opacity:.85">5/7 · Dias com medições</small></div>`;
 const bars=(v,sel=6)=>`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:90px">${v.map((h,i)=>`<span style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:90px;gap:3px"><i style="width:100%;max-width:22px;height:${h}%;border-radius:6px;background:${i===sel?'linear-gradient(var(--g1),var(--g2))':'light-dark(#8a9096,rgba(255,255,255,.14))'}"></i><small style="font-size:11px;color:var(--mute)">${17+i}</small></span>`).join('')}</div>`;
 const sleep=()=>`<div class="cbx" style="margin-top:12px"><small style="color:var(--mute)">Última noite · Apple Saúde · 07:02</small><b style="display:block;font:700 28px Sora,sans-serif">7h 12min</b><div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0"><i style="flex:20;background:var(--g2)"></i><i style="flex:55;background:var(--g1)"></i><i style="flex:25;background:var(--on)"></i></div><small style="color:var(--mute)">REM 1h 30 · Essencial 4h · Profundo 1h 42</small>${bars([60,72,55,80,66,75,82])}<small style="color:var(--mute)">Meta de 8h</small></div>`;
@@ -312,6 +321,12 @@ G.push({g:'Saúde: resumo e fontes',s:[
  ['saude-sem-medicoes','Resumo: sem medições','health/my_fit_health_screen.dart:307',()=>health(0,[cover(),hcard('Sem medições nos últimos 7 dias','Veja sono, frequência cardíaca e passos dos últimos 7 dias.','Gerenciar fontes')])],
  ['saude-falha','Resumo: falha ao atualizar','health/my_fit_health_screen.dart:299',()=>health(0,[cover(),hcard('Não foi possível atualizar os dados de saúde','Apple Saúde','Tentar novamente','alert')])],
  ['saude-indicador','Detalhe de indicador','health/health_profile_screen.dart:1588',()=>sheet(summary(),{title:'FC em repouso',body:[`<b style="font:700 30px Sora,sans-serif">58 bpm</b><small style="color:var(--mute)">qua, 23 de dez · Apple Saúde</small>`,bars([64,60,70,62,58,55,57]),`<small style="color:var(--mute)">Média · 60</small>`,`<div class="zb">${row('23',{v:'58 bpm',chevron:false})}${row('22',{v:'57 bpm',chevron:false})}${row('21',{v:'—',chevron:false})}</div>`]})],
+ ['saude-historico','Histórico','health/my_fit_health_screen.dart:80',()=>hist()],
+ ['saude-historico-exame','Histórico: filtro Exame','health/my_fit_health_screen.dart:80',()=>hist('Exame')],
+ ['saude-historico-sem-registro','Histórico: filtro sem registro','health/my_fit_health_screen.dart:80',()=>hist('Lesão')],
+ ['saude-historico-vazio','Histórico: vazio','health/my_fit_health_screen.dart:80',hvazio],
+ ['saude-novo','Novo registro: escolher o tipo','health/my_fit_health_screen.dart:80',hnovo],
+ ['saude-exercicio','Evolução por exercício','health/my_fit_health_screen.dart:80',hex],
  ['saude-fontes','Fontes','health/my_fit_health_screen.dart:146',()=>health(2,[group('De onde vêm os dados',[src('Apple Saúde','Conectado · 23 de dez 07:02'),src('Health Connect','Não conectado','pulse')]),group('Outras fontes',[src('Apple Watch','','watch'),src('Integrações','','plug')])])],
 ]});
 G.push({g:'Saúde: registros',s:[
