@@ -123,6 +123,15 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 
 **Aprovado pelo Daniel em 24/12/2026.** São 207 telas em [auditoria/index.html#desafios/](auditoria/index.html#desafios/), com o código em `auditoria/areas/desafios.js`: desafios, check-in, recados, pontuação diária, corrida ao vivo, comunidades, Clube (assinante e dono) e planos Premium. No `index.html`, o botão aparece em **Comunidades e Desafios**, **Criar desafio**, **Desafio por registros**, **Link da comunidade** e **Planos**. Onde uma tela antiga do `index.html` for diferente, vale a aprovada.
 
+## Pixel da Meta
+
+Em **Telas → Web e páginas avulsas**, busque “Pixel da Meta”. As duas entradas usam o mesmo formulário por ID.
+
+- [Divulgar oferta](pixel-meta.html#offer) → **Pixel da Meta** começa com **Só esta oferta**.
+- [Integrações do negócio](pixel-meta.html#business) começa com **Padrão do negócio**. A regra vale para ofertas elegíveis atuais e futuras, preservando as exceções.
+
+Em **Onde encontro o ID?**, toque em **Usar exemplo na prévia** para experimentar com um número fictício. Os dados ficam apenas na memória da página. O protótipo não envia eventos à Meta.
+
 ## Ofertas em nome do usuário
 
 A equipe cria e gerencia ofertas na conta do usuário em [ofertas-em-nome-cockpit.html](ofertas-em-nome-cockpit.html).

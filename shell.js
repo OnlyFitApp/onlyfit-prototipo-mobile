@@ -62,7 +62,9 @@ function ligar(frame){
 
 /* ---------- índice ---------- */
 /* páginas próprias (web, página de venda e players), fora do telefone */
-const AVULSAS=[['curso.html','Assistir a um curso (app)'],['curso-web.html','Assistir a um curso (web)'],['venda-video.html','Página de venda em vídeo'],['venda-modelos.html','Modelos da página de venda'],['venda-email.html','E-mail de compra'],['links.html','Estúdio: adicionar link'],['fotos-do-app.html','Fotos do app sem degradê'],['convite-equipe-web.html','Convite para a equipe (web)'],['ofertas-em-nome-cockpit.html','Cockpit: ofertas em nome do usuário']];
+const AVULSAS=[['curso.html','Assistir a um curso (app)'],['curso-web.html','Assistir a um curso (web)'],['venda-video.html','Página de venda em vídeo'],['venda-modelos.html','Modelos da página de venda'],['venda-email.html','E-mail de compra'],['links.html','Estúdio: adicionar link'],['fotos-do-app.html','Fotos do app sem degradê'],['convite-equipe-web.html','Convite para a equipe (web)'],['ofertas-em-nome-cockpit.html','Cockpit: ofertas em nome do usuário'],
+  ['pixel-meta.html#offer','Pixel da Meta · Divulgar oferta'],
+  ['pixel-meta.html#business','Pixel da Meta · Integrações do negócio']];
 const linha=(d,t,na)=>`<a href="#${d}" data-d="${d}">${t}${na?'<span class="na">não aprovado</span>':''}</a>`;
 function indice(q=''){
   q=norm(q);
