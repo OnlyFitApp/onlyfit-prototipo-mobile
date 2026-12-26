@@ -68,6 +68,10 @@ Abra [links.html](links.html) para testar a escolha do destino, a configuração
 
 Abra **My Fit e Feed → Fotos do app sem degradê** ou [fotos-do-app.html](fotos-do-app.html). Reúne as fotos que no app têm degradê e não aparecem nas telas do `index.html`: entrada, detalhe do treino, Biblioteca, Saúde, prova ao vivo, áreas de membros, coprodução, página de venda e Estúdio.
 
+## Embaixadores no Explorar
+
+**Aprovado pelo Daniel em 26/12/2026.** Abra **Explorar → Conteúdo**. Cartão quadrado, menor que a foto do Perfil e com o mesmo corte. A foto preenche o cartão inteiro, sem degradê, embaçado ou moldura, e nunca define o tamanho dele. Nome e modalidade ficam embaixo, sobre a própria foto, sem fundo de outra cor. Sem foto, o cartão é escuro nos dois modos.
+
 ## Mercado
 
 Abra **Mercado** no seletor de telas. **Com campanha** mostra o topo com a foto do anúncio: sem degradê, sem faixa de identificação e com pontos no pé da foto. Ela passa sozinha, aceita arrastar e para enquanto o dedo segura. **Sem campanha** mostra o topo com busca e categorias. **Minhas compras** abre pelo cartão abaixo da busca, para quem já comprou, e tem busca com filtro e volta ao Mercado.
