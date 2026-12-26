@@ -239,6 +239,8 @@ T('ver-compras',{'Ver minhas compras':'@merc:Minhas compras','Corrida do zero':'
 /* ---------- Curso e materiais ---------- */
 const AULA='transcricao transcricao-indisponivel comentario-responder comentario-editar comentarios-carregando comentarios-erro quiz-cartao';
 T(AULA,{'Sobre':'quiz-cartao','Materiais':'materiais-compra','Comentários':'comentario-responder','Transcrição':'transcricao'});
+T('transcricao',{'Pinça no vídeo':'aula-pinca'});
+T('aula-pinca',{'Soltar':'<'});
 T('video-indisponivel',{'Tentar de novo':'transcricao'});
 T('comentario-responder comentario-editar',{'Mais ações':'comentario-menu','Enviar':'comentario-responder'});
 T('comentario-menu',{'Responder':'comentario-responder','Editar comentário':'comentario-editar','Excluir comentário':'comentario-excluir','Remover como moderador':'comentario-excluir','Denunciar comentário':'comentario-denunciar'});

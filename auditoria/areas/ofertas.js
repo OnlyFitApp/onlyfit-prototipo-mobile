@@ -349,7 +349,7 @@ const areaBar=()=>page({title:'Only Play',body:[group('',[row('Corrida do zero',
 
 /* ================= 10. Consumir curso e materiais ================= */
 const LT=['Sobre','Materiais','Comentários','Transcrição'];
-const lessonPage=(sel,body,extra={})=>page({title:'Como começar',body:[media('running.jpg',{play:true,radius:0}),tabs(LT,sel),...body],...extra});
+const lessonPage=(sel,body,extra={})=>page({title:'Como começar',body:[media('running.jpg',{play:true,radius:0}).replace('<div ','<button aria-label="Pinça no vídeo" ').replace('margin:12px 16px 0','width:100%').replace(/<\/div>$/,'</button>'),tabs(LT,sel),...body],...extra});
 const transcript=()=>lessonPage(3,[group('',[row('Comece caminhando por cinco minutos.',{v:'00:04',chevron:false}),row('Depois alterne trote e caminhada.',{v:'00:12',chevron:false}),row('Respire no seu ritmo.',{v:'00:21',chevron:false})])]);
 const noTranscript=()=>lessonPage(3,[empty('Transcrição indisponível')]);
 const videoState=(t,b)=>`<div class="app kv zz"><div class="scroll"><div style="margin-top:50px;aspect-ratio:9/13;background:#000;color:#fff;display:grid;place-content:center;gap:12px;justify-items:center;text-align:center;padding:24px"><b>${t}</b><button class="go" style="width:auto;padding-inline:24px;color:var(--ink)">${b}</button></div></div></div>${OF.CHROME()}`;
@@ -671,6 +671,7 @@ OF.area({id:'ofertas',title:'Ofertas, página de venda e cursos',groups:[
 {g:'Área de membros: curso e materiais',s:[
  ['transcricao','Aula: Transcrição',f(ls,1248),transcript],
  ['transcricao-indisponivel','Transcrição indisponível',f(ls,1255),noTranscript],
+ ['aula-pinca','Aula: pinça na foto ou no vídeo','core/widgets/pinch_preview.dart',()=>OF.pinca(transcript(),'running.jpg',{top:12,ratio:'16/9',escala:2})],
  ['video-indisponivel','Vídeo indisponível',f('member_course/lesson_video',455),()=>videoState('Vídeo indisponível no momento.','Tentar de novo')],
  ['comentario-menu','Comentários: menu',f(lc,289),cMenu],
  ['comentario-responder','Comentários: responder',f(lc,64),cReply],

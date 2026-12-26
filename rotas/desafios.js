@@ -60,7 +60,8 @@ R('des-admin-remover',{'tirar da administração':'<'});
 
 /* ---------- check-in ---------- */
 R('chk-registros-erro',{'tentar novamente':CHK,'fazer check-in':CHK});
-R('chk-validar',{'mais ações':'chk-denunciar','recusar':'des-hist-atualizando','validar':'chk-validar-mural'});
+R('chk-pinca',{'soltar':'<'});
+R('chk-validar',{'pinça na foto':'chk-pinca','mais ações':'chk-denunciar','recusar':'des-hist-atualizando','validar':'chk-validar-mural'});
 R('chk-validar-mural',{'bianca prado':'chk-validar','recusar':'des-hist-atualizando','validar':'des-hist-atualizando'});
 R('chk-denunciar',{'enviar':'chk-denuncia-enviada'});
 R('chk-contou-em',{'30 dias em movimento':'des-hist-atualizando','desafio do bairro':'des-hist-atualizando'});

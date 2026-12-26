@@ -50,7 +50,7 @@ const duvidas=body=>aba(2,[group('Como se ganha',[row('1 ponto por check-in',{ch
 const qcard=(q,a,reply)=>items(bloco(q,{sub:a,acts:reply?[['Responder']]:[]}));
 
 /* ---------- check-in ---------- */
-const checkinPost=(extra='',o={})=>page({title:'30 dias em movimento',right:more,body:[media('hyrox.jpg',{ratio:'1/1',radius:0}),group('',[row('Bianca Prado',{av:'BP',s:'Hoje · 07:12',chevron:false})]),pad('<b style="font:600 20px Sora,sans-serif">Treino de força</b><p>Perna e core.</p>'),stat([['48 min','Duração'],['320','kcal']]),extra,h2('Respostas'),empty('Nenhuma resposta ainda','')],...o});
+const checkinPost=(extra='',o={})=>page({title:'30 dias em movimento',right:more,body:[media('hyrox.jpg',{ratio:'1/1',radius:0}).replace('<div ','<button aria-label="Pinça na foto" ').replace('margin:12px 16px 0','width:100%').replace('</div>','</button>'),group('',[row('Bianca Prado',{av:'BP',s:'Hoje · 07:12',chevron:false})]),pad('<b style="font:600 20px Sora,sans-serif">Treino de força</b><p>Perna e core.</p>'),stat([['48 min','Duração'],['320','kcal']]),extra,h2('Respostas'),empty('Nenhuma resposta ainda','')],...o});
 
 /* ---------- criar desafio ---------- */
 const periodo=()=>wiz('Período e regras',2,5,[flds(select('Início','12/01/2027',{icon:'cal'}),select('Término','10/02/2027',{icon:'cal'}),select('Horário de início','06:00',{icon:'clock'}),select('Horário de encerramento','23:59',{icon:'clock'})),group('',[toggle('Permitir check-in manual',true)])]);
@@ -167,6 +167,7 @@ OF.area({id:'desafios',title:'Desafios, comunidades e clube',groups:[
 {g:'Desafios · check-in e recados',s:[
  ['chk-registros-erro','Check-in: registros não carregaram','challenges/challenge_record_views.dart:275',()=>page({title:'Novo check-in',body:[err('Não foi possível carregar os registros.'),pad(btn('Tentar novamente',{sec:true}))],foot:btn('Fazer check-in',{dis:true})})],
  ['chk-validar','Check-in aguardando validação','challenges/challenge_checkin_topic_screen.dart:205',()=>checkinPost(pad('<span class="zt wait">Aguardando validação</span>'),{foot:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${btn('Recusar',{sec:true})}${btn('Validar')}</div>`})],
+ ['chk-pinca','Check-in: pinça na foto ou no vídeo','core/widgets/pinch_preview.dart',()=>OF.pinca(checkinPost(),'hyrox.jpg',{top:24})],
  ['chk-validar-mural','Mural: validar ou recusar','challenges/challenge_wall.dart:384',()=>det({body:items(item('Bianca Prado',{av:'BP',sub:'Treino de força · Aguardando validação',actions:[['Recusar'],['Validar','ok']]}))})],
  ['chk-denunciar','Denunciar','challenges/challenge_checkin_topic_screen.dart:175 · communities/community_detail_screen.dart:1346',()=>sheet(checkinPost(),{title:'Denunciar',body:flds(textarea('','',{ph:'Conte o motivo'})),buttons:[btn('Enviar'),btn('Cancelar',{sec:true})]})],
  ['chk-denuncia-enviada','Denúncia enviada','challenges/challenge_checkin_topic_screen.dart:184',()=>toast(checkinPost(),'Denúncia enviada')],

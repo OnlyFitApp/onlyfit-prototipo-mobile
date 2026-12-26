@@ -52,6 +52,8 @@ const text=(t,{mute=true,center=false}={})=>`<p style="padding:0 16px;margin-top
 const stat=(list)=>`<div class="cbx" style="display:grid;grid-template-columns:repeat(${list.length},1fr);text-align:center">${list.map(([v,l])=>`<div><b style="display:block;font:600 20px Sora,sans-serif">${v}</b><small style="color:var(--mute);font-size:12.5px">${l}</small></div>`).join('')}</div>`;
 const progress=(pct,label='')=>`<div class="prog" style="padding:0 16px"><span class="bar"><i style="width:${pct}%"></i></span>${label}</div>`;
 const media=(img,{ratio='16/9',radius=16,play=false}={})=>`<div style="margin:12px 16px 0;aspect-ratio:${ratio};border-radius:${radius}px;background:url(../img/${img}) center/cover;display:grid;place-items:center;color:#fff">${play?I('play'):''}</div>`;
+/* Pinça só para ver: a mídia cresce por cima da tela e volta ao soltar. */
+const pinca=(base,img,{top=30,escala=1.8,ratio='1/1'}={})=>`${base}<button aria-label="Soltar" style="position:absolute;inset:0;z-index:20;overflow:hidden;background:rgba(0,0,0,.66)"><i style="position:absolute;left:0;right:0;top:${top}%;aspect-ratio:${ratio};background:url(../img/${img}) 50% 12%/cover;transform:scale(${escala})"></i>${[[30,58],[66,40]].map(([x,y])=>`<i style="position:absolute;left:${x}%;top:${y}%;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid #fff"></i>`).join('')}</button>`;
 
 /* ---------- Abas e filtros ---------- */
 const tabs=(list,sel=0)=>`<div class="tabs" role="tablist" style="display:flex;overflow-x:auto;scrollbar-width:none;gap:24px;padding:0 16px;justify-content:${list.length>3?'flex-start':'space-around'}">${list.map((t,n)=>`<button role="tab" aria-selected="${n===sel}" style="white-space:nowrap;flex:none"><span>${t}</span></button>`).join('')}</div>`;
@@ -153,5 +155,5 @@ if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined')new Muta
 
 /* area({id,title,groups:[{g:'Jornada',s:[[id,'Título','arquivo.dart:linha',()=>html]]}]}) */
 const addArea=a=>areas.push(a);
-return {areas,pay,people,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
+return {areas,pay,people,area:addArea,calHead,hero,who,item,items,numbers,chipsLine,bar,iconBtn,link,page,navBar,pad,gap,btn,small,fab,flds,field,area_:area,textarea:area,select,search,row,group,toggle,check,checks,radios,card,h2,text,stat,progress,media,pinca,tabs,chips,empty,loading,error,sheet,menu,confirm,dlg,toast,CHROME:()=>CHROME,icon:ic};
 })();
