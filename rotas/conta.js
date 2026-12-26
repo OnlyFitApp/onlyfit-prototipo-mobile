@@ -28,7 +28,7 @@ ROTA(C('acesso-menor'),{'Sair':C('tipo-conta')});
 ROTA(C('cad-idioma'),{'Português':'','English':'','Continuar':C('cad-nome-disponivel')});
 em('cad-nome-disponivel cad-nome-indisponivel',{'Continuar':C('cad-sobre')});
 em('cad-sobre cad-nascimento cad-pais',{'Data de nascimento':C('cad-nascimento'),'País onde você mora*':C('cad-pais'),'Continuar':C('cad-contato')});
-ROTA(C('cad-nascimento'),{'Confirmar':C('cad-sobre')});
+ROTA(C('cad-nascimento'),{'OK':C('cad-sobre')});
 ROTA(C('cad-pais'),Object.fromEntries(['🇧🇷','🇵🇹','🇺🇸','🇦🇷','🇨🇱','🇿🇦','🇦🇹','🇩🇰'].map(b=>[b+'*',C('cad-sobre')])));
 ROTA(C('cad-contato'),{'Continuar':C('cad-senha')});
 ROTA(C('cad-senha'),{'Continuar':C('cad-termos')});
@@ -110,7 +110,7 @@ ROTA(C('dados-sem-documento'),{'Salvar alterações':'@cfg','Estados Unidos':''}
 em('termos-contratos',{'Abrir documento':''});
 ROTA(C('termos-erro'),{'Tentar novamente':C('termos-contratos')});
 ROTA(C('dados-termos'),{'Fechar':C('dados-equipe'),'Termo de compartilhamento de dados':''});
-ROTA(C('dados-equipe'),{'Rafael Moura':C('ia-pedido'),'Revogar todos os acessos':C('dados-nenhum')});
+ROTA(C('dados-equipe'),{'Rafael Moura':C('ia-pedido'),'Remover acesso':'','Revogar todos os acessos':C('dados-nenhum')});
 em('dados-nenhum dados-sem-acesso',{'Rafael Moura':C('ia-pedido')});
 ROTA(C('dados-autorizados-erro'),{'Tentar novamente':C('dados-equipe')});
 em('ia-pedido ia-marcado ia-erro-salvar',{'Ler o termo completo':C('dados-termos')});
