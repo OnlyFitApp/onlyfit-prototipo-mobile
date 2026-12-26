@@ -5,3 +5,4 @@
 .screen .go:not(.sec2):not(.del):not(.lt *):not(.atu *) .kspin,.screen .go:not(.sec2):not(.del):not(.lt *):not(.atu *) .spin{border-color:rgba(4,32,27,.3);border-top-color:#04201b}
 .screen .fnone .fo:not(.lt *):not(.atu *){color:#fff;background:rgba(255,255,255,.12)}
 .screen .fnone .fo:not(.lt *):not(.atu *) svg{color:#fff}
+.screen .fxp{color:var(--ink);background:#060c11 url(../img/communities.webp) 100% 32%/cover}.fxp>span{max-width:62%;margin-right:auto;text-shadow:0 1px 6px rgba(0,0,0,.7)}.lt .fxp>span{text-shadow:none}.fxp small{color:var(--ink2)}.fxp i{background:rgba(255,255,255,.18)}.fxp i svg{width:19px;height:19px}

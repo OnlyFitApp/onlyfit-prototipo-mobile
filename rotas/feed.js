@@ -3,7 +3,7 @@
 const F=id=>'feed/'+id, em=(ids,m)=>ids.split(' ').forEach(id=>ROTA(F(id),m));
 
 /* ---------- entradas pelo app.html ---------- */
-ROTA('@my',{'Criar':F('criar-menu'),'Criar story':F('criar-menu'),'Comentários':F('comentarios'),'Compartilhar':F('compartilhar'),'Mais opções':F('post-opcoes-outro'),'Perfil de *':'@perf:Perfil de outra pessoa'});
+ROTA('@my',{'Criar':F('criar-menu'),'Criar story':F('camera-controles'),'Comentários':F('comentarios'),'Compartilhar':F('compartilhar'),'Mais opções':F('post-opcoes-outro'),'Perfil de *':'@perf:Perfil de outra pessoa'});
 ROTA('@exp',{'Post de*':F('explorar-feed')});
 ROTA('@perf',{'Post de*':F('perfil-feed')});
 ROTA('@cfg',{'Adicionar aula':F('aula-nova'),'Adicionar capa':F('curso-capa-oferta'),'Adicionar material':F('aula-material-tipo')});
@@ -11,6 +11,7 @@ ROTA('@cfg',{'Adicionar aula':F('aula-nova'),'Adicionar capa':F('curso-capa-ofer
 /* ---------- feed, stories e post ---------- */
 ROTA('feed',{'Filtrar por grupo de afinidade':F('filtro-carregando'),'Aplicar (Tudo)':'@my:Feed','Notificações':F('publicacao-aberta'),'Criar post':F('criar-menu'),
   '128':F('curtidas'),'14':F('comentarios'),'send':F('compartilhar'),'more':F('post-opcoes-outro'),'Curtir':'','Comentar':F('comentarios'),'Opções':F('story-opcoes-outro')});
+em('filtro-carregando filtro-erro',{'Explorar':'@exp'});
 ROTA(F('filtro-erro'),{'Tentar carregar novamente':F('filtro-carregando')});
 ROTA(F('feed-vazio'),{'Explorar':'@exp'});
 ROTA(F('feed-erro'),{'Tentar novamente':'@my:Feed'});
@@ -59,7 +60,8 @@ ROTA(F('story-excluir'),{'Excluir':F('story-excluido')});
 /* ---------- criar: câmera ---------- */
 ROTA(F('criar-menu'),{'Criar post':F('camera-com-rascunhos'),'Compartilhar atividade':F('atividade-lista')});
 ROTA('feed',{'Temporizador':F('camera-temporizador'),'Duração':F('camera-duracao'),'Filtro':F('camera-filtros'),'Virar câmera':F('camera-controles'),'Flash':'','Recolher':'',
-  'Abrir galeria':F('enquadramento'),'Tirar foto':F('enquadramento'),'Post':F('camera-controles'),'Story':F('story-publico')});
+  'Abrir galeria':F('enquadramento'),'Tirar foto':F('enquadramento')});
+ROTA(F('camera-controles'),{'Tirar foto':F('story-publico')});
 ROTA(F('camera-temporizador'),{'Tirar foto':F('camera-contagem')});
 ROTA(F('camera-duracao'),{'Tirar foto':F('camera-gravando'),'Abrir galeria':F('video-longo-camera')});
 ROTA(F('camera-gravando'),{'Parar gravação':F('cortar-video')});
@@ -89,7 +91,7 @@ ROTA(F('marcar-pessoas'),{'Rafael Moura':F('enquadramento'),'Rafaela Dias':F('en
 ROTA(F('marcar-erro'),{'Rafael Moura':F('enquadramento')});
 ROTA(F('marcar-erro'),{'Tentar de novo':F('marcar-pessoas')});
 /* o botão Link passa pelas listas: oferta, desafio, comunidade e endereço */
-ROTA(F('link-escolher'),{'Link':F('link-escolher-desafio'),'Nenhuma':F('enquadramento'),'Corrida do zero aos 10 km':F('enquadramento'),'Consultoria de corrida':F('enquadramento')});
+ROTA(F('link-escolher'),{'Link':F('link-escolher-desafio'),'Sem oferta':F('enquadramento'),'Corrida do zero aos 10 km':F('enquadramento'),'Consultoria de corrida':F('enquadramento')});
 ROTA(F('link-escolher-desafio'),{'Link':F('link-escolher-comunidade'),'30 dias em movimento':F('enquadramento'),'Desafio dos 100 km':F('enquadramento')});
 ROTA(F('link-escolher-comunidade'),{'Link':F('link-verificar'),'Corredores da manhã':F('enquadramento')});
 ROTA(F('link-escolher-erro'),{'Tentar novamente':F('link-escolher')});
@@ -99,15 +101,16 @@ ROTA(F('link-estudo-revisar'),{'Aprovar explicação':F('link-estudo-aprovado'),
 ROTA(F('link-estudo-aprovado'),{'Editar explicação':F('link-estudo-revisar'),'Descartar explicação':F('link-verificado')});
 
 /* ---------- publicar ---------- */
-em('aba-story aba-lives publico publico-clube video-longo-publicar aviso-previa aviso-capa-myfit aviso-duracao aviso-publicar-erro',
+em('aba-story aba-lives publico publico-clube video-longo-publicar aviso-previa aviso-capa-myfit aviso-duracao',
   {'Feed':F('publico'),'Story':F('aba-story'),'My Fit':F('aviso-capa-myfit'),'Lives':F('aba-lives')});
 ROTA(F('aba-story'),{'Publicar':F('story-pausado')});
-ROTA(F('aba-lives'),{'Começar agora':'','Agendar':'conta/definir-horario'});
+ROTA(F('aba-lives'),{'Começar agora':'','Agendar':''});
 em('publico publico-clube aviso-previa',{'Público':F('publico'),'Clube':F('publico-clube')});
-em('publico publico-clube aviso-previa aviso-capa-myfit aviso-duracao aviso-publicar-erro video-longo-publicar',{'Atividade':F('atividade-lista')});
+em('publico publico-clube aviso-previa aviso-capa-myfit aviso-duracao video-longo-publicar',{'Atividade':F('atividade-lista')});
 ROTA(F('publico'),{'Publicar':'@my:Feed'});
 ROTA(F('publico-clube'),{'Publicar':F('aviso-previa'),'5 s':'','10 s':'','15 s':''});
-em('aviso-previa aviso-capa-myfit aviso-duracao aviso-publicar-erro',{'Publicar':'@my:Feed'});
+em('aviso-previa aviso-capa-myfit aviso-duracao',{'Publicar':'@my:Feed'});
+ROTA(F('aviso-publicar-erro'),{'Tentar novamente':'@my:Feed'});
 ROTA(F('video-longo-publicar'),{'Editar vídeo':F('cortar-video')});
 em('faixa-nao-confirmada faixa-recuperada-falhou',{'Tentar de novo':'@my:Feed','Descartar':'@my:Feed'});
 ROTA(F('faixa-resposta-pendente'),{'Concluir resposta':'@my:Feed'});
@@ -161,7 +164,7 @@ ROTA(F('aula-escolher'),{'Força: inferiores':F('aula-complementos'),'Força: su
 ROTA(F('aula-escolher-erro'),{'Tentar novamente':F('aula-escolher')});
 ROTA('feed',{'Nova pergunta':F('aula-quiz')});
 em('aula-revisao aula-ajustes',{'Liberar após':F('aula-liberar'),'Pré-requisito':F('aula-prerequisito'),'Comentários':F('aula-comentarios'),'Transcrição':'','Salvar aula':F('curso-aulas')});
-ROTA(F('aula-liberar'),{'Na hora':F('aula-ajustes'),'1 dia':F('aula-ajustes'),'3 dias':F('aula-ajustes'),'7 dias':F('aula-ajustes'),'14 dias':F('aula-ajustes'),'30 dias':F('aula-ajustes')});
+ROTA(F('aula-liberar'),{'Na hora':F('aula-ajustes'),'1 dia':F('aula-ajustes'),'3 dias':F('aula-ajustes'),'7 dias':F('aula-ajustes'),'14 dias':F('aula-ajustes'),'21 dias':F('aula-ajustes'),'30 dias':F('aula-ajustes'),'60 dias':F('aula-ajustes'),'90 dias':F('aula-ajustes')});
 ROTA(F('aula-prerequisito'),{'Nenhum':F('aula-ajustes'),'Aquecimento':F('aula-ajustes'),'Planilha de ritmo':F('aula-ajustes')});
 ROTA(F('aula-comentarios'),{'Como no curso':F('aula-ajustes'),'Ligados':F('aula-ajustes'),'Desligados':F('aula-ajustes')});
 ROTA(F('aula-quiz'),{'Nova pergunta':'','Nova opção':'','Salvar aula':F('curso-aulas')});
