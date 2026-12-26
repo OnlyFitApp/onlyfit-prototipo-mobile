@@ -105,7 +105,7 @@ const swatches=`<div style="display:flex;gap:12px;justify-content:center;margin-
 /* ---------- Curso ---------- */
 const offer='Corrida do zero aos 10 km';
 const cList=body=>page({title:'Montar conteúdo',body});
-const courses=()=>cList([group('',[row('Novo curso',{icon:'plus'})]),group('Cursos disponíveis',[item(offer,{tag:'Publicado'}),item('Mobilidade para quem senta muito',{tag:'Rascunho'}),item('Força básica em casa',{tag:'Arquivado'})])]);
+const courses=()=>cList([group('',[row('Novo curso',{icon:'plus'})]),group('Cursos disponíveis',[item(offer,{tag:'Publicado'})]),...[['Mobilidade para quem senta muito','Rascunho'],['Força básica em casa','Arquivado']].map(([n,tag])=>pad(zb(item(n,{tag}))))]);
 const nameDlg=(bg,title,label,value,err)=>sheet(bg,{title,body:flds(field(label,value,{err})),buttons:[btn('Salvar'),btn('Cancelar',{sec:true})]});
 const areaTabs=sel=>tabs(['Aulas','Apresentação','Revisão'],sel);
 const editorC=(sel,body,o={})=>page({title:offer,body:[o.busy?progress(60):'',areaTabs(sel),o.dirty?`<div style="text-align:center;margin-top:12px"><button class="zw">Apresentação com alterações não salvas</button></div>`:'',body],foot:o.foot});
