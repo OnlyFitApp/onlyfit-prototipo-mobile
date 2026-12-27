@@ -232,7 +232,7 @@ const materialPdf=()=>{
 const materialTitleKey='onlyfit.prototype.lesson-material.planilha';
 const materialEscape=value=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const materialTitle=()=>materialEscape(sessionStorage.getItem(materialTitleKey)||materialOriginalName);
-const lesReview=()=>ed(3,[card('O primeiro trote sem pressa.'),group('',[row(materialTitle(),{icon:'file',s:'PDF',chevron:false}),row('Intervalado 8x400',{icon:'dumb',s:'Treino',chevron:false})])],{b:'Salvar aula'});
+const lesReview=()=>ed(3,[card('O primeiro trote sem pressa.'),group('',[row(materialTitle(),{icon:'file',s:'PDF · '+materialDownloadSummary(),chevron:false}),row('Intervalado 8x400',{icon:'dumb',s:'Treino',chevron:false})])],{b:'Salvar aula'});
 const media1=(extra=[])=>ed(1,[h2('Formato do vídeo'),chips(['Vídeo vertical','Vídeo horizontal'],0),h2('Vídeo'),media('running.jpg'),h2('Materiais da aula'),...extra,add('Enviar arquivo')]);
 const sendFile=()=>sheet(media1(),{title:'Enviar arquivo',body:group('',[row('PDF',{icon:'file'}),row('Imagem',{icon:'photo'}),row('Áudio',{icon:'dmic'}),row('Link',{icon:'ext'})])});
 const linkDlg=()=>sheet(media1(),{title:'Link',body:flds(field('Endereço (https://)','https://studionorte.example/guia'),field('Nome do link','Guia da semana')),buttons:[btn('Salvar'),btn('Cancelar',{sec:true})]});
