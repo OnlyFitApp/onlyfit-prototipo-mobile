@@ -14,6 +14,8 @@ const MENU=['Oferta',['Resumo','grid','ofertas/oferta'],['Apresentação','pen',
 /* Casca da página de uma oferta, usada também por oferta-gestao.js. */
 const oferta=(on,body,o={})=>W.page({biz:1,nav:'Ofertas',crumbs:[['Ofertas','ofertas/ofertas']],title:o.nome||'Força em 8 semanas',sub:`${o.tipo||'Curso · pagamento único'} &nbsp;${o.rasc?W.badge('Rascunho'):W.badge('Publicada','ok')}`,actions:o.rasc?[W.btn('Publicar',{p:1,go:'ofertas/publicar'}),W.more([['Excluir','trash',1,'ofertas/excluir']])]:[W.btn('Divulgar',{p:/^(Cupons|Página de venda)$/.test(on)?0:1,icon:'share',go:'oferta-gestao/divulgar-link'}),W.more([['Ver no Mercado','eye',0,'mercado/oferta'],['Pausar vendas','pause',0,'ofertas/pausar'],['Encerrar oferta','x',1,'ofertas/encerrar']])],body:W.snav(MENU,on,body),over:o.over});
 W.oferta=oferta;
+/* Passos, prévia e tipos, usados também por combo.js. */
+W.ofertaPasso=passo;W.ofertaPrevia=previa;W.ofertaTipos=TIPOS;
 W.area({id:'ofertas',title:'Ofertas (prioridade)',groups:[
 {g:'Criar oferta',s:[
 T('criar-tipo','1. Tipo da oferta',()=>passo(0,{lead:'O que você vai vender?',go:'ofertas/criar-oferta',dis:1,body:TIPOS.map(([g,l])=>W.sec(g,W.opts(l,-1,l.length>4?190:250)))}),['Todos os tipos em uma tela, por grupo: um toque em vez de até três.','Criação em quatro passos curtos, com o mesmo topo do começo ao fim.','"Salvar rascunho" sempre à vista; nada se perde ao sair.'],{hoje:['Escolher o tipo abre listas dentro de listas: grupo, par "Treinos e protocolos" e só então o tipo.','A janela pequena esconde as outras opções.'],refs:[['Teachable: tipos de produto lado a lado','https://mobbin.com/screens/453d9897-b473-424b-8932-c59137a9faca'],...NOVA]}),

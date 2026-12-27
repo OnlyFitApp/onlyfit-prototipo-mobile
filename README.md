@@ -139,6 +139,16 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 
 **Aprovado pelo Daniel em 24/12/2026.** São 207 telas em [auditoria/index.html#desafios/](auditoria/index.html#desafios/), com o código em `auditoria/areas/desafios.js`: desafios, check-in, recados, pontuação diária, corrida ao vivo, comunidades, Clube (assinante e dono) e planos Premium. No `index.html`, o botão aparece em **Comunidades e Desafios**, **Criar desafio**, **Desafio por registros**, **Link da comunidade** e **Planos**. Onde uma tela antiga do `index.html` for diferente, vale a aprovada.
 
+## Combo: vários conteúdos em uma oferta (proposta, OF-101)
+
+**Espera aprovação.** Um tipo de oferta com um preço e vários itens: treino, programa, dieta, protocolo, curso e arquivo. App: área `combo`, em `auditoria/areas/combo.js`, a partir de `#combo/tipo`. Web: `web/areas/combo.js`, a partir de `web/#combo/tipo`.
+
+- O combo precisa de pelo menos 2 itens para publicar. Arquivo é opcional.
+- A página de venda mostra **O que está incluso**, com tipo e tamanho de cada item, e marca o que a pessoa já tem.
+- A compra é uma só. Cada item abre onde já abre hoje, no My Fit ou no Only Play.
+- Item removido sai só das vendas novas; quem já comprou continua com ele.
+- Consultoria, Clube e produto físico ficam fora. Desafio e comunidade ficam para depois.
+
 ## Ofertas em nome do usuário
 
 A equipe cria e gerencia ofertas na conta do usuário em [ofertas-em-nome-cockpit.html](ofertas-em-nome-cockpit.html).
