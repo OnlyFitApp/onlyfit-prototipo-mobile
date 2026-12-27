@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnlyFit · Tela web</title>
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+<script src="../auditoria/icones.js"></script>
+<script src="kit.js"></script>
+<script src="areas/lista.js"></script>
+<script>
+/* Desenha uma tela: tela.html?tema=claro#area/id */
+const T=new Map();
+function desenha(){
+  const k=decodeURIComponent(location.hash.slice(1)),s=T.get(k);
+  document.body.innerHTML=s?s.h():W.empty('Tela não encontrada',k);
+  document.title=s?s.t:'Tela não encontrada';scrollTo(0,0);
+}
+const tema=t=>document.body.classList.toggle('claro',t==='claro');
+const vai=d=>{if(parent!==window)parent.postMessage({go:d},'*');else if(d==='<')history.back();else location.hash=d};
+addEventListener('message',e=>{if(e.data&&e.data.tema)tema(e.data.tema)});
+addEventListener('hashchange',desenha);
+/* Toques: destino, escolha única, alternância, aba e menu. */
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-menu]');
+  document.querySelectorAll('.mn:not([hidden])').forEach(x=>{if(!m||x!==m.nextElementSibling)x.hidden=true});
+  if(m){m.nextElementSibling.hidden=!m.nextElementSibling.hidden;return}
+  if(e.target.closest('a[href="#"]'))e.preventDefault();
+  const g=e.target.closest('[data-go]');
+  const el=e.target.closest('[role=radio],[role=switch],[role=checkbox],[role=tab],.ch[aria-pressed]');
+  if(el&&!(g&&g.contains(el)&&el.dataset.go===undefined&&g!==el)){
+    const r=el.getAttribute('role');
+    if(r==='switch'||r==='checkbox')el.setAttribute('aria-checked',el.getAttribute('aria-checked')!=='true');
+    else if(r==='radio')el.parentElement.querySelectorAll('[role=radio]').forEach(x=>x.setAttribute('aria-checked',x===el));
+    else if(r==='tab')el.parentElement.querySelectorAll('[role=tab]').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-selected',x===el)});
+    else el.parentElement.querySelectorAll('.ch').forEach(x=>x.setAttribute('aria-pressed',x===el));
+  }
+  if(g){e.preventDefault();vai(g.dataset.go)}
+});
+/* areas/lista.js diz quais áreas existem; cada uma é um arquivo próprio. */
+(async()=>{
+  for(const a of AREAS)await new Promise(ok=>{const s=document.createElement('script');s.src=`areas/${a}.js`;s.onload=s.onerror=ok;document.head.append(s)});
+  for(const a of W.areas)for(const g of a.groups)for(const s of g.s)T.set(`${a.id}/${s.id}`,s);
+  tema(new URLSearchParams(location.search).get('tema'));desenha();
+})();
+</script>
+</body>
+</html>
