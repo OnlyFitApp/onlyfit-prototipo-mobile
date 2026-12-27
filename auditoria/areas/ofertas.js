@@ -191,6 +191,44 @@ const relPick=()=>sheet(lesCompl(),{title:'Liberar após',body:radios([['Na hora
 const preReq=()=>sheet(lesCompl(),{title:'Pré-requisito',body:radios([['Nenhum'],['Como começar'],['Aquecimento']],0)});
 const comPick=()=>sheet(lesCompl(),{title:'Comentários',body:radios([['Como no curso'],['Ligados'],['Desligados']],0)});
 const materialOriginalName='planilha.pdf';
+// Uma fonte de conteúdo para a prévia e para o PDF baixado.
+const materialPdfLines=[
+  'Planilha de treino da semana',
+  'Segunda: caminhada leve - 20 minutos',
+  'Quarta: caminhada e trote - 25 minutos',
+  'Sexta: caminhada leve - 20 minutos'
+];
+const materialDownloadKey='onlyfit.prototype.lesson-material.download';
+const materialDownloadSettings=()=>JSON.parse(sessionStorage.getItem(materialDownloadKey)||'{"enabled":true,"days":0}');
+const materialCanDownload=()=>{
+  const settings=materialDownloadSettings();
+  return settings.enabled&&(!settings.days||Date.now()>=settings.unlockAt);
+};
+const materialDownloadSummary=()=>{
+  const {enabled,days}=materialDownloadSettings();
+  if(!enabled)return 'Apenas leitura';
+  return days?`Download · Após ${days} ${days===1?'dia':'dias'}`:'Download · Imediatamente';
+};
+const materialPdf=()=>{
+  const operations=materialPdfLines.map((line,i)=>
+    `BT /F1 ${i?15:24} Tf 56 ${770-i*39} Td (${line}) Tj ET`).join('\n');
+  const objects=[
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    `<< /Length ${operations.length} >>\nstream\n${operations}\nendstream`
+  ];
+  let pdf='%PDF-1.4\n';
+  const offsets=objects.map((object,index)=>{
+    const offset=pdf.length;
+    pdf+=`${index+1} 0 obj\n${object}\nendobj\n`;
+    return String(offset).padStart(10,'0')+' 00000 n ';
+  });
+  const xref=pdf.length;
+  pdf+=`xref\n0 6\n0000000000 65535 f \n${offsets.join('\n')}\ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return new Blob([pdf],{type:'application/pdf'});
+};
 const materialTitleKey='onlyfit.prototype.lesson-material.planilha';
 const materialEscape=value=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const materialTitle=()=>materialEscape(sessionStorage.getItem(materialTitleKey)||materialOriginalName);
@@ -208,14 +246,14 @@ const quizEd=()=>ed(2,[h2('Quiz'),group('',[toggle('Obrigatório para concluir',
 const quizEdEmpty=()=>ed(2,[h2('Quiz'),add('Nova pergunta')]);
 const dlRow=()=>media1([
   group('',[`<div style="display:flex;align-items:center;padding-right:12px">
-    ${row('<span data-material-title>'+materialTitle()+'</span>',{icon:'file',s:'Download · Imediatamente',chevron:false}).replace('<button ', '<button data-lesson-material="download" ')}
+    ${row('<span data-material-title>'+materialTitle()+'</span>',{icon:'file',s:materialDownloadSummary(),chevron:false}).replace('<button ', '<button data-lesson-material="download" ')}
     <button type="button" data-lesson-material="rename" aria-label="Renomear material" style="display:grid;place-items:center;min-width:44px;min-height:44px">${icon('pen')}</button>
     ${trash}
   </div>`]),
   pad(btn('Ver como aluno',{sec:true}).replace('<button ','<button data-lesson-material="student" '))
 ]);
 const studentLessonMaterial=()=>lessonPage(1,[
-  group('Materiais da aula',[row(materialTitle(),{icon:'file',s:'PDF',chevron:false})])
+  group('Materiais da aula',[row(materialTitle(),{icon:'file',s:'PDF'}).replace('<button ','<button data-lesson-material="open-pdf" ')])
 ]);
 const materialRoute=id=>{
   const target=window.parent===window?window:window.parent;
@@ -246,7 +284,43 @@ document.addEventListener('click',event=>{
   event.stopImmediatePropagation();
   const screen=button.closest('.screen');
   const action=button.dataset.lessonMaterial;
-  if(action==='download'){materialRoute('download-folha');return}
+  if(action==='download'){
+    const settings=materialDownloadSettings();
+    materialRoute(!settings.enabled?'download-leitura':settings.days?'download-prazo':'download-folha');
+    return;
+  }
+  if(action==='open-pdf'){materialRoute('aula-material-pdf');return}
+  if(action==='download-pdf'){
+    if(!materialCanDownload())return;
+    const url=URL.createObjectURL(materialPdf());
+    const link=document.createElement('a');
+    link.href=url;link.download=materialOriginalName;
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    return;
+  }
+  if(action==='toggle-download'){
+    const enabled=button.getAttribute('aria-checked')==='true';
+    materialRoute(enabled?'download-leitura':'download-folha');
+    return;
+  }
+  if(action==='save-download'){
+    const sheet=button.closest('[role="dialog"]');
+    const enabled=sheet.querySelector('[data-lesson-material="toggle-download"]').getAttribute('aria-checked')==='true';
+    const input=sheet.querySelector('input');
+    const days=enabled&&input?Number(input.value):0;
+    if(enabled&&input&&(!Number.isInteger(days)||days<1)){
+      input.setCustomValidity('Informe um prazo de pelo menos um dia.');
+      input.reportValidity();
+      input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});
+      return;
+    }
+    const saved=materialDownloadSettings();
+    const unlockAt=saved.enabled&&saved.days===days?saved.unlockAt:Date.now()+days*86400000;
+    sessionStorage.setItem(materialDownloadKey,JSON.stringify({enabled,days,unlockAt}));
+    materialRoute('download-linha');
+    return;
+  }
   if(action==='student'){materialRoute('aula-material-aluno');return}
   if(!screen)return;
   const host=screen.querySelector('[data-material-rename]');
@@ -269,7 +343,7 @@ document.addEventListener('click',event=>{
   host.remove();
   screen.querySelector('[data-lesson-material="rename"]')?.focus();
 },true);
-const dlSheet=(on,after,extra={})=>sheet(dlRow(),{title:materialTitle(),body:[group('',[toggle('Permitir download',on)]),on?radios([['Imediatamente'],['Após um prazo']],after?1:0):'',after?flds(field('Prazo em dias','7',{hint:'O prazo começa quando a pessoa ganha acesso.',...extra})):''],buttons:btn('Salvar')});
+const dlSheet=(on,after,extra={})=>sheet(dlRow(),{title:materialTitle(),body:[group('',[toggle('Permitir download',on).replace('<button ','<button data-lesson-material="toggle-download" ')]),on?radios([['Imediatamente'],['Após um prazo']],after?1:0):'',after?flds(field('Prazo em dias',String(materialDownloadSettings().days||7),{type:'number',hint:'O prazo começa quando a pessoa ganha acesso.',...extra})):''],buttons:btn('Salvar').replace('<button ','<button data-lesson-material="save-download" ')});
 const dlForced=()=>sheet(dlRow(),{title:'aula.zip',body:[group('',[toggle('Permitir download',true)]),text('Este formato precisa de download para ser aberto.'),radios([['Imediatamente'],['Após um prazo']],0)],buttons:btn('Salvar')});
 
 /* ================= 6. Página de venda ================= */
@@ -442,6 +516,12 @@ const favErr=()=>favs([empty('Conteúdo temporariamente indisponível','Confira 
 const reader=(title,body,foot)=>page({title,right:iconBtn('down','Baixar'),body,foot});
 const pager=`<div style="display:flex;justify-content:center;align-items:center;gap:24px"><button aria-label="Página anterior">${icon('left')}</button><b>1 / 12</b><button aria-label="Próxima página">${icon('right')}</button></div>`;
 const paper=(h,inner)=>`<div style="margin:12px 16px 0;min-height:${h}px;border-radius:8px;background:#fff;color:#111;padding:24px;line-height:1.6">${inner}</div>`;
+const studentMaterialPdf=()=>page({
+  title:materialTitle(),
+  right:materialCanDownload()?iconBtn('down','Baixar').replace('<button ','<button data-lesson-material="download-pdf" '):'',
+  body:[paper(480,`<h2>${materialPdfLines[0]}</h2>${materialPdfLines.slice(1).map(line=>`<p style="margin-top:16px">${line}</p>`).join('')}`)],
+  foot:'<p style="text-align:center">1 / 1</p>'
+});
 const pdf=()=>reader('guia-aquecimento.pdf',[paper(480,'<b>Guia de aquecimento</b><p>Cinco minutos de caminhada, depois mobilidade de tornozelo e quadril.</p>')],pager);
 const openErr=(t)=>reader(t,[centered('<b>Não foi possível abrir este material.</b>',btn('Tentar novamente',{sec:true}))]);
 const imgReader=()=>reader('postura.jpg',[media('running.jpg',{ratio:'3/4',radius:0})]);
@@ -608,6 +688,7 @@ OF.area({id:'ofertas',title:'Ofertas, página de venda e cursos',groups:[
  ['quiz-editor-vazio','Quiz do professor: sem perguntas',f(le,858),quizEdEmpty],
  ['download-linha','Download do material: linha',f('course_studio/material_download_settings',52),dlRow],
  ['aula-material-aluno','Material da aula: visão do aluno',f('course_studio/material_download_settings',52),studentLessonMaterial],
+ ['aula-material-pdf','Material da aula: leitor de PDF',f('course_studio/material_download_settings',52),studentMaterialPdf],
  ['download-folha','Download: imediato',f('course_studio/material_download_settings',117),()=>dlSheet(true,false)],
  ['download-prazo','Download: após um prazo',f('course_studio/material_download_settings',157),()=>dlSheet(true,true)],
  ['download-leitura','Download: apenas leitura',f('course_studio/material_download_settings',44),()=>dlSheet(false,false)],
