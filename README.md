@@ -1,4 +1,6 @@
-# Protótipo do app OnlyFit
+# Protótipo OnlyFit
+
+Duas camadas, escolhidas na abertura: **Mobile** (app `onlyfit-mobile`) e **Web** (portal `onlyfit-web`). Este arquivo começa pelo Mobile; a Web está em [Web](#web).
 
 Base das telas do app `onlyfit-mobile`. Toda mudança de tela começa aqui e só vai para o app depois da aprovação do Daniel.
 
@@ -10,7 +12,7 @@ Na pasta do repositório, execute:
 python3 -m http.server 5196 --bind 127.0.0.1
 ```
 
-Depois, abra `http://localhost:5196`. O protótipo é um app só: navegue tocando, como o usuário. **Telas** abre o índice com busca, com toda tela e estado; **Estados** alterna a tela atual; o botão ao lado troca escuro e claro. O endereço `#area/id` abre uma tela direto.
+Depois, abra `http://localhost:5196` e escolha **Mobile**. O protótipo é um app só: navegue tocando, como o usuário. **Telas** abre o índice com busca, com toda tela e estado; **Estados** alterna a tela atual; o botão ao lado troca escuro e claro. O endereço `#area/id` abre uma tela direto.
 
 **Regra:** o protótipo guarda só a última versão aprovada de cada tela. Tela nova ou redesenhada entra no índice e ligada pelos toques; a versão substituída sai (o histórico fica no git).
 
@@ -21,6 +23,16 @@ Depois, abra `http://localhost:5196`. O protótipo é um app só: navegue tocand
 | `auditoria/areas/*.js` | demais telas, por área |
 | `rotas/*.js` | o que cada toque abre (`node rotas/checa.mjs` confere) |
 | `auditoria/index.html` | visor só do que espera aprovação |
+| `web/` | portal web: padrão, componentes e telas |
+
+## Web
+
+**Proposta em aprovação, por área.** Na abertura, escolha **Web** ou abra [web/index.html](web/index.html). O índice fica à esquerda, a tela no meio e a proposta à direita: como é hoje, o que muda e as referências do Mobbin. **Aprovar**, **Ajustar** e **Não mudar** ficam guardados no navegador de quem responde; **Copiar respostas** junta as respostas da área para enviar. Os botões de cima trocam a largura (computador, notebook, tablet e celular) e o tema.
+
+- [web/PADRAO.md](web/PADRAO.md) é o padrão visual da web. Toda tela nova do portal começa por ele e usa só os componentes de `web/kit.js`. A área **Padrão visual** mostra os componentes ao vivo.
+- Cada área é um arquivo em `web/areas/`. A ordem está em `web/areas/lista.js`.
+- `node web/checa.mjs` confere telas, destinos, ícones e imagens. `web/medir.js` mede rolagem lateral e contraste nas quatro larguras.
+- Nada daqui vai para o `onlyfit-web` antes da aprovação da área.
 
 ## Ordem de trabalho
 
