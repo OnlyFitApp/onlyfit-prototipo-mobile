@@ -124,6 +124,12 @@ const lessonCourseRow=(id,title,subtitle,action)=>offerAction(row(title,{
 const completeLessonControl=id=>lessonStatus(id)==='Concluída'
   ? '<p role="status" style="text-align:center">✓ Aula concluída</p>'
   : offerAction(btn('Marcar como concluída'),id==='text'?'complete-text':'complete-pdf');
+const courseCompletionControl=()=>
+  '<p role="status" style="text-align:center"><strong>Parabéns, você concluiu o curso!</strong></p>'+
+  offerAction(btn('Voltar ao Only Play'),'only-play');
+const pdfLessonFooter=()=>!courseProgress().next
+  ? courseCompletionControl()
+  : completeLessonControl('pdf')+offerAction(btn('Voltar às aulas',{sec:true}),'course');
 const videoStatus=()=>`<p data-test-video-status role="status" style="padding:8px 16px">${lessonStatus('video')==='Concluída'?'✓ Aula concluída':lessonStatus('video')}</p>`;
 const mergeWatchedRanges=ranges=>{
   const merged=[];
@@ -199,6 +205,11 @@ document.addEventListener('click',event=>{
     const id=action==='complete-text'?'text':'pdf';
     progress[id]={done:true};
     sessionStorage.setItem(lessonProgressKey,JSON.stringify(progress));
+    const pdfFooter=button.closest('[data-test-pdf-lesson-footer]');
+    if(pdfFooter){
+      pdfFooter.innerHTML=pdfLessonFooter();
+      return;
+    }
     const status=document.createElement('p');
     status.setAttribute('role','status');
     status.style.textAlign='center';
@@ -206,7 +217,7 @@ document.addEventListener('click',event=>{
     button.replaceWith(status);
     return;
   }
-  const destinations={'reset-access':'oferta-teste-mercado',publish:'oferta-teste-publicada',market:'oferta-teste-mercado',offer:'oferta-teste-detalhe',course:'oferta-teste-curso',lesson:'transcricao','text-lesson':'oferta-teste-aula-texto','pdf-lesson':'oferta-teste-aula-pdf'};
+  const destinations={'only-play':'only-play','reset-access':'oferta-teste-mercado',publish:'oferta-teste-publicada',market:'oferta-teste-mercado',offer:'oferta-teste-detalhe',course:'oferta-teste-curso',lesson:'transcricao','text-lesson':'oferta-teste-aula-texto','pdf-lesson':'oferta-teste-aula-pdf'};
   if(action==='link')state.course=true;
   if(action==='delivery')state.materials=true;
   if(action==='publish'){
@@ -697,7 +708,7 @@ const studentMaterialPdf=(lesson=false)=>page({
   title:materialTitle(),
   right:materialCanDownload()?iconBtn('down','Baixar').replace('<button ','<button data-lesson-material="download-pdf" '):'',
   body:[paper(480,`<h2>${materialPdfLines[0]}</h2>${materialPdfLines.slice(1).map(line=>`<p style="margin-top:16px">${line}</p>`).join('')}`)],
-  foot:'<p style="text-align:center">1 / 1</p>'+(lesson?completeLessonControl('pdf')+offerAction(btn('Voltar às aulas',{sec:true}),'course'):'')
+  foot:'<p style="text-align:center">1 / 1</p>'+(lesson?'<div data-test-pdf-lesson-footer style="display:grid;gap:10px">'+pdfLessonFooter()+'</div>':'')
 });
 const pdf=()=>reader('guia-aquecimento.pdf',[paper(480,'<b>Guia de aquecimento</b><p>Cinco minutos de caminhada, depois mobilidade de tornozelo e quadril.</p>')],pager);
 const openErr=(t)=>reader(t,[centered('<b>Não foi possível abrir este material.</b>',btn('Tentar novamente',{sec:true}))]);
