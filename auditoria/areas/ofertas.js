@@ -80,7 +80,6 @@ const testOfferMarket=()=>page({title:'Mercado',body:[
 const testOfferDetail=()=>{
   const state=testOfferState();
   if(!state.published)return testOfferMarket();
-  const summary=courseProgress();
   return page({title:'Corrida do zero',body:[
     media('running.jpg'),h2('Corrida do zero'),text('Studio Norte'),
     text('Do primeiro trote aos 5 km.'),h2('O que você recebe'),
@@ -162,7 +161,12 @@ document.addEventListener('loadedmetadata',event=>{
 },true);
 for(const name of ['timeupdate','pause','ended','seeked']){
   document.addEventListener(name,event=>{
-    if(event.target.matches?.('[data-test-lesson-video]'))saveVideoProgress(event.target);
+    const video=event.target;
+    if(!video.matches?.('[data-test-lesson-video]'))return;
+    saveVideoProgress(video);
+    if(name==='ended'){
+      video.closest('.screen')?.querySelector('[data-test-next-lesson]')?.classList.remove('sec2');
+    }
   },true);
 }
 addEventListener('pagehide',()=>{
@@ -173,6 +177,7 @@ addEventListener('pagehide',()=>{
 const testOfferCourse=()=>{
   const state=testOfferState();
   if(!state.published||!state.access)return testOfferDetail();
+  const summary=courseProgress();
   return page({title:'Corrida do zero',body:[
     text(courseProgressLabel(summary)),
     courseProgressBar(summary),
@@ -660,7 +665,7 @@ const lessonPage=(sel,body,extra={})=>{
     ? '<video data-test-lesson-video controls playsinline preload="metadata" poster="../img/running.jpg" src="../img/inspira-video.mp4" aria-label="Vídeo da aula Como começar" style="display:block;width:100%;max-height:270px;background:#000"></video>'
     : media('running.jpg',{play:true,radius:0}).replace('<div ','<button aria-label="Pinça no vídeo" ').replace('margin:12px 16px 0','width:100%').replace(/<\/div>$/,'</button>');
   return page({title:'Como começar',body:[video,tabs(LT,sel),...(test?[videoStatus()]:[]),...body],
-    ...(test?{foot:offerAction(btn('Próxima aula'),'text-lesson')}:{}),...extra});
+    ...(test?{foot:offerAction(btn('Próxima aula',{sec:true}).replace('<button ','<button data-test-next-lesson '),'text-lesson')}:{}),...extra});
 };
 const transcript=()=>lessonPage(3,[group('',[row('Comece caminhando por cinco minutos.',{v:'00:04',chevron:false}),row('Depois alterne trote e caminhada.',{v:'00:12',chevron:false}),row('Respire no seu ritmo.',{v:'00:21',chevron:false})])]);
 const noTranscript=()=>lessonPage(3,[empty('Transcrição indisponível')]);
