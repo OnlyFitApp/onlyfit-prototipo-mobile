@@ -80,6 +80,7 @@ const testOfferMarket=()=>page({title:'Mercado',body:[
 const testOfferDetail=()=>{
   const state=testOfferState();
   if(!state.published)return testOfferMarket();
+  const summary=courseProgress();
   return page({title:'Corrida do zero',body:[
     media('running.jpg'),h2('Corrida do zero'),text('Studio Norte'),
     text('Do primeiro trote aos 5 km.'),h2('O que você recebe'),
@@ -88,6 +89,31 @@ const testOfferDetail=()=>{
 };
 const lessonProgressKey='onlyfit.prototype.corrida-do-zero.lessons';
 const readLessonProgress=()=>JSON.parse(sessionStorage.getItem(lessonProgressKey)||'{}');
+const testCourseLessons=[
+  {id:'video',title:()=>'Como começar',type:'Vídeo',action:'lesson'},
+  {id:'text',title:()=>'Como respirar',type:'Texto',action:'text-lesson'},
+  {id:'pdf',title:()=>materialTitle(),type:'PDF',action:'pdf-lesson'}
+];
+const courseProgress=()=>{
+  const saved=readLessonProgress();
+  const pending=testCourseLessons.filter(({id})=>!saved[id]?.done);
+  return {completed:testCourseLessons.length-pending.length,total:testCourseLessons.length,next:pending[0]};
+};
+const testCourseAccess=()=>{
+  const {access,published}=testOfferState();
+  return access&&published;
+};
+const courseProgressLabel=({completed,total})=>completed+' de '+total+(completed===1?' aula concluída':' aulas concluídas');
+const courseProgressBar=summary=>progress(Math.round(summary.completed/summary.total*100));
+const onlyPlayTestCourse=()=>{
+  const summary=courseProgress();
+  return [
+    h2('Corrida do zero'),
+    text(courseProgressLabel(summary)),
+    courseProgressBar(summary),
+    pad(offerAction(btn(summary.next?'Continuar curso':'Ver aulas'),'continue-course'))
+  ];
+};
 const lessonStatus=id=>{
   const progress=readLessonProgress()[id];
   return progress?.done?'Concluída':progress?.ranges?.length?'Em andamento':'Não iniciada';
@@ -148,11 +174,10 @@ const testOfferCourse=()=>{
   const state=testOfferState();
   if(!state.published||!state.access)return testOfferDetail();
   return page({title:'Corrida do zero',body:[
-    h2('Primeiros passos'),group('',[
-      lessonCourseRow('video','Como começar','Vídeo','lesson'),
-      lessonCourseRow('text','Como respirar','Texto','text-lesson'),
-      lessonCourseRow('pdf',materialTitle(),'PDF','pdf-lesson')
-    ])
+    text(courseProgressLabel(summary)),
+    courseProgressBar(summary),
+    h2('Primeiros passos'),
+    group('',testCourseLessons.map(({id,title,type,action})=>lessonCourseRow(id,title(),type,action)))
   ]});
 };
 document.addEventListener('click',event=>{
@@ -186,6 +211,10 @@ document.addEventListener('click',event=>{
   if(action==='access'&&state.published)state.access=true;
   if(action==='reset-access')delete state.access;
   sessionStorage.setItem(testOfferKey,JSON.stringify(state));
+  if(action==='continue-course'){
+    if(testCourseAccess())materialRoute(destinations[courseProgress().next?.action||'course']);
+    return;
+  }
   const destination=destinations[action]||
     (action==='link'?'curso-publicado':action==='access'?'oferta-teste-curso':'publicar-pendencias');
   materialRoute(destination);
@@ -606,7 +635,7 @@ const grid=(...x)=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:1
 const trend=()=>[h2('Em alta na OnlyFit'),`<div style="display:flex;gap:10px;overflow-x:auto;padding:8px 16px 0">${[['running.jpg','Corrida do zero'],['bodybuilding.jpg','Força em casa'],['running.jpg','Primeiros 5 km']].map(([i,t])=>`<button style="flex:none;width:130px;text-align:left"><span style="display:block;aspect-ratio:3/4;border-radius:14px;background:url(../img/${i}) center/cover"></span><small>${t}</small></button>`).join('')}</div>`];
 const hubsPage=(body)=>page({title:'Only Play',body});
 const pros=()=>group('Seus profissionais',[row('Studio Norte',{av:'SN',s:'Com Marina Duarte · 6 conteúdos'}),row('Rafael Moura',{av:'RM',s:'Com Rafael Moura · 1 conteúdo'})]);
-const hubs=()=>hubsPage([search('Buscar profissional ou negócio'),group('',[row('Aulas favoritas',{icon:'heart'})]),pros(),pad(btn('Ver mais',{sec:true}))]);
+const hubs=()=>hubsPage([search('Buscar profissional ou negócio'),...(testCourseAccess()?onlyPlayTestCourse():[]),group('',[row('Aulas favoritas',{icon:'heart'})]),pros(),pad(btn('Ver mais',{sec:true}))]);
 const trending=()=>hubsPage([...trend(),pros()]);
 const hubHead=[`<div style="display:flex;gap:12px;align-items:center;padding:0 16px"><span class="av">SN</span><span><b>Studio Norte</b><small style="display:block;color:var(--mute)">Com Marina Duarte · 6 conteúdos</small></span></div>`,search('Buscar por título ou profissional'),chipsLine(['Em andamento','Concluídos','Acesso encerrado'],-1)];
 const hub=()=>page({title:'Conteúdo',right:iconBtn('filter','Filtrar'),body:[...hubHead,h2('Liberado para você'),grid(tile('running.jpg','Corrida do zero','Com Marina Duarte','Em andamento',40),tile('bodybuilding.jpg','Força em casa','Com Marina Duarte','Concluído'),tile('running.jpg','Mobilidade diária','Com Rafael Moura','Novo'),tile('bodybuilding.jpg','Como respirar','Com Marina Duarte','')),pad(btn('Ver mais',{sec:true}))]});
