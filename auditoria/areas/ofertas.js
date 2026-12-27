@@ -49,11 +49,69 @@ const moreActions=()=>page({title:'Gerenciar oferta',right:iconBtn('more','Mais 
  h2('Limites de venda'),flds(field('Data','30/01/2027',{ph:'Fim das vendas'}),field('Horário','18:30'),field('Vagas','30',{hint:'12 ocupadas · 18 restantes'})),save('Salvar limites'),
  group('',[row('Complementos',{icon:'plus'}),row('Afiliados',{icon:'hands'}),row('Coprodução',{icon:'users'})]),
  pad(btn('Encerrar',{sec:true}))]});
-const checklistRows=()=>`<h2 style="font:600 16px Sora,sans-serif">2 de 4 prontos</h2><div class="zb">${[
+// Estado da oferta fictícia, compartilhado pelas telas da sessão.
+const testOfferKey='onlyfit.prototype.corrida-do-zero.offer';
+const testOfferState=()=>JSON.parse(sessionStorage.getItem(testOfferKey)||'{}');
+const testOfferReady=state=>state.materials&&state.course;
+const offerAction=(markup,action)=>markup.replace('<button ',`<button data-test-course-offer="${action}" `);
+const checklistRows=({materials,course})=>`<h2 style="font:600 16px Sora,sans-serif">${2+Number(!!materials)+Number(!!course)} de 4 prontos</h2><div class="zb">${[
  row('Capa',{icon:'check',chevron:false}),row('Detalhes e preço',{icon:'check',chevron:false}),
- item('Materiais',{sub:'Anexe os materiais para publicar a oferta.',actions:[['Ir para os materiais']]}),
- item('Conteúdo (curso publicado)',{sub:'Publique o curso para publicar a oferta. Se ele já está publicado, vincule-o à oferta.',actions:[['Ir para o curso']]})].join('')}</div>`;
-const checklist=()=>sheet(manage(0,[card('<b>Rascunho</b>')],{foot:btn('Publicar oferta')}),{title:'O que falta para publicar',body:checklistRows(),buttons:btn('Publicar oferta',{dis:true})});
+ materials?row('Materiais',{icon:'check',s:'Entrega salva',chevron:false}):item('Materiais',{sub:'Anexe os materiais para publicar a oferta.',actions:[['Ir para os materiais']]}),
+ course?row('Conteúdo (curso publicado)',{icon:'check',s:'Corrida do zero vinculado',chevron:false}):item('Conteúdo (curso publicado)',{sub:'Publique o curso e vincule-o à oferta.',actions:[['Ir para o curso']]})].join('')}</div>`;
+const checklist=()=>{
+  const state=testOfferState();
+  if(state.published)return testOfferPublished();
+  return sheet(manage(0,[card('<b>Rascunho</b>')]),{
+    title:testOfferReady(state)?'Oferta pronta para publicar':'O que falta para publicar',
+    body:checklistRows(state),
+    buttons:offerAction(btn('Publicar oferta',{dis:!testOfferReady(state)}),'publish')
+  });
+};
+const testOfferPublished=()=>manage(0,[
+  group('',[row('Corrida do zero',{icon:'check',s:'Oferta publicada',chevron:false})]),
+  pad(offerAction(btn('Ver como aluno'),'market'))
+]);
+const testOfferMarket=()=>page({title:'Mercado',body:[
+  h2('Cursos'),group('',testOfferState().published
+    ? [offerAction(row('Corrida do zero',{img:'running.jpg',s:'Studio Norte · Gratuito'}),'offer')]
+    : [empty('Nenhum curso disponível')])
+]});
+const testOfferDetail=()=>{
+  const state=testOfferState();
+  if(!state.published)return testOfferMarket();
+  return page({title:'Corrida do zero',body:[
+    media('running.jpg'),h2('Corrida do zero'),text('Studio Norte'),
+    text('Do primeiro trote aos 5 km.'),h2('O que você recebe'),
+    group('',[row('Curso com aulas e materiais',{icon:'check',chevron:false})])
+  ],foot:state.access?offerAction(btn('Abrir curso'),'course'):offerAction(btn('Obter gratuitamente'),'access')});
+};
+const testOfferCourse=()=>{
+  const state=testOfferState();
+  if(!state.published||!state.access)return testOfferDetail();
+  return page({title:'Corrida do zero',body:[
+    h2('Primeiros passos'),group('',[offerAction(row('Como começar',{icon:'play',s:'Aula 1'}),'lesson')])
+  ]});
+};
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-test-course-offer]');
+  if(!button||button.disabled)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const state=testOfferState();
+  const action=button.dataset.testCourseOffer;
+  const destinations={publish:'oferta-teste-publicada',market:'oferta-teste-mercado',offer:'oferta-teste-detalhe',course:'oferta-teste-curso',lesson:'transcricao'};
+  if(action==='link')state.course=true;
+  if(action==='delivery')state.materials=true;
+  if(action==='publish'){
+    if(!testOfferReady(state))return;
+    state.published=true;
+  }
+  if(action==='access'&&state.published)state.access=true;
+  sessionStorage.setItem(testOfferKey,JSON.stringify(state));
+  const destination=destinations[action]||
+    (action==='link'?'curso-publicado':action==='access'?'oferta-teste-curso':'publicar-pendencias');
+  materialRoute(destination);
+},true);
 const unsaved=()=>manage(0,[flds(field('Nome','Plano Corrida 10 km e 15 km'),textarea('Descrição','Oito semanas para correr com segurança.')),save('Salvar detalhes'),
  group('',[row('Há alterações não salvas',{icon:'alert',s:'Salve em Salvar detalhes antes de publicar.',chevron:false})]),pad(btn('Ir para Salvar detalhes',{sec:true})),pad(btn('Descartar alterações',{sec:true}))],{foot:btn('Publicar oferta',{dis:true})});
 const pendingImport=()=>sheet(detailsBase(),{title:'Há uma importação pendente',text:'Você pode revisar o conteúdo antes de publicar ou disponibilizar somente os arquivos já salvos.',buttons:[btn('Revisar conteúdo'),btn('Publicar só com arquivos',{sec:true})]});
@@ -93,7 +151,7 @@ const limits=()=>limitsPage(limitsBody(''));
 
 /* ================= 3. Entrega da oferta ================= */
 const delivery=(body,sel=1)=>manage(sel,body);
-const materials=()=>delivery([h2('Materiais'),group('',[row('planilha-10km.xlsx',{icon:'file',s:'Título no Only Play: Planilha 10 km',chevron:false,right:trash}),row('guia-aquecimento.pdf',{icon:'file',s:'Título no Only Play: Guia de aquecimento',chevron:false,right:trash})]),text('Mantenha pelo menos um material para salvar.'),h2('Conteúdos no OnlyFit'),group('',[row('Treino intervalado',{icon:'dumb',s:'Treino individual',chevron:false,right:trash}),row('Base 10 km',{icon:'cal',s:'Programa de treino · 8 semanas · 24 treinos',chevron:false,right:trash})]),add('Adicionar à entrega'),save('Salvar entrega')]);
+const materials=()=>delivery([h2('Materiais'),group('',[row('planilha-10km.xlsx',{icon:'file',s:'Título no Only Play: Planilha 10 km',chevron:false,right:trash}),row('guia-aquecimento.pdf',{icon:'file',s:'Título no Only Play: Guia de aquecimento',chevron:false,right:trash})]),text('Mantenha pelo menos um material para salvar.'),h2('Conteúdos no OnlyFit'),group('',[row('Treino intervalado',{icon:'dumb',s:'Treino individual',chevron:false,right:trash}),row('Base 10 km',{icon:'cal',s:'Programa de treino · 8 semanas · 24 treinos',chevron:false,right:trash})]),add('Adicionar à entrega'),pad(offerAction(btn('Salvar entrega'),'delivery'))]);
 const deliveryAdd=()=>sheet(materials(),{title:'Adicionar à entrega',body:group('',[row('Arquivo',{icon:'file'}),row('Treino individual',{icon:'dumb'}),row('Programa de treino',{icon:'cal'}),row('Dieta',{icon:'salad'}),row('Protocolo',{icon:'list'})])});
 const pickC=(body,buttons=btn('Adicionar à entrega'))=>sheet(materials(),{title:'Programa de treino',body,buttons});
 const pickList=()=>pickC([search('Buscar'),checks(check('Base 10 km · 8 semanas · 24 treinos',true),check('Força para corredores · 6 semanas · 12 treinos',false),check('Retorno após lesão · 4 semanas · 8 treinos',false)),pad(btn('Ver mais',{sec:true}))]);
@@ -179,7 +237,7 @@ const reviewPublished=()=>course(2,[hero('Alunos','48','12 concluíram'),group('
 const rmModule=()=>confirm(lessons(),{title:'Remover este módulo e as aulas dele?',text:'',ok:'Remover',cancel:'Cancelar'});
 const rmLesson=()=>confirm(lessons(),{title:'Remover esta aula?',text:'',ok:'Remover',cancel:'Cancelar'});
 const coverSec=(st)=>course(1,[h2('Capa'),st==='empty'?'':media('running.jpg'),group('',[toggle('Usar a capa da oferta',st==='offer')]),...(st==='pending'?[note('Ainda não está salva no curso. Toque em Salvar capa.'),save('Salvar capa')]:[]),...(st==='offer'?[]:[pad(btn(st==='empty'?'Adicionar capa':'Trocar capa',{sec:true}))]),text('JPG, PNG ou WebP de até 30 MB. O tamanho é ajustado automaticamente.'),text('A capa é salva assim que você toca em Salvar capa.')]);
-const offerStep=(t,b,ic='alert')=>course(2,[note(t,{ic}),pad(btn(b))]);
+const offerStep=(t,b,ic='alert')=>course(2,[note(t,{ic}),pad(b==='Vincular à oferta'?offerAction(btn(b),'link'):btn(b))]);
 
 const STEPS=['Aula','Mídia','Complementos','Revisão'];
 const ed=(step,body,{title='Nova aula',b='Continuar',back=step>0}={})=>page({title,top:tabs(STEPS,step),body,foot:[btn(b),back?btn('Voltar',{sec:true}):''].join('')});
@@ -560,6 +618,10 @@ OF.area({id:'ofertas',title:'Ofertas, página de venda e cursos',groups:[
 {g:'Gerenciar oferta',s:[
  ['mais-acoes','Mais ações',f(om,965),moreActions],
  ['publicar-pendencias','O que falta para publicar',f(pub,269),checklist],
+ ['oferta-teste-publicada','Oferta de teste publicada',f(pub,269),testOfferPublished],
+ ['oferta-teste-mercado','Oferta de teste no Mercado',f(pub,269),testOfferMarket],
+ ['oferta-teste-detalhe','Oferta de teste: Corrida do zero',f(pub,269),testOfferDetail],
+ ['oferta-teste-curso','Oferta de teste: aulas do curso',f(pub,269),testOfferCourse],
  ['nao-salvo','Há alterações não salvas',f(pub,308),unsaved],
  ['importacao-pendente','Publicar com importação pendente',f(om,423),pendingImport],
  ['encerrar','Encerrar oferta?',f(om,496),endOffer],
