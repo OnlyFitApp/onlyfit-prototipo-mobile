@@ -14,7 +14,7 @@ const previa=(o={})=>W.ofertaPrevia({nome:NOME,tipo:'Combo',img:CAPA,...o});
 const passo=(n,o)=>W.ofertaPasso(n,{titulo:'Novo combo',...o});
 const lixo=i=>ib('trash',`Remover ${i[0]}`,{go:'combo/remover'});
 const menu=(t,go)=>W.more([[t,'pen',0,go],['Remover','trash',1,'combo/remover']]);
-const acao=i=>PROD.includes(i)?menu('Mudar quantidade','combo/quantidade'):i===GRUP[0]||i===GRUP[3]?menu('Mudar tempo incluso','combo/duracao'):lixo(i);
+const acao=i=>PROD.includes(i)?menu('Mudar quantidade','combo/quantidade'):i===CONT[0]?menu('Mostrar em uma aula','combo/ligar-aula'):i===GRUP[0]||i===GRUP[3]?menu('Mudar tempo incluso','combo/duracao'):lixo(i);
 const topoI=n=>`<div class="acts"><h2 style="flex:1">Itens do combo · ${n}</h2>${btn('Adicionar',{icon:'plus',go:'combo/adicionar'})}</div>`;
 const itens=(o={})=>[topoI(12),o.falta?note('Whey Baunilha 900 g está sem estoque. As vendas do combo estão paradas.',{k:'er',action:btn('Atualizar estoque',{s:1,go:'oferta-gestao/produto-1'})}):'',...blocos(i=>({right:acao(i)}))];
 const um=[topoI(1),card('Conteúdos',linha(CONT[0],{right:lixo(CONT[0])}),{flush:1})];
@@ -27,14 +27,44 @@ const escolher=(n,body,ok,dis)=>cont(1,{over:modal({title:'Adicionar ao combo',b
 const venda=(o={})=>page({nav:'Mercado',head:W.dsCapa(o.dig?CAPAD:CAPA,'mercado/mercado',[ib('share','Compartilhar',{go:'mercado/compartilhar'})])+W.head({title:o.dig?DIG:NOME,sub:'Combo · Studio Norte'}),body:[card('Sobre',`<p>${o.dig?'Tudo para correr seus primeiros 10 km.':'Treino, alimentação, suplementos e acompanhamento até os 10 km.'}</p>`),`<h2>O que está incluso · ${o.dig?6:12} itens</h2>`,...(o.dig?[card('Conteúdos',CONT.map(i=>linha(i)),{flush:1})]:blocos(i=>({badge:o.tem&&(i===CONT[1]||i===GRUP[3])?badge('Você já tem','ok'):o.esg&&i===PROD[0]?badge('Esgotado','er'):''})))],aside:[card('',[`<p class="big num">${o.dig?'R$ 149,00':PRECO}</p><p class="mute" style="margin:4px 0 16px">Pagamento único · cartão ou Pix${o.dig?'':'<br>Frete calculado na entrega'}</p>`,o.esg?note('Combo esgotado.',{k:'al',action:btn('Ver outras ofertas',{s:1,go:'mercado/negocio'})}):btn('Comprar',{p:1,full:1,go:o.dig?'mercado/checkout':'combo/entrega'}),'<div style="height:12px"></div><p class="mute">Vendido por Studio Norte. Você tem 7 dias para desistir da compra.</p>']),list(row('Studio Norte',{av:'Studio Norte',s:'Negócio verificado',go:'mercado/negocio'}))],asideFirst:1});
 const total=card('Resumo',[row(NOME,{img:CAPA,s:'Combo · 12 itens'}),'<div style="height:14px"></div>',kv([['Combo',PRECO],['Frete','R$ 18,00'],['Total','R$ 908,00',1]])]);
 const compra=(n,o)=>W.flow({title:'Comprar combo',steps:['Entrega','Consultoria','Pagamento'],step:n,exit:'combo/venda',aside:total,...o,actions:o.go?btn('Continuar',{p:1,go:o.go}):'' });
-const GO=['treino/biblioteca-treino','treino/programas','nutricao/dieta-detalhe','myfit/protocolo-compra','cursos/curso','cursos/material'],GG=['mercado/compra-assinatura','desafios/desafios','comunidades/comunidades','clube/clube'];
-const abre=n=>linha(CONT[n],{go:GO[n]});
-const usar=(o={})=>page({nav:'Mercado',crumbs:[['Mercado','mercado/mercado'],['Minhas compras','combo/compras']],title:NOME,sub:'Combo · Studio Norte',body:[
- card('Entrega',row(o.ent?'Entregue em 04/01/2027':'Em separação',{icon:o.ent?'check':'box',s:'Whey Baunilha 900 g · 2 kits de elásticos',go:'mercado/pedido'}),{flush:1}),
- card('Acompanhamento e grupos',GRUP.map((i,n)=>linha(i,{go:GG[n],s:n===0?(o.fim?'Consultoria · Encerrada em 27/03/2027':'Consultoria · até 27/03/2027'):n===3?(o.fim?'Clube · Encerrado em 27/03/2027':'Clube · até 27/03/2027'):`${i[2]} · ${n===1&&o.fim?'Concluído':i[3]}`})),{flush:1}),
- card('Treino',[abre(0),o.prep?row('Base 10 km',{icon:'cal',s:'Preparando seu programa'}):o.erro?row('Base 10 km',{icon:'cal',s:'Não foi possível preparar o programa',right:btn('Tentar novamente',{s:1,go:'combo/usar-preparando'})}):linha(CONT[1],o.cal?{badge:badge('No seu calendário','ok'),go:GO[1]}:{right:btn('Adicionar ao meu calendário',{s:1,icon:'cal',go:'combo/usar-calendario'})})],{flush:1}),
- card('Dieta',abre(2),{flush:1}),card('Protocolos',abre(3),{flush:1}),card('Cursos',abre(4),{flush:1}),card('Arquivos',abre(5),{flush:1})],
- aside:[`<div role="img" aria-label="${NOME}" style="aspect-ratio:4/3;border-radius:var(--r-k);background:var(--card2) center/cover;background-image:${W.IMG(CAPA)}"></div>`,card('Compra',kv([['Combo',PRECO],['Frete','R$ 18,00'],['Total','R$ 908,00',1],['Comprada em','27/12/2026']])),list(row('Detalhes da compra',{icon:'rcpt',go:'mercado/compra'}))]});
+/* Cada tipo: três momentos (0 comprou, 1 usando, 2 terminou) com [situação, ação], e onde abre. */
+const USO={Curso:[['12 aulas','Assistir'],['Aula 4 de 12','Continuar'],['Concluído','Rever'],'combo/aula-treino'],
+Treino:[['45 min','Treinar'],['Ter e qui · hoje','Treinar'],['Feito 8 vezes','Treinar'],'combo/treino'],
+Programa:[['8 semanas · 24 treinos','Começar'],['Semana 2 de 8','Treinar'],['Concluído','Rever'],'treino/programa'],
+Dieta:[['5 refeições','Usar'],['Em uso','Ver hoje'],['Usada até 27/03/2027','Usar'],'nutricao/dieta-detalhe'],
+Protocolo:[['4 hábitos','Começar'],['3 de 4 feitos hoje','Marcar'],['Concluído','Repetir'],'myfit/protocolo'],
+'E-book':[['PDF · 4,2 MB','Ler'],['Página 8 de 24','Ler'],['Lido','Ler'],'cursos/material'],
+Produto:[['Em separação','Acompanhar'],['Enviado · chega até 04/01','Acompanhar'],['Entregue em 04/01/2027','Ver pedido'],'mercado/pedido'],
+Consultoria:[['Questionário pendente','Responder'],['Até 27/03/2027','Conversar'],['Encerrada em 27/03/2027','Ver'],'mercado/compra-assinatura'],
+Desafio:[['Começa em 11/01/2027','Participar'],['Dia 5 de 30','Registrar'],['Concluído','Resultado'],'desafios/desafios'],
+Comunidade:[['128 pessoas','Entrar'],['3 publicações novas','Abrir'],['128 pessoas','Abrir'],'comunidades/comunidades'],
+Clube:[['Até 27/03/2027','Abrir'],['Até 27/03/2027','Abrir'],['Encerrado em 27/03/2027','Ver'],'clube/clube']};
+const G0={Programa:'combo/programa-inicio',Dieta:'combo/dieta-usar',Protocolo:'combo/protocolo-inicio'};
+const uso=([t,i,k,s],n)=>row(t,{icon:i,s:s||(k==='Produto'?'':k+' · ')+USO[k][n][0],right:btn(USO[k][n][1],{s:1,go:(!n&&G0[k])||USO[k][3]})});
+const SEC=[['Curso',['Curso']],['Treinos',['Treino','Programa']],['Alimentação e hábitos',['Dieta','Protocolo']],['Arquivos',['E-book']],['Entrega',['Produto']],['Acompanhamento e grupos',['Consultoria','Desafio','Comunidade','Clube']]];
+const secoes=(l,n,o={})=>SEC.map(([t,ks])=>{const v=l.filter(i=>ks.includes(i[2]));return v.length?card(t,v.map(i=>o[i[0]]||uso(i,n)),{flush:1}):''});
+const agora=(q,t,s,b,go,cal,seg='')=>card(q,[`<h3 style="font-size:20px">${t}</h3><p class="mute" style="margin:4px 0 16px">${s}</p>`,`<div class="acts">${btn(b,{p:1,go})}${cal?btn('Organizar meu calendário',{icon:'cal',go:cal}):''}${seg}</div>`]);
+const compraP=(nome,img,ag,l,n,o={})=>page({nav:'Mercado',crumbs:[['Mercado','mercado/mercado'],['Minhas compras','combo/compras']],title:nome,sub:'Combo · Studio Norte',body:[ag,...secoes(l,n,o.troca)].filter(Boolean),aside:[`<div role="img" aria-label="${nome}" style="aspect-ratio:4/3;border-radius:var(--r-k);background:var(--card2) center/cover;background-image:${W.IMG(img)}"></div>`,list(row('Detalhes da compra',{icon:'rcpt',s:'27/12/2026',go:'mercado/compra'}))],over:o.over});
+const FIS=['Whey e kit de elásticos','box','Produto'],TUDO=[...CONT,FIS,...GRUP].map(i=>i.slice(0,3));
+const AG0=agora('Comece por aqui','Corrida do zero','Aula 1 de 12 · 8 min','Assistir à primeira aula','combo/aula-treino','combo/organizar');
+const usar=(o={})=>compraP(NOME,CAPA,AG0,TUDO,0,{over:o.over,troca:o.prep?{'Base 10 km':row('Base 10 km',{icon:'cal',s:'Preparando seu programa'})}:o.erro?{'Base 10 km':row('Base 10 km',{icon:'cal',s:'Não foi possível preparar o programa',right:btn('Tentar novamente',{s:1,go:'combo/usar-preparando'})})}:{}});
+const andamento=()=>compraP(NOME,CAPA,agora('Hoje','Circuito de base','Treino · 45 min','Iniciar treino','combo/treino-fim','',btn('Continuar aula 4',{go:'combo/aula-treino'})),TUDO,1);
+const inicio=(v='28/12/2026')=>field('Começar em',v,{icon:'cal'});
+const janela=(title,body,ok,go)=>modal({title,back:'<',body:form(...[].concat(body)),buttons:[btn('Cancelar',{go:'<'}),btn(ok,{p:1,go})]});
+const ORG=[['Circuito de base','Terça e quinta'],['Base 10 km','Segunda, quarta e sexta'],['Plano de 1.900 kcal','Substitui sua dieta atual'],['Hidratação no treino longo','Todos os dias']];
+const organiza=(l,go,o={})=>janela('Organizar meu calendário',[o.erro?note('Não foi possível adicionar. Tente novamente.',{k:'er'}):'',inicio(),...l.map(([t,s])=>W.toggle(t,1,s))],'Adicionar ao calendário',go);
+const organizar=o=>usar({over:organiza(ORG,'combo/usar-andamento',o)});
+const CN='Glúteos em casa',CI='forca_female.webp',CUR=s=>['Glúteos: o essencial','vid','Curso',s];
+const TR=[['Treino A','dumb','Treino','Aula 1 · 35 min'],['Treino B','dumb','Treino','Aula 2 · 40 min'],['Treino C','dumb','Treino','Aula 4 · 45 min']];
+const ct=(o={})=>compraP(CN,CI,agora('Comece por aqui','Agachamento com peso','Aula 1 de 4 · 3 min','Assistir à primeira aula','combo/aula-treino','combo/curso-treino-organizar'),[CUR('4 aulas · 3 treinos'),...TR],0,o);
+const ctAnd=()=>compraP(CN,CI,agora('Hoje','Treino A','Da aula Agachamento com peso · 35 min','Iniciar treino','combo/treino-fim','',btn('Continuar aula 2',{go:'combo/aula-treino'})),[CUR('Aula 2 de 4'),['Treino A','dumb','Treino','Terça · hoje'],['Treino B','dumb','Treino','Quinta · próximo em 31/12'],['Treino C','dumb','Treino','Sábado · próximo em 02/01']],1);
+const trilha=x=>[['Minhas compras','combo/compras'],[CN,'combo/curso-treino'],...(x||[])];
+const aulaT=(o={})=>page({nav:'Mercado',crumbs:trilha(),title:'Agachamento com peso',sub:'Aula 1 de 4',body:[`<div role="group" aria-label="Vídeo da aula" style="aspect-ratio:16/9;border-radius:var(--r-k);background:var(--card2) url(../img/funcional_female.webp) center/cover;display:grid;place-items:center">${btn('Reproduzir',{icon:'play'})}</div>`,card('Treino desta aula',[`<h3 style="font-size:20px">Treino A</h3><p class="mute" style="margin:4px 0 16px">${o.ag?'Ter e qui · próximo em 29/12':'5 exercícios · 35 min'}</p>`,`<div class="acts">${btn('Iniciar treino',{p:1,go:'combo/treino-fim'})}${o.ag?btn('No seu calendário',{icon:'check',go:'combo/treino-calendario'}):btn('Adicionar ao calendário',{icon:'cal',go:'combo/aula-dias'})}${btn('Ver exercícios',{q:1,go:'combo/treino'})}</div>`]),card('Materiais',row('Guia de execução',{icon:'file',s:'PDF · 1,2 MB',go:'cursos/aula-material'}),{flush:1})],aside:[card('Aulas do curso',[['Agachamento com peso','Assistindo · Treino A'],['Levantamento terra romeno','3 min · Treino B'],['Coice no solo','2 min'],['Alongamento final','4 min · Treino C']].map(([t,s],n)=>row(t,{icon:n?'vid':'play',s})),{flush:1}),btn('Próxima aula',{full:1})],over:o.over});
+const treino=(o={})=>page({nav:'Mercado',crumbs:trilha(),title:'Treino A',sub:'5 exercícios · 35 min',actions:[o.ag?'':btn('Adicionar ao calendário',{icon:'cal',go:'combo/treino-dias'}),btn('Iniciar treino',{p:1,go:'combo/treino-fim'})],body:card('Exercícios',[['Agachamento com peso','4 séries de 12'],['Levantamento terra romeno','3 séries de 12'],['Coice no solo','3 séries de 15'],['Ponte de glúteos','4 séries de 15'],['Prancha','3 séries de 30 s']].map(([t,s])=>row(t,{icon:'dumb',s})),{flush:1}),aside:[o.ag?card('No seu calendário',[kv([['Dias','Terça e quinta'],['Próximo','29/12/2026'],['Até','21/01/2027']]),'<div style="height:14px"></div>',btn('Mudar dias',{full:1,go:'combo/treino-mudar'})]):'',list(row('Assistir à aula',{icon:'vid',s:'Agachamento com peso · 3 min',go:'combo/aula-treino'}))].filter(Boolean),over:o.over});
+const dias=(ok,go)=>janela('Dias do treino',[`<div class="f"><span>Dias</span>${W.chips(['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],1).replace(/(<button[^>]*?)aria-pressed="false"([^>]*>Qui<)/,'$1aria-pressed="true"$2')}</div>`,inicio('29/12/2026'),`<div class="f"><span>Repetir por</span>${W.chips(['Só uma vez','4 semanas','8 semanas','12 semanas'],1)}</div>`],ok,go);
+const treinoFim=()=>page({nav:'Mercado',crumbs:trilha(),title:'Treino concluído',sub:'Treino A · 36 min',body:[card('A seguir',row('Levantamento terra romeno',{icon:'vid',s:'Aula 2 de 4 · 3 min',right:btn('Assistir',{p:1,go:'combo/aula-treino'})}),{flush:1}),`<div>${btn('Voltar para Glúteos em casa',{go:'combo/curso-treino-andamento'})}</div>`]});
+const exSup=()=>compraP('Força e massa','forca_male.webp',agora('Comece por aqui','Força de pernas','Treino · 45 min','Iniciar treino','combo/treino-fim','combo/organizar'),[['Força de pernas','dumb','Treino'],['Plano de 2.400 kcal','salad','Dieta'],['Whey Baunilha 900 g','box','Produto']],0);
+const exCons=()=>compraP('Emagrecer com apoio','funcional_female.webp',agora('Comece por aqui','Questionário inicial','Consultoria Performance · 6 perguntas','Responder','mercado/compra-assinatura'),[['Guia de receitas','file','E-book'],['Consultoria Performance','steth','Consultoria'],['Turma de janeiro','users','Comunidade']],0);
 const U={rota:'/compras/:contractId',arq:'src/features/purchases/PurchaseDetail.tsx',hoje:'Cada compra entrega um tipo só; produto físico fica em Pedidos.'},V={rota:'/ofertas/:id',arq:'src/pages/Market.tsx'},C={rota:'/ofertas/:id',arq:'src/features/market/cart/PhysicalCartDialog.tsx',hoje:'Produto físico passa pelo carrinho; consultoria e conteúdo, por outro pagamento.'};
 const tipos=W.ofertaTipos.flatMap(g=>g[0]==='Produto avulso'?[g,['Vários itens',[['Combo','Vários itens por um preço só','box','combo/dados']]]]:[g]);
 
@@ -55,6 +85,7 @@ T('falta','Falta item para publicar',()=>gestao('Resumo',W.loading(),{rasc:1,fal
 T('conteudo','Itens',()=>gestao('Conteúdo',itens()),'A mesma lista da criação.'),
 T('quantidade','Produto: unidades por combo',()=>gestao('Conteúdo',itens(),{over:modal({title:'Kit de elásticos',back:'<',body:field('Unidades por combo','2',{type:'number',hint:'40 em estoque · dá para vender 20 combos'}),buttons:btn('Salvar',{p:1,go:'combo/conteudo'})})}),'Mostra quantos combos o estoque permite vender.'),
 T('duracao','Consultoria ou Clube: tempo incluso',()=>gestao('Conteúdo',itens(),{over:modal({title:'Consultoria Performance',back:'<',body:`<div class="f"><span>Tempo incluso no combo</span>${W.chips(['1 mês','3 meses','6 meses','12 meses'],1)}<small>Termina sozinha, sem nova cobrança.</small></div>`,buttons:btn('Salvar',{p:1,go:'combo/conteudo'})})}),'O combo é pagamento único. O que hoje é mensal entra com tempo definido.'),
+T('ligar-aula','Treino: mostrar na aula do curso',()=>gestao('Conteúdo',itens(),{over:janela('Circuito de base',W.select('Mostrar também na aula','Aula 1 · Como começar'),'Salvar','combo/conteudo')}),'O treino é um só: aparece na aula e na lista da compra, com a mesma situação.'),
 T('remover','Remover item',()=>gestao('Conteúdo',itens(),{over:confirm({title:'Remover "Guia de aquecimento"?',text:'Quem já comprou continua com este item.',ok:'Remover',go:'combo/conteudo'})}),'A compra guarda uma cópia da lista de itens.'),
 T('sem-estoque','Produto sem estoque',()=>gestao('Conteúdo',itens({falta:1})),'As vendas param e quem vende vê o motivo e a saída.')]},
 {g:'Página de venda',s:[
@@ -66,12 +97,31 @@ T('venda-esgotado','Produto esgotado',()=>venda({esg:1}),'O combo inteiro para d
 T('entrega','1. Entrega',()=>compra(0,{lead:'Entrega',go:'combo/termo',body:[card('Produtos',PROD.map(i=>linha(i)),{flush:1}),card('',form(W.opts([['Receber','R$ 18,00 · até 7 dias','box'],['Retirar','Grátis · Studio Norte','store']],0,200),two(field('Nome','Marina Duarte'),field('Telefone','(11) 90000-0000')),field('Endereço','Rua das Palmeiras, 120'),two(field('CEP','13000-000'),field('Cidade','Campinas')),W.select('Estado','São Paulo')))]}),'Só aparece quando o combo tem produto físico.',C),
 T('termo','2. Consultoria',()=>compra(1,{lead:'Consultoria',go:'combo/pagamento',body:[card('',linha(GRUP[0]),{flush:1}),card('Dados que o profissional vai ver',['<p>Treino, dieta, protocolos e saúde</p>','<div style="height:14px"></div>',check('Li e aceito o contrato de consultoria.',1),check('Autorizo o acesso aos dados listados acima.',1)])]}),'Só aparece quando o combo tem consultoria.',C),
 T('pagamento','3. Pagamento',()=>compra(2,{lead:'Pagamento',body:card('Forma de pagamento',form(W.opts([['Cartão','Crédito','card'],['Pix','Aprovação na hora','pix']],0,150),W.opts([['Cartão final 4821','Vence em 08/29','card'],['Outro cartão','','plus']],0,200),btn('Pagar R$ 908,00',{p:1,full:1,go:'combo/usar'})))}),'Um pagamento para tudo.',C)]},
-{g:'Usar o combo',s:[
+{g:'Usar: qualquer combinação',s:[
 T('compras','Minhas compras',()=>page({nav:'Mercado',crumbs:[['Mercado','mercado/mercado']],title:'Minhas compras',body:list(row(NOME,{img:CAPA,s:'Combo · 12 itens · Studio Norte',v:'R$ 908,00',go:'combo/usar'}),row('Força em 8 semanas',{img:'forca_male.webp',s:'Curso · Studio Norte',v:'R$ 89,00',go:'mercado/compra'}))}),'O combo é uma compra só na lista.',U),
-T('usar','Combo comprado',()=>usar(),['Uma página com tudo. A entrega do produto fica no alto.','Cada item abre no lugar que já existe.'],U),
-T('usar-calendario','Programa no calendário',()=>usar({cal:1}),'O botão vira a situação do programa.',U),
-T('usar-entregue','Produtos entregues',()=>usar({cal:1,ent:1}),'A situação da entrega muda no mesmo lugar.',U),
-T('usar-encerrado','Consultoria e Clube encerrados',()=>usar({cal:1,ent:1,fim:1}),'O que tinha tempo acaba; o resto continua.',U),
+T('usar','Acabou de comprar',()=>usar(),['No alto, uma coisa só para fazer agora.','Cada item tem uma ação com nome próprio: Assistir, Treinar, Usar, Ler, Acompanhar, Entrar.','Só aparece a seção que tem item, sempre na mesma ordem.'],U),
+T('organizar','Organizar meu calendário',()=>organizar(),'Treino, programa, dieta e protocolo entram no calendário de uma vez.',U),
+T('organizar-erro','Organizar: falha',()=>organizar({erro:1}),'As escolhas continuam na tela.',U),
+T('usar-andamento','Usando',()=>andamento(),'O que tem dia marcado para hoje vem primeiro; depois, a próxima aula.',U),
+T('usar-concluido','Terminou',()=>compraP(NOME,CAPA,'',TUDO,2),'Sem nada para hoje, o bloco do alto some. O conteúdo continua ali.',U),
+T('programa-inicio','Programa: começar',()=>usar({over:janela('Começar Base 10 km',inicio(),'Adicionar ao calendário','combo/usar-andamento')}),'Uma data basta: o programa já tem os dias.',U),
+T('dieta-usar','Dieta: usar',()=>usar({over:modal({title:'Usar Plano de 1.900 kcal?',back:'<',body:'<p>Substitui Plano de 2.100 kcal, sua dieta atual. O histórico continua salvo.</p>',buttons:[btn('Voltar',{go:'<'}),btn('Usar esta dieta',{p:1,go:'combo/usar-andamento'})]})}),'A pessoa tem uma dieta em uso por vez; o aviso só aparece se já houver outra.',U),
+T('protocolo-inicio','Protocolo: começar',()=>usar({over:janela('Começar Hidratação no treino longo',inicio(),'Começar','combo/usar-andamento')}),'Depois de começar, os hábitos aparecem no dia.',U),
 T('usar-preparando','Um item preparando',()=>usar({prep:1}),'Os outros itens já podem ser usados.',U),
-T('usar-erro','Um item com erro',()=>usar({erro:1}),'O erro fica no item, com nova tentativa.',U)]}]});
+T('usar-erro','Um item com erro',()=>usar({erro:1}),'O erro fica no item, com nova tentativa.',U)]},
+{g:'Usar: curso + treino',s:[
+T('curso-treino','Acabou de comprar',()=>ct(),'Cada treino diz de qual aula é.',U),
+T('curso-treino-organizar','Organizar meu calendário',()=>ct({over:organiza([['Treino A','Terça'],['Treino B','Quinta'],['Treino C','Sábado']],'combo/curso-treino-andamento')}),'Os treinos do curso vão para o calendário sem abrir aula por aula.',U),
+T('aula-treino','Aula com treino',()=>aulaT(),['O treino fica logo abaixo do vídeo, com as duas ações.','O treino já está na biblioteca da pessoa desde a compra.'],U),
+T('aula-dias','Aula: escolher dias do treino',()=>aulaT({over:dias('Adicionar ao calendário','combo/aula-treino-calendario')}),'Escolhe os dias sem sair da aula.',U),
+T('aula-treino-calendario','Aula: treino no calendário',()=>aulaT({ag:1}),'O botão vira a situação.',U),
+T('treino','Treino',()=>treino(),'O treino também leva de volta à aula.',U),
+T('treino-dias','Treino: escolher dias',()=>treino({over:dias('Adicionar ao calendário','combo/treino-calendario')}),'A mesma janela da aula.',U),
+T('treino-calendario','Treino no calendário',()=>treino({ag:1}),'Dias, próximo treino e fim.',U),
+T('treino-mudar','Treino: mudar dias',()=>treino({ag:1,over:dias('Salvar','combo/treino-calendario')}),'Muda só os próximos.',U),
+T('treino-fim','Treino concluído',()=>treinoFim(),'Do treino a pessoa segue para a próxima aula.',U),
+T('curso-treino-andamento','Usando',()=>ctAnd(),'Hoje tem treino; o curso continua ao lado.',U)]},
+{g:'Usar: outras combinações',s:[
+T('treino-dieta-suplemento','Treino + dieta + suplemento',()=>exSup(),'A mesma página com três seções.',U),
+T('consultoria-comunidade-ebook','Consultoria + comunidade + e-book',()=>exCons(),'Sem nada para o calendário, o botão de organizar não aparece.',U)]}]});
 })();

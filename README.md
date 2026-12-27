@@ -148,7 +148,14 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 - Produto físico tem unidades por combo, estoque, frete e entrega. Sem estoque, o combo inteiro para de vender.
 - A compra pede endereço só quando há produto físico, e o termo só quando há consultoria.
 - A página de venda mostra **O que está incluso** e marca o que a pessoa já tem.
-- Cada item comprado abre onde já abre hoje. Item removido sai só das vendas novas.
+- Item removido sai só das vendas novas.
+
+**Como a pessoa usa.** A página comprada é a mesma para qualquer combinação e só mostra as seções que têm item.
+
+- No alto fica uma ação só. Ordem: o que tem dia marcado para hoje, depois a próxima aula, depois o primeiro item ainda não começado.
+- Curso: Assistir. Treino: Treinar ou escolher dias. Programa: Começar em uma data. Dieta: Usar, com aviso se troca a atual. Protocolo: Começar. Arquivo: Ler. Produto físico: Acompanhar. Consultoria: Responder o questionário e depois Conversar. Desafio: Participar. Comunidade: Entrar. Clube: Abrir.
+- Treino, programa, dieta e protocolo entram na biblioteca da pessoa na compra. **Organizar meu calendário** põe todos no calendário de uma vez.
+- Curso + treino: o treino pode aparecer em uma aula. É o mesmo treino na aula, na compra e na biblioteca. Ao terminar o treino, a pessoa segue para a próxima aula.
 - A venda dentro do app de combo com item digital e não digital depende da regra da App Store e do Google Play. **Venda indisponível no app** mostra o caso bloqueado.
 
 ## Ofertas em nome do usuário
