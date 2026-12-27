@@ -15,8 +15,10 @@ const T=new Map();
 function desenha(){
   const k=decodeURIComponent(location.hash.slice(1)),s=T.get(k);
   document.body.innerHTML=s?s.h():W.empty('Tela não encontrada',k);
-  document.title=s?s.t:'Tela não encontrada';scrollTo(0,0);
+  ajusta();document.title=s?s.t:'Tela não encontrada';scrollTo(0,0);
 }
+/* Abas que rolam: a ativa começa à vista. */
+function ajusta(){document.querySelectorAll('.tabs .on,.snav>nav .on,.chips.one [aria-pressed=true]').forEach(e=>{const p=e.parentElement;if(p.scrollWidth>p.clientWidth+2)p.scrollLeft=e.getBoundingClientRect().left-p.getBoundingClientRect().left-48})}
 const tema=t=>document.body.classList.toggle('claro',t==='claro');
 const vai=d=>{if(parent!==window)parent.postMessage({go:d},'*');else if(d==='<')history.back();else location.hash=d};
 addEventListener('message',e=>{if(e.data&&e.data.tema)tema(e.data.tema)});

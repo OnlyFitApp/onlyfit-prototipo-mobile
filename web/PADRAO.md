@@ -29,6 +29,8 @@ Toda tela funciona em 1.440, 1.024, 820 e 390 px, sem rolagem lateral da página
 | 768 a 1.199 px | trilho de 76 px | duas colunas; uma abaixo de 960 px |
 | até 767 px | barra de baixo e menu em folha | uma coluna; tabela vira cartão; janela vira folha de baixo |
 
+No celular, as ações dos passos ficam fixas embaixo, a aba ativa sempre começa à vista e, em linha estreita, selo e valor descem para baixo do nome.
+
 Área de toque mínima: 44 px. Nada depende de passar o mouse por cima.
 
 ## Hierarquia
@@ -69,5 +71,5 @@ Toda tela funciona em 1.440, 1.024, 820 e 390 px, sem rolagem lateral da página
 2. Buscar referências do mesmo tipo de tela no Mobbin.
 3. Desenhar em `web/areas/<área>.js` com `hoje`, `fica`, `refs`, `rota` e `arq`.
 4. Rodar `node web/checa.mjs`.
-5. Conferir em 1.440, 820 e 390 px, claro e escuro.
+5. Medir com `web/medir.js` (sobra lateral, texto que não cabe e contraste) e olhar em 1.440, 820 e 390 px, claro e escuro.
 6. Aprovar no protótipo antes de escrever no produto.

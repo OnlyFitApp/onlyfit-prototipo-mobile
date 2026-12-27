@@ -10,6 +10,7 @@ window.medir=async so=>{
       try{d.body.innerHTML=s.h()}catch(e){r.push(`${k}: ${e.message}`);continue}
       const ex=d.documentElement.scrollWidth-w,todos=[...d.body.querySelectorAll('*')],rola=e=>e.closest('.tabs,.chips.one,.snav>nav,[style*="overflow"]');
       if(ex>1){const el=todos.filter(e=>e.getBoundingClientRect().right>w+1&&!rola(e)).pop();r.push(`${k} ${w}px: sobra ${ex}px ${el?el.className||el.tagName:''}`)}
+      for(const e of todos)if(e.matches('.r>.x')&&e.scrollWidth>e.clientWidth+1){r.push(`${k} ${w}px: texto da linha não cabe "${e.textContent.trim().slice(0,30)}"`);break}
       for(const e of todos){
         const t=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!t||e.closest('.sr'))continue;
         const cs=f.contentWindow.getComputedStyle(e),b=e.getBoundingClientRect();if(!b.width)continue;
