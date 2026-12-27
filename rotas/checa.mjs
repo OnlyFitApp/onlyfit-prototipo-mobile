@@ -3,7 +3,7 @@
 import fs from 'fs';
 const src=f=>fs.readFileSync(f,'utf8');
 const areas='meufit treino feed desafios mercado ofertas negocios conta'.split(' ');
-globalThis.document={addEventListener(){}}; // o kit ouve eventos do navegador
+globalThis.addEventListener=()=>{};globalThis.document={addEventListener}; // as telas ouvem eventos do navegador
 const run=new Function('window',[src('auditoria/icones.js'),src('auditoria/kit.js'),...areas.map(a=>src(`auditoria/areas/${a}.js`)),...['base',...areas].map(a=>src(`rotas/${a}.js`)),'return {OF,ROTAS}'].join('\n;\n'));
 const {OF,ROTAS}=run({});
 const html=new Map(),meta=new Map();
