@@ -190,7 +190,11 @@ const lesCompl=()=>ed(2,[h2('Da plataforma'),group('',[itemRow('dumb','Intervala
 const relPick=()=>sheet(lesCompl(),{title:'Liberar após',body:radios([['Na hora'],['1 dia'],['3 dias'],['7 dias'],['14 dias'],['21 dias'],['30 dias'],['60 dias'],['90 dias']],0)});
 const preReq=()=>sheet(lesCompl(),{title:'Pré-requisito',body:radios([['Nenhum'],['Como começar'],['Aquecimento']],0)});
 const comPick=()=>sheet(lesCompl(),{title:'Comentários',body:radios([['Como no curso'],['Ligados'],['Desligados']],0)});
-const lesReview=()=>ed(3,[card('O primeiro trote sem pressa.'),group('',[row('planilha.pdf',{icon:'file',s:'planilha.pdf',chevron:false}),row('Intervalado 8x400',{icon:'dumb',s:'Treino',chevron:false})])],{b:'Salvar aula'});
+const materialOriginalName='planilha.pdf';
+const materialTitleKey='onlyfit.prototype.lesson-material.planilha';
+const materialEscape=value=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const materialTitle=()=>materialEscape(sessionStorage.getItem(materialTitleKey)||materialOriginalName);
+const lesReview=()=>ed(3,[card('O primeiro trote sem pressa.'),group('',[row(materialTitle(),{icon:'file',s:'PDF',chevron:false}),row('Intervalado 8x400',{icon:'dumb',s:'Treino',chevron:false})])],{b:'Salvar aula'});
 const media1=(extra=[])=>ed(1,[h2('Formato do vídeo'),chips(['Vídeo vertical','Vídeo horizontal'],0),h2('Vídeo'),media('running.jpg'),h2('Materiais da aula'),...extra,add('Enviar arquivo')]);
 const sendFile=()=>sheet(media1(),{title:'Enviar arquivo',body:group('',[row('PDF',{icon:'file'}),row('Imagem',{icon:'photo'}),row('Áudio',{icon:'dmic'}),row('Link',{icon:'ext'})])});
 const linkDlg=()=>sheet(media1(),{title:'Link',body:flds(field('Endereço (https://)','https://studionorte.example/guia'),field('Nome do link','Guia da semana')),buttons:[btn('Salvar'),btn('Cancelar',{sec:true})]});
@@ -202,8 +206,70 @@ const itErr=()=>itemPick([pad(btn('Tentar novamente',{sec:true}))]);
 const qCard=()=>[h2('Pergunta 1',link('Remover',true)),flds(field('Pergunta','Qual é o primeiro passo?')),radios([['Aquecer',''],['Correr no máximo','']],0),flds(field('Opção 1','Aquecer'),field('Opção 2','Correr no máximo')),pad(btn('Nova opção',{sec:true,icon:'plus'})),flds(textarea('Explicação',''))];
 const quizEd=()=>ed(2,[h2('Quiz'),group('',[toggle('Obrigatório para concluir',true)]),card('<span style="display:block;margin-bottom:8px">Nota mínima: 70%</span><input type="range" value="70" min="0" max="100" step="5" style="width:100%;accent-color:#1f8f7a">'),...qCard(),add('Nova pergunta')]);
 const quizEdEmpty=()=>ed(2,[h2('Quiz'),add('Nova pergunta')]);
-const dlRow=()=>media1([group('',[row('planilha.pdf',{icon:'file',s:'Download · Imediatamente',right:trash})])]);
-const dlSheet=(on,after,extra={})=>sheet(dlRow(),{title:'planilha.pdf',body:[group('',[toggle('Permitir download',on)]),on?radios([['Imediatamente'],['Após um prazo']],after?1:0):'',after?flds(field('Prazo em dias','7',{hint:'O prazo começa quando a pessoa ganha acesso.',...extra})):''],buttons:btn('Salvar')});
+const dlRow=()=>media1([
+  group('',[`<div style="display:flex;align-items:center;padding-right:12px">
+    ${row('<span data-material-title>'+materialTitle()+'</span>',{icon:'file',s:'Download · Imediatamente',chevron:false}).replace('<button ', '<button data-lesson-material="download" ')}
+    <button type="button" data-lesson-material="rename" aria-label="Renomear material" style="display:grid;place-items:center;min-width:44px;min-height:44px">${icon('pen')}</button>
+    ${trash}
+  </div>`]),
+  pad(btn('Ver como aluno',{sec:true}).replace('<button ','<button data-lesson-material="student" '))
+]);
+const studentLessonMaterial=()=>lessonPage(1,[
+  group('Materiais da aula',[row(materialTitle(),{icon:'file',s:'PDF',chevron:false})])
+]);
+const materialRoute=id=>{
+  const target=window.parent===window?window:window.parent;
+  target.location.hash='ofertas/'+id;
+};
+const renameLessonMaterial=screen=>{
+  const host=document.createElement('div');
+  host.dataset.materialRename='';
+  host.innerHTML=sheet('',{
+    title:'Renomear material',
+    body:flds(field('Nome do material',materialTitle(),{hint:'Este é o nome que o aluno verá.'})),
+    buttons:[btn('Salvar').replace('<button ','<button data-lesson-material="save" '),btn('Cancelar',{sec:true}).replace('<button ','<button data-lesson-material="cancel" ')]
+  });
+  const dialog=host.querySelector('[role="dialog"]');
+  dialog.setAttribute('aria-label','Renomear material');
+  dialog.setAttribute('aria-modal','true');
+  const input=host.querySelector('input');
+  input.maxLength=120;
+  input.required=true;
+  screen.append(host);
+  input.focus();
+  input.select();
+};
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-lesson-material]');
+  if(!button)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const screen=button.closest('.screen');
+  const action=button.dataset.lessonMaterial;
+  if(action==='download'){materialRoute('download-folha');return}
+  if(action==='student'){materialRoute('aula-material-aluno');return}
+  if(!screen)return;
+  const host=screen.querySelector('[data-material-rename]');
+  if(action==='rename'){
+    if(!host)renameLessonMaterial(screen);
+    return;
+  }
+  if(!host)return;
+  if(action==='save'){
+    const input=host.querySelector('input');
+    const title=input.value.trim();
+    if(!title){
+      input.value='';
+      input.reportValidity();
+      return;
+    }
+    sessionStorage.setItem(materialTitleKey,title);
+    document.querySelectorAll('[data-material-title]').forEach(label=>{label.textContent=title});
+  }
+  host.remove();
+  screen.querySelector('[data-lesson-material="rename"]')?.focus();
+},true);
+const dlSheet=(on,after,extra={})=>sheet(dlRow(),{title:materialTitle(),body:[group('',[toggle('Permitir download',on)]),on?radios([['Imediatamente'],['Após um prazo']],after?1:0):'',after?flds(field('Prazo em dias','7',{hint:'O prazo começa quando a pessoa ganha acesso.',...extra})):''],buttons:btn('Salvar')});
 const dlForced=()=>sheet(dlRow(),{title:'aula.zip',body:[group('',[toggle('Permitir download',true)]),text('Este formato precisa de download para ser aberto.'),radios([['Imediatamente'],['Após um prazo']],0)],buttons:btn('Salvar')});
 
 /* ================= 6. Página de venda ================= */
@@ -541,6 +607,7 @@ OF.area({id:'ofertas',title:'Ofertas, página de venda e cursos',groups:[
  ['quiz-editor','Quiz do professor',f(le,858),quizEd],
  ['quiz-editor-vazio','Quiz do professor: sem perguntas',f(le,858),quizEdEmpty],
  ['download-linha','Download do material: linha',f('course_studio/material_download_settings',52),dlRow],
+ ['aula-material-aluno','Material da aula: visão do aluno',f('course_studio/material_download_settings',52),studentLessonMaterial],
  ['download-folha','Download: imediato',f('course_studio/material_download_settings',117),()=>dlSheet(true,false)],
  ['download-prazo','Download: após um prazo',f('course_studio/material_download_settings',157),()=>dlSheet(true,true)],
  ['download-leitura','Download: apenas leitura',f('course_studio/material_download_settings',44),()=>dlSheet(false,false)],
