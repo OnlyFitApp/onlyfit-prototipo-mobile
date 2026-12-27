@@ -86,11 +86,73 @@ const testOfferDetail=()=>{
     group('',[row('Curso com aulas e materiais',{icon:'check',chevron:false})])
   ],foot:state.access?offerAction(btn('Abrir curso'),'course'):offerAction(btn('Obter gratuitamente'),'access')});
 };
+const lessonProgressKey='onlyfit.prototype.corrida-do-zero.lessons';
+const readLessonProgress=()=>JSON.parse(sessionStorage.getItem(lessonProgressKey)||'{}');
+const lessonStatus=id=>{
+  const progress=readLessonProgress()[id];
+  return progress?.done?'Concluída':progress?.ranges?.length?'Em andamento':'Não iniciada';
+};
+const lessonCourseRow=(id,title,subtitle,action)=>offerAction(row(title,{
+  icon:lessonStatus(id)==='Concluída'?'check':id==='video'?'play':'file',
+  s:subtitle+' · '+lessonStatus(id)
+}),action);
+const completeLessonControl=id=>lessonStatus(id)==='Concluída'
+  ? '<p role="status" style="text-align:center">✓ Aula concluída</p>'
+  : offerAction(btn('Marcar como concluída'),id==='text'?'complete-text':'complete-pdf');
+const videoStatus=()=>`<p data-test-video-status role="status" style="padding:8px 16px">${lessonStatus('video')==='Concluída'?'✓ Aula concluída':lessonStatus('video')}</p>`;
+const mergeWatchedRanges=ranges=>{
+  const merged=[];
+  for(const [start,end] of ranges.slice().sort((a,b)=>a[0]-b[0])){
+    if(end<=start)continue;
+    const last=merged.at(-1);
+    if(last&&start<=last[1])last[1]=Math.max(last[1],end);
+    else merged.push([start,end]);
+  }
+  return merged;
+};
+const saveVideoProgress=video=>{
+  if(!Number.isFinite(video.duration)||video.duration<=0||video.seeking)return;
+  const progress=readLessonProgress();
+  const previous=progress.video||{};
+  const played=Array.from({length:video.played.length},(_,i)=>[video.played.start(i),video.played.end(i)]);
+  const ranges=mergeWatchedRanges([...(previous.ranges||[]),...played]);
+  const watched=ranges.reduce((seconds,[start,end])=>seconds+Math.max(0,Math.min(end,video.duration)-start),0);
+  const done=!!previous.done||watched>=.95*video.duration;
+  const position=video.currentTime;
+  if(previous.position===position&&previous.done===done&&JSON.stringify(previous.ranges)===JSON.stringify(ranges))return;
+  progress.video={ranges,position,done};
+  sessionStorage.setItem(lessonProgressKey,JSON.stringify(progress));
+  const status=video.closest('.screen')?.querySelector('[data-test-video-status]');
+  if(status){
+    const label=done?'✓ Aula concluída':ranges.length?'Em andamento':'Não iniciada';
+    if(status.textContent!==label)status.textContent=label;
+  }
+};
+document.addEventListener('loadedmetadata',event=>{
+  const video=event.target;
+  if(!video.matches?.('[data-test-lesson-video]'))return;
+  const progress=readLessonProgress().video;
+  if(progress?.position>0&&progress.position<video.duration)video.currentTime=progress.position;
+},true);
+for(const name of ['timeupdate','pause','ended','seeked']){
+  document.addEventListener(name,event=>{
+    if(event.target.matches?.('[data-test-lesson-video]'))saveVideoProgress(event.target);
+  },true);
+}
+addEventListener('pagehide',()=>{
+  document.querySelectorAll('[data-test-lesson-video]').forEach(video=>{
+    if(video.getClientRects().length)saveVideoProgress(video);
+  });
+});
 const testOfferCourse=()=>{
   const state=testOfferState();
   if(!state.published||!state.access)return testOfferDetail();
   return page({title:'Corrida do zero',body:[
-    h2('Primeiros passos'),group('',[offerAction(row('Como começar',{icon:'play',s:'Aula 1'}),'lesson')])
+    h2('Primeiros passos'),group('',[
+      lessonCourseRow('video','Como começar','Vídeo','lesson'),
+      lessonCourseRow('text','Como respirar','Texto','text-lesson'),
+      lessonCourseRow('pdf',materialTitle(),'PDF','pdf-lesson')
+    ])
   ]});
 };
 document.addEventListener('click',event=>{
@@ -100,7 +162,21 @@ document.addEventListener('click',event=>{
   event.stopImmediatePropagation();
   const state=testOfferState();
   const action=button.dataset.testCourseOffer;
-  const destinations={'reset-access':'oferta-teste-mercado',publish:'oferta-teste-publicada',market:'oferta-teste-mercado',offer:'oferta-teste-detalhe',course:'oferta-teste-curso',lesson:'transcricao'};
+  const video=button.closest('.screen')?.querySelector('[data-test-lesson-video]');
+  if(video)saveVideoProgress(video);
+  if(action==='complete-text'||action==='complete-pdf'){
+    const progress=readLessonProgress();
+    const id=action==='complete-text'?'text':'pdf';
+    progress[id]={done:true};
+    sessionStorage.setItem(lessonProgressKey,JSON.stringify(progress));
+    const status=document.createElement('p');
+    status.setAttribute('role','status');
+    status.style.textAlign='center';
+    status.textContent='✓ Aula concluída';
+    button.replaceWith(status);
+    return;
+  }
+  const destinations={'reset-access':'oferta-teste-mercado',publish:'oferta-teste-publicada',market:'oferta-teste-mercado',offer:'oferta-teste-detalhe',course:'oferta-teste-curso',lesson:'transcricao','text-lesson':'oferta-teste-aula-texto','pdf-lesson':'oferta-teste-aula-pdf'};
   if(action==='link')state.course=true;
   if(action==='delivery')state.materials=true;
   if(action==='publish'){
@@ -549,7 +625,14 @@ const areaBar=()=>page({title:'Only Play',body:[group('',[row('Corrida do zero',
 
 /* ================= 10. Consumir curso e materiais ================= */
 const LT=['Sobre','Materiais','Comentários','Transcrição'];
-const lessonPage=(sel,body,extra={})=>page({title:'Como começar',body:[media('running.jpg',{play:true,radius:0}).replace('<div ','<button aria-label="Pinça no vídeo" ').replace('margin:12px 16px 0','width:100%').replace(/<\/div>$/,'</button>'),tabs(LT,sel),...body],...extra});
+const lessonPage=(sel,body,extra={})=>{
+  const test=testOfferState().access;
+  const video=test
+    ? '<video data-test-lesson-video controls playsinline preload="metadata" poster="../img/running.jpg" src="../img/inspira-video.mp4" aria-label="Vídeo da aula Como começar" style="display:block;width:100%;max-height:270px;background:#000"></video>'
+    : media('running.jpg',{play:true,radius:0}).replace('<div ','<button aria-label="Pinça no vídeo" ').replace('margin:12px 16px 0','width:100%').replace(/<\/div>$/,'</button>');
+  return page({title:'Como começar',body:[video,tabs(LT,sel),...(test?[videoStatus()]:[]),...body],
+    ...(test?{foot:offerAction(btn('Próxima aula'),'text-lesson')}:{}),...extra});
+};
 const transcript=()=>lessonPage(3,[group('',[row('Comece caminhando por cinco minutos.',{v:'00:04',chevron:false}),row('Depois alterne trote e caminhada.',{v:'00:12',chevron:false}),row('Respire no seu ritmo.',{v:'00:21',chevron:false})])]);
 const noTranscript=()=>lessonPage(3,[empty('Transcrição indisponível')]);
 const videoState=(t,b)=>`<div class="app kv zz"><div class="scroll"><div style="margin-top:50px;aspect-ratio:9/13;background:#000;color:#fff;display:grid;place-content:center;gap:12px;justify-items:center;text-align:center;padding:24px"><b>${t}</b><button class="go" style="width:auto;padding-inline:24px;color:var(--ink)">${b}</button></div></div></div>${OF.CHROME()}`;
@@ -576,11 +659,11 @@ const favErr=()=>favs([empty('Conteúdo temporariamente indisponível','Confira 
 const reader=(title,body,foot)=>page({title,right:iconBtn('down','Baixar'),body,foot});
 const pager=`<div style="display:flex;justify-content:center;align-items:center;gap:24px"><button aria-label="Página anterior">${icon('left')}</button><b>1 / 12</b><button aria-label="Próxima página">${icon('right')}</button></div>`;
 const paper=(h,inner)=>`<div style="margin:12px 16px 0;min-height:${h}px;border-radius:8px;background:#fff;color:#111;padding:24px;line-height:1.6">${inner}</div>`;
-const studentMaterialPdf=()=>page({
+const studentMaterialPdf=(lesson=false)=>page({
   title:materialTitle(),
   right:materialCanDownload()?iconBtn('down','Baixar').replace('<button ','<button data-lesson-material="download-pdf" '):'',
   body:[paper(480,`<h2>${materialPdfLines[0]}</h2>${materialPdfLines.slice(1).map(line=>`<p style="margin-top:16px">${line}</p>`).join('')}`)],
-  foot:'<p style="text-align:center">1 / 1</p>'
+  foot:'<p style="text-align:center">1 / 1</p>'+(lesson?completeLessonControl('pdf')+offerAction(btn('Voltar às aulas',{sec:true}),'course'):'')
 });
 const pdf=()=>reader('guia-aquecimento.pdf',[paper(480,'<b>Guia de aquecimento</b><p>Cinco minutos de caminhada, depois mobilidade de tornozelo e quadril.</p>')],pager);
 const openErr=(t)=>reader(t,[centered('<b>Não foi possível abrir este material.</b>',btn('Tentar novamente',{sec:true}))]);
@@ -588,7 +671,11 @@ const imgReader=()=>reader('postura.jpg',[media('running.jpg',{ratio:'3/4',radiu
 const noPreview=()=>reader('aula.zip',[centered(icon('file'),'<span style="color:var(--mute)">Prévia indisponível para este arquivo.</span>')]);
 const sheetCells=()=>{const d=[['','A','B','C'],['1','Semana','Treino','km'],['2','1','Trote leve','3'],['3','1','Intervalado','4'],['4','2','Longo','6']];return `<div style="margin:12px 16px 0;background:#fff;color:#111;border-radius:8px;overflow:auto"><table style="border-collapse:collapse;width:100%;font-size:13px">${d.map((r,i)=>`<tr>${r.map((c,j)=>`<td style="border:1px solid #ddd;padding:8px${i===0||j===0?';background:#f1f2f3;color:#3f454a;text-align:center':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`};
 const xlsx=()=>reader('planilha-10km.xlsx',[chips(['Semanas','Ritmos'],0),sheetCells()]);
-const article=()=>reader('Como respirar',[pad('<p style="line-height:1.65">Respire de forma solta e constante. No trote leve, você deve conseguir conversar.</p><p style="line-height:1.65;margin-top:12px">Se faltar ar, volte a caminhar por um minuto.</p>')]);
+const articleText=()=>[pad('<p style="line-height:1.65">Respire de forma solta e constante. No trote leve, você deve conseguir conversar.</p><p style="line-height:1.65;margin-top:12px">Se faltar ar, volte a caminhar por um minuto.</p>')];
+const article=()=>reader('Como respirar',articleText());
+const testTextLesson=()=>page({title:'Como respirar',body:articleText(),
+  foot:completeLessonControl('text')+offerAction(btn('Próxima aula',{sec:true}),'pdf-lesson')
+});
 const down=`<u style="display:flex;gap:10px;align-items:center;text-decoration:none">${icon('down')}</u>`;
 const buyMaterials=()=>page({title:'Only Play',body:[h2('Plano Corrida 10 km'),flds(select('','guia-aquecimento.pdf',{icon:'down'})),group('Materiais',[row('guia-aquecimento.pdf',{icon:'file',s:'PDF · 1,2 MB',right:down}),row('planilha-10km.xlsx',{icon:'file',s:'Download disponível em 05/01/2027 09:00',chevron:false})])]});
 const delivered=(prog,cal)=>page({title:'Only Play',body:[group('Materiais',[row('guia-aquecimento.pdf',{icon:'file'})]),h2('Conteúdos no OnlyFit'),prog?card('<b>Base 10 km</b><p style="color:var(--mute);margin:4px 0 12px">Preparando seu programa</p>',btn('Tentar novamente',{sec:true})):group('',[row('Base 10 km',{icon:'cal',s:'8 semanas · 24 treinos'}),row('Treino intervalado',{icon:'dumb',s:'Treino individual'})]),...(cal?[pad(btn('Adicionar ao meu calendário',{icon:'cal'})),pad(btn('Ver na Biblioteca',{sec:true}))]:[])]});
@@ -624,6 +711,8 @@ OF.area({id:'ofertas',title:'Ofertas, página de venda e cursos',groups:[
  ['oferta-teste-mercado','Oferta de teste no Mercado',f(pub,269),testOfferMarket],
  ['oferta-teste-detalhe','Oferta de teste: Corrida do zero',f(pub,269),testOfferDetail],
  ['oferta-teste-curso','Oferta de teste: aulas do curso',f(pub,269),testOfferCourse],
+ ['oferta-teste-aula-texto','Oferta de teste: aula de texto',f(pub,269),testTextLesson],
+ ['oferta-teste-aula-pdf','Oferta de teste: aula em PDF',f(pub,269),()=>studentMaterialPdf(true)],
  ['nao-salvo','Há alterações não salvas',f(pub,308),unsaved],
  ['importacao-pendente','Publicar com importação pendente',f(om,423),pendingImport],
  ['encerrar','Encerrar oferta?',f(om,496),endOffer],
