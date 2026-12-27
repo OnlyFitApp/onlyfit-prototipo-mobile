@@ -69,7 +69,8 @@ const checklist=()=>{
 };
 const testOfferPublished=()=>manage(0,[
   group('',[row('Corrida do zero',{icon:'check',s:'Oferta publicada',chevron:false})]),
-  pad(offerAction(btn('Ver como aluno'),'market'))
+  pad(offerAction(btn('Ver como aluno'),'market')),
+  testOfferState().access?pad(offerAction(btn('Resetar acesso de teste',{sec:true}),'reset-access')):''
 ]);
 const testOfferMarket=()=>page({title:'Mercado',body:[
   h2('Cursos'),group('',testOfferState().published
@@ -99,7 +100,7 @@ document.addEventListener('click',event=>{
   event.stopImmediatePropagation();
   const state=testOfferState();
   const action=button.dataset.testCourseOffer;
-  const destinations={publish:'oferta-teste-publicada',market:'oferta-teste-mercado',offer:'oferta-teste-detalhe',course:'oferta-teste-curso',lesson:'transcricao'};
+  const destinations={'reset-access':'oferta-teste-mercado',publish:'oferta-teste-publicada',market:'oferta-teste-mercado',offer:'oferta-teste-detalhe',course:'oferta-teste-curso',lesson:'transcricao'};
   if(action==='link')state.course=true;
   if(action==='delivery')state.materials=true;
   if(action==='publish'){
@@ -107,6 +108,7 @@ document.addEventListener('click',event=>{
     state.published=true;
   }
   if(action==='access'&&state.published)state.access=true;
+  if(action==='reset-access')delete state.access;
   sessionStorage.setItem(testOfferKey,JSON.stringify(state));
   const destination=destinations[action]||
     (action==='link'?'curso-publicado':action==='access'?'oferta-teste-curso':'publicar-pendencias');
