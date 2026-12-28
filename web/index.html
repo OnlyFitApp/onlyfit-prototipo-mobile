@@ -7,7 +7,7 @@
 @font-face{font-family:Manrope;src:url(../fonts/Manrope.ttf);font-weight:200 800}@font-face{font-family:Sora;src:url(../fonts/Sora.ttf);font-weight:100 800}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{display:grid;grid-template-columns:290px minmax(0,1fr) 330px;overflow:hidden;background:#08090a;color:#f2f3f4;font:14px/1.5 Manrope,system-ui,sans-serif;color-scheme:dark}
-body.foco{grid-template-columns:minmax(0,1fr)}body.foco aside{display:none}
+body.foco{grid-template-columns:minmax(0,1fr)}body.foco aside{display:none}body.foco #bar .p{display:flex!important}
 button,input,textarea{font:inherit;color:inherit}button{border:0;background:#16181b;border-radius:18px;min-height:38px;padding:0 14px;font-weight:600;cursor:pointer}button[aria-pressed=true]{background:rgba(44,180,152,.25);color:#7be8da}
 :focus-visible{outline:2px solid #55dfcf;outline-offset:1px}
 aside{display:flex;flex-direction:column;min-height:0;padding:12px;border-right:1px solid #22252a}aside.n{border:0;border-left:1px solid #22252a;overflow:auto;padding:16px}
@@ -18,9 +18,9 @@ input,textarea{width:100%;border:1px solid #2b2f34;border-radius:12px;background
 main{display:flex;flex-direction:column;min-width:0;min-height:0;padding:10px;gap:10px}#bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}#bar .seg{flex:none}
 #box{flex:1;min-height:0;position:relative;overflow:hidden}iframe{position:absolute;left:50%;top:0;border:0;border-radius:12px;background:#0c0d0f;transform-origin:0 0;box-shadow:0 0 0 1px #2b2f34}
 .n h1{font:600 18px/1.3 Sora;margin:0 0 2px}.n h2{font-size:13px;color:#a3a8ae;margin:18px 0 4px}.n p{margin:0}.n ul{margin:0;padding-left:18px}.n li+li{margin-top:5px}.n a{color:#7be8da}.n code{font-size:12px;color:#a3a8ae;overflow-wrap:anywhere}.op{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.op button{padding:0 4px}
-#idx,#nts{display:none}
-@media(max-width:1180px){body{grid-template-columns:minmax(0,1fr)}aside{position:fixed;inset:0;z-index:5;background:#08090a;display:none}body.a aside.l,body.b aside.n{display:flex}aside.n{display:none}body.b aside.n{display:block}#idx,#nts{display:block}}
-@media(max-width:760px){#bar .w{display:none}main{padding:6px;gap:6px}#bar button{padding:0 11px}}
+#idx,#nts,#bar .p{display:none}
+@media(max-width:1180px){body{grid-template-columns:minmax(0,1fr)}aside{position:fixed;inset:0;z-index:5;background:#08090a;display:none}body.a aside.l,body.b aside.n{display:flex}aside.n{display:none}body.b aside.n{display:block}#idx,#nts{display:block}#bar .p{display:flex}}
+@media(max-width:760px){#bar .w{display:none}#bar .p{flex:1 0 100%}main{padding:6px;gap:6px}#bar button{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -31,6 +31,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;padding:10px;ga
 </aside>
 <main>
   <div id="bar">
+    <nav class="seg p" aria-label="Protótipo"><a href="../index.html?mobile">Mobile</a><a class="on" aria-current="page" href="#">Web</a></nav>
     <button id="idx">Telas</button><button id="back">Voltar</button>
     <div class="seg w" role="group" aria-label="Largura"><button data-w="1440">Computador</button><button data-w="1024">Notebook</button><button data-w="820">Tablet</button><button data-w="390">Celular</button></div>
     <button id="theme">Claro</button><button id="ant" aria-label="Tela anterior">‹</button><button id="prox" aria-label="Próxima tela">›</button><button id="foco" class="w">Só a tela</button><button id="nts">Proposta</button>
