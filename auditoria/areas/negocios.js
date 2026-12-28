@@ -56,7 +56,7 @@ const editBiz=(o={})=>o.loading?page({title:'Editar negócio',body:loading()}):p
  o.err?warn(o.err):''
 ],foot:btn(o.saving?'Salvando…':'Salvar',{dis:o.saving})}).replace('class="app kv zz"','class="app kv zz mh"');
 /* Cabeçalho da seção Ofertas: título e as duas ações na mesma linha, acima da lista. */
-const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button style="display:flex;gap:6px;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--mute)">${icon('list')}Categorias</button><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
+const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
 /* ---------- Equipe ---------- */
 const team=()=>page({title:'Equipe',body:group('',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário')});
 const invite=()=>sheet(team(),{title:'Convidar para a equipe',body:[text('Studio Norte'),pad(OF.people({label:'Usuário convidado'})),radios([['Administrador'],['Editor'],['Apoio']],2),group('Perfil de @marinaduarte',[toggle('Publicar',false),toggle('Comentários',false),toggle('Direct',false)])],buttons:[btn('Enviar convite'),btn('Cancelar',{sec:true})]});
@@ -269,16 +269,16 @@ const salesFilters=(o={})=>sheet(sales(),{title:'Filtrar',body:[flds(select('Ofe
 const delivery=(o={})=>sheet(sales(),{title:'Detalhes do pedido',body:o.loading?loading():o.err?text('Não foi possível carregar os dados.'):[
  h2(o.phys?'Kit elásticos':'Consultoria de força'),
  group('',[row('Pagamento',{v:o.phys?'R$ 79,90':'R$ 189,00',s:o.test?'Compra de teste':'Confirmado',chevron:false}),row('Acesso',{v:o.inactive?'Inativo':'Ativo',chevron:false})]),
- group('Entrega',o.phys?[row('Expedição',{s:'BR123456789XX',v:'Enviado',chevron:false}),row('Expedição',{icon:'box'})]:o.none?[pad(text('Este pedido não inclui conteúdo complementar.'))]:[row('Arquivo',{s:'apostila-forca.pdf',v:'Disponível no Only Play',chevron:false}),row('Treino',{s:'Força A',v:'Entregue',chevron:false}),row('Dieta',{s:'Dieta de manutenção',v:'Pendente de entrega',chevron:false}),row(o.sending?'Carregando':'Reprocessar',{icon:'undo',chevron:false})]),
+ group('Entrega',o.phys?[row('Expedição',{v:'Pago',chevron:false}),row('Expedição',{icon:'box'})]:o.none?[pad(text('Este pedido não inclui conteúdo complementar.'))]:[row('Arquivo',{s:'apostila-forca.pdf',v:'Disponível no Only Play',chevron:false}),row('Treino',{s:'Força A',v:'Entregue',chevron:false}),row('Dieta',{s:'Dieta de manutenção',v:'Pendente de entrega',chevron:false}),row(o.sending?'Carregando':'Reprocessar',{icon:'undo',chevron:false})]),
  o.recovered?text('Conteúdo recuperado.',{mute:false}):'',o.failed?warn('Não foi possível recuperar o conteúdo.'):''
 ],buttons:o.err?btn('Tentar novamente'):''});
 const orders=body=>page({title:'Pedidos',body});
 const ship=(o={})=>page({title:'Expedição',body:o.lock?empty('Não foi possível abrir a expedição.'):o.loading?loading():o.err?error('Não foi possível abrir a expedição.',''):[
- h2('Kit elásticos'),
+ h2(o.pick?'Corda de pular':o.code?'Garrafa térmica':'Kit elásticos'),
  group('',[row(o.pick?'Retirada':'Envio',{s:o.state||'Pago',icon:o.pick?'loc':'box',chevron:false}),o.code?row('Código de rastreio',{s:'BR123456789XX',icon:'file',chevron:false}):'',o.pick?row('Local de retirada',{s:'Recepção do Studio Norte, das 8h às 18h.',icon:'loc',chevron:false}):row('Endereço de entrega',{s:'Rua das Flores, 100 · Centro · Curitiba/PR · 80000-000',icon:'loc',chevron:false})]),
- o.typing?flds(field('Código de rastreio','BR123456789XX')):'',
+ o.typing?gap(8)+flds(field('Código de rastreio',o.empty?'':'BR123456789XX')):'',
  o.failed?warn('Não foi possível atualizar o pedido. Confira o estado e tente novamente.'):''
-],foot:o.action?btn(o.action):''});
+],foot:o.action?btn(o.action,{dis:o.empty}):''});
 
 /* ---------- Ativação profissional ---------- */
 const profile=()=>page({title:'Perfil profissional',body:group('',[row('Perfil profissional',{icon:'badge'})])});
@@ -815,15 +815,16 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Negócios e espa�
  S('venda-entrega-falha','Entrega: falha ao recuperar',sl+':636',()=>delivery({failed:true})),
  S('venda-entrega-carregando','Entrega: carregando',sl+':503',()=>delivery({loading:true})),
  S('venda-entrega-erro','Entrega: erro',sl+':507',()=>delivery({err:true})),
- S('pedidos','Pedidos',or+':48',()=>orders([group('',[row('Kit elásticos · ×1',{s:'Ana Beltrão · 20/12/2026',tag:'Pago'}),row('Garrafa térmica · ×2',{s:'Diego Ramos · 18/12/2026',tag:'Enviado'})]),retry('Ver mais')])),
+ S('pedidos','Pedidos',or+':48',()=>orders([group('',[row('Kit elásticos · ×1',{s:'Ana Beltrão · 20/12/2026',tag:'Pago'}),row('Garrafa térmica · ×2',{s:'Diego Ramos · 18/12/2026',tag:'Enviado'}),row('Corda de pular · ×1',{s:'Caio Prado · 17/12/2026',tag:'Pago'})]),retry('Ver mais')])),
  S('pedidos-vazio','Pedidos: vazio',or+':123',()=>orders(empty('Nenhum pedido por aqui'))),
  S('pedidos-carregando','Pedidos: carregando',or+':114',()=>orders(loading())),
  S('pedidos-erro','Pedidos: erro',or+':116',()=>orders(error('Não foi possível carregar',''))),
- S('expedicao-preparar','Expedição: iniciar preparação',ff+':56',()=>ship({action:'Iniciar preparação'})),
- S('expedicao-enviar','Expedição: confirmar envio',ff+':221',()=>ship({action:'Confirmar envio',typing:true,state:'Em preparação'})),
+ S('expedicao-enviar','Expedição: marcar como enviado',ff+':221',()=>ship({action:'Marcar como enviado',typing:true})),
+ S('expedicao-enviar-vazio','Expedição: sem código de rastreio',ff+':221',()=>ship({action:'Marcar como enviado',typing:true,empty:true})),
  S('expedicao-entregar','Expedição: marcar como entregue',ff+':164',()=>ship({action:'Marcar como entregue',code:true,state:'Enviado'})),
+ S('expedicao-retirada-preparar','Expedição: retirada, iniciar preparação',ff+':56',()=>ship({action:'Iniciar preparação',pick:true})),
  S('expedicao-retirada','Expedição: retirada',ff+':163',()=>ship({action:'Marcar pronto para retirada',pick:true,state:'Em preparação'})),
- S('expedicao-falha','Expedição: falha ao atualizar',ff+':230',()=>ship({action:'Iniciar preparação',failed:true})),
+ S('expedicao-falha','Expedição: falha ao atualizar',ff+':230',()=>ship({action:'Marcar como enviado',typing:true,failed:true})),
  S('expedicao-carregando','Expedição: carregando',ff+':175',()=>ship({loading:true})),
  S('expedicao-erro','Expedição: erro ao abrir',ff+':177',()=>ship({err:true})),
  S('expedicao-sem-acesso','Expedição: sem acesso',ff+':174',()=>ship({lock:true})),

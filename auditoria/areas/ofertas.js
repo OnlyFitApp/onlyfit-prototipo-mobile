@@ -32,13 +32,7 @@ const typeContent=()=>typeSheet('Cursos e conteúdos',[row('Curso',{icon:'badge'
 const typesError=()=>sheet(createBase(),{title:'Criar oferta',body:error('Não foi possível carregar',''),buttons:btn('Fechar',{sec:true})});
 const typesLoading=()=>sheet(createBase(),{title:'Criar oferta',body:loading(),buttons:btn('Fechar',{sec:true})});
 const coverCrop=()=>page({head:bar('Ajustar capa'),body:[`<div style="margin:70px 16px 0;aspect-ratio:4/3;border-radius:16px;border:1px solid rgb(var(--w)/.6);background:linear-gradient(135deg,var(--g1),var(--g2))"></div>`,text('Mova e aproxime a imagem para definir o enquadramento.',{center:true})],foot:btn('Confirmar capa')});
-const catBase=()=>page({title:'Ofertas',body:[group('Ofertas',[row('Plano Corrida 10 km',{s:'Rascunho'})])]});
-const categories=()=>sheet(catBase(),{title:'Categorias da loja',body:[group('',[
- row('Corrida',{chevron:false,right:mv(icon('trash'))}),row('Força',{chevron:false,right:mv(icon('trash'))}),row('Nutrição',{chevron:false,right:mv(icon('trash'))})]),
- flds(field('Nova categoria',''))],buttons:btn('Adicionar')});
-const catRename=()=>sheet(categories(),{title:'Nome da categoria',body:flds(field('Nome da categoria','Corrida')),buttons:[btn('Salvar'),btn('Voltar',{sec:true})]});
-const catForm=()=>page({title:'Criar oferta',body:[flds(select('Categoria','Sem categoria'),field('Nome','Plano Corrida 10 km',{hint:'Você poderá alterar depois.'}),textarea('Descrição',''))],foot:btn('Criar')});
-const catPick=()=>sheet(catForm(),{title:'Categoria',body:radios([['Sem categoria'],['E-books e planilhas'],['Corrida'],['Força']],0)});
+const createForm=()=>page({title:'Criar oferta',body:[flds(field('Nome','Plano Corrida 10 km',{hint:'Você poderá alterar depois.'}),textarea('Descrição',''))],foot:btn('Criar')});
 
 /* ================= 2. Gerenciar oferta ================= */
 const TABS=['Detalhes','Entrega','Preço','Página de venda'];
@@ -734,7 +728,7 @@ const cUnavail=()=>page({title:'Conteúdo',body:empty('Acesso indisponível','',
 
 /* ================= Registro ================= */
 const f=(n,l)=>`${n}.dart:${l}`;
-const bs='business_screens',om='offering_management_screen',cat='offer_categories',cov='offering_cover_panel',pub='offering_publication',ap='apple_offer_pricing',lim='conversion/offer_sales_limits_panel',dl='downloadable_offer_panel',pr='offer_protocol_builder_deliveries',cf='offering_config_forms',ob='offering_content_builders',sp='standalone_protocol_builder',wl='workout_template_library_screen',pg='program_template_builder_screen',cs='course_studio/course_studio_screen',le='course_studio/course_lesson_editor',pe='page_editor/page_editor_screen',sh='page_editor/page_editor_sheets',sl_='page_editor/page_selection_panel',cin='page_editor/page_cinematic_panel',st='page_editor/offer_sales_page_settings',gd='page_editor/sales_page_guide',ais='page_editor/page_ai_drafts',lk='offer_share_link_sheet',cpn='conversion/coupons_screen',cpf='conversion/coupon_sheet',exs='conversion/extras_screen',exr='conversion/extra_rule_sheet',od='offering_detail_screen',mh='member_business_hubs_screen',ls='member_course/lesson_screen',lc='member_course/lesson_comments',mq='member_quiz_sheet',mc='member_courses_screen',ma='member_action_screen';
+const bs='business_screens',om='offering_management_screen',cov='offering_cover_panel',pub='offering_publication',ap='apple_offer_pricing',lim='conversion/offer_sales_limits_panel',dl='downloadable_offer_panel',pr='offer_protocol_builder_deliveries',cf='offering_config_forms',ob='offering_content_builders',sp='standalone_protocol_builder',wl='workout_template_library_screen',pg='program_template_builder_screen',cs='course_studio/course_studio_screen',le='course_studio/course_lesson_editor',pe='page_editor/page_editor_screen',sh='page_editor/page_editor_sheets',sl_='page_editor/page_selection_panel',cin='page_editor/page_cinematic_panel',st='page_editor/offer_sales_page_settings',gd='page_editor/sales_page_guide',ais='page_editor/page_ai_drafts',lk='offer_share_link_sheet',cpn='conversion/coupons_screen',cpf='conversion/coupon_sheet',exs='conversion/extras_screen',exr='conversion/extra_rule_sheet',od='offering_detail_screen',mh='member_business_hubs_screen',ls='member_course/lesson_screen',lc='member_course/lesson_comments',mq='member_quiz_sheet',mc='member_courses_screen',ma='member_action_screen';
 
 OF.area({id:'ofertas',title:'Ofertas, página de venda e cursos',groups:[
 {g:'Criar oferta',s:[
@@ -744,10 +738,7 @@ OF.area({id:'ofertas',title:'Ofertas, página de venda e cursos',groups:[
  ['criar-carregando','Criar oferta: carregando tipos',f(bs,1843),typesLoading],
  ['criar-erro','Criar oferta: erro ao carregar tipos',f(bs,1855),typesError],
  ['capa-recorte','Ajustar capa (Confirmar capa)',f(cov,59),coverCrop],
- ['categorias','Categorias da loja',f(cat,265),categories],
- ['categoria-nome','Nome da categoria',f(cat,236),catRename],
- ['categoria-campo','Criar oferta: campo Categoria',f(cat,165),catForm],
- ['categoria-escolha','Escolher categoria',f(cat,165),catPick],
+ ['criar-nome','Criar oferta: nome e descrição',f(bs,1762),createForm],
 ]},
 {g:'Gerenciar oferta',s:[
  ['mais-acoes','Mais ações',f(om,965),moreActions],

@@ -77,7 +77,7 @@ T('painel-ofertas',{'Consultoria de força':'<','Consultoria de corrida':'<','To
 T('painel-leads',{'Contatos':'contatos','Bianca Torres':'contato-detalhe','Diego Ramos':'contato-detalhe'});
 T('painel-ficha',{'Acompanhamento':'revisao','Formulários':'formularios-enviar-lista','Respostas aos formulários':'respostas','Fotos de progresso':'fotos','Relatórios de evolução':'relatorio-aluno','Agenda':'tarefa-nova','Planos de ação':'planos','Revisões':'revisoes','Contrato e prazos':'contrato','Notas internas':'notas','Consultoria de força':'vendas'});
 T('painel-agenda',{'Revisões':'revisoes-agenda','Ligar para Caio Prado':'tarefa-preenchida'});
-T('painel-ofertas-aba painel-ofertas-vazio',{'Categorias':'ofertas/categorias','Criar Clube':'ofertas/preco-clube'});
+T('painel-ofertas-aba painel-ofertas-vazio',{'Criar Clube':'ofertas/preco-clube'});
 T('painel-ofertas-aba',{'Nova oferta':'ofertas/criar-avulso','Consultoria de força':'ofertas/entrega-consultoria','Programa de 12 semanas':'ofertas/detalhes','Plano de corrida':'ofertas/publicar-pendencias'});
 T('painel-ofertas-vazio',{'Nova oferta':'ofertas/criar-bloqueados'});
 T('painel-ofertas-apoio',{'Consultoria de força':'ofertas/detalhes','Programa de 12 semanas':'ofertas/detalhes','Plano de corrida':'ofertas/detalhes'});
@@ -253,14 +253,15 @@ T('vendas-escolher-periodo',{'Salvar':'vendas-periodo'});
 T('venda-entrega venda-entrega-recuperada venda-entrega-falha',{'Reprocessar':'venda-entrega-reprocessando'});
 T('venda-entrega-reprocessando',{'Carregando':'venda-entrega-recuperada'});
 T('venda-entrega-erro',{'Tentar novamente':'venda-entrega'});
-T('venda-entrega-fisica',{'Expedição':'expedicao-preparar'});
-T('pedidos',{'Kit elásticos · ×1':'expedicao-preparar','Garrafa térmica · ×2':'expedicao-retirada','Ver mais':''});
+T('venda-entrega-fisica',{'Expedição':'expedicao-enviar-vazio'});
+T('pedidos',{'Kit elásticos · ×1':'expedicao-enviar-vazio','Garrafa térmica · ×2':'expedicao-entregar','Corda de pular · ×1':'expedicao-retirada-preparar','Ver mais':''});
 T('pedidos-erro',{'Tentar novamente':'pedidos'});
-T('expedicao-preparar expedicao-falha',{'Iniciar preparação':'expedicao-enviar'});
-T('expedicao-enviar',{'Confirmar envio':'expedicao-entregar'});
+T('expedicao-enviar-vazio',{'Código de rastreio*':'expedicao-enviar'});
+T('expedicao-enviar expedicao-falha',{'Marcar como enviado':'expedicao-entregar'});
 T('expedicao-entregar',{'Marcar como entregue':'pedidos'});
+T('expedicao-retirada-preparar',{'Iniciar preparação':'expedicao-retirada'});
 T('expedicao-retirada',{'Marcar pronto para retirada':'pedidos'});
-T('expedicao-erro',{'Tentar novamente':'expedicao-preparar'});
+T('expedicao-erro',{'Tentar novamente':'expedicao-enviar-vazio'});
 
 /* ---------- Perfil profissional e ativação ---------- */
 T('cpf cpf-erro nif',{'Salvar':'<'});

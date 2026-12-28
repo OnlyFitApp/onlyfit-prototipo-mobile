@@ -9,7 +9,6 @@ const T=(ids,m)=>ids.split(' ').forEach(i=>ROTA('ofertas/'+i,map(m)));
 ROTA('@cfg',map({
   'Only Play':'only-play',
   'Nova oferta':'combo/tipo',
-  'Categorias':'categorias',
   'Editar Clube':'preco-clube',
   'Comunidade':'clube-comunidade',
   'Ver como assinante':'previa','Ver como visitante':'previa',
@@ -28,14 +27,11 @@ for(const a of ['@merc','@ofe'])ROTA(a,map({
 
 /* ---------- Criar oferta ---------- */
 T('criar-avulso',{'Treinos e protocolos':'criar-tipos','Dieta avulsa':'dieta'});
-T('criar-tipos',{'Treino avulso':'categoria-campo','Programa de treinos':'categoria-campo','Protocolo':'protocolo'});
+T('criar-tipos',{'Treino avulso':'criar-nome','Programa de treinos':'criar-nome','Protocolo':'protocolo'});
 T('criar-bloqueados',{'Curso':'curso-sem'});
 T('criar-erro',{'Tentar novamente':'criar-avulso'});
 T('capa-recorte',{'Confirmar capa':'capa-preenchida'});
-T('categorias',{'Corrida':'categoria-nome','Força':'categoria-nome','Nutrição':'categoria-nome','Nova categoria*':'','Adicionar':'categoria-nome'});
-T('categoria-nome',{'Salvar':'<'});
-T('categoria-campo',{'Sem categoria':'categoria-escolha','Criar':'detalhes'});
-T('categoria-escolha',{'Sem categoria':'<','Corrida':'<','Força':'<','E-books e planilhas':'<'});
+T('criar-nome',{'Criar':'detalhes'});
 
 /* ---------- Gerenciar oferta ---------- */
 ROTA('ofertas',map({'Detalhes':'detalhes','Entrega':'materiais','Preço':'preco','Página de venda':'video-plano','Consultoria':'cfg-consultoria','Mais ações':'mais-acoes'}));
