@@ -62,7 +62,7 @@ As capturas mostram o protótipo em claro e escuro. Os nomes, preços, percentua
 
 [Ver a leitura das regras abertas](docs/visual/mercado-regras.png)
 
-1. **Reconhecer a edição.** Preservar a arte inteira, inclusive o texto nas extremidades. O exemplo mede 358 × 201 em um visor de 390. Usar a proporção da capa publicada, sem ampliar para preencher uma caixa diferente. Na ampliação, manter a imagem inteira sobre fundo opaco. Se faltar a capa, começar pelos dados disponíveis.
+1. **Reconhecer a edição.** Preservar a arte inteira, inclusive o texto nas extremidades. O exemplo mede 358 × 201 em um visor de 390. Usar a proporção da capa publicada, sem ampliar para preencher uma caixa diferente. Na ampliação, manter a imagem inteira sobre fundo opaco. Quando a capa faltar ou falhar, usar a arte quadrada da própria oferta sem corte, inclusive no zoom. Na falta das duas imagens, começar pelos dados disponíveis e manter o logotipo junto do organizador.
 2. **Avaliar a participação.** Duração, modalidades e formato dividem uma superfície com a capa. Estado da inscrição e datas ficam juntos. Depois vêm o título e quem organiza, com acesso ao perfil. Essa ordem evita repetir data e preço em vários cartões.
 3. **Entender o prêmio.** Destacar a colocação e a unidade junto do valor. O troféu em um anel de 72 identifica a premiação. Aqui o anel é decorativo. Omitir o bloco quando a edição não oferece prêmio. Preservar a descrição e eventuais condições dos produtos.
 4. **Consultar as regras.** Pontuação, comprovante, desempate e pagamento mostram um resumo mesmo fechados. O toque na linha revela o detalhe na própria página. Cada edição usa a regra que publica. Evitar deduzir critérios a partir do nome, do preço ou de outra edição.
@@ -86,6 +86,8 @@ As capturas mostram o protótipo em claro e escuro. Os nomes, preços, percentua
 [Ver treino avulso](docs/visual/mercado-treino-selecao.png) · [Conferir treino](docs/visual/mercado-treino-resumo.png) · [Conferir programa](docs/visual/mercado-programa-resumo.png) · [Ver o vínculo salvo](docs/visual/mercado-programa-salvo.png)
 
 A modalidade diz onde a entrega acontece. A biblioteca responde o que será entregue. Manter a oferta identificada, resumir modalidade e negócio em uma linha e deixar **Biblioteca** e a criação do tipo correspondente no mesmo eixo. Em uma biblioteca vazia, manter a criação disponível ao papel autorizado.
+
+**Capa de treino ou programa.** Na conferência, a faixa de foto ocupa a largura útil em 2∶1. Em 390 pontos são 358 × 179. A foto do conteúdo tem preferência. Se não houver foto, se ela demorar ou se falhar, usar a foto da modalidade incluída no app. Preservar o ponto focal da foto, com o título e a quantidade embaixo, sem véu. Enquanto a foto local carrega, mostrar o símbolo da modalidade. Na conferência visual, aguardar a imagem decodificada antes de registrar a tela.
 
 A lista apresenta um item por linha. Nome, duração ou quantidade ajudam na escolha. A marca de seleção, o estado acessível e a cor trabalham juntos. **Conferir** permite ver as etapas do treino ou a composição do programa. Voltar da prévia preserva o vínculo anterior. Só **Vincular** grava a escolha. Confirmar o resultado junto da oferta e informar o destino do conteúdo para o aluno. Se a entrega estiver protegida após venda, manter a leitura e ocultar a troca. Uma versão desatualizada exige recarregar a oferta antes de gravar.
 
