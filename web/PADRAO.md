@@ -37,7 +37,10 @@ No celular, as ações dos passos ficam fixas embaixo, a aba ativa sempre começ
 
 - Um botão principal (degradê) por contexto. Os outros são neutros ou só texto.
 - O que a pessoa veio fazer aparece primeiro. Configuração rara fica recolhida (`W.fold`), com o valor atual à vista.
-- Formulário longo vira passos ou seções com menu lateral (`W.snav`). Nunca mais de sete campos visíveis de uma vez.
+- Nunca há menu lateral dentro de menu lateral (decisão do Daniel em 28/12/2026). As seções de uma página ficam em abas no topo (`W.secs`), abaixo do título.
+- As abas ficam em uma linha, com o nome inteiro e a mesma letra em toda largura. Quando não cabem, a linha rola, a aba ativa começa à vista e uma seta mostra que há mais.
+- Página com muitas seções: a lista de entrada separa por grupo e as abas mostram só as seções do grupo aberto, como em Configurações. Segundo nível dentro de uma aba usa `W.seg`, com até quatro opções.
+- Formulário longo vira passos ou seções em abas. Nunca mais de sete campos visíveis de uma vez.
 - Uma única barra de salvar por tela (`W.save`), que só aparece quando algo mudou.
 
 ## Componentes
@@ -49,6 +52,8 @@ No celular, as ações dos passos ficam fixas embaixo, a aba ativa sempre começ
 | Itens que a imagem identifica | `W.grid` e `W.tile`, mesma altura, 1:1 | imagem definindo a altura |
 | Escolher entre poucas opções | `W.opts` ou `W.chips` | seletor do navegador |
 | Trocar de assunto na mesma tela | `W.tabs`, traço só sob o texto | pílulas como abas |
+| Seções de uma página | `W.secs`, abas no topo | segundo menu lateral |
+| Segundo nível dentro da aba | `W.seg`, até quatro opções | outra linha de abas |
 | Decisão ou até quatro campos | `W.modal` | janela dentro de janela |
 | Ver um item sem sair da lista | `W.drawer` | página nova para três dados |
 | Apagar | `W.confirm`, botão vermelho e "Voltar" | apagar sem confirmar |

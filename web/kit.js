@@ -54,6 +54,10 @@ const table=(cols,rows,o={})=>`<div class="k flush"><table class="tb"><thead><tr
 const who=(n,s='')=>`<span class="who">${av(n)}<span><b>${n}</b>${s?`<br><small>${s}</small>`:''}</span></span>`;
 /* ---------- Navegar e filtrar ---------- */
 const tabs=(l,on=0)=>`<nav class="tabs" role="tablist">${l.map((x,n)=>{const [t,go,c]=Array.isArray(x)?x:[x];return `<button role="tab" aria-selected="${n===on}" class="${n===on?'on':''}"${go?` data-go="${go}"`:''}>${t}${c?`<span class="cnt">${c}</span>`:''}</button>`}).join('')}</nav>`;
+/* Seções da página em abas no topo: aceita a mesma lista do menu, [nome, ícone, destino, contagem]. Títulos de grupo ficam de fora. */
+const secs=(items,on)=>{const l=items.filter(Array.isArray);return tabs(l.map(x=>[x[0],x[2],x[3]]),l.findIndex(x=>x[0]===on))};
+/* Segundo nível, dentro de uma aba. Até quatro opções. */
+const seg=(l,on=0)=>`<nav class="sg" role="tablist">${l.map(([t,go],n)=>`<button role="tab" aria-selected="${n===on}" class="${n===on?'on':''}"${go?` data-go="${go}"`:''}>${t}</button>`).join('')}</nav>`;
 const chips=(l,on=0,one=true)=>`<div class="chips ${one?'one':''}" role="group">${l.map((t,n)=>`<button class="ch" aria-pressed="${n===on}">${t}</button>`).join('')}</div>`;
 const search=(ph,v='')=>`<label class="sr-in">${ic('search')}<span class="sr">${ph}</span><input placeholder="${ph}" value="${v}"></label>`;
 const bar=(...x)=>`<div class="fb">${arr(x)}</div>`;
@@ -100,5 +104,5 @@ const bars=l=>{const m=Math.max(...l.map(x=>x[1]),1);return `<div class="bars">$
 const chat=(name,l,sub='')=>`${row(name,{av:name,s:sub,right:more([['Ver perfil','user'],['Denunciar','flag',1]])})}<div class="ms" style="border-top:1px solid var(--line)">${l.map(([t,me])=>me==='dia'?`<small>${t}</small>`:`<p class="${me?'me':''}">${t}</p>`).join('')}</div><div class="cp">${ib('clip','Anexar')}${search('Mensagem').replace(ic('search'),'')}${ib('send','Enviar',{f:1})}</div>`;
 /* area({id,title,groups:[{g,s:[{id,t,rota,arq,hoje,fica,refs:[[app,url]],visto,h:()=>html}]}]}) */
 const addArea=a=>areas.push(a);
-return {areas,semIcone,NAV,PRO,area:addArea,arr,ic,IMG,av,btn,ib,lk,more,page,head,cols,flow,steps,pub,auth,master,snav,card,sec,row,list,tile,grid,badge,note,stats,kv,table,who,tabs,chips,search,bar,pick,field,textarea:area,select,two,opts,toggle,check,upload,form,fold,save,preview,people,empty,error,loading,progress,checklist,modal,drawer,confirm,toast,cal,line,bars,chat,BIZ};
+return {areas,semIcone,NAV,PRO,area:addArea,arr,ic,IMG,av,btn,ib,lk,more,page,head,cols,flow,steps,pub,auth,master,snav,card,sec,row,list,tile,grid,badge,note,stats,kv,table,who,tabs,secs,seg,chips,search,bar,pick,field,textarea:area,select,two,opts,toggle,check,upload,form,fold,save,preview,people,empty,error,loading,progress,checklist,modal,drawer,confirm,toast,cal,line,bars,chat,BIZ};
 })();

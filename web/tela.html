@@ -17,8 +17,14 @@ function desenha(){
   document.body.innerHTML=s?s.h():W.empty('Tela não encontrada',k);
   ajusta();document.title=s?s.t:'Tela não encontrada';scrollTo(0,0);
 }
-/* Abas que rolam: a ativa começa à vista. */
-function ajusta(){document.querySelectorAll('.tabs .on,.snav>nav .on,.chips.one [aria-pressed=true]').forEach(e=>{const p=e.parentElement;if(p.scrollWidth>p.clientWidth+2)p.scrollLeft=e.getBoundingClientRect().left-p.getBoundingClientRect().left-48})}
+/* Abas que rolam: a ativa começa à vista, e uma seta mostra que há mais de cada lado. */
+function ajusta(){
+  document.querySelectorAll('.tabs').forEach(n=>{
+    if(!n.closest('.tw')){const w=document.createElement('div');w.className='tw';n.replaceWith(w);w.append(n);
+      for(const [c,t,i,d] of [['ant','Abas anteriores','left',-1],['prox','Mais abas','right',1]]){const b=document.createElement('button');b.className=c;b.type='button';b.setAttribute('aria-label',t);b.innerHTML=W.ic(i);b.onclick=()=>n.scrollBy({left:d*n.clientWidth*.6,behavior:'smooth'});w.append(b)}}
+    const v=()=>{const w=n.parentElement,m=n.scrollWidth-n.clientWidth;w.classList.toggle('a',n.scrollLeft>1);w.classList.toggle('p',m>1&&n.scrollLeft<m-1)};n.onscroll=v;setTimeout(v)});
+  document.querySelectorAll('.tabs .on,.snav>nav .on,.chips.one [aria-pressed=true]').forEach(e=>{const p=e.parentElement;if(p.scrollWidth>p.clientWidth+2)p.scrollLeft+=e.getBoundingClientRect().left-p.getBoundingClientRect().left-64})}
+addEventListener('resize',ajusta);
 const tema=t=>document.body.classList.toggle('claro',t==='claro');
 const vai=d=>{if(parent!==window)parent.postMessage({go:d},'*');else if(d==='<')history.back();else location.hash=d};
 addEventListener('message',e=>{if(e.data&&e.data.tema)tema(e.data.tema)});

@@ -74,7 +74,7 @@ const conv=(o={})=>page({nav:'Explorar',crumbs:[['Desafios','desafios/desafios']
 /* ---------- Editar e pedidos ---------- */
 const E=T({hoje:['Mudar um dado simples obriga a passar pelos sete passos da criação.'],refs:R.grupo,rota:'/desafios/:id/editar',arq:CRI});
 const SEC=[['Dados','pen','desafios/editar'],['Check-in','check','desafios/editar-checkin'],['Pontos','zap','desafios/editar-pontos'],['Classificação','crown','desafios/editar-classificacao'],['Participantes','users','desafios/editar-participantes']];
-const edit=(on,body,o={})=>page({nav:'Explorar',crumbs:[['Desafios','desafios/desafios'],['30 dias em movimento','desafios/desafio']],title:'Editar desafio',body:[W.snav(SEC,on,body),o.save===0?'':W.save('Alterações não salvas',{go:'desafios/desafio'})],over:o.over});
+const edit=(on,body,o={})=>page({nav:'Explorar',crumbs:[['Desafios','desafios/desafios'],['30 dias em movimento','desafios/desafio']],title:'Editar desafio',tabs:W.secs(SEC,on),body:[...[body].flat(),o.save===0?'':W.save('Alterações não salvas',{go:'desafios/desafio'})],over:o.over});
 const trava=note('Alguém já entrou neste desafio: isto não muda mais.',{k:'al',icon:'lock'});
 const PD=T({hoje:['Lista em uma coluna de celular, com dois botões grandes por pessoa.'],refs:R.grupo,rota:'/desafios/:id/pedidos',arq:A+'ChallengeRequests.tsx'});
 const ped=(body)=>page({nav:'Explorar',crumbs:[['Desafios','desafios/desafios'],['30 dias em movimento','desafios/desafio']],title:'Pedidos de entrada',body});
