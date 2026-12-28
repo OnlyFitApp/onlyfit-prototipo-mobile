@@ -6,6 +6,8 @@ Base das telas do app `onlyfit-mobile`. Toda mudança de tela começa aqui e só
 
 ## Mercado e ofertas
 
+[12 vitrines do Mercado](mercado-vitrines.html#curso/sale) · [Divulgação e resultados do titular](mercado-vitrines.html#combo/owner)
+
 [Desafio à venda](mercado-ofertas.html#desafio/start) · [Coprodução](mercado-ofertas.html#coproducao/start) · [Treino](mercado-ofertas.html#treino/start) · [Programa](mercado-ofertas.html#programa/start)
 
 Consulte o [sistema visual](DESIGN.md#mercado-coprodução-e-entrega) para ver os dois temas, as medidas e os estados de cada fluxo.
