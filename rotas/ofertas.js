@@ -8,7 +8,7 @@ const T=(ids,m)=>ids.split(' ').forEach(i=>ROTA('ofertas/'+i,map(m)));
 /* ---------- Entradas pelas telas principais ---------- */
 ROTA('@cfg',map({
   'Only Play':'only-play',
-  'Nova oferta':'criar-avulso',
+  'Nova oferta':'combo/tipo',
   'Categorias':'categorias',
   'Editar Clube':'preco-clube',
   'Comunidade':'clube-comunidade',
@@ -20,6 +20,7 @@ ROTA('@cfg',map({
 }));
 for(const a of ['@merc','@ofe'])ROTA(a,map({
   'Acessar conteúdo':'entrega-compra',
+  'Combo10 km completo*':'combo/usar', // a linha não tem <b>: vale o texto inteiro
   'Abrir curso':'hub','Abrir Clube':'hub','Continuar curso':'transcricao','Ler e-book':'pdf',
   'Abrir treino':'entregue-treino','Abrir programa':'entregue-programa','Abrir dieta':'entregue-dieta',
   'Concluir pagamento':'pagamento-pendente'

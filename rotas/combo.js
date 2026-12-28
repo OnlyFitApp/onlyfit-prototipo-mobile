@@ -1,4 +1,4 @@
-/* Toques da área combo (proposta). Formato em base.js. */
+/* Toques da área combo. Formato em base.js. */
 (()=>{
 const d=v=>!v||v==='<'||v.startsWith('@')||v.includes('/')?v:'combo/'+v;
 const T=(ids,m)=>ids.split(' ').forEach(i=>ROTA('combo/'+i,Object.fromEntries(Object.entries(m).map(([k,v])=>[k,d(v)]))));

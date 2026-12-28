@@ -66,7 +66,7 @@ const treinoFim=()=>page({nav:'Mercado',crumbs:trilha(),title:'Treino concluído
 const exSup=()=>compraP('Força e massa','forca_male.webp',agora('Comece por aqui','Força de pernas','Treino · 45 min','Iniciar treino','combo/treino-fim','combo/organizar'),[['Força de pernas','dumb','Treino'],['Plano de 2.400 kcal','salad','Dieta'],['Whey Baunilha 900 g','box','Produto']],0);
 const exCons=()=>compraP('Emagrecer com apoio','funcional_female.webp',agora('Comece por aqui','Questionário inicial','Consultoria Performance · 6 perguntas','Responder','mercado/compra-assinatura'),[['Guia de receitas','file','E-book'],['Consultoria Performance','steth','Consultoria'],['Turma de janeiro','users','Comunidade']],0);
 const U={rota:'/compras/:contractId',arq:'src/features/purchases/PurchaseDetail.tsx',hoje:'Cada compra entrega um tipo só; produto físico fica em Pedidos.'},V={rota:'/ofertas/:id',arq:'src/pages/Market.tsx'},C={rota:'/ofertas/:id',arq:'src/features/market/cart/PhysicalCartDialog.tsx',hoje:'Produto físico passa pelo carrinho; consultoria e conteúdo, por outro pagamento.'};
-const tipos=W.ofertaTipos.flatMap(g=>g[0]==='Produto avulso'?[g,['Vários itens',[['Combo','Vários itens por um preço só','box','combo/dados']]]]:[g]);
+const tipos=W.ofertaTipos;
 
 W.area({id:'combo',title:'Combo: vários itens em uma oferta',groups:[
 {g:'Criar o combo',s:[

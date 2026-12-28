@@ -139,9 +139,9 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 
 **Aprovado pelo Daniel em 24/12/2026.** São 207 telas em [auditoria/index.html#desafios/](auditoria/index.html#desafios/), com o código em `auditoria/areas/desafios.js`: desafios, check-in, recados, pontuação diária, corrida ao vivo, comunidades, Clube (assinante e dono) e planos Premium. No `index.html`, o botão aparece em **Comunidades e Desafios**, **Criar desafio**, **Desafio por registros**, **Link da comunidade** e **Planos**. Onde uma tela antiga do `index.html` for diferente, vale a aprovada.
 
-## Combo: vários itens em uma oferta (proposta, OF-101)
+## Combo: vários itens em uma oferta (OF-101)
 
-**Espera aprovação.** Um tipo de oferta com um preço e tudo o que o profissional vende: treino, programa, dieta, protocolo, curso, arquivo, produto físico, consultoria, desafio, comunidade e Clube. App: `auditoria/areas/combo.js`, a partir de `#combo/tipo`. Web: `web/areas/combo.js`, a partir de `web/#combo/tipo`.
+Desenho aprovado pelo Daniel em 27/12/2026; falta desenvolver. Um tipo de oferta com um preço e tudo o que o profissional vende: treino, programa, dieta, protocolo, curso, arquivo, produto físico, consultoria, desafio, comunidade e Clube. App: `auditoria/areas/combo.js`, a partir de **Nova oferta** (`#combo/tipo`) e de **Minhas compras › 10 km completo**. Web: `web/areas/combo.js`, a partir de `web/#combo/tipo`.
 
 - O combo precisa de pelo menos 2 itens para publicar. Nenhum tipo é obrigatório.
 - O pagamento é único. Consultoria e Clube entram com tempo definido e terminam sem nova cobrança.
