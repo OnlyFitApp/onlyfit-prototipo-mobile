@@ -4,6 +4,12 @@ Duas camadas, escolhidas na abertura: **Mobile** (app `onlyfit-mobile`) e **Web*
 
 Base das telas do app `onlyfit-mobile`. Toda mudança de tela começa aqui e só vai para o app depois da aprovação do Daniel.
 
+## Mercado e ofertas
+
+[Desafio à venda](mercado-ofertas.html#desafio/start) · [Coprodução](mercado-ofertas.html#coproducao/start) · [Treino](mercado-ofertas.html#treino/start) · [Programa](mercado-ofertas.html#programa/start)
+
+Consulte o [sistema visual](DESIGN.md#mercado-coprodução-e-entrega) para ver os dois temas, as medidas e os estados de cada fluxo.
+
 ## Abrir
 
 Na pasta do repositório, execute:
