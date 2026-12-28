@@ -1,6 +1,6 @@
 # Padrão visual da web
 
-Proposta em aprovação. Vale para o portal (`onlyfit-web`) e para toda tela nova desenhada em `web/`. A versão ao vivo é a área "Padrão visual" do protótipo da web. As cores, as letras e as regras de uso são as mesmas do app.
+Aprovado pelo Daniel em 28/12/2026. Vale para o portal (`onlyfit-web`) e para toda tela nova desenhada em `web/`. A versão ao vivo é a área "Padrão visual" do protótipo da web. As cores, as letras e as regras de uso são as mesmas do app.
 
 Arquivos: `web.css` (cores, medidas e larguras de tela), `kit.js` (componentes), `areas/*.js` (telas). Tela nova usa só componentes de `kit.js`; se faltar um, ele entra no kit e na área "Padrão visual".
 
