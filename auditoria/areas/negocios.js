@@ -276,7 +276,7 @@ const orders=body=>page({title:'Pedidos',body});
 const ship=(o={})=>page({title:'Expedição',body:o.lock?empty('Não foi possível abrir a expedição.'):o.loading?loading():o.err?error('Não foi possível abrir a expedição.',''):[
  h2(o.pick?'Corda de pular':o.code?'Garrafa térmica':'Kit elásticos'),
  group('',[row(o.pick?'Retirada':'Envio',{s:o.state||'Pago',icon:o.pick?'loc':'box',chevron:false}),o.code?row('Código de rastreio',{s:'BR123456789XX',icon:'file',chevron:false}):'',o.pick?row('Local de retirada',{s:'Recepção do Studio Norte, das 8h às 18h.',icon:'loc',chevron:false}):row('Endereço de entrega',{s:'Rua das Flores, 100 · Centro · Curitiba/PR · 80000-000',icon:'loc',chevron:false})]),
- o.typing?gap(8)+flds(field('Código de rastreio',o.empty?'':'BR123456789XX')):'',
+ o.typing?OF.gap(8)+flds(field('Código de rastreio',o.empty?'':'BR123456789XX')):'',
  o.failed?warn('Não foi possível atualizar o pedido. Confira o estado e tente novamente.'):''
 ],foot:o.action?btn(o.action,{dis:o.empty}):''});
 
