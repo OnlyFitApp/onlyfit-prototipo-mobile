@@ -49,8 +49,10 @@ const title2=t=>`<h2 style="font:600 16.5px Sora,sans-serif;padding:4px 18px 10p
 const emptyLib=(sel,ic,t,a,labels)=>lib(sel,`<div class="empty">${icon(ic)}<b style="margin-top:12px">${t}</b>${a?`<button class="go sec2" style="margin-top:14px">${a}</button>`:''}</div>`,labels);
 const free=[['forca_female.webp','Musculação',3],['corrida_female.webp','Corrida',0],['caminhada_neutral.webp','Caminhada',0],['bicicleta_neutral.webp','Ciclismo',0],['natacao_neutral.webp','Natação',0],['funcional_female.webp','Funcional',0]];
 const freeList=(open=-1,zero=false)=>free.map(([i,t,c],n)=>{const q=zero?0:c;return bbc(i,t,`<i>Gratuito</i>${q} ${q===1?'treino':'treinos'}`,{open:n===open,inner:n===open?bbNote('Nenhum treino disponível nesta modalidade no momento.'):''})}).join('');
-const doCombo=[['Circuito de base','8 exercícios'],['Base 10 km','Programa · 24 treinos']].map(([t,s])=>bbw(t,s)).join('');
-const acquired=(open,extra='',combo=false)=>[bbc('running.jpg','10 km completo',`Combo · Studio Norte<br><i>Acesso permanente</i>`,{open:combo,inner:combo?doCombo:'',app:true}),bbc('forca_female.webp','Força em casa com halteres',`Treino avulso · Studio Norte<br><i>Acesso permanente</i>`,{open:!!open,inner:open||'',app:true}),
+/* treino aberto na Biblioteca: exercícios na própria lista, com o vídeo no canto */
+const exLib=[['Agachamento livre','4 séries • 10','forca_male.webp'],['Afundo','3 séries • 12','funcional_male.webp'],['Subida no banco','3 séries • 12','crossfit_female.webp'],['Ponte de glúteos','3 séries • 15','mobilidade_neutral.webp'],['Panturrilha em pé','4 séries • 15','training.webp'],['Prancha','3 séries • 30 s','yoga_neutral.webp']].map(([t,d,img],n)=>`<div class="exr"><em>${n+1}</em><span class="exv" role="img" aria-label="Vídeo do exercício" style="background:url(../img/${img}) center 25%/cover"></span><span class="n"><b>${t}</b><small>${d}</small></span></div>`).join('');
+const doCombo=aberto=>bbw('Circuito de base','6 exercícios',{open:aberto,inner:aberto?exLib:''})+bbw('Base 10 km','Programa · 24 treinos');
+const acquired=(open,extra='',combo=false)=>[bbc('running.jpg','10 km completo',`Combo · Studio Norte<br><i>Acesso permanente</i>`,{open:!!combo,inner:combo?doCombo(combo==='treino'):'',app:true}),bbc('forca_female.webp','Força em casa com halteres',`Treino avulso · Studio Norte<br><i>Acesso permanente</i>`,{open:!!open,inner:open||'',app:true}),
   bbc('corrida_male.webp','Primeiros 5 km',`Treino avulso · Marina Duarte<br><i>Acesso até 20/02/2027</i>`,{app:true}),
   bbc('funcional_male.webp','Condicionamento total',`Treino avulso · Rafael Moura<br><span style="color:var(--red);font-weight:700">O período de acesso a este treino terminou.</span>`,{app:true}),
   title2('Programas de treinos'),bbc('crossfit_female.webp','Base de força em 8 semanas','Programa de treino de 8 semanas',{app:true}),extra].join('');
@@ -205,6 +207,7 @@ OF.area({id:'treino',title:'Treino, produtos e música',groups:[
  ['adquiridos','Adquiridos',lt+':425',()=>lib(1,acquired())],
  ['adquiridos-aberto','Adquiridos: treino aberto',lt+':600',()=>lib(1,acquired(bbw('Força em casa A','6 exercícios',{menu:true})+bbw('Força em casa B','5 exercícios')))],
  ['adquiridos-combo','Adquiridos: treinos de um combo','proposta OF-101',()=>lib(1,acquired('','',true))],
+ ['adquiridos-combo-treino','Adquiridos: treino do combo aberto','proposta OF-101',()=>lib(1,acquired('','','treino'))],
  ['adquiridos-indisponivel','Adquiridos: treino indisponível',lt+':714',()=>lib(1,acquired(bbNote('Este treino não está disponível para sua conta.')))],
  ['consultorias','Consultorias',lt+':739',()=>lib(2,consult())],
  ['consultoria-aberta','Consultorias: treinos do acompanhamento',lt+':928',()=>lib(2,consult({open:bbw('Força A: pernas','4 exercícios')+bbw('Força B: costas e ombros','4 exercícios'),expiring:false,expired:false}))],
