@@ -1,6 +1,6 @@
 /* App único: o app.html (telas principais) e as telas aprovadas (auditoria/) ligados pelos toques. */
 const $=id=>document.getElementById(id),fa=$('fa'),ft=$('ft');
-const PENDENTE={};                                         // áreas que o Daniel ainda não aprovou (ex.: {feed:1})
+const PENDENTE={reembolso:1};                                         // áreas que o Daniel ainda não aprovou (ex.: {feed:1})
 const PEND_APP={};                                  // áreas do app.html ligadas a elas
 const TELAS=new Map();
 for(const a of OF.areas)for(const g of a.groups)for(const [id,t] of g.s)TELAS.set(`${a.id}/${id}`,{a,g,t});
@@ -67,7 +67,7 @@ const AVULSAS=[
   ['mercado-ofertas.html#coproducao/start','Ofertas · Coprodução'],
   ['mercado-ofertas.html#treino/start','Entrega · Treino'],
   ['mercado-ofertas.html#programa/start','Entrega · Programa de treino'],
-  ['curso.html','Assistir a um curso (app)'],['curso-web.html','Assistir a um curso (web)'],['venda-video.html','Página de venda em vídeo'],['venda-modelos.html','Modelos da página de venda'],['venda-email.html','E-mail de compra'],['links.html','Estúdio: adicionar link'],['fotos-do-app.html','Fotos do app sem degradê'],['convite-equipe-web.html','Convite para a equipe (web)'],['ofertas-em-nome-cockpit.html','Cockpit: ofertas em nome do usuário']];
+  ['curso.html','Assistir a um curso (app)'],['curso-web.html','Assistir a um curso (web)'],['venda-video.html','Página de venda em vídeo'],['venda-modelos.html','Modelos da página de venda'],['venda-email.html','E-mail de compra'],['reembolso-emails.html','E-mails de desistência e contestação'],['links.html','Estúdio: adicionar link'],['fotos-do-app.html','Fotos do app sem degradê'],['convite-equipe-web.html','Convite para a equipe (web)'],['ofertas-em-nome-cockpit.html','Cockpit: ofertas em nome do usuário']];
 const linha=(d,t,na)=>`<a href="#${d}" data-d="${d}">${t}${na?'<span class="na">não aprovado</span>':''}</a>`;
 function indice(q=''){
   q=norm(q);

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light">
+<title>E-mails de desistência e contestação</title>
+<style>nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 12px 0;background:#0f0f0f}nav a{padding:10px 16px;border-radius:20px;background:#1c1c1c;color:#e5e5e5;font:600 14px -apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none}nav a[aria-current]{background:#22FF8E;color:#0a0a0a}</style>
+</head>
+<body style="margin:0;padding:0;background-color:#0f0f0f;">
+<nav aria-label="E-mails"></nav><div id="m"></div>
+<script>
+/* Mesma moldura de EmailLayout.java, da onlyfit-api. */
+const E={
+ 'desistencia-recebida':['Desistência recebida','Recebemos sua desistência, Marina','A equipe responde até 31/12/2026. O acesso fica pausado até lá.',{t:'Guia dos 10 km',s:'E-book de Studio Norte',img:'corrida_female.webp'},[['Pedido','R-20418'],['Recebido em','29/12/2026, 14:32'],['Seu pedido','Desistir da compra'],['Valor','R$ 59,00'],['Devolução para','Visa •••• 4821']],'','Acompanhar pedido'],
+ 'contestacao-recebida':['Contestação recebida','Recebemos sua contestação, Marina','A equipe responde até 03/01/2027. Seu acesso continua ativo.',{t:'Força em 8 semanas',s:'Curso de Studio Norte',img:'bodybuilding.jpg'},[['Pedido','R-20419'],['Recebida em','29/12/2026, 14:40'],['Motivo','Não consigo acessar'],['Valor','R$ 89,00']],['Seu relato','As aulas da semana 5 em diante não abrem desde o dia 20.'],'Acompanhar pedido'],
+ 'aprovado':['Pedido aprovado','Desistência aprovada, Marina','A devolução de R$ 59,00 está em andamento. O acesso à compra foi encerrado.',{t:'Guia dos 10 km',s:'E-book de Studio Norte',img:'corrida_female.webp'},[['Pedido','R-20418'],['Respondido em','30/12/2026, 10:15'],['Valor','R$ 59,00'],['Devolução para','Visa •••• 4821']],'','Ver compra'],
+ 'nao-aprovado':['Pedido não aprovado','Contestação não aprovada','Sua compra continua ativa, Marina.',{t:'Força em 8 semanas',s:'Curso de Studio Norte',img:'bodybuilding.jpg'},[['Pedido','R-20419'],['Respondido em','30/12/2026, 11:02'],['Valor','R$ 89,00']],['Motivo','As aulas da semana 5 em diante foram abertas em 27 e 28/12/2026.'],'Ver compra']};
+const T='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"';
+function show(){const k=E[location.hash.slice(1)]?location.hash.slice(1):Object.keys(E)[0],[,h,p,c,l,x,b]=E[k];
+document.querySelector('nav').innerHTML=Object.entries(E).map(([i,e])=>`<a href="#${i}"${i===k?' aria-current="page"':''}>${e[0]}</a>`).join('');
+document.getElementById('m').innerHTML=`${T} style="background-color:#0f0f0f;"><tr><td align="center" style="padding:32px 16px;">${T} style="max-width:560px;background-color:#141414;background:linear-gradient(180deg,#1a1a1a 0%,#0f0f0f 100%);border-radius:20px;border:1px solid rgba(255,255,255,0.06);"><tr><td style="padding:40px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;color:#e5e5e5;line-height:1.65;font-size:15px;">
+<img src="img/marca.webp" width="140" alt="OnlyFit" style="display:block;border:0;max-width:140px;height:auto;margin:0 0 24px;">
+<h1 style="margin:0 0 12px;font-size:22px;font-weight:700;color:#ffffff;">${h}</h1><p style="margin:0 0 20px;color:#a3a3a3;">${p}</p>
+${T} style="background-color:#1c1c1c;border-radius:16px;margin:0 0 20px;"><tr><td width="80" style="padding:16px 0 16px 16px;"><img src="img/${c.img}" width="64" height="64" alt="${c.t}" style="display:block;border-radius:12px;object-fit:cover"></td><td style="padding:16px;"><p style="margin:0;font-size:17px;line-height:1.35;font-weight:700;color:#ffffff;">${c.t}</p><p style="margin:4px 0 0;font-size:14px;color:#a3a3a3;">${c.s}</p></td></tr></table>
+${T} style="margin:0 0 20px;">${l.map(([a,v])=>`<tr><td style="padding:8px 0;font-size:14px;color:#a3a3a3;border-bottom:1px solid rgba(255,255,255,0.06);">${a}</td><td align="right" style="padding:8px 0;font-size:14px;font-weight:700;color:#ffffff;border-bottom:1px solid rgba(255,255,255,0.06);">${v}</td></tr>`).join('')}</table>
+${x?`<p style="margin:0 0 4px;font-weight:700;color:#ffffff;">${x[0]}</p><p style="margin:0 0 20px;color:#a3a3a3;">${x[1]}</p>`:''}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#22FF8E" style="border-radius:12px;"><a href="web/index.html#mercado/${{'desistencia-recebida':'desistencia','contestacao-recebida':'contestacao',aprovado:'reembolso-aprovado','nao-aprovado':'contestacao-rejeitada'}[k]}" style="display:inline-block;padding:13px 24px;font-weight:700;font-size:15px;color:#0a0a0a;text-decoration:none;border-radius:12px;">${b}</a></td></tr></table>
+<p style="margin:24px 0 0;font-size:14px;color:#a3a3a3;">Algum problema? <a href="mailto:contato@onlyfitapp.com" style="color:#22FF8E;font-weight:700;text-decoration:none;">contato@onlyfitapp.com</a></p>
+<div style="height:1px;background:rgba(255,255,255,0.06);margin:28px 0;"></div><p style="margin:0;font-size:12px;color:#9a9a9a;text-align:center;">© OnlyFit. Pro-Grade Fitness &amp; Video OS.</p>
+</td></tr></table></td></tr></table>`}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
