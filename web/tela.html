@@ -33,7 +33,7 @@ addEventListener('hashchange',desenha);
 document.addEventListener('click',e=>{
   const m=e.target.closest('[data-menu]');
   document.querySelectorAll('.mn:not([hidden])').forEach(x=>{if(!m||x!==m.nextElementSibling)x.hidden=true});
-  if(m){m.nextElementSibling.hidden=!m.nextElementSibling.hidden;return}
+  if(m){e.preventDefault();m.nextElementSibling.hidden=!m.nextElementSibling.hidden;return}
   if(e.target.closest('a[href="#"]'))e.preventDefault();
   const g=e.target.closest('[data-go]');
   const el=e.target.closest('[role=radio],[role=switch],[role=checkbox],[role=tab],.ch[aria-pressed]');
