@@ -47,7 +47,7 @@ T('refeicao-remover',{'Remover':'@nut'});
 T('nutricao-falha',{'Tentar de novo':'@nut'});
 
 /* ---------- Dieta ---------- */
-em('dieta-biblioteca dieta-horarios',{'Criar dieta':'dieta-criar-1','Dieta de definição':'dieta-horarios','Semana corrida':'dieta-biblioteca-deslizar','Plano de Marina Duarte':'dieta-comprada'});
+em('dieta-biblioteca dieta-horarios',{'Plano de 1.900 kcal':'combo/dieta','Criar dieta':'dieta-criar-1','Dieta de definição':'dieta-horarios','Semana corrida':'dieta-biblioteca-deslizar','Plano de Marina Duarte':'dieta-comprada'});
 T('dieta-biblioteca-vazia',{'Criar dieta':'dieta-criar-1'});
 T('dieta-biblioteca-deslizar',{'Semana corrida':'dieta-remover'});
 T('dieta-comprada',{'Aplicar':'dieta-aplicar','Tentar novamente':'dieta-biblioteca'});
@@ -98,7 +98,7 @@ T('prot-semanal',{'Prévia de compartilhamento':'prot-semanal-previa'});
 T('prot-semanal-previa',{'Copiar resumo':'<'});
 
 /* ---------- Protocolos: biblioteca e detalhe ---------- */
-em('prot-biblioteca prot-modelo-sobre prot-excluir-deslizar',{'Widget de Protocolos':'prot-widget-opcoes','Criar protocolo':'prot-criar-1','Hidratação':'prot-detalhe',
+em('prot-biblioteca prot-modelo-sobre prot-excluir-deslizar',{'Hidratação no treino longo':'combo/protocolo','Widget de Protocolos':'prot-widget-opcoes','Criar protocolo':'prot-criar-1','Hidratação':'prot-detalhe',
   'Rotina do sono':'prot-detalhe-encerrado','Alongamento':'prot-excluir-deslizar','Sono melhor':'prot-modelo-sobre','Recuperação':'montar-inicio'});
 T('prot-biblioteca-vazia',{'Criar protocolo':'prot-criar-1','Crie seu primeiro protocolo':'prot-criar-1'});
 T('prot-biblioteca-falha',{'Tentar novamente':'prot-biblioteca'});

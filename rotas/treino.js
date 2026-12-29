@@ -32,7 +32,8 @@ T('treino-feito-aviso',{'Adicionar detalhes do treino':'treino-feito-detalhes'})
 
 /* ---------- Biblioteca ---------- */
 ROTA('treino',{'Gratuitos':'@cal:Biblioteca','Adquiridos':'treino/adquiridos','Consultorias':'treino/consultorias','Meus treinos':'treino/meus-treinos'});
-em('adquiridos adquiridos-aberto adquiridos-indisponivel',{'Força em casa com halteres':'adquiridos-aberto','Condicionamento total':'adquiridos-indisponivel','Primeiros 5 km':'corrida','Base de força em 8 semanas':'programa'});
+T('adquiridos-combo',{'10 km completo':'adquiridos','Circuito de base':'combo/treino','Base 10 km':'combo/programa','Opções de Circuito de base':'treino-menu','Opções de Base 10 km':'treino-menu'});
+em('adquiridos adquiridos-aberto adquiridos-indisponivel',{'10 km completo':'adquiridos-combo','Força em casa com halteres':'adquiridos-aberto','Condicionamento total':'adquiridos-indisponivel','Primeiros 5 km':'corrida','Base de força em 8 semanas':'programa'});
 T('adquiridos-aberto',{'Força em casa com halteres':'adquiridos','Força em casa A':'@cal:Ficha do treino','Força em casa B':'@cal:Ficha com blocos','Opções de Força em casa A':'treino-menu','Opções de Força em casa B':'treino-menu'});
 em('consultorias responsavel',{'Consultoria de força':'consultoria-aberta','Assessoria de corrida':'consultoria-sem-treino','Consultoria funcional':'responsavel','Ver histórico':'@cal'});
 T('consultoria-aberta',{'Consultoria de força':'responsavel','Força A: pernas':'retomar-treino','Força B: costas e ombros':'@cal:Ficha do treino','Opções de Força A: pernas':'treino-menu','Opções de Força B: costas e ombros':'treino-menu'});
