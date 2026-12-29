@@ -53,4 +53,6 @@ T('treino-mudar',{'Salvar':'treino-calendario'});
 T('treino-fim',{'Levantamento terra romeno':'aula-treino','Voltar para Glúteos em casa':'curso-treino-andamento'});
 T('treino-dieta-suplemento',{'Força de pernas':'treino','Organizar meu calendário':'organizar','Plano de 2.400 kcal':'dieta','Whey Baunilha 900 g':'mercado/pedidos'});
 T('consultoria-comunidade-ebook',{'Guia de receitas':'ofertas/pdf','Consultoria Performance':'@merc:Consultoria','Turma de janeiro':''});
+T('programa-treino',{'Força A: pernas':'programa','Força B: costas e braços':'programa-treino','Força C: corpo todo':'programa-treino'});
+T('treino treino-calendario circuito programa programa-treino',{'Opções de *':'treino/treino-menu'});
 })();
