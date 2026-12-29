@@ -67,6 +67,8 @@ No celular, as ações dos passos ficam fixas embaixo, a aba ativa sempre começ
 - Sem reticências cortando texto. Texto secundário nunca menor que 13 px.
 - Campo é obrigatório por padrão; só o opcional leva "(opcional)".
 - Foto de pessoa é quadrada. Miniatura de vídeo não leva ícone de play.
+- Pessoa em lista: foto no canto da linha, com o mesmo recorte da foto do perfil, em tamanho menor. Todas as linhas têm a mesma altura. Aqui, e só aqui e nos cartões de compra, o texto comprido leva reticências (decisão do Daniel em 29/12/2026).
+- Capa no topo: a foto aparece inteira, em qualquer formato, com ela mesma desfocada na sobra. A moldura é igual para todo tipo de oferta (decisão do Daniel em 29/12/2026).
 - Erro sempre com "Tentar novamente"; nenhuma tela sem saída.
 - Claro e escuro sempre, nas duas versões desde o primeiro desenho.
 
