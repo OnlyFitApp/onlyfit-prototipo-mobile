@@ -149,6 +149,8 @@ Regras de toda página de venda, aprovadas em 19/12/2026:
 
 Desenho aprovado pelo Daniel em 27/12/2026; falta desenvolver. Um tipo de oferta com um preço e tudo o que o profissional vende: treino, programa, dieta, protocolo, curso, arquivo, produto físico, consultoria, desafio, comunidade e Clube. App: `auditoria/areas/combo.js`, a partir de **Nova oferta** (`#combo/tipo`) e de **Minhas compras › 10 km completo**. Web: `web/areas/combo.js`, a partir de `web/#combo/tipo`.
 
+**E-book ou planilha com outros conteúdos (OF-211, proposta em aprovação):** a página da compra lista tudo o que a oferta entrega, nas mesmas seções do Combo. App: `#mercado/compra-conteudos`, a partir de **Minhas compras › Guia dos 10 km**. Web: `web/#mercado/compra-conteudos`.
+
 - O combo precisa de pelo menos 2 itens para publicar. Nenhum tipo é obrigatório.
 - O pagamento é único. Consultoria e Clube entram com tempo definido e terminam sem nova cobrança.
 - Produto físico tem unidades por combo, estoque, frete e entrega. Sem estoque, o combo inteiro para de vender.

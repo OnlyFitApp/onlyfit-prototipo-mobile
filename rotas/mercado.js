@@ -69,6 +69,9 @@ R('proposta-recusar',{'recusar proposta':'consultoria-encerrada'});
 R('protocolos protocolos-erro',{'rotina da noite':'onlyplay-carregando','hábitos':'protocolos-habitos'});
 R('protocolos-habitos',{'rotina da noite':'onlyplay-carregando','hábitos':'protocolos','apagar as luzes':'','leitura':''});
 R('onlyplay-erro',{'tentar novamente':'protocolos'});
+R('compra-conteudos compra-conteudos-planilha',{'base 10 km':'combo/programa','ver a oferta':''});
+R('compra-conteudos',{'plano de 1.900 kcal':'combo/dieta','hidratação no treino longo':'combo/protocolo','guia dos 10 km':'ofertas/pdf','receitas para antes do treino':'ofertas/pdf'});
+R('compra-conteudos-planilha',{'planilha dos 10 km':'ofertas/planilha'});
 R('compra-indisponivel',{'ver minhas compras':COMPRAS,'tentar novamente':COMPRAS});
 
 /* ---------- avaliações ---------- */

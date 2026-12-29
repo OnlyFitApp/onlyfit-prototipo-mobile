@@ -99,6 +99,17 @@ const buys=body=>page({title:'Minhas compras',body:[search('Buscar',{filter:true
 const buyRows=group('',[row('Plano de corrida 10 km',{img:'running.jpg',s:'Rafael Moura · Ativo'}),row('Consultoria mensal',{img:'training.webp',s:'Marina Duarte · Ativa'})]);
 const detail=(body,foot)=>page({title:'Detalhe da compra',body,foot});
 const head=(pic,t,by)=>`${media(pic,{ratio:'16/9'})}<div style="padding:12px 16px 0"><h2 style="font:600 21px Sora,sans-serif">${t}</h2><small style="color:var(--mute)">${by}</small></div>`;
+/* E-book ou planilha com outros conteúdos: as mesmas seções e linhas da compra do Combo.
+   Arquivo tem ação; treino, programa, dieta e protocolo abrem inteiros. */
+const ler=`<span style="flex:none;color:var(--on);font:700 14px Manrope,sans-serif">Ler</span>`;
+const abrirP=`<span style="flex:none;color:var(--on);font:700 14px Manrope,sans-serif">Abrir</span>`;
+const compraDe=(t,tipo,img,valor,secs)=>detail([head(img,t,`${tipo} · Studio Norte`),secs,group('Compra',[row('Valor pago',{v:valor,chevron:false}),row('Data da compra',{v:'27/12/2026',chevron:false}),row('Ver a oferta',{icon:'bag'})]),gap(18)]);
+const PROG10=row('Base 10 km',{icon:'cal',s:'Programa · 8 semanas · 24 treinos'});
+const conteudos=()=>compraDe('Guia dos 10 km','E-book','corrida_female.webp','R$ 59,00',[
+ group('Treinos',PROG10),
+ group('Alimentação e hábitos',[row('Plano de 1.900 kcal',{icon:'salad',s:'Dieta'}),row('Hidratação no treino longo',{icon:'list',s:'Protocolo'})]),
+ group('Arquivos',[row('Guia dos 10 km',{icon:'file',s:'E-book',right:ler}),row('Receitas para antes do treino',{icon:'file',s:'E-book',right:ler})])]);
+const conteudosPlan=()=>compraDe('Planilha dos 10 km','Planilha','corrida_male.webp','R$ 39,00',[group('Treinos',PROG10),group('Arquivos',row('Planilha dos 10 km',{icon:'grid',s:'Planilha',right:abrirP}))]);
 const clube=head('protocol-editorial.jpg','Clube Treino em Casa','Rafael Moura');
 const consHead=head('training.webp','Consultoria mensal','Marina Duarte');
 const subDetail=()=>detail([clube,hero('Assinatura','R$ 49,90/mês','Renova em 12/01/2027'),pad(btn('Cancelar renovação',{del:true}))]);
@@ -304,6 +315,8 @@ OF.area({id:'mercado',title:'Mercado, mensagens e lugares',groups:[
  ['compras-carregando','Minhas compras carregando','market/my_purchases.dart:349',()=>buys(skel(4))],
  ['compras-erro','Minhas compras: erro','market/my_purchases.dart:352',()=>buys(fail('Algo deu errado. Tente novamente.'))],
  ['compras-parcial','Minhas compras: lista incompleta','market/my_purchases.dart:390',()=>buys([buyRows,more('Tentar novamente')])],
+ ['compra-conteudos','E-book com vários conteúdos','proposta OF-211',conteudos],
+ ['compra-conteudos-planilha','Planilha com programa','proposta OF-211',conteudosPlan],
  ['cancelar-agora','Cancelar agora?','market/purchase_detail_screen.dart:1169',()=>confirm(subDetail(),{title:'Cancelar agora?',text:'O acesso será encerrado imediatamente e não haverá novas cobranças. O cancelamento não gera estorno automático do valor já pago.',ok:'Cancelar agora',cancel:'Manter assinatura'})],
  ['cancelada-aviso','Assinatura cancelada','market/purchase_detail_screen.dart:1205',()=>toast(detail([clube,hero('Assinatura','R$ 49,90/mês','Cancelada · acesso encerrado')]),'Assinatura cancelada e acesso encerrado.')],
  ['apple-pedido','Pedido enviado à Apple','market/purchase_detail_screen.dart:1198',()=>toast(subDetail(),'Pedido enviado à Apple. O acesso segue até 12/01/2027.')],

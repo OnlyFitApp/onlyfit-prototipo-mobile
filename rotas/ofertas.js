@@ -20,6 +20,7 @@ ROTA('@cfg',map({
 for(const a of ['@merc','@ofe'])ROTA(a,map({
   'Acessar conteúdo':'entrega-compra',
   'Combo10 km completo*':'combo/usar', // a linha não tem <b>: vale o texto inteiro
+  'E-bookGuia dos 10 km*':'mercado/compra-conteudos',
   'Abrir curso':'hub','Abrir Clube':'hub','Continuar curso':'transcricao','Ler e-book':'pdf',
   'Abrir treino':'entregue-treino','Abrir programa':'entregue-programa','Abrir dieta':'entregue-dieta',
   'Concluir pagamento':'pagamento-pendente'
