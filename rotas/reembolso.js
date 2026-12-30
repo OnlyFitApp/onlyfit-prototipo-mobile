@@ -2,16 +2,24 @@
 (()=>{
 const R=(de,m)=>{const o={};for(const k in m){const d=m[k];o[k]=d===''||d==='<'||d[0]==='@'||d.includes('/')?d:'reembolso/'+d}for(const i of de.split(' '))ROTA(i[0]==='@'?i:'reembolso/'+i,o)};
 const L='@merc:Minhas compras';
-R('@merc',{'desistir da compra':'compra'});
-R('compra fisico euro-servico',{'desistir da compra*':'desistir'});
+R('@merc',{'ajuda com esta compra':'ajuda'});
+R('compra euro-servico premium',{'ajuda com esta compra':'ajuda'});
+R('fisico',{'ajuda com esta compra':'fisico-ajuda'});
+R('euro-servico ajuda fisico-ajuda',{'desistir da compra*':'desistir-motivo'});
+R('ajuda ajuda-contestar',{'não consigo acessar':'','falar com o suporte':'','falar com o profissional':'mercado/conversa'});
+R('fisico-ajuda',{'falar com o suporte':'','falar com a loja':'mercado/conversa'});
+R('desistir-motivo desistir-motivo-marcado desistir-motivo-outro',{'não era o que eu esperava':'desistir-motivo-marcado','comprei por engano':'desistir-motivo-marcado','preço':'desistir-motivo-marcado','não consigo acessar':'desistir-acesso','outro motivo':'desistir-motivo-outro','continuar':'desistir'});
+R('desistir-motivo',{'continuar':'desistir-sem-motivo'});
+R('desistir-acesso',{'falar com o suporte':'','continuar com a desistência':'desistir'});
 R('compra compra-contestar euro-digital euro-servico fisico loja desistencia-analise consultoria-analise contestacao-analise aprovada reembolsada devolucao-atrasada contestacao-rejeitada desistencia-rejeitada fisico-aprovado',{'ver a oferta':''});
-R('desistir desistir-erro',{'confirmar desistência':'desistencia-analise','voltar':'compra'});
+R('desistir desistir-sem-motivo desistir-erro',{'confirmar desistência':'desistencia-analise','voltar':'compra'});
 R('desistir-enviando',{'voltar':'compra'});
 R('combo premium',{'confirmar desistência':'desistencia-analise'});
 R('consultoria',{'confirmar desistência':'consultoria-analise'});
 R('desistencia-analise consultoria-analise',{'manter a compra':'desistencia-manter'});
 R('desistencia-manter',{'manter a compra':'compra'});
-R('compra-contestar euro-digital',{'contestar compra':'contestar'});
+R('compra-contestar euro-digital',{'ajuda com esta compra':'ajuda-contestar'});
+R('ajuda-contestar',{'contestar compra':'contestar'});
 R('contestar',{'não consigo acessar':'contestar-preenchido','conteúdo diferente do anunciado':'contestar-preenchido','o profissional não entregou':'contestar-preenchido','cobrança em dobro':'contestar-preenchido','não reconheço esta compra':'contestar-preenchido','outro motivo':'contestar-preenchido'});
 R('contestar-preenchido contestar-erro',{'enviar contestação':'contestacao-analise'});
 R('contestacao-analise',{'retirar contestação':'contestacao-retirar'});

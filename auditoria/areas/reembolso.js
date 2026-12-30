@@ -16,13 +16,21 @@ const C={
  euroDig:{img:'corrida_female.webp',t:'Guia dos 10 km',by:'E-book · Studio Norte',v:'€ 12,00',d:'27/12/2026',aceite:1,it:[['Base 10 km','cal','Programa · 8 semanas'],['Guia dos 10 km','file','E-book']]},
  fisico:{img:'diet.webp',t:'Garrafa infusora 700 ml',by:'Produto físico · Loja Trilha Norte',v:'R$ 94,00',d:'18/12/2026',ate:'03/01/2027',ent:'27/12/2026'}};
 const itens=(c,trava)=>c.it?group('Conteúdo',c.it.map(([t,i,s])=>row(t,{icon:i,s,...(trava?{right:TRAVA}:i==='file'&&s==='E-book'?{right:LER}:{})}))):'';
-const acao=c=>c.ate?row('Desistir da compra',{icon:'undo',s:`Até ${c.ate}`}):row('Contestar compra',{icon:'flag'});
+/* Desistir e contestar ficam dentro da ajuda. Só em euro a desistência continua na página: a regra europeia exige que ela fique visível no prazo. */
+const direta=c=>c.ate&&c.v[0]==='€'?row('Desistir da compra',{icon:'undo',s:`Até ${c.ate}`}):'';
+const linkAjuda=`<div style="text-align:center;padding:20px 16px 0"><button class="zw" style="color:var(--mute)">Ajuda com esta compra</button></div>`;
 const compra=(c,o={})=>page({title:'Detalhe da compra',body:[capa(c.img,c.t,c.by),o.top||'',o.sem?'':itens(c,o.trava),
- group('Compra',[f('Valor pago',c.v),f('Data da compra',c.d),c.ent?f('Entregue em',c.ent):'',f('Pagamento','Visa •••• 4821'),c.aceite?f('Acesso imediato aceito em','27/12/2026, 14:32'):'',o.fim!==undefined?o.fim:acao(c),row('Ver a oferta',{icon:'bag'})]),gap(18)],foot:o.foot});
+ group('Compra',[f('Valor pago',c.v),f('Data da compra',c.d),c.ent?f('Entregue em',c.ent):'',f('Pagamento','Visa •••• 4821'),c.aceite?f('Acesso imediato aceito em','27/12/2026, 14:32'):'',o.fim!==undefined?o.fim:direta(c),row('Ver a oferta',{icon:'bag'})]),o.fim!==undefined?'':linkAjuda,gap(18)],foot:o.foot});
+
+/* ---------- ajuda: resolver vem antes de desistir ---------- */
+const ajudaSheet=(c,base)=>sheet(base||compra(c),{title:'Ajuda com esta compra',body:`<div class="zb">${[c.ent?'':row('Não consigo acessar',{icon:'lock'}),row(c.ent?'Falar com a loja':'Falar com o profissional',{icon:'chat'}),row('Falar com o suporte',{icon:'life'}),c.ate?row('Desistir da compra',{icon:'undo',s:`Até ${c.ate}`}):row('Contestar compra',{icon:'flag'})].join('')}</div>`});
+const MD=[['Não era o que eu esperava'],['Não consigo acessar'],['Comprei por engano'],['Preço'],['Outro motivo']];
+const motivo=(c,sel=-1,txt)=>page({title:'Desistir da compra',body:[`<div class="zb" style="margin:14px 16px 0">${row(c.t,{img:c.img,s:`Comprada em ${c.d}`,v:c.v,chevron:false})}</div>`,
+ `<section class="zg"><h2>Motivo (opcional)</h2></section>`,radios(MD,sel),sel===4?`<div class="fld" style="padding:0 16px;margin-top:14px">${textarea('Conte o que aconteceu (opcional)',txt||'')}</div>`:'',gap(18)],foot:btn('Continuar')});
 
 /* ---------- pedido ---------- */
 const desistir=(c,o={})=>sheet(compra(c),{title:'Desistir da compra?',text:o.txt||'A equipe analisa o pedido. O acesso fica pausado até a resposta.',
- body:[o.err?`<div style="margin:0 -16px">${aviso('Não foi possível enviar o pedido. Tente novamente.')}</div>`:'',`<div class="zb">${[f('Compra',c.t),f('Valor',c.v),f('Devolução para','Visa •••• 4821'),f('Confirmação em','marina@exemplo.com')].join('')}</div>`],
+ body:[o.err?`<div style="margin:0 -16px">${aviso('Não foi possível enviar o pedido. Tente novamente.')}</div>`:'',`<div class="zb">${[f('Compra',c.t),f('Valor',c.v),o.mot?f('Motivo',o.mot):'',f('Devolução para','Visa •••• 4821'),f('Confirmação em','marina@exemplo.com')].join('')}</div>`],
  buttons:[btn(o.env?'Enviando…':'Confirmar desistência',{del:true,dis:o.env}),gap(10),btn('Voltar',{sec:true})]});
 const MOT=[['Não consigo acessar'],['Conteúdo diferente do anunciado'],['O profissional não entregou'],['Cobrança em dobro'],['Não reconheço esta compra'],['Outro motivo']];
 const contestar=(o={})=>page({title:'Contestar compra',body:[o.err?aviso('Não foi possível enviar a contestação. Tente novamente.'):'',`<div class="zb" style="margin:14px 16px 0">${row(C.antiga.t,{img:C.antiga.img,s:'Comprada em 02/12/2026',v:C.antiga.v,chevron:false})}</div>`,
@@ -33,7 +41,7 @@ const REL='As aulas da semana 5 em diante não abrem desde o dia 20.';
 const pedido=l=>group('Pedido',l.map(x=>typeof x==='string'?x:f(...x)));
 const texto=(t,p)=>group(t,`<p style="padding:14px;font-size:15px;line-height:1.5">${p}</p>`);
 const ajuda=row('Falar com o suporte',{icon:'life'});
-const anaD=(c,o={})=>compra(c,{trava:1,fim:'',top:[hero('Desistência da compra','Em análise','Resposta até 31/12/2026'),pedido([['Número','R-20418'],['Recebido em','29/12/2026, 14:32'],['Acesso','Pausado'],c.ren?['Renovação','Suspensa']:'' ,row('Manter a compra',{icon:'undo'})].filter(Boolean))],...o});
+const anaD=(c,o={})=>compra(c,{trava:1,fim:'',top:[hero('Desistência da compra','Em análise','Resposta até 31/12/2026'),pedido([['Número','R-20418'],['Recebido em','29/12/2026, 14:32'],['Motivo','Não era o que eu esperava'],['Acesso','Pausado'],c.ren?['Renovação','Suspensa']:'' ,row('Manter a compra',{icon:'undo'})].filter(Boolean))],...o});
 const anaC=()=>compra(C.antiga,{fim:'',top:[hero('Contestação da compra','Em análise','Resposta até 03/01/2027'),pedido([['Número','R-20419'],['Recebida em','29/12/2026, 14:40'],['Motivo','Não consigo acessar'],['Acesso','Mantido'],row('Retirar contestação',{icon:'undo'})]),texto('Seu relato',REL)]});
 const fim=(c,h,p,o={})=>compra(c,{fim:'',top:[hero(...h),o.x||'',pedido(p)],...o});
 const euroPay=on=>pay(page({title:'Guia dos 10 km',body:[OF.media('corrida_female.webp',{ratio:'16/9'}),text('E-book · Studio Norte'),text('Programa de 8 semanas e guia de corrida.')],foot:btn('Comprar por € 12,00')}),{item:'Guia dos 10 km',price:'€ 12,00',method:'saved'})
@@ -56,13 +64,20 @@ const P='proposta OF-212',S=(id,t,h)=>[id,t,P,h];
 OF.area({id:'reembolso',title:'Desistência e contestação',groups:[
 {g:'Desistir no prazo',s:[
  S('compra','Compra no prazo',()=>compra(C.ebook)),
- S('desistir','Desistir da compra',()=>desistir(C.ebook)),
+ S('ajuda','Ajuda com esta compra',()=>ajudaSheet(C.ebook)),
+ S('desistir-motivo','Desistir: motivo opcional',()=>motivo(C.ebook)),
+ S('desistir-motivo-marcado','Desistir: motivo marcado',()=>motivo(C.ebook,0)),
+ S('desistir-motivo-outro','Desistir: outro motivo',()=>motivo(C.ebook,4,'Vou mudar de modalidade.')),
+ S('desistir-acesso','Desistir: sem acesso',()=>sheet(motivo(C.ebook,1),{title:'Quer resolver o acesso?',text:'O suporte pode liberar o conteúdo sem encerrar a compra.',buttons:[btn('Falar com o suporte'),gap(10),btn('Continuar com a desistência',{sec:true})]})),
+ S('desistir','Desistir da compra',()=>desistir(C.ebook,{mot:'Não era o que eu esperava'})),
+ S('desistir-sem-motivo','Desistir: sem motivo',()=>desistir(C.ebook)),
  S('desistir-enviando','Desistir: enviando',()=>desistir(C.ebook,{env:1})),
  S('desistir-erro','Desistir: falha no envio',()=>desistir(C.ebook,{err:1})),
  S('desistencia-analise','Desistência em análise',()=>anaD(C.ebook)),
  S('desistencia-manter','Manter a compra',()=>sheet(anaD(C.ebook),{title:'Manter a compra?',text:'O pedido é cancelado e o acesso volta agora.',buttons:[btn('Manter a compra'),gap(10),btn('Voltar',{sec:true})]}))]},
 {g:'Contestar depois do prazo',s:[
  S('compra-contestar','Compra fora do prazo',()=>compra(C.antiga)),
+ S('ajuda-contestar','Ajuda depois do prazo',()=>ajudaSheet(C.antiga)),
  S('contestar','Contestar compra',()=>contestar()),
  S('contestar-preenchido','Contestar: preenchido',()=>contestar({sel:0,txt:REL})),
  S('contestar-erro','Contestar: falha no envio',()=>contestar({sel:0,txt:REL,err:1})),
@@ -78,8 +93,9 @@ OF.area({id:'reembolso',title:'Desistência e contestação',groups:[
  S('combo','Combo',()=>desistir(C.combo,{txt:'O pedido vale para o Combo inteiro. O acesso fica pausado até a resposta.'})),
  S('consultoria','Consultoria',()=>desistir(C.cons,{txt:'A equipe analisa o pedido. O acompanhamento e a renovação ficam pausados até a resposta.'})),
  S('consultoria-analise','Consultoria em análise',()=>anaD(C.cons)),
- S('premium','Premium',()=>sheet(page({title:'Premium',body:[hero('Plano','Premium','R$ 29,90 por mês'),group('Assinatura',[f('Assinado em','27/12/2026'),f('Renova em','27/01/2027'),f('Pagamento','Visa •••• 4821'),row('Cancelar renovação',{icon:'x'}),row('Desistir da compra',{icon:'undo',s:'Até 03/01/2027'})])]}),{title:'Desistir do Premium?',text:'A equipe analisa o pedido. O Premium fica pausado até a resposta.',body:`<div class="zb">${f('Valor','R$ 29,90')}${f('Devolução para','Visa •••• 4821')}${f('Confirmação em','marina@exemplo.com')}</div>`,buttons:[btn('Confirmar desistência',{del:true}),gap(10),btn('Voltar',{sec:true})]})),
+ S('premium','Premium',()=>sheet(page({title:'Premium',body:[hero('Plano','Premium','R$ 29,90 por mês'),group('Assinatura',[f('Assinado em','27/12/2026'),f('Renova em','27/01/2027'),f('Pagamento','Visa •••• 4821'),row('Cancelar renovação',{icon:'x'})]),linkAjuda]}),{title:'Desistir do Premium?',text:'A equipe analisa o pedido. O Premium fica pausado até a resposta.',body:`<div class="zb">${f('Valor','R$ 29,90')}${f('Devolução para','Visa •••• 4821')}${f('Confirmação em','marina@exemplo.com')}</div>`,buttons:[btn('Confirmar desistência',{del:true}),gap(10),btn('Voltar',{sec:true})]})),
  S('fisico','Produto físico',()=>compra(C.fisico)),
+ S('fisico-ajuda','Produto físico: ajuda',()=>ajudaSheet(C.fisico)),
  S('fisico-aprovado','Produto físico aprovado',()=>fim(C.fisico,['Desistência da compra','Aprovada','Aguardando o produto'],[['Valor',C.fisico.v],['Devolução para','Visa •••• 4821'],row('Combinar envio com Loja Trilha Norte',{icon:'chat'})],{sem:1})),
  S('loja','Compra pela App Store',()=>compra({...C.ebook,ate:''},{fim:row('Pedir reembolso à Apple',{icon:'ext'})}).replace('Visa •••• 4821','App Store'))]},
 {g:'Compra em euro',s:[
