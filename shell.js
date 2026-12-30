@@ -9,7 +9,7 @@ const APP=()=>fa.contentWindow.PROTO;
 let tema='escuro',cur='@my',hist=[],ftReady=false;
 
 /* ---------- ir ---------- */
-const parse=d=>{const [k,n]=d.slice(1).split(':');return {k,n:n===undefined?undefined:APP().JS[k].findIndex(j=>norm(j[0])===norm(n))}};
+const parse=d=>{const [k,...r]=d.slice(1).split(':'),n=r.length?r.join(':'):undefined;return {k,n:n===undefined?undefined:APP().JS[k].findIndex(j=>norm(j[0])===norm(n))}};
 function show(d){
   if(d.startsWith('@')){
     if(d!=='@'&&d.length>1){const {k,n}=parse(d);APP().open(k,n<0?undefined:n)}

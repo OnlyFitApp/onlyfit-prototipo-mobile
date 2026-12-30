@@ -218,7 +218,7 @@ const pros=body=>page({title:'Profissionais da rede',body});
 const tune=iconBtn('filter','Notificações de ultrapassagem');
 const upd=(sel,body,right='')=>page({title:'Atualizações',right,body:[tabs(['Mensagens','Notificações'],sel),body]});
 const nRow=(av,t,d,when,isNew)=>row(t,{av,s:`${d?d+'<br>':''}${when}`,right:isNew?'<i style="width:9px;height:9px;border-radius:50%;background:var(--g1);flex:none" aria-label="Nova"></i>':ic('right')});
-const ntfList=group('',[nRow('BL','Bruno Lima curtiu sua publicação','','5 min',true),nRow('CR','Carla Reis comentou','“Que treino!”','2 h',true),nRow('MD','Marina Duarte é seu novo contrato','','1 d')]);
+const ntfList=group('',[nRow('RM','Rui Matos convidou você para o time da empresa Studio Norte','','2 min',true),nRow('BL','Bruno Lima curtiu sua publicação','','5 min',true),nRow('CR','Carla Reis comentou','“Que treino!”','2 h',true),nRow('MD','Marina Duarte é seu novo contrato','','1 d')]);
 const notifs=body=>upd(1,body,tune);
 
 /* ================= Mensagens ================= */

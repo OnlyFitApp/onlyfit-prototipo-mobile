@@ -4,7 +4,7 @@ const C=id=>'conta/'+id, em=(ids,m)=>ids.split(' ').forEach(id=>ROTA(C(id),m));
 const MENU_EMP='@emp:Menu no modo empresa';
 
 /* ---------- entradas pelo app.html ---------- */
-ROTA('@cfg',{'Sair da conta':C('tipo-conta'),'Revisar':C('documentos-vigentes')});
+ROTA('@cfg',{'Abrir Studio Norte':MENU_EMP,'Sair da conta':C('tipo-conta'),'Revisar':C('documentos-vigentes')});
 ROTA('@emp',{'Continuar com e-mail':C('login-email'),'Criar conta':C('cad-idioma'),'Continuar':'@emp:E-mail não confirmado',
   'Brasil':C('emp-dados-registro'),'Portugal':C('emp-docs-pt-codigo'),'Montar o time':C('time'),'Perfil da empresa':C('perfil-empresa-analise'),
   'Editar perfil':C('perfil-empresa'),'Financeiro':C('saque-painel'),'Privacidade e termos':C('termos-contratos'),'Preferências':'@cfg:Preferências'});

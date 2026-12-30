@@ -21,6 +21,9 @@ const T=(g,id,t,h,fica,o={})=>({id,t,h,fica:[].concat(fica),...G[g],...o});
 const grupo=(l,h)=>`<div class="f"><span>${l}</span>${h}</div>`;
 const A=(title,sub,...body)=>W.auth({title,sub,img:'training.webp',body});
 const cheio=(t,go,o={})=>W.btn(t,{p:1,full:1,go,...o}),segundo=(t,go)=>W.btn(t,{full:1,go});
+/* Convite respondido dentro da conta pessoal, sem o link do e-mail. */
+const dentro=body=>W.page({nav:'Perfil',w:'leitura',crumbs:[['Configurações','conta/configuracoes-convite']],title:'Convite para o time da empresa',body:`<div class="stack">${W.arr(body)}</div>`});
+const recebido=(o={})=>dentro([o.erro?W.note('Não foi possível aceitar o convite. Verifique a conexão e tente novamente.',{k:'er'}):'',W.card('',[W.row('Norte Fitness',{av:'Norte Fitness',s:'Rafael Moura convidou você · ontem'}).replace('class="r ','style="padding:0" class="r '),`<div style="padding-top:16px">${W.kv([['Papel','Editor'],['Pode','Publicar, atender clientes e editar o perfil da empresa'],['Vence em','06/01/2027']])}</div>`]),W.list(W.row('Financeiro e time',{icon:'lock',s:'Só Admin'})),`<div class="acts" style="justify-content:flex-end">${W.btn('Recusar',{go:'conta/configuracoes'})}${W.btn(o.erro?'Tentar novamente':'Aceitar convite',{p:1,go:'conta/configuracoes-convite-aceito'})}</div>`]);
 const linkC=(t,go)=>`<div style="text-align:center">${W.lk(t,go)}</div>`;
 
 /* Tela sem coluna lateral: mantém o mesmo espaço entre os blocos. */
@@ -96,7 +99,10 @@ T('sit','situacao-recusado','Não aprovado',()=>situacao(W.badge('Não aprovado'
 T('sit','situacao-aprovado','Aprovado',()=>situacao(W.badge('Aprovado','ok'),'Cadastro aprovado','',W.btn('Abrir o painel da empresa',{p:1,go:'empresa/time'}),'',3),'Um botão só.'),
 T('sit','situacao-suspensa','Empresa suspensa',()=>situacao(W.badge('Suspensa','er'),'Empresa suspensa','O acesso ao painel está bloqueado.',[W.btn('Falar com o suporte',{p:1,go:'publico/suporte'}),W.btn('Voltar para as empresas',{go:'empresa/empresas'})],'',0),'Serve também para empresa encerrada, com o texto da situação.')]},
 {g:'Convite para o time',s:[
-T('conv','convite','Convite recebido',()=>A('Convite para Norte Fitness','Enviado para carla@exemplo.com',W.card('',W.kv([['Papel','Editor'],['Pode','Publicar, atender clientes e editar o perfil da empresa']])),cheio('Aceitar convite','empresa/time'),segundo('Usar outra conta','entrada/login')),'O papel vem com o que ele permite.'),
+T('conv','convite-recebido','Convite na conta aberta',()=>recebido(),['O convite abre pela notificação ou por Configurações, sem depender do e-mail.','Quem convidou, a empresa, o papel, o que ele permite e a validade em uma leitura só.','Aceitar e recusar na mesma tela.'],{hoje:['O convite para o time da empresa só abre pelo link do e-mail. A pessoa com a conta aberta não vê nada.']}),
+T('conv','convite-recebido-erro','Erro ao aceitar',()=>recebido({erro:1}),'O convite continua na tela, com nova tentativa.'),
+T('conv','convite-recebido-indisponivel','Convite que não vale mais',()=>dentro(W.empty('Este convite não está mais disponível','',W.btn('Voltar às configurações',{p:1,go:'conta/configuracoes'}),'mail')),'Vencido ou cancelado, com saída.'),
+T('conv','convite','Convite pelo link do e-mail',()=>A('Convite para Norte Fitness','Enviado para carla@exemplo.com',W.card('',W.kv([['Papel','Editor'],['Pode','Publicar, atender clientes e editar o perfil da empresa']])),cheio('Aceitar convite','empresa/time'),segundo('Usar outra conta','entrada/login')),'O papel vem com o que ele permite.'),
 T('conv','convite-sem-conta','Convite sem estar na conta',()=>A('Convite para Norte Fitness','Enviado para carla@exemplo.com',W.card('',W.kv([['Papel','Editor'],['Pode','Publicar, atender clientes e editar o perfil da empresa']])),cheio('Entrar na OnlyFit','entrada/login'),segundo('Criar conta pessoal','entrada/cadastro')),'Mesmo convite, com entrar ou criar conta.'),
 T('conv','convite-indisponivel','Convite indisponível',()=>A('Convite indisponível','',W.note('O convite venceu ou foi cancelado. Quem convidou pode enviar outro.',{k:'al'}),cheio('Ir para a OnlyFit','feed/feed')),'Diz quem resolve e oferece saída.')]},
 {g:'Time',s:[

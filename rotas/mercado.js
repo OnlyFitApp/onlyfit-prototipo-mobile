@@ -221,7 +221,7 @@ R('explorar-carregando explorar-erro',{'conteúdo':'@exp:Conteúdo','desafios':'
 R('rede-erro rede-pros-erro',{'tentar novamente':'rede-pros-vazio'});
 R('atualizacoes atualizacoes-notificacoes notificacoes-vazio notificacoes-carregando notificacoes-erro notificacao-indisponivel notificacao-lida-depois ultrapassagem ultrapassagem-erro',{'mensagens':'atualizacoes','notificações':'atualizacoes-notificacoes'});
 R('atualizacoes-notificacoes notificacoes-vazio notificacoes-carregando notificacoes-erro notificacao-indisponivel notificacao-lida-depois',{'notificações de ultrapassagem':'ultrapassagem'});
-R('atualizacoes-notificacoes',{'bruno lima curtiu sua publicação':'notificacao-indisponivel','carla reis comentou':'notificacao-lida-depois','marina duarte é seu novo contrato':'proposta'});
+R('atualizacoes-notificacoes',{'rui matos convidou você para o time da empresa studio norte':'@cfg:Convite da empresa: Admin','bruno lima curtiu sua publicação':'notificacao-indisponivel','carla reis comentou':'notificacao-lida-depois','marina duarte é seu novo contrato':'proposta'});
 R('ultrapassagem',{'notificações de ultrapassagem':'ultrapassagem-erro'});
 R('ultrapassagem-erro',{'não foi possível concluir. tente novamente.':'atualizacoes-notificacoes'});
 R('notificacoes-erro',{'tentar novamente':'atualizacoes-notificacoes'});
