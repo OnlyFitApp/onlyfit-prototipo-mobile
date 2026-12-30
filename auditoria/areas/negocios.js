@@ -59,6 +59,7 @@ const editBiz=(o={})=>o.loading?page({title:'Editar negócio',body:loading()}):p
 const offersHead=()=>h2('Ofertas',`<span style="display:flex;gap:8px;align-items:center"><button class="go" style="display:flex;width:auto;margin:0;min-height:44px;padding:0 14px;border-radius:12px">${icon('plus')}Nova oferta</button></span>`);
 /* ---------- Equipe ---------- */
 const team=()=>page({title:'Equipe',body:group('',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor'}),row('Convidar para a equipe',{icon:'userp'}),row('Histórico da equipe',{icon:'hist'})],'Perfil pessoal do proprietário')});
+const teamGuest=()=>page({title:'Equipe',body:group('',[row('Marina Duarte',{av:'MD',s:'Dono'}),row('Rafael Moura',{av:'RM',s:'Editor · Publicar'}),row('Entrar como @marinaduarte',{icon:'sync'})],'Perfil pessoal do proprietário')});
 const invite=()=>sheet(team(),{title:'Convidar para a equipe',body:[text('Studio Norte'),pad(OF.people({label:'Usuário convidado'})),radios([['Administrador'],['Editor'],['Apoio']],2),group('Perfil de @marinaduarte',[toggle('Publicar',false),toggle('Comentários',false),toggle('Direct',false)])],buttons:[btn('Enviar convite'),btn('Cancelar',{sec:true})]});
 const member=(o={})=>sheet(team(),{title:'Rafael Moura',body:[
  radios([['Administrador'],['Editor'],['Apoio']],1),
@@ -598,6 +599,7 @@ OF.area({id:'negocios',title:'Gestão do negócio',groups:[{g:'Negócios e espa�
  S('painel-ofertas-apoio','Painel: ofertas do papel Apoio',ws+':200',()=>offersTab({support:true})),
  S('painel-mais','Painel: mais',ws+':215',more),
  S('equipe','Equipe',bs+':1016',team),
+ S('equipe-convidado','Equipe: quem foi convidado e age pelo dono',bs+':1016',teamGuest),
  S('tarefa-nova','Adicionar tarefa',tk+':366',()=>taskForm({empty:true})),
  S('tarefa-preenchida','Adicionar tarefa: preenchida',tk+':488',()=>taskForm()),
  S('tarefa-data','Adicionar tarefa: data',tk+':408',()=>cal(taskForm())),
