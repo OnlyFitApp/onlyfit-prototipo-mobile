@@ -44,6 +44,14 @@ const euroPay=on=>pay(page({title:'Guia dos 10 km',body:[OF.media('corrida_femal
 const avisos=()=>page({title:'Atualizações',top:OF.tabs(['Mensagens','Notificações'],1),body:[group('Hoje',[row('Compra reembolsada',{icon:'check',s:'Guia dos 10 km · R$ 59,00 no Visa •••• 4821'}),row('Desistência aprovada',{icon:'undo',s:'Guia dos 10 km · devolução em andamento'})]),group('Ontem',[row('Contestação não aprovada',{icon:'alert',s:'Força em 8 semanas · veja o motivo'}),row('Contestação em análise',{icon:'clock',s:'Força em 8 semanas · resposta até 03/01/2027'}),row('Desistência em análise',{icon:'clock',s:'Guia dos 10 km · resposta até 31/12/2026'})])]});
 const lista=()=>page({title:'Minhas compras',body:[OF.search('Buscar',{filter:true}),group('',[row('Guia dos 10 km',{img:'corrida_female.webp',s:'Studio Norte · Desistência em análise'}),row('Força em 8 semanas',{img:'bodybuilding.jpg',s:'Studio Norte · Contestação em análise'}),row('Combo Hyrox completo',{img:'hyrox.jpg',s:'Studio Norte · Ativo'}),row('Protocolo de sono',{img:'protocol-editorial.jpg',s:'Marina Duarte · Reembolsada'})])]});
 
+/* ---------- saldo de quem vendeu: o valor da venda contestada não pode ser sacado ---------- */
+const saldo=(v,l)=>`<div class="zb zy" style="margin:14px 16px 0"><small>Saldo disponível</small><strong>${v}</strong><div style="display:grid;gap:8px;margin:14px 0;font-size:14px">${l.map(([t,x])=>`<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--mute)">${t}</span><b>${x}</b></div>`).join('')}</div>${v==='R$ 0,00'?btn('Solicitar resgate',{dis:1}):btn('Solicitar resgate')}</div>`;
+const VB=row('Venda',{s:'Força em 8 semanas · Em contestação',v:'R$ 74,33'});
+const financeiro=(v,l,ex)=>page({title:'Financeiro',body:[saldo(v,l),group('Extrato',ex),gap(18)]});
+const venda=(h,l,o={})=>page({title:'Detalhe da venda',body:[hero(...h),group('Venda',[f('Oferta','Força em 8 semanas'),f('Vendida em','02/12/2026'),f('Valor da compra','R$ 89,00'),f('Sua parte','R$ 74,33')]),group(o.t||'Contestação',l.map(x=>f(...x))),gap(18)]});
+const resgate=()=>page({title:'Resgate',body:[hero('Resgate','Em espera','R$ 1.840,00'),group('Pedido',[f('Pedido em','28/12/2026, 16:40'),f('Destino','Pix final 4821')]),group('Venda contestada',[row('Força em 8 semanas',{s:'Resposta até 03/01/2027',v:'R$ 74,33'}),f('Livre para resgate','R$ 1.765,67')]),pad(btn('Cancelar e pedir R$ 1.765,67'))]});
+const parceria=()=>page({title:'Coproduções',body:[hero('Disponível','R$ 604,40','Em reserva · R$ 120,00'),group('',[f('Bloqueado por contestação','R$ 35,60')]),pad(btn('Solicitar saque',{sec:true})),group('Histórico',[row('Venda · R$ 35,60',{s:'02/12/2026 · Em contestação',chevron:false}),row('Venda · R$ 44,50',{s:'18/12/2026',chevron:false})])]});
+
 const P='proposta OF-212',S=(id,t,h)=>[id,t,P,h];
 OF.area({id:'reembolso',title:'Desistência e contestação',groups:[
 {g:'Desistir no prazo',s:[
@@ -81,6 +89,14 @@ OF.area({id:'reembolso',title:'Desistência e contestação',groups:[
  S('euro-servico','Consultoria em euro',()=>compra(C.euro))]},
 {g:'Acompanhar',s:[
  S('lista','Minhas compras com pedidos',lista),
- S('avisos','Avisos no app',avisos)]}
+ S('avisos','Avisos no app',avisos)]},
+{g:'Saldo de quem vendeu',s:[
+ S('saldo-bloqueado','Financeiro com valor bloqueado',()=>financeiro('R$ 1.765,67',[['A liberar','R$ 620,00'],['Bloqueado por contestação','R$ 74,33'],['Reservado','R$ 0,00']],[VB,row('Comissão',{s:'Corrida do zero aos 10 km',v:'R$ 29,80',chevron:false})])),
+ S('venda-bloqueada','Venda em contestação',()=>venda(['Bloqueado por contestação','R$ 74,33','Resposta até 03/01/2027'],[['Aberta em','29/12/2026'],['Situação','Em análise']])),
+ S('venda-liberada','Contestação não aprovada: valor liberado',()=>venda(['Disponível para resgate','R$ 74,33','Contestação não aprovada'],[['Aberta em','29/12/2026'],['Encerrada em','30/12/2026']])),
+ S('venda-devolvida','Contestação aprovada: venda reembolsada',()=>venda(['Venda reembolsada','− R$ 74,33','Descontado do valor bloqueado'],[['Aberta em','29/12/2026'],['Aprovada em','30/12/2026']])),
+ S('resgate-espera','Resgate em espera',resgate),
+ S('saldo-compensar','Valor já resgatado antes',()=>financeiro('R$ 0,00',[['A liberar','R$ 620,00'],['A descontar das próximas vendas','R$ 74,33'],['Reservado','R$ 0,00']],[row('Reembolso',{s:'Força em 8 semanas',v:'− R$ 74,33'}),row('Resgate pago',{s:'Pix final 4821',v:'− R$ 1.840,00',chevron:false})])),
+ S('coproducao-bloqueada','Coprodução com valor bloqueado',parceria)]}
 ]});
 })();
