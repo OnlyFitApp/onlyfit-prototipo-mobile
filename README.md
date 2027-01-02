@@ -10,6 +10,15 @@ Base das telas do app `onlyfit-mobile`. Toda mudança de tela começa aqui e só
 
 Consulte o [sistema visual](DESIGN.md#mercado-coprodução-e-entrega) para ver os dois temas, as medidas e os estados de cada fluxo.
 
+## iPhone: App Store e cartão ou Pix (OF-214, espera aprovação)
+
+[Oferta](index.html#@ofe:iPhone:%20App%20Store%20e%20cartão%20ou%20Pix) · [Compra rápida do Clube](index.html#desafios/clu-compra-iphone)
+
+- Vale para conteúdo digital no iPhone, iOS 26.5 ou mais novo, loja do Brasil. Nos outros casos, a tela continua só com a App Store.
+- Menor de 18 anos e conta sem data de nascimento veem só a App Store.
+- Assinatura aceita App Store e cartão, sem Pix.
+- `auditoria/loja.js` guarda os dois botões e o aviso. A arte "Compra no App" e o texto do aviso são da Apple: não mudar.
+
 ## Abrir
 
 Na pasta do repositório, execute:

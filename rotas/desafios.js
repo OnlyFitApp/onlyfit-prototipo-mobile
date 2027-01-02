@@ -158,6 +158,9 @@ R('clu-compra clu-compra-detalhes clu-compra-erro',{'assinar clube':'clu-compra-
 R('clu-compra',{'ver detalhes':'clu-compra-detalhes'});
 R('clu-compra-erro',{'tentar novamente':'clu-compra','ver detalhes':'clu-compra-detalhes'});
 R('clu-compra-pagamento',{'copiar código pix':'clu-compra-confirmando','usar outro cartão':'clu-compra-erro','assinar por r$ 39,90':'clu-boas-vindas'});
+R('clu-compra-iphone',{'comprar com a apple*':'clu-compra-confirmando','cartão*':'clu-compra-iphone-aviso','ver detalhes':''});
+R('clu-compra-iphone-aviso',{'continuar':'clu-compra-iphone-cartao','saiba mais':''});
+R('clu-compra-iphone-cartao',{'usar outro cartão':'clu-compra-erro','assinar por r$ 39,90':'clu-boas-vindas'});
 R('clu-boas-vindas',{'ver o conteúdo':'clu-conteudo','abrir a comunidade':'clu-comunidade','abrir a biblioteca':'clu-biblioteca'});
 R('desafios',{'início':'clu-inicio','conteúdo':'clu-conteudo','biblioteca':'clu-biblioteca','comunidade':'clu-comunidade','assistente':'clu-assistente-aviso','lives':'clu-lives'});
 R('clu-inicio',{'clube studio norte':'clu-pagamento-pendente'});

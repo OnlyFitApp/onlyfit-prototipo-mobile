@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),fa=$('fa'),ft=$('ft');
 const PENDENTE={};                                                    // áreas que o Daniel ainda não aprovou (ex.: {feed:1})
 const PEND_APP={};                                  // áreas do app.html ligadas a elas
 const TELAS=new Map();
-for(const a of OF.areas)for(const g of a.groups)for(const [id,t] of g.s)TELAS.set(`${a.id}/${id}`,{a,g,t});
+for(const a of OF.areas)for(const g of a.groups)for(const [id,t,,,p] of g.s)TELAS.set(`${a.id}/${id}`,{a,g,t,p});
 const norm=t=>(t||'').replace(/\s+/g,' ').trim().toLowerCase();
 const APP=()=>fa.contentWindow.PROTO;
 let tema='escuro',cur='@my',hist=[],ftReady=false;
@@ -28,7 +28,7 @@ function go(d,aba){if(d===''||d===cur)return;if(d==='<')return back();if(!(aba&&
 function back(){const d=hist.pop();if(d===undefined)return show(cur.startsWith('@')?'@my':'@');show(d.startsWith('@')?'@':d)}
 function where(){
   const s=TELAS.get(cur);
-  if(s){$('where').innerHTML=`${s.a.title} · ${s.g.g} · <b>${s.t}</b>${PENDENTE[s.a.id]?'<span class="na">não aprovado</span>':''}`}
+  if(s){$('where').innerHTML=`${s.a.title} · ${s.g.g} · <b>${s.t}</b>${PENDENTE[s.a.id]||s.p?'<span class="na">não aprovado</span>':''}`}
   else{const k=APP()?.area();$('where').innerHTML=k?`${APP().names[k]}${PEND_APP[k]?'<span class="na">não aprovado</span>':''}`:''}
   document.querySelectorAll('#list a').forEach(a=>a.classList.toggle('on',a.dataset.d===cur));
 }
@@ -72,8 +72,8 @@ const linha=(d,t,na)=>`<a href="#${d}" data-d="${d}">${t}${na?'<span class="na">
 function indice(q=''){
   q=norm(q);
   const bloco=(titulo,na,grupos)=>{let n=0;const h=grupos.map(([g,l])=>{const v=l.filter(([,t])=>!q||norm(`${titulo} ${g} ${t}`).includes(q));n+=v.length;return v.length?`${g?`<h2>${g}</h2>`:''}${v.map(([d,t,p])=>linha(d,t,p)).join('')}`:''}).join('');return n?`<details${q?' open':''}><summary>${titulo} (${n})${na?'<span class="na">não aprovado</span>':''}</summary>${h}</details>`:''};
-  const app=Object.entries(APP().JS).map(([k,l])=>[APP().names[k],l.map((j,n)=>[`@${k}:${j[0]}`,j[0],PEND_APP[k]])]);
-  $('list').innerHTML=bloco('Telas principais do app',0,app)+OF.areas.map(a=>bloco(a.title,PENDENTE[a.id],a.groups.map(g=>[g.g,g.s.map(([id,t])=>[`${a.id}/${id}`,t])]))).join('');
+  const app=Object.entries(APP().JS).map(([k,l])=>[APP().names[k],l.map((j,n)=>[`@${k}:${j[0]}`,j[0],PEND_APP[k]||j[2]])]);
+  $('list').innerHTML=bloco('Telas principais do app',0,app)+OF.areas.map(a=>bloco(a.title,PENDENTE[a.id],a.groups.map(g=>[g.g,g.s.map(([id,t,,,p])=>[`${a.id}/${id}`,t,p])]))).join('');
   const av=AVULSAS.filter(([,t])=>!q||norm('páginas web '+t).includes(q));
   if(av.length)$('list').innerHTML+=`<details${q?' open':''}><summary>Web e páginas avulsas (${av.length})</summary>${av.map(([h,t])=>`<a href="${h}" target="_blank">${t}</a>`).join('')}</details>`;
   where();
@@ -87,7 +87,7 @@ $('back').onclick=back;
 $('states').onclick=()=>{
   const st=$('st');if(!st.hidden){st.hidden=true;return}
   const s=TELAS.get(cur),k=APP().area();
-  st.innerHTML=s?s.g.s.map(([id,t])=>linha(`${s.a.id}/${id}`,t)).join(''):APP().JS[k].map(j=>linha(`@${k}:${j[0]}`,j[0])).join('');
+  st.innerHTML=s?s.g.s.map(([id,t,,,p])=>linha(`${s.a.id}/${id}`,t,p)).join(''):APP().JS[k].map(j=>linha(`@${k}:${j[0]}`,j[0],j[2])).join('');
   st.hidden=false;where();
 };
 $('st').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();hist.push(cur);show(a.dataset.d)}};

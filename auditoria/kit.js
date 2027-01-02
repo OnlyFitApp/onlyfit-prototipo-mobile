@@ -93,7 +93,7 @@ const calHead=(label,{off=false,open=true,unit='Mês',refresh=false}={})=>`<div 
    Nome e preço, Pix ou Cartão, um botão. Cartão salvo paga em um toque. Todo Pix tem QR Code e copia e cola. */
 const PIXIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M7.5 7.5 12 12l4.5-4.5M7.5 16.5 12 12l4.5 4.5"/></svg>';
 const PIX='00020126580014br.gov.bcb.pix0136exemplo-000000000000520400005303986540589.005802BR';
-const pay=(base,{item='Plano de corrida 10 km',price='R$ 89,00',method='card',state='',action=''}={})=>{
+const pay=(base,{item='Plano de corrida 10 km',price='R$ 89,00',method='card',state='',action='',soCartao=false}={})=>{
   const head=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><span><span style="display:block;color:var(--mute);font-size:14px">${item}</span><b style="font:600 26px Sora,sans-serif">${price}</b></span><button aria-label="Fechar" style="width:44px;height:44px;flex:none;display:grid;place-items:center">${ic('x')}</button></div>`;
   const err=t=>`<div role="alert" style="display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,143,130,.1);font-size:14px;line-height:1.45"><span style="color:var(--red)">${ic('alert')}</span><span style="flex:1">${t}</span></div>`;
   const wait=t=>`<div style="display:grid;place-items:center;gap:10px;min-height:220px;color:var(--mute);font-size:14px"><span class="kspin" role="progressbar" aria-label="Carregando"></span>${t}</div>`;
@@ -113,8 +113,9 @@ const pay=(base,{item='Plano de corrida 10 km',price='R$ 89,00',method='card',st
     const slider=`<div class="pseg" role="tablist" data-on="${on}"><i></i>${[[PIXIC,'Pix'],[ic('card'),'Cartão']].map(([i,t],n)=>`<button role="tab" aria-selected="${n===on}">${i}<span>${t}</span></button>`).join('')}</div>`;
     const pixPane=state==='generating'?wait('Gerando Pix…'):qr+code;
     const cardPane=(state==='failed'?err('Pagamento não confirmado. Confira o cartão.'):'')+(method==='saved'||state==='saved'?saved:form);
-    body=[head,slider,both(pixPane,cardPane)];
-    buttons=both(state==='generating'?'':go(state==='copied'?'Código copiado':'Copiar código Pix',{icon:state==='copied'?'check':'copy'}),go(state==='paying'?'Confirmando…':action||`Pagar ${price}`,{dis:state==='paying'}));
+    body=soCartao?[head,cardPane]:[head,slider,both(pixPane,cardPane)];
+    const pagar=go(state==='paying'?'Confirmando…':action||`Pagar ${price}`,{dis:state==='paying'});
+    buttons=soCartao?pagar:both(state==='generating'?'':go(state==='copied'?'Código copiado':'Copiar código Pix',{icon:state==='copied'?'check':'copy'}),pagar);
   }
   return sheet(base,{body,buttons});
 };

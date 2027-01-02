@@ -4,7 +4,7 @@ import fs from 'fs';
 const src=f=>fs.readFileSync(f,'utf8');
 const areas='meufit treino feed desafios mercado reembolso ofertas combo negocios conta'.split(' ');
 globalThis.addEventListener=()=>{};globalThis.document={addEventListener}; // as telas ouvem eventos do navegador
-const run=new Function('window',[src('auditoria/icones.js'),src('auditoria/kit.js'),...areas.map(a=>src(`auditoria/areas/${a}.js`)),...['base',...areas].map(a=>src(`rotas/${a}.js`)),'return {OF,ROTAS}'].join('\n;\n'));
+const run=new Function('window',[src('auditoria/icones.js'),src('auditoria/loja.js'),src('auditoria/kit.js'),...areas.map(a=>src(`auditoria/areas/${a}.js`)),...['base',...areas].map(a=>src(`rotas/${a}.js`)),'return {OF,ROTAS}'].join('\n;\n'));
 const {OF,ROTAS}=run({});
 const html=new Map(),meta=new Map();
 for(const a of OF.areas)for(const g of a.groups)for(const [id,t,,f] of g.s){const k=`${a.id}/${id}`;let h='';try{h=f()}catch(e){console.log('ERRO ao desenhar',k,e.message)}html.set(k,h);meta.set(k,t)}
