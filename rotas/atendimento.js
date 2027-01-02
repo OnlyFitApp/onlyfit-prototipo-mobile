@@ -1,0 +1,33 @@
+/* Toques da área atendimento (OF-215). Formato em base.js. */
+(()=>{
+const d=v=>!v||v==='<'||v.startsWith('@')||v.includes('/')?v:'atendimento/'+v;
+const T=(ids,m)=>ids.split(' ').forEach(i=>ROTA('atendimento/'+i,Object.fromEntries(Object.entries(m).map(([k,v])=>[k,d(v)]))));
+T('oferta',{'Onde você atende':'mundo'});
+T('oferta-lugares',{'Onde você atende':'lugares'});
+T('mundo sem-lugar lugares salvar-erro',{'Mundo todo':'mundo'});
+T('mundo',{'Só em alguns lugares':'sem-lugar','Salvar':'oferta'});
+T('sem-lugar lugares salvar-erro',{'Adicionar lugar':'adicionar'});
+T('lugares salvar-erro',{'Salvar':'oferta-lugares','Campinas':'sem-lugar','Até 15 km de Rua das Palmeiras, 120':'sem-lugar','Portugal':'sem-lugar'});
+T('adicionar',{'País':'paises','Estado ou região':'estados','Cidade':'cidades','Distância de um endereço':'raio'});
+T('paises',{'Adicionar 2 países':'lugares'});
+T('estados',{'Adicionar 1 estado':'lugares'});
+T('cidades',{'Adicionar 1 cidade':'lugares'});
+T('cidades-erro',{'Tentar novamente':'cidades'});
+T('raio',{'Adicionar':'lugares'});
+T('frete',{'Adicionar país':'frete-pais'});
+T('frete-paises',{'Adicionar país':'frete-pais','Portugal':'frete-pais','Demais países':'frete-pais'});
+T('frete-pais',{'Salvar':'frete-paises','Remover':'frete'});
+T('endereco-fora',{'Continuar':'pagar'});
+T('sem-frete',{'Trocar local':'endereco-fora','Falar com o vendedor':''});
+T('mercado',{'Filtrar':'filtro','Treino em casa com a Marina':'compra'});
+T('filtro',{'Receber em':'filtro-pais','Ver resultados':'mercado'});
+T('filtro-pais',{'Brasil':'mercado','Portugal':'mercado-vazio'});
+T('mercado-vazio',{'Trocar país':'filtro-pais'});
+T('compra',{'Comprar · R$ 180,00':'pede-cidade'});
+T('pede-pais pede-estado',{'Continuar':'pede-cidade'});
+T('pede-cidade',{'Continuar':'conferindo'});
+T('pede-endereco',{'Rua Augusta, 500':'conferindo','Rua Augusta, 1200':'nao-atende'});
+T('conferindo',{'Carregando':'pagar'});
+T('conferir-erro',{'Tentar novamente':'conferindo'});
+T('nao-atende',{'Trocar local':'pede-endereco','Falar com o vendedor':''});
+})();

@@ -19,6 +19,16 @@ Consulte o [sistema visual](DESIGN.md#mercado-coprodução-e-entrega) para ver o
 - Assinatura aceita App Store e cartão, sem Pix.
 - `auditoria/loja.js` guarda os dois botões e o aviso. A arte "Compra no App" e o texto do aviso são da Apple: não mudar.
 
+## Onde você atende (OF-215, telas esperam aprovação)
+
+[App](index.html#atendimento/oferta) · [Web](web/index.html#atendimento/mundo)
+
+- Especificação aprovada pelo Daniel em 01/01/2027. A regra é a mesma para todo tipo de oferta.
+- O vendedor escolhe mundo todo ou só alguns lugares: países, estados, cidades e distância de um endereço, misturados como quiser. Oferta já publicada continua no mundo todo.
+- O Mercado mostra as ofertas que atendem o país da pessoa; a que atende só parte traz o aviso no cartão.
+- A compra pede só o que falta para saber se atende. Se não atende, nada é cobrado.
+- Produto físico tem um frete por país e um para os demais países.
+
 ## Abrir
 
 Na pasta do repositório, execute:

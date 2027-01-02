@@ -2,7 +2,7 @@
    Uso: node rotas/checa.mjs [area] */
 import fs from 'fs';
 const src=f=>fs.readFileSync(f,'utf8');
-const areas='meufit treino feed desafios mercado reembolso ofertas combo negocios conta'.split(' ');
+const areas='meufit treino feed desafios mercado reembolso ofertas combo atendimento negocios conta'.split(' ');
 globalThis.addEventListener=()=>{};globalThis.document={addEventListener}; // as telas ouvem eventos do navegador
 const run=new Function('window',[src('auditoria/icones.js'),src('auditoria/loja.js'),src('auditoria/kit.js'),...areas.map(a=>src(`auditoria/areas/${a}.js`)),...['base',...areas].map(a=>src(`rotas/${a}.js`)),'return {OF,ROTAS}'].join('\n;\n'));
 const {OF,ROTAS}=run({});
